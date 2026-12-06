@@ -5,8 +5,8 @@
 Classical pulsators occupy distinctive CMD loci and obey period--luminosity
 relations. Fundamental period $P$ orders luminosity at fixed class. Uncorrected
 extinction dominates disk Cepheid scatter in $M_G$--$\log P$ sketches; a
-reddening-free Wesenheit magnitude
-$W_{G,\BpRp}=\Gmag - R\cdot(\BpRp)$ \citep{Madore1982} is how Gaia P--L
+reddening-free absolute Wesenheit magnitude
+$W_{G,\BpRp}=\MG - R\cdot(\BpRp)$ \citep{Madore1982} is how Gaia P--L
 relations are tightened in the literature \citep[e.g.][]{Ripepi2019}.
 
 \subsection{Terms \& DR4 columns}
@@ -18,7 +18,7 @@ Term / column & Meaning \\
 \midrule
 \texttt{vari\_cepheid}, \texttt{vari\_rrlyrae} & Class tables \\
 \texttt{pf} & Fundamental period (day) \\
-Wesenheit $W$ & Reddening-free magnitude combination \\
+Wesenheit $W$ & Absolute reddening-free magnitude combination \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -29,34 +29,51 @@ P--L sketch: $\MG$ vs $\log_{10}P$ for $(\poe)\ge 5$ and
 $\parallax > 0.2\,\mathrm{mas}$ (out to $\sim 5\,\mathrm{kpc}$). No calibrated
 fit. At this S/N the Section~1.2 scale bar is
 $\sigma_{\MG}\approx 2.17\,(\sigma_{\parallax}/\parallax)\approx 0.43\,\mathrm{mag}$,
-and Lutz--Kelker / zero-point systematics apply.
+and Lutz--Kelker / zero-point systematics apply. The absolute Wesenheit used
+here is
+\begin{equation*}
+  W_{G,\BpRp}
+  = \MG - 1.90\,(\BpRp)
+  = \Gmag - 1.90\,(\BpRp)
+    + 5\log_{10}(\parallax_{\mathrm{mas}}) - 10,
+\end{equation*}
+so it shares the same distance modulus as $\MG$. The coefficient
+$R=1.90$ is an effective passband ratio $A_G/E(\BpRp)$, not a universal
+constant: Gaia's broad $G$ and BP filters shift redward for cooler stars and
+at high extinction (Forbes effect), so the true reddening vector is
+colour-dependent and residual scatter grows at high $A_0$. Distant P--L work
+also benefits from Astrometry-Based Luminosity (Section~1.2) when avoiding
+hard $\parallax/\sigma_{\parallax}$ cuts.
 
 \samplecard
   {Cepheid and RR~Lyrae tables (\texttt{vari\_*}) joined to \texttt{gaia\_source}}
   {$(\poe)\ge 5$, $\parallax>0.2\,\mathrm{mas}$, $\texttt{pf}>0$; no $A_G$ correction}
-  {Cepheid / RR~Lyrae capped subsamples}
-  {Extinction scatter; relaxed $\poe$ admits distance bias and Magellanic
-   false-nearby RR~Lyrae}
+  {Cepheid $N=725$; RR~Lyrae $N=3{,}692$}
+  {Extinction scatter; $R=1.90$ is effective, not universal; relaxed $\poe$
+   admits distance bias and Magellanic false-nearby RR~Lyrae}
 
 \subsection{Gaia analysis}
 
 Figure~\ref{fig:pulsators} places Cepheids and RR~Lyrae on the field CMD and
-sketches $M_G$ against fundamental period. The classes separate in colour--
-magnitude space as the simple pulsator model expects. The P--L panel is only a
-morphology check: $\poe$ is relaxed to $\ge 5$ (Section~1.2), so Lutz--Kelker
-and zero-point systematics enter the distance modulus, and no $A_G$ correction
-is applied --- disk Cepheid scatter is dominated by uncorrected extinction.
-A vertical plume of RR~Lyrae down to $M_G\sim +15$ at $P\sim 0.5$--$0.8\,\mathrm{d}$
-is not a physical P--L branch: Magellanic Cloud RR~Lyrae with noisy positive
-parallaxes ($\parallax>0.2\,\mathrm{mas}$ under $\poe\ge 5$) are placed
-artificially inside $\sim 5\,\mathrm{kpc}$ instead of $50$--$60\,\mathrm{kpc}$.
-A reddening-free Wesenheit magnitude is the literature path to a calibrated
-relation; it is not used here.
+compares $M_G$ and the absolute Wesenheit
+$W_{G,\BpRp}=\MG - 1.90\,(\BpRp)$ against fundamental period. The classes
+separate in colour--magnitude space as the simple pulsator model expects. The
+P--L panels are morphology checks: $\poe$ is relaxed to $\ge 5$ (Section~1.2),
+so Lutz--Kelker and zero-point systematics enter the distance modulus. Disk
+Cepheid scatter in $M_G$--$\log P$ is dominated by uncorrected extinction; the
+Wesenheit panel modestly reduces that vertical spread for the same stars
+(isolating differential reddening from parallax noise), with residual width
+expected once $R$ is treated as colour-dependent. A vertical plume of RR~Lyrae
+down to $M_G\sim +15$ at $P\sim 0.5$--$0.8\,\mathrm{d}$ is not a physical
+P--L branch: Magellanic Cloud RR~Lyrae with noisy positive parallaxes
+($\parallax>0.2\,\mathrm{mas}$ under $\poe\ge 5$) are placed artificially
+inside $\sim 5\,\mathrm{kpc}$ instead of $50$--$60\,\mathrm{kpc}$.
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.95\linewidth]{pulsators_cmd_pl.png}
-  \caption{Cepheids and RR~Lyrae on the CMD; $M_G$ vs period $P$.}
+  \includegraphics[width=0.98\linewidth]{pulsators_cmd_pl.png}
+  \caption{Cepheids and RR~Lyrae on the field CMD; $M_G$ and absolute Wesenheit
+    $W_{G,\BpRp}=\MG-1.90(\BpRp)$ vs period $P$.}
   \label{fig:pulsators}
 \end{figure}
 
@@ -65,8 +82,8 @@ relation; it is not used here.
   \item Cepheids and RR~Lyrae separate on the CMD and in $M_G$--$\log P$
     sketches under relaxed $\poe\ge 5$.
   \item That S/N floor admits Lutz--Kelker and zero-point systematics
-    (Section~1.2); uncorrected extinction dominates disk Cepheid scatter.
-  \item The faint vertical RR~Lyrae plume is Magellanic parallax noise under
-    the relaxed cut, not a calibrated P--L sequence; Wesenheit magnitudes are
-    not applied here.
+    (Section~1.2); uncorrected extinction dominates disk Cepheid $M_G$ scatter.
+  \item The absolute Wesenheit panel ($R=1.90$ as an effective ratio) modestly
+    reduces the same Cepheid sequence's vertical spread; the faint RR~Lyrae
+    plume remains Magellanic parallax noise under the relaxed cut.
 }

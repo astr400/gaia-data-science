@@ -7,7 +7,7 @@ $A_V = R_V\,E(B-V)$, with analogous shifts in Gaia bands. Broad Gaia
 passbands imply colour- and extinction-dependent $R_G$ ratios, so the
 $A_V$ form is a conceptual anchor. Before per-star corrections, compare
 sightlines: the Galactic plane should look redder and more scattered than
-the poles.
+the poles \citep{Chen2019}.
 
 \subsection{Terms \& DR4 columns}
 
@@ -30,8 +30,9 @@ baseline quality family. No star-by-star $A_G$ here (that is Section~4.1).
 \samplecard
   {Field CMD parent (Section~1.4) split by Galactic latitude $|b|$}
   {Baseline quality; no per-star $A_G$ correction}
-  {Plane ($|b|<10^\circ$) $N\approx 14{,}469$; high latitude ($|b|>50^\circ$) $N\approx 13{,}833$}
-  {Sightline mix of distances; blends more common in the plane}
+  {Plane ($|b|<10^\circ$) $N=96{,}100$; high latitude ($|b|>50^\circ$) $N=13{,}713$}
+  {Sightline mix of distances; blends more common in the plane; plane fraction
+   carries HEALPix design variance (Section~1.1)}
 
 \subsection{Gaia analysis}
 
@@ -57,8 +58,8 @@ applies catalogue $A_G$ as the correction.
 \keyfindings{
   \item At fixed quality cuts, the plane ($|b|<10^\circ$) CMD is redder and more
     scattered than high latitude ($|b|>50^\circ$).
-  \item Colour histograms shift red toward the plane ($N\approx 14{,}469$ vs
-    $\approx 13{,}833$).
+  \item Colour histograms shift red toward the plane ($N=96{,}100$ vs
+    $13{,}713$).
   \item Sightline geometry shows dust before per-star $A_G$ corrections
     (Section~4.1).
 }

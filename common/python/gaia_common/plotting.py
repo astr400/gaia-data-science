@@ -91,7 +91,7 @@ def annotate_cmd_ridges(
     # (label_xy, tip_xy) — tip sits on the ridge; label is offset for readability.
     defaults: dict[str, tuple[tuple[float, float], tuple[float, float]]] = {
         "main sequence": ((2.55, 9.2), (1.85, 7.8)),
-        "red clump": ((2.35, 0.2), (1.25, 0.7)),
+        "red clump": ((2.55, 0.35), (1.25, 0.7)),
         "RGB / giants": ((2.85, 2.2), (1.85, 1.4)),
         "WD region": ((1.15, 13.2), (0.35, 12.2)),
     }

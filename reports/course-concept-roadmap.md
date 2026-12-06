@@ -212,6 +212,23 @@ Closed-form cut versus a second estimator, plus MESA histories already on disk. 
 
 Full XP / RVS coefficient spectra and epoch light curves via DataLink (archive endpoint still unreachable), full twenty-element `ap_chem` census, full multi-million-row NSS download (beyond per-type TOP), external 3D dust cubes (Bayestar / SFD).
 
+### ML / data-science curriculum (Open avenues; not handbook figures yet)
+
+Baseline-first and calibration-over-accuracy norms apply to every module.
+
+| Handbook bottleneck | Method | Pitfall |
+| --- | --- | --- |
+| L8 jackknife / sky structure | HEALPix block CV | Random splits leak dust / scanning law |
+| Photometric binaries | Heteroscedastic GMM / XD | Hard cuts conflate $q$, noise, [Fe/H] |
+| Volume + `blended` | Anomaly detection post-flag | Artifacts dominate unless audited |
+| Pleiades / Upper Sco | 5D HDBSCAN / mixtures | Hyperparams move $N$ like binary cuts |
+| GSP-Phot dereddening | Circularity / leakage audit | Isochrone priors inflate scores |
+| Spec 14k→421 | Propensity + IPW | Clean sample is MNAR |
+| TGE vs $A_{0,\star}$ | Physics-informed $\Delta A_0$ residuals | Inequality constraint without labels |
+| Variability classes | Shortcut $(l,b)$ benchmarks | Latitude priors destroy rare-class recall |
+| NSS tables | MNAR tabular models | Imputing null RUWE fabricates astrometry |
+| Populations | SBI / forward modeling | Separates $f_b$, age, reddening |
+
 ## Out of scope
 
 - Atmospheres, line radiative transfer, and running new MESA grids (astro-study Weeks 4–7 style; exploration `18-04` only reuses existing tracks).

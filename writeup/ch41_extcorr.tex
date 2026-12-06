@@ -3,10 +3,10 @@
 \subsection{Concept}
 
 Part~III showed plane and pole CMDs diverge under dust. Per-star catalogue
-$A_G$ and $E(\BpRp)$ on \texttt{gaia\_source} are the working correction.
-Those labels are pipeline products --- often coupled to stellar-parameter
-priors --- not a purely empirical dust map. Requiring published extinction is
-itself a selection.
+$A_G$ and $E(\BpRp)$ on \texttt{gaia\_source} are the working correction
+\citep{Danielski2018}. Those labels are pipeline products --- often coupled to
+stellar-parameter priors --- not a purely empirical dust map. Requiring
+published extinction is itself a selection.
 
 \subsection{Terms \& DR4 columns}
 
@@ -35,8 +35,8 @@ pulls stars along the reddening vector toward the prior grid ---
 
 \samplecard
   {HQ \texttt{gaia\_source} stars with published \texttt{ag}, \texttt{ebpminrp}}
-  {Baseline quality + non-null extinction labels}
-  {$N=12{,}000$ (fixed-size subsample)}
+  {Baseline quality + non-null extinction labels (field parent)}
+  {$N=218{,}503$ (of the $N=219{,}086$ field parent)}
   {Requiring published $A_G$ is a selection; corrections inherit pipeline priors}
 
 \subsection{Gaia analysis}
@@ -47,8 +47,8 @@ purely empirical dust screen would suggest under random photometric noise.
 Figure~\ref{fig:extcorr-hist}: published $A_G$ is often multimodal (here peaks
 near $\sim 0.1$ and $\sim 0.45$--$0.55\,\mathrm{mag}$), consistent with
 discrete prior/grid structure as well as real extinction. Median
-$A_G\approx 0.55\,\mathrm{mag}$ on this $N=12{,}000$ subsample
-(90th percentile $\approx 3.2\,\mathrm{mag}$).
+$A_G\approx 0.55\,\mathrm{mag}$ on this $N=218{,}503$ sample
+(90th percentile $\approx 1.64\,\mathrm{mag}$).
 
 \begin{figure}[H]
   \centering

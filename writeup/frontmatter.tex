@@ -3,7 +3,12 @@
 
 This handbook explores \textbf{astrophysics fundamentals} that Gaia
 \citep{Prusti2016} can test, and \textbf{proper data science} as applied to a
-large survey --- stated samples, selection, and honest uncertainty.
+large survey --- stated samples, selection, and honest uncertainty. The
+recurring theme is the gap between \emph{observational space}
+($\parallax$, $G$, BP, RP, epoch light curves, RVS fluxes) and
+\emph{latent physical space} ($d$, $M$, age, $A_V$, $[\mathrm{Fe/H}]$, $q$,
+$P$). Catalogue columns are measurements and pipeline products, not ground
+truth; Gaia's systematic quirks are the teaching vehicle.
 
 The spine is the observational colour--magnitude diagram,
 \begin{equation*}
@@ -18,7 +23,7 @@ Each numbered section follows six beats:
   \item \textbf{Mathematics} --- the ideal relation and its validity regime.
   \item \textbf{Sample Card} --- parent table, cuts, $N$ retained out of the
     full selection, how the rows were drawn, and known biases (Appendix~B
-    lists every query).
+    records provenance and representative ADQL templates).
   \item \textbf{Gaia analysis} --- figure plus interpretation; where the data
     match the model and where they diverge, with residual uncertainty stated.
   \item \textbf{Key findings} --- short review of what that section established
@@ -56,6 +61,24 @@ draw is the working field parent used throughout --- a design choice with
 stated $p$ and spatial clustering, not a claim of catalogue-SRS purity.
 Sample Cards quote retained $N$ and, when relevant, $\hat N=n/p$.
 
+\section*{Three uncertainty budgets}
+\addcontentsline{toc}{section}{Three uncertainty budgets}
+
+Readers routinely conflate three error budgets that this handbook keeps
+separate:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Per-source measurement error} --- catalogue
+    $\sigma_{\parallax}$, $\sigma_G$, and related formal uncertainties.
+  \item \textbf{Spatial / sampling variance} --- the HEALPix level-8
+    jackknife of Section~1.1 (design variance of the cluster draw).
+  \item \textbf{Definition / model epistemic variance} --- alternate
+    reasonable cuts or estimators on the same parent (three photometric
+    binary definitions; GSP-Phot vs GSP-Spec; stellar vs map $A_0$).
+\end{enumerate}
+Key findings name which budget a diverge illustrates. When a cut removes
+$\gtrsim 20\%$ of a joined sample, the text reports who survived
+(attrition), not only the retained $N$.
+
 \section*{Notation and units}
 \addcontentsline{toc}{section}{Notation and units}
 
@@ -77,7 +100,7 @@ $\RUWE$ & \texttt{ruwe} & Astrometric excess-noise proxy \\
 
 Five parts: (I)~sample hygiene and the clean CMD; (II)~populations and
 binaries; (III)~Galactic context and benchmarks; (IV)~parameters and chemistry;
-(V)~time-domain and variability. Claims without support in the figures are
-omitted.
+(V)~time-domain and variability. Each Key findings list stays within what that
+section's figures show.
 
 \newpage

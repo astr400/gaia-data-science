@@ -149,8 +149,38 @@ def main() -> None:
     fig.savefig(out3, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    # Break-it: clean vs rejected Spec stars on the CMD.
+    if clean is not None and (~clean).any():
+        rejected = raw.loc[~clean]
+        fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), constrained_layout=True, sharex=True, sharey=True)
+        for ax, sub, title in (
+            (axes[0], frame, rf"Clean flags ($N={len(frame):,}$)"),
+            (axes[1], rejected, rf"Rejected ($N={len(rejected):,}$)"),
+        ):
+            ax.scatter(
+                sub["bp_rp"],
+                sub["absolute_g_mag"],
+                s=4,
+                c="C0",
+                alpha=0.35,
+                rasterized=True,
+            )
+            ax.set_xlabel(r"$\mathrm{BP}-\mathrm{RP}$ (mag)")
+            ax.set_ylabel(r"$M_G$ (mag)")
+            ax.set_xlim(-0.5, 3.5)
+            ax.set_ylim(14, -2)
+            ax.set_title(title)
+        out4 = fig_dir / "cmd_clean_vs_reject.png"
+        fig.savefig(out4, dpi=160, bbox_inches="tight")
+        plt.close(fig)
+    else:
+        out4 = None
+        rejected = None
+
     delta_mh = mh_p[ok] - mh_s[ok]
     figures = [out1.name, out2.name, out3.name]
+    if out4 is not None:
+        figures.append(out4.name)
     meta = {
         "figures": figures,
         "n": n,
@@ -161,6 +191,13 @@ def main() -> None:
     }
     if clean is not None:
         meta["frac_clean_flags"] = round(float(clean.mean()), 3)
+        meta["n_rejected"] = int((~clean).sum())
+        g_col = "phot_g_mean_mag"
+        for key, sub in (("clean", frame), ("rejected", rejected if rejected is not None else frame.iloc[0:0])):
+            if len(sub) == 0:
+                continue
+            meta[f"median_g_{key}"] = round(float(sub[g_col].median()), 2) if g_col in sub.columns else None
+            meta[f"median_bp_rp_{key}"] = round(float(sub["bp_rp"].median()), 2) if "bp_rp" in sub.columns else None
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {', '.join(figures)} (clean N={n:,} / raw {n_raw:,})")
 

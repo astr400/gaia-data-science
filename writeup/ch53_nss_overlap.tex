@@ -3,10 +3,13 @@
 \subsection{Concept}
 
 NSS \texttt{solution\_type} marks different data paths (astrometric, eclipsing,
-spectroscopic; \citealt{Arenou2023}). Families diverge in CMD locus, period distribution, and
-overlap with $\RUWE>1.4$. Short-period eclipsing and SB1 systems need not
-induce a large astrometric wobble, so their RUWE overlap is weaker than for
-\texttt{Orbital} solutions.
+spectroscopic; \citealt{Arenou2023}). Eclipsing candidates are a distinct
+catalogue path \citep{Mowlavi2023}. Families diverge in CMD locus, period
+distribution, and overlap with $\RUWE>1.4$. Single-star RUWE is most sensitive
+to orbital periods near Gaia's observational baseline ($\sim 1$--$5\,\mathrm{yr}$),
+drops for very short-period eclipsing binaries (negligible photocentre motion),
+and is structurally absent for \texttt{AstroSpectroSB1}, where a joint orbital
+solution replaces the single-star fit.
 
 \subsection{Terms \& DR4 columns}
 
@@ -23,15 +26,20 @@ Term / column & Meaning \\
 
 \subsection{Mathematics}
 
-Per-type RUWE overlap: fraction with $\RUWE>1.4$. Per-type subsamples are
-capped ($N=2{,}500$) --- equal count bars only restate the cap.
+Per-type RUWE overlap: fraction with $\RUWE>1.4$ among stars with published
+RUWE. Per-type census draws use HEALPix \texttt{target\_n}$\approx 2{,}500$;
+retained counts overshoot ($2{,}533$--$4{,}164$ here) because selected pixels
+are returned complete --- bars are not equal by construction.
 
 \samplecard
-  {NSS two-body orbits joined to \texttt{gaia\_source}; high-RUWE field
-   contrast (Section~2.2)}
-  {Baseline quality; $P>0$; per-type fixed-$N$ caps}
-  {$N=2{,}500$ per type; high-RUWE field $\approx 6{,}762$}
-  {Caps $\neq$ relative abundances; short $P$ $\Rightarrow$ small photocentre wobble}
+  {NSS orbits for field-parent \texttt{source\_id}s (batched IN-list TAP) plus
+   per-type census joins; high-RUWE field contrast (Section~2.2)}
+  {Baseline quality; $P>0$; HEALPix \texttt{target\_n}$\approx 2{,}500$ per type}
+  {Parent-overlap NSS $N=7{,}201$; census unique $N=15{,}492$; high-RUWE field
+   $N=5{,}675$}
+  {IN-list overlap $\neq$ all-sky NSS rate; targets $\neq$ relative abundances;
+   short $P$ $\Rightarrow$ small photocentre wobble; AstroSpectroSB1 lacks
+   single-star RUWE by pipeline design}
 
 \subsection{Gaia analysis}
 
@@ -39,7 +47,9 @@ Figures~\ref{fig:nss-cmd}--\ref{fig:nss-period}: high-RUWE vs NSS on the CMD
 and period histogram. Figures~\ref{fig:nsscensus-cmd}--\ref{fig:nsscensus-ruwe}:
 type loci, periods, and RUWE overlap --- among stars with published RUWE,
 $\approx 96\%$ of Orbital solutions exceed $\RUWE>1.4$, versus
-$\approx 5\%$ of EclipsingBinary and $\approx 24\%$ of SB1.
+$\approx 5\%$ of EclipsingBinary and $\approx 24\%$ of SB1. The empty
+\texttt{AstroSpectroSB1} RUWE bar is missingness by design (joint orbit
+replaces the single-star solution), not a measured $0\%$ high-RUWE rate.
 
 \begin{figure}[H]
   \centering
@@ -58,7 +68,8 @@ $\approx 5\%$ of EclipsingBinary and $\approx 24\%$ of SB1.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{nsscensus_cmd.png}
-  \caption{Field CMD with NSS \texttt{solution\_type} fixed-$N$ subsamples.}
+  \caption{Field CMD with NSS \texttt{solution\_type} HEALPix-targeted
+    subsamples.}
   \label{fig:nsscensus-cmd}
 \end{figure}
 
@@ -73,18 +84,20 @@ $\approx 5\%$ of EclipsingBinary and $\approx 24\%$ of SB1.
   \centering
   \includegraphics[width=0.88\linewidth]{nsscensus_ruwe.png}
   \caption{Fraction with $\RUWE>1.4$ by \texttt{solution\_type}. A zero-height
-    bar means no published $\RUWE$ in the teaching join for that type
-    (e.g.\ \texttt{AstroSpectroSB1} in DR4), not a measured fraction of zero.}
+    bar with a ``no published RUWE'' mark means the joint-orbit pipeline
+    omits single-star RUWE for that type (e.g.\ \texttt{AstroSpectroSB1}),
+    not a measured fraction of zero.}
   \label{fig:nsscensus-ruwe}
 \end{figure}
 
 \subsection{Key findings}
 \keyfindings{
   \item NSS \texttt{solution\_type} families diverge in CMD locus and period
-    distribution under fixed-$N$ caps.
+    distribution under HEALPix-targeted draws.
   \item Among stars with published RUWE, $\approx 96\%$ of Orbital solutions
     exceed $\RUWE>1.4$, versus $\approx 5\%$ of EclipsingBinary and
-    $\approx 24\%$ of SB1.
-  \item Short-period EB/SB1 need not induce a large photocentre wobble ---
-    weaker RUWE overlap than astrometric orbits.
+    $\approx 24\%$ of SB1 --- RUWE peaks near Gaia's $\sim 1$--$5\,\mathrm{yr}$
+    baseline and drops for short-period EBs.
+  \item \texttt{AstroSpectroSB1} lacks published single-star RUWE by design;
+    missingness is structural (MNAR), not a low binary fraction.
 }

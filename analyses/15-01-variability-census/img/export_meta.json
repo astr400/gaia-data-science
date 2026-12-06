@@ -5,19 +5,19 @@
     "variability_abs_b_by_class.png",
     "period_luminosity_classes.png"
   ],
-  "n": 14411,
+  "n": 16853,
   "counts": {
     "Cepheid": 725,
     "RRLyrae": 3692,
-    "EclipsingBinary": 4000,
-    "YSO": 2999,
-    "Flaring": 2995
+    "EclipsingBinary": 6132,
+    "YSO": 3274,
+    "Flaring": 3030
   },
   "abs_b_median_deg": {
     "Cepheid": 1.8,
     "RRLyrae": 11.4,
-    "EclipsingBinary": 19.1,
-    "YSO": 19.7,
-    "Flaring": 11.2
+    "EclipsingBinary": 6.7,
+    "YSO": 7.0,
+    "Flaring": 10.5
   }
 }

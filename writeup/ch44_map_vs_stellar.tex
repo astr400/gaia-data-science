@@ -1,0 +1,82 @@
+\section{Map versus stellar extinction}
+
+\subsection{Concept}
+
+Total Galactic Extinction (TGE) maps give an integrated-to-infinity dust
+column $A_{0,\mathrm{TGE}}$ on HEALPix cells \citep{Delchambre2023}. GSP-Phot
+stellar extinction $A_{0,\star}$ estimates the \emph{foreground} column to
+each star. Comparing them is an estimator disagreement --- and a physical
+inequality test --- near the plane, not an RVS chemistry result.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / table & Meaning \\
+\midrule
+TGE map & Total-column $A_0$ on HEALPix-9 \\
+$A_{0,\star}$ & GSP-Phot stellar extinction \\
+$\Delta A_0$ & $A_{0,\mathrm{TGE}} - A_{0,\star}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Define $\Delta A_0 = A_{0,\mathrm{TGE}} - A_{0,\star}$. Modulo sub-pixel dust
+clumpiness inside a HEALPix cell, the stellar foreground column should satisfy
+$A_{0,\star}\lesssim A_{0,\mathrm{TGE}}$. Regions where $A_{0,\star}$
+systematically exceeds the map column expose the $T_{\mathrm{eff}}$--$A_0$
+degeneracy in low-resolution BP/RP spectra (cool dwarfs mistaken for reddened
+hotter stars, or giants misassigned as nearby dwarfs). Map $A_0$ can also
+include dust \emph{behind} the star.
+
+\samplecard
+  {TGE map $A_0$ joined to GSP-Phot $A_{0,\star}$ on \texttt{gaia\_source}}
+  {Published stellar and map extinctions; field HEALPix draw}
+  {$N=65{,}000$}
+  {Sub-pixel clumpiness; $T_{\mathrm{eff}}$--$A_0$ degeneracy; map includes
+   dust behind the star}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:tge-sky}--\ref{fig:tge-resid}: TGE and stellar $A_0$ on the
+sky, the 1:1 compare, and $\Delta A_0$ vs latitude. Positive $\Delta A_0$
+(map above stellar) concentrates toward the plane as expected for a
+total-column estimator. Stars above the 1:1 line ($A_{0,\star}>A_{0,\mathrm{TGE}}$)
+are the diagnostic reverse --- candidates for BP/RP parameter degeneracy
+rather than extra dust.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{tge_sky_a0.png}
+  \caption{TGE map $A_0$ vs stellar $A_{0,\star}$ on the sky.}
+  \label{fig:tge-sky}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{tge_a0_compare.png}
+  \caption{$A_{0,\star}$ vs $A_{0,\mathrm{TGE}}$; dashed 1:1. Stars above
+    the line violate $A_{0,\star}\lesssim A_{0,\mathrm{TGE}}$.}
+  \label{fig:tge-compare}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{tge_a0_residual_b.png}
+  \caption{$\Delta A_0$ vs Galactic latitude $b$.}
+  \label{fig:tge-resid}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item TGE map $A_0$ and stellar $A_{0,\star}$ disagree systematically;
+    positive $\Delta A_0$ concentrates toward the plane.
+  \item Expect $A_{0,\star}\lesssim A_{0,\mathrm{TGE}}$ modulo sub-pixel
+    clumpiness; systematic excesses flag $T_{\mathrm{eff}}$--$A_0$ BP/RP
+    degeneracy.
+  \item Map $A_0$ is a total-column estimator --- it can include dust behind
+    the star.
+}

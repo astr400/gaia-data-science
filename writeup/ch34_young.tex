@@ -7,7 +7,13 @@ photosphere stays near one effective temperature while the luminosity falls.
 That boundary is the Hayashi limit \citep{Hayashi1961}. Once a radiative core
 grows, the track turns hotter (the Henyey track; \citealt{Henyey1955}); an
 evolutionary model gives the age of that turn. Gaia does not measure that age.
-It counts stars above the field main sequence and records their colour.
+It counts stars above the field main sequence and records their colour
+\citep[e.g.][]{Luhman2020}. Upper Scorpius ($\sim 5$--$11\,\mathrm{Myr}$) vs
+the Pleiades ($\sim 110$--$130\,\mathrm{Myr}$) is a controlled age contrast,
+but Upper Sco spans tens of parsecs along the line of sight
+($\sim 120$--$170\,\mathrm{pc}$) behind patchy molecular dust: mean-cluster
+parallax, differential reddening, unresolved binarity, and true age spread
+entangle on the pre-MS.
 
 \subsection{Terms \& DR4 columns}
 
@@ -26,16 +32,18 @@ Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at fixed 
 \subsection{Mathematics}
 
 The Hayashi limit is a nearly vertical cool boundary in $\log T_{\mathrm{eff}}$
-at high $L$ for a fully convective star. Bend ages and the $1\,M_\odot$
-surface-convection marker come from MESA r26.4.1 histories already on disk
+at high $L$ for a fully convective star. Bend ages and the $1\,\Msun$
+surface-convection marker come from MESA r26.4.1 evolutionary tracks
 \citep{Paxton2011}: the cool stretch bends at $6.0\,\mathrm{Myr}$
-($1\,M_\odot$) and $0.95\,\mathrm{Myr}$ ($2\,M_\odot$), and the $1\,M_\odot$
+($1\,\Msun$) and $0.95\,\mathrm{Myr}$ ($2\,\Msun$), and the $1\,\Msun$
 surface convection zone has retreated by $36\,\mathrm{Myr}$. The $5$, $13$,
-and $15\,M_\odot$ tracks on the same grid leave the boundary within
+and $15\,\Msun$ tracks on the same grid leave the boundary within
 $\lesssim 0.01\,\mathrm{Myr}$ of the starting model: massive stars have
 essentially no Hayashi phase, so those ages reflect the initial model, not a
 physical contraction time, and are not used below. The two low-mass ages are
-order-of-magnitude benchmarks, not fits to the Gaia CMD. Comparison ages:
+order-of-magnitude benchmarks, not fits to the Gaia CMD. Young M~dwarfs can
+also be radius-inflated by magnetic activity and starspot coverage, so
+systematic data--track offsets need not be pure age errors. Comparison ages:
 $\sim 10\,\mathrm{Myr}$ for Upper Scorpius, and $50\,\mathrm{Myr}$ for the
 youngest schematic isochrone of Section~3.2.
 
@@ -48,7 +56,7 @@ sequence --- so stars with $\BpRp<0.65$ are not scored as ``above MS.''
   {Upper Scorpius cone on \texttt{gaia\_source}; field ridge from the
    $d<100\,\mathrm{pc}$ sample (Section~2.3), truncated at $\BpRp\ge 0.65$}
   {Cone parallax $5$--$10\,\mathrm{mas}$; membership
-   $5.5<\parallax<9$, $-30<\pmra<5$, $-40<\pmdec<-10$}
+   $5.5<\parallax<9$, $-30<\pmra<5$, and $-40<\pmdec<-10$}
   {Members $N=3{,}010$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}304$}
   {Heuristic membership; the $10\,\mathrm{Myr}$ age is an order of magnitude}
 
@@ -58,11 +66,15 @@ Figure~\ref{fig:young-sco} shows the cone members and the stars at least
 $1\,\mathrm{mag}$ above the truncated field ridge. Of those $1{,}304$,
 $1{,}231$ are cool and faint ($\BpRp\in[1.5,4]$), $5$ are hot and bright
 ($\BpRp<0.8$), and $68$ fall in the remaining colour bins --- the blue
-false-above-MS pileup against a white-dwarf baseline is gone. A
-$\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that MESA
-grid; it is already past the $2\,M_\odot$ bend. Colour and magnitude here are
-observational bins, not masses inferred from $G$, $\BpRp$, and $\parallax$.
-The $50\,\mathrm{Myr}$ isochrone is past the $36\,\mathrm{Myr}$ marker.
+false-above-MS pileup against a white-dwarf baseline is gone. Using a single
+mean parallax for a $120$--$170\,\mathrm{pc}$-deep association inflates the
+vertical pre-MS width (mimicking an age spread), while differential
+extinction runs nearly parallel to parts of the low-mass pre-MS locus --- so
+age, reddening, and unresolved $q$ remain entangled. A $\sim 10\,\mathrm{Myr}$
+age still meets the solar-mass bend on that MESA grid; it is already past the
+$2\,\Msun$ bend. Colour and magnitude here are observational bins, not masses
+inferred from $G$, $\BpRp$, and $\parallax$. The $50\,\mathrm{Myr}$ isochrone
+is past the $36\,\mathrm{Myr}$ marker.
 
 \begin{figure}[H]
   \centering
@@ -76,13 +88,14 @@ The $50\,\mathrm{Myr}$ isochrone is past the $36\,\mathrm{Myr}$ marker.
 \subsection{Key findings}
 \keyfindings{
   \item On the MESA r26.4.1 grid (order-of-magnitude benchmarks, not CMD
-    fits), the cool boundary bends at $6.0\,\mathrm{Myr}$ ($1\,M_\odot$) and
-    $0.95\,\mathrm{Myr}$ ($2\,M_\odot$); massive tracks have essentially no
+    fits), the cool boundary bends at $6.0\,\mathrm{Myr}$ ($1\,\Msun$) and
+    $0.95\,\mathrm{Myr}$ ($2\,\Msun$); massive tracks have essentially no
     Hayashi phase.
   \item Of $1{,}304$ Upper Scorpius stars $\ge 1\,\mathrm{mag}$ above the
     truncated field ridge, $1{,}231$ are cool/faint ($\BpRp\in[1.5,4]$) and
     only $5$ are hot/bright ($\BpRp<0.8$).
   \item A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that
-    grid and is already past the $2\,M_\odot$ bend; colour and magnitude are
-    observational bins, not masses from $G$, $\BpRp$, and $\parallax$.
+    grid and is already past the $2\,\Msun$ bend; LOS depth, patchy dust,
+    binarity, and magnetic inflation keep age reading entangled with
+    observational bins --- not masses from $G$, $\BpRp$, and $\parallax$.
 }

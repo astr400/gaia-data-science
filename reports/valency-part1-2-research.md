@@ -119,13 +119,13 @@ Claims audited against live `writeup/ch11`–`ch14`, `ch21`–`ch23` (HEALPix pa
 | CastroGinard2024 | add now → 2.2 |
 | CastroGinard2023 | optional (overlap with Everall2022) |
 
-## Parts III–V expansion stubs
+## Parts III–V
 
-Rerun the skill on `ch31`+ when ready:
+Completed in the full-spine pass — see [valency-part3-research.md](valency-part3-research.md), [valency-part4-research.md](valency-part4-research.md), [valency-part5-research.md](valency-part5-research.md), and the master index [valency-handbook-research.md](valency-handbook-research.md).
 
-- III: extinction maps vs stellar $A_0$; open-cluster CMDs; WD Q-branch; young associations.
-- IV: GSP-Phot / GSP-Spec comparison; abundance pipelines (DR3 proxy → DR4 docs).
-- V: variability classes (Eyer2023 already); P–L; NSS vs RUWE.
+## Status (2026-12-06 Pass 0)
+
+Re-checked `ch11`–`ch23` Sample Cards / Key findings against this audit. Core numbers unchanged: field parent $N=219{,}086$; volume $N=21{,}964$; ridge residual / RUWE overlap claims intact. Minor TeX drift only: volume Sample Card now also notes $1{,}025$ blended in the volume draw — no re-search required. Cite actions from this report are already in `references.tex`. Full-spine continuation: [`valency-handbook-research.md`](valency-handbook-research.md).
 
 ## Bridge note
 

@@ -2,9 +2,18 @@
   "figures": [
     "cmd_mh_kiel_alpha.png",
     "mh_phot_vs_spec.png",
-    "teff_phot_vs_spec.png"
+    "teff_phot_vs_spec.png",
+    "cmd_clean_vs_reject.png"
   ],
-  "n": 5000,
-  "mh_phot_minus_spec_median": 0.199,
-  "mh_abs_diff_median": 0.397
+  "n": 421,
+  "n_raw": 14209,
+  "n_clean_flags": 421,
+  "mh_phot_minus_spec_median": 0.048,
+  "mh_abs_diff_median": 0.275,
+  "frac_clean_flags": 0.03,
+  "n_rejected": 13788,
+  "median_g_clean": 13.65,
+  "median_bp_rp_clean": 1.34,
+  "median_g_rejected": 13.99,
+  "median_bp_rp_rejected": 1.16
 }

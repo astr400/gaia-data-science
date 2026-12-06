@@ -55,7 +55,7 @@ def main() -> None:
     ax.legend(loc="lower left", fontsize=8)
     fig.tight_layout()
     highlight = fig_dir / "cmd_local_wd_highlight.png"
-    fig.savefig(highlight, dpi=160)
+    fig.savefig(highlight, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     fig, ax = plot_cmd(
@@ -69,7 +69,7 @@ def main() -> None:
     )
     fig.tight_layout()
     zoom = fig_dir / "cmd_wd_zoom.png"
-    fig.savefig(zoom, dpi=160)
+    fig.savefig(zoom, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     meta = {

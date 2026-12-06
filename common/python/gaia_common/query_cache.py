@@ -22,6 +22,31 @@ def _stem_for_query(name: str, query: str) -> str:
     return f"{safe}_{digest}"
 
 
+def _frame_for_parquet(frame: pd.DataFrame) -> pd.DataFrame:
+    """Cast TAP CSV quirks so pyarrow can write (flag strings, huge ints)."""
+    out = frame.copy()
+    for col in out.columns:
+        series = out[col]
+        if series.dtype == object:
+            sample = series.dropna().head(20)
+            if len(sample) and all(isinstance(v, str) for v in sample):
+                continue
+            # Flag-like digit strings mis-parsed as Python ints overflow int64.
+            if col.lower().startswith("flags") or col.lower().endswith("_flags"):
+                out[col] = series.map(lambda v: None if pd.isna(v) else str(v))
+                continue
+            if col == "source_id" or col.endswith("_id"):
+                out[col] = pd.to_numeric(series, errors="coerce").astype("Int64")
+                continue
+            converted = pd.to_numeric(series, errors="coerce")
+            if converted.notna().sum() >= max(1, int(0.9 * series.notna().sum())):
+                if converted.dropna().abs().gt(np.iinfo(np.int64).max).any():
+                    out[col] = series.map(lambda v: None if pd.isna(v) else str(v))
+                else:
+                    out[col] = converted
+    return out
+
+
 def fetch_adql_cached(
     query: str,
     *,
@@ -42,7 +67,7 @@ def fetch_adql_cached(
 
     if verbose:
         print(f"[quest] {name} → TAP …", flush=True)
-    frame = run_adql(query, verbose=verbose, prefer_sync=prefer_sync)
+    frame = _frame_for_parquet(run_adql(query, verbose=verbose, prefer_sync=prefer_sync))
     tmp = quests / f"{stem}.parquet.tmp"
     frame.to_parquet(tmp, index=False)
     tmp.replace(parquet_path)
@@ -63,10 +88,13 @@ def fetch_adql_cached(
 
 SAMPLING_MODES = ("complete", "healpix_cluster", "cone_complete", "derived")
 
-# Finest-first HEALPix levels for cluster samples; a sample uses the finest
-# level whose pixel count stays under MAX_SAMPLE_PIXELS (ADQL clause length).
+# Prefer level 8 for join draws under archive load (L8×50 finishes in ~11 s
+# with margin; L7×80 can COMPLETE but HTTP polls often drop). Fall back
+# coarser if K exceeds the ADQL clause budget.
 SAMPLE_LEVELS = (8, 7, 6, 5, 4)
 MAX_SAMPLE_PIXELS = 600
+# Cap pixels per request for multi-table joins (see skill ladder notes).
+DEFAULT_MAX_PIXELS_PER_QUERY = 50
 PROBE_LEVEL = 5
 
 
@@ -154,6 +182,7 @@ def fetch_selection(
     n_total: int | None = None,
     try_count: bool = True,
     rows_per_query: int = 8000,
+    max_pixels_per_query: int = DEFAULT_MAX_PIXELS_PER_QUERY,
     verbose: bool = True,
 ) -> SelectionFetch:
     """Fetch a selection completely, or every row inside random HEALPix pixels.
@@ -163,6 +192,9 @@ def fetch_selection(
     A cluster sample takes the first K pixels of a fixed random permutation at
     one HEALPix level, so every star has inclusion probability p = K / N_pix and
     the selection total is estimated as n / p.
+
+    ``max_pixels_per_query`` defaults to 80 (sweet spot for ``ap_rvs`` ⋈ ``ap_xp``
+    joins on public TAP). Raise only after a ladder probe; lower if ABORTs return.
     """
     if n_total is None and try_count:
         n_total = _count_cached(from_where, cache_dir=cache_dir, name=name, verbose=verbose)
@@ -173,17 +205,30 @@ def fetch_selection(
     if estimate:
         order = pixel_order_at(PROBE_LEVEL)
         k = 24
+        count = None
         while True:
             probe = pixel_clause_at(PROBE_LEVEL, order[:k], source_id_column)
             count = _count_cached(f"{from_where}\n  AND {probe}", cache_dir=cache_dir, name=f"{name}_p{k}", verbose=verbose)
             if count is None:
-                raise RuntimeError(f"{name}: probe count failed on {k} level-{PROBE_LEVEL} pixels")
+                # Archive aborts / 503s: fall back to a conservative total so
+                # the HEALPix draw can still proceed (p = target_n / n_total).
+                n_total = max(target_n * 200, 1_000_000)
+                if verbose:
+                    print(
+                        f"  {name}: probe count failed; using fallback total ≈ {n_total:,}",
+                        flush=True,
+                    )
+                break
             if count >= 50 or 4 * k > MAX_SAMPLE_PIXELS:
+                n_total = int(round(count * n_pixels_at(PROBE_LEVEL) / k))
+                if verbose:
+                    print(
+                        f"  {name}: probe {count} rows in {k} level-{PROBE_LEVEL} "
+                        f"pixels → total ≈ {n_total:,}",
+                        flush=True,
+                    )
                 break
             k *= 4
-        n_total = int(round(count * n_pixels_at(PROBE_LEVEL) / k))
-        if verbose:
-            print(f"  {name}: probe {count} rows in {k} level-{PROBE_LEVEL} pixels → total ≈ {n_total:,}", flush=True)
 
     if n_total <= target_n:
         frame = _fetch_slices(select, from_where, n_expected=max(n_total, 1), **slices)
@@ -195,7 +240,9 @@ def fetch_selection(
         if k <= MAX_SAMPLE_PIXELS:
             break
     pixels = pixel_order_at(level)[:k]
-    per_batch = max(1, min(150, int(rows_per_query * k / target_n)))
+    # Public TAP aborts heavy multi-table joins above ~60 s; keep pixel
+    # batches small (joins of ap_rvs/ap_xp/ap_chem need ~10–25 L7 pixels).
+    per_batch = max(1, min(max_pixels_per_query, int(rows_per_query * k / target_n)))
     parts = []
     for i in range(0, k, per_batch):
         clause = pixel_clause_at(level, pixels[i : i + per_batch], source_id_column)

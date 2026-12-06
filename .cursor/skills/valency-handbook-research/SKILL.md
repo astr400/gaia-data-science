@@ -28,7 +28,9 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 7. Write briefs under `reports/` (not long abstracts into TeX).
 8. Optional cite adds: Valency `export_papers_bibtex` → hand-convert to `\bibitem` in [`writeup/references.tex`](../../../writeup/references.tex). Flag **add now** only when a live claim is uncited.
 
-## Parts I–II seed topics (live TeX)
+## Seed topics (live TeX)
+
+### Parts I–II
 
 | Section | Chapter | Seeds |
 | --- | --- | --- |
@@ -40,15 +42,40 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 | 2.2 | `ch22_binaries` | RUWE binary proxy, unequal-$q$ CMD shifts, phot excess vs RUWE overlap |
 | 2.3 | `ch23_volume_bias` | volume-limited vs magnitude-/S/N-limited samples, comparing designs |
 
-Hard numbers to check against (do not invent): field parent $N=219{,}086$; volume $N=21{,}964$; RUWE$>1.4$ = $5{,}675/204{,}540$ with $14{,}546$ nulls; phot–RUWE overlap $1{,}528$; ridge residual candidates $35{,}683$ on $N=213{,}353$.
+### Part III
+
+| Section | Chapter | Seeds |
+| --- | --- | --- |
+| 3.1 | `ch31_dust` | plane vs pole reddening, Gaia extinction, sightline selection |
+| 3.2 | `ch32_clusters` | open-cluster CMDs, didactic isochrones (not $\chi^2$ fits), Pleiades membership |
+| 3.3 | `ch33_white_dwarfs` | local WD sequence, crystallisation Q-branch |
+| 3.4 | `ch34_young` | Upper Sco / PMS above ZAMS, Hayashi–Henyey, bend-age caveats |
+
+### Part IV
+
+| Section | Chapter | Seeds |
+| --- | --- | --- |
+| 4.1 | `ch41_extcorr` | catalogue $A_G$ / $E(BP-RP)$, extinction-corrected CMDs, selection on published $A_G$ |
+| 4.2 | `ch42_phot_vs_spec` | GSP-Phot vs GSP-Spec, metallicity offset / Kiel diagrams |
+| 4.3 | `ch43_rvs_chemistry` | ap_chem Mg/Si/Ni, $\alpha$ vs iron-peak, TGE vs stellar $A_0$ |
+
+### Part V
+
+| Section | Chapter | Seeds |
+| --- | --- | --- |
+| 5.1 | `ch51_variability` | Gaia variability classes on CMD |
+| 5.2 | `ch52_pulsators` | Cepheid/RR Lyr P–L, Wesenheit $W_{G,BP-RP}$ |
+| 5.3 | `ch53_nss_overlap` | NSS solution_type vs RUWE, Orbital vs EclipsingBinary |
+
+Hard numbers: refresh from Sample Cards after exporters run. Do not invent $N$; do not prefer stale review-guide counts over TeX.
 
 ## Report shape
 
-[`reports/valency-part1-2-research.md`](../../../reports/valency-part1-2-research.md) (or later `valency-partN-research.md`):
+Master index: [`reports/valency-handbook-research.md`](../../../reports/valency-handbook-research.md).
 
-- Header: date, sources used, parts covered
-- Per section: claims → keepers (id, year, one-line why, tag) → gaps → cite actions
-- Closing: cross-cutting papers; stubs for later parts
+Per-part briefs: `reports/valency-part1-2-research.md`, `valency-part3-research.md`, `valency-part4-research.md`, `valency-part5-research.md`.
+
+Each part brief: header → per section claims / keepers / gaps / cite actions.
 
 ## Valency access
 

@@ -50,7 +50,7 @@ def main() -> None:
     )
     fig.tight_layout()
     cmd_out = fig_dir / "cmd_plane_vs_pole.png"
-    fig.savefig(cmd_out, dpi=160)
+    fig.savefig(cmd_out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7, 4.5))
@@ -78,7 +78,7 @@ def main() -> None:
     ax.legend()
     fig.tight_layout()
     hist_out = fig_dir / "colour_hist_plane_vs_pole.png"
-    fig.savefig(hist_out, dpi=160)
+    fig.savefig(hist_out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     meta = {

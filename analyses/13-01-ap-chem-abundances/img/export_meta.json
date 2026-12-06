@@ -4,5 +4,7 @@
     "mgfe_vs_alphafe.png",
     "cafe_vs_mgfe.png"
   ],
-  "n": 5000
+  "n": 437,
+  "flag_cut": "unflagged_chem_selection",
+  "n_raw": 437
 }

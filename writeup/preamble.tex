@@ -7,7 +7,13 @@
 \usepackage[english]{babel}
 
 % ---------- Font ----------
-\IfFileExists{XCharter.sty}{\usepackage{XCharter}}{\usepackage{charter}}
+% Prefer XCharter when installed; otherwise Latin Modern (full Greek math).
+% Bare `charter.sty` often leaves $\varpi$, $\alpha$, $\sigma$ blank in PDF.
+\IfFileExists{XCharter.sty}{%
+  \usepackage{XCharter}%
+}{%
+  \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{charter}}%
+}
 
 % ---------- Gaia macros + layout helpers ----------
 \usepackage{gaiads}

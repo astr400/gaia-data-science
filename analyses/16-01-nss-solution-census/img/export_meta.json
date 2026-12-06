@@ -5,19 +5,19 @@
     "nss_period_by_type.png",
     "nss_ruwe_fraction_by_type.png"
   ],
-  "n": 12500,
+  "n": 15492,
   "counts": {
-    "Orbital": 2500,
-    "EclipsingBinary": 2500,
-    "SB1": 2500,
-    "AstroSpectroSB1": 2500,
-    "OrbitalAlternative": 2500
+    "Orbital": 2771,
+    "EclipsingBinary": 4164,
+    "SB1": 2876,
+    "AstroSpectroSB1": 3148,
+    "OrbitalAlternative": 2533
   },
   "ruwe_gt_1p4_frac": {
-    "Orbital": 0.964,
-    "EclipsingBinary": 0.045,
-    "SB1": 0.237,
+    "Orbital": 0.938,
+    "EclipsingBinary": 0.046,
+    "SB1": 0.214,
     "AstroSpectroSB1": 0.0,
-    "OrbitalAlternative": 0.367
+    "OrbitalAlternative": 0.377
   }
 }

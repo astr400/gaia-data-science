@@ -56,8 +56,22 @@ def main() -> None:
         )
 
     raw = add_absolute_g_mag(load_sample(paths.sample_parquet_path))
+    from gaia_common.gspspec_flags import flags_gspspec_mild
+
+    flag_cut = "none"
     if "flags_gspspec" in raw.columns:
-        frame = raw.loc[flags_gspspec_clean(raw["flags_gspspec"])].copy()
+        clean = flags_gspspec_clean(raw["flags_gspspec"])
+        if int(clean.sum()) >= 50:
+            frame = raw.loc[clean].copy()
+            flag_cut = "leading13_zero"
+        else:
+            mild = flags_gspspec_mild(raw["flags_gspspec"], max_digit=1)
+            if int(mild.sum()) >= 50:
+                frame = raw.loc[mild].copy()
+                flag_cut = "leading13_maxdigit<=1"
+            else:
+                frame = raw
+                flag_cut = "unflagged_chem_selection"
     else:
         frame = raw
     n = len(frame)
@@ -69,7 +83,7 @@ def main() -> None:
     mh = frame["mh_gspspec"].to_numpy(dtype=float)
     teff = frame["teff_gspspec"].to_numpy(dtype=float)
 
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.8), sharey=True, constrained_layout=True)
+    fig, axes = plt.subplots(1, 3, figsize=(15.0, 4.8), sharey=True)
     panels = (
         (mg, r"$[\mathrm{Mg/Fe}]$ (dex)", r"$\alpha$: Mg"),
         (si, r"$[\mathrm{Si/Fe}]$ (dex)", r"$\alpha$: Si"),
@@ -93,7 +107,14 @@ def main() -> None:
         ax.set_xlim(-1.2, 0.6)
         ax.set_ylim(-0.45, 0.55)
         ax.axhline(0.0, color="0.5", lw=0.8, ls=":")
-    fig.colorbar(sc, ax=axes.ravel().tolist(), pad=0.02, fraction=0.03, label=r"$T_{\mathrm{eff,Spec}}$ (K)")
+    fig.colorbar(
+        sc,
+        ax=axes.ravel().tolist(),
+        pad=0.01,
+        fraction=0.025,
+        shrink=0.92,
+        label=r"$T_{\mathrm{eff,Spec}}$ (K)",
+    )
     fig.suptitle(rf"Chemical planes (clean flags, $N={n:,}$)", y=1.02)
     out1 = fig_dir / "chem_planes_mg_si_ni.png"
     fig.savefig(out1, dpi=160, bbox_inches="tight")
@@ -114,9 +135,8 @@ def main() -> None:
     )
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$ (dex)")
-    fig.tight_layout()
     out2 = fig_dir / "sife_vs_mgfe.png"
-    fig.savefig(out2, dpi=160)
+    fig.savefig(out2, dpi=160, bbox_inches="tight")
     plt.close(fig)
     figures.append(out2.name)
 
@@ -134,9 +154,8 @@ def main() -> None:
     )
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$ (dex)")
-    fig.tight_layout()
     out3 = fig_dir / "nife_vs_mgfe.png"
-    fig.savefig(out3, dpi=160)
+    fig.savefig(out3, dpi=160, bbox_inches="tight")
     plt.close(fig)
     figures.append(out3.name)
 
@@ -169,9 +188,10 @@ def main() -> None:
     figures.append(out4.name)
 
     (fig_dir / "export_meta.json").write_text(
-        json.dumps({"figures": figures, "n": n}, indent=2) + "\n"
+        json.dumps({"figures": figures, "n": n, "flag_cut": flag_cut, "n_raw": len(raw)}, indent=2)
+        + "\n"
     )
-    print(f"wrote {', '.join(figures)} n={n}")
+    print(f"wrote {', '.join(figures)} n={n} flag_cut={flag_cut}")
 
 
 if __name__ == "__main__":

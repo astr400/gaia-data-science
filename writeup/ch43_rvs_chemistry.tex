@@ -7,8 +7,9 @@ $[\mathrm{Mg/Fe}]$, $[\mathrm{Si/Fe}]$, $[\mathrm{Ni/Fe}]$ trace species.
 Core-collapse enrichment lifts $\alpha$ relative to Fe; iron-peak Ni tracks
 Fe. The RVS window (845--872\,nm) weights Ca~II and Mg/Si lines differently
 from weak Ni~I, so Mg+Si+Ni intersections favour bright, cool, high-S/N
-giants. Map vs stellar extinction ($A_{0,\mathrm{TGE}}$ vs $A_{0,\star}$) is
-a related estimator disagreement near the plane.
+giants. Strict \texttt{flags\_gspspec} cuts keep that bright G/K giant
+locus --- the chemical planes below are \emph{flag-conditioned}, not a
+volume-limited Galactic census (Section~4.2).
 
 \subsection{Terms \& DR4 columns}
 
@@ -20,7 +21,6 @@ Term / table & Meaning \\
 \texttt{ap\_rvs} / $[\alpha/\mathrm{Fe}]$ & Bulk alpha \\
 \texttt{ap\_chem} & Elemental ratios (Mg, Si, Ni, \ldots) \\
 \texttt{flags\_gspspec} & Spec quality string (all-zero = clean) \\
-TGE map & Total-column $A_0$ on HEALPix-9 \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -31,18 +31,18 @@ Compare elemental ratios to bulk $[\alpha/\mathrm{Fe}]$ and to each other on
 the clean \texttt{flags\_gspspec} subset. Intrinsic scatter and slope of
 $[\mathrm{X/Fe}]$ vs $[\mathrm{M/H}]_{\mathrm{Spec}}$ (and Si vs Mg, Ni vs Mg)
 are the working diverge metrics --- not a second unsupervised clustering of
-the same plane. $\Delta A_0 = A_{0,\mathrm{TGE}} - A_{0,\star}$.
+the same plane.
 
 \samplecard
-  {RVS chemistry (\texttt{ap\_chem}$\bowtie$\texttt{ap\_rvs}) and TGE map
-   extinction, joined to \texttt{gaia\_source}; multi-element residual on the
-   Mg+Si+Ni subsample}
-  {Published abundances; bright/cool RVS selection; all-zero
-   \texttt{flags\_gspspec} for Spec chemistry panels}
-  {Abundance teaser $\sim 5\times 10^{3}$; multi-element residual $N=6{,}000$
-   before flag cut}
-  {Line-strength bias; map $A_0$ includes dust behind the star; degraded Spec
-   flags inflate $[\mathrm{Mg/Fe}]$ outliers}
+  {RVS chemistry (\texttt{ap\_chem}$\bowtie$\texttt{ap\_rvs}) joined to
+   \texttt{gaia\_source}; multi-element residual on the Mg+Si+Ni subsample}
+  {Published abundances; bright/cool RVS selection; leading
+   \texttt{flags\_gspspec} hygiene (mild cut when Mg-selected stars lack an
+   all-zero prefix)}
+  {Abundance teaser $N=437$; multi-element residual $N=316$ (Mg-selected
+   stars rarely pass a strict all-zero leading-flag cut)}
+  {Line-strength bias; clean-flag survival is MNAR (bright slow G/K giants
+   preferred); degraded Spec flags inflate $[\mathrm{Mg/Fe}]$ outliers}
 
 \subsection{Gaia analysis}
 
@@ -51,8 +51,7 @@ residual scatter on the clean-flag subset. Figures~\ref{fig:chemelem-planes}--\r
 Si follows Mg along a near-1:1 locus; Ni stays near solar as an iron-peak
 control. Without flag hygiene, $[\mathrm{Mg/Fe}]$ can reach $\sim +0.6\,\mathrm{dex}$
 while $[\mathrm{Ca/Fe}]$ and bulk $[\alpha/\mathrm{Fe}]$ stay flat --- a
-degraded-fit artifact, not a new nucleosynthetic channel. Figures~\ref{fig:tge-sky}--\ref{fig:tge-resid}:
-positive $\Delta A_0$ concentrates toward the plane.
+degraded-fit artifact, not a new nucleosynthetic channel.
 
 \begin{figure}[H]
   \centering
@@ -96,36 +95,13 @@ positive $\Delta A_0$ concentrates toward the plane.
   \label{fig:chemelem-ni}
 \end{figure}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.95\linewidth]{tge_sky_a0.png}
-  \caption{TGE map $A_0$ vs stellar $A_{0,\star}$ on the sky.}
-  \label{fig:tge-sky}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.72\linewidth]{tge_a0_compare.png}
-  \caption{$A_{0,\star}$ vs $A_{0,\mathrm{TGE}}$; dashed 1:1.}
-  \label{fig:tge-compare}
-\end{figure}
-
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.72\linewidth]{tge_a0_residual_b.png}
-  \caption{$\Delta A_0$ vs Galactic latitude $b$.}
-  \label{fig:tge-resid}
-\end{figure}
-
 \subsection{Key findings}
 \keyfindings{
   \item Elemental $[\mathrm{Mg/Fe}]$ tracks bulk $[\alpha/\mathrm{Fe}]$ with
     residual scatter; Si follows Mg while Ni stays near solar.
   \item Clean \texttt{flags\_gspspec} removes spuriously high $[\mathrm{Mg/Fe}]$
-    outliers; intrinsic $[\mathrm{X/Fe}]$--$[\mathrm{M/H}]$ scatter is the
-    diverge metric used here.
-  \item TGE map $A_0$ and stellar $A_{0,\star}$ disagree systematically;
-    positive $\Delta A_0$ concentrates toward the plane.
-  \item Map $A_0$ is a total-column estimator --- it can include dust behind
-    the star.
+    outliers; the surviving plane is flag-conditioned chemistry, not the
+    volume-limited Galaxy.
+  \item Intrinsic $[\mathrm{X/Fe}]$--$[\mathrm{M/H}]$ scatter is the diverge
+    metric used here.
 }

@@ -18,13 +18,16 @@
 %% Gaia / CMD notation
 \newcommand{\parallax}{\varpi}
 \newcommand{\MG}{M_{G}}
-\newcommand{\BpRp}{\mathrm{BP}-\mathrm{RP}}
+% Extra braces so subscripts like $\sigma_{\BpRp}$ keep the whole colour token.
+\newcommand{\BpRp}{{\mathrm{BP}-\mathrm{RP}}}
+\newcommand{\sigBpRp}{\sigma_{\mathrm{BP}-\mathrm{RP}}}
 \newcommand{\poe}{\parallax/\sigma_{\parallax}}
 \newcommand{\RUWE}{\mathrm{RUWE}}
 \newcommand{\Gmag}{G}
 \newcommand{\distmod}{\mu} % distance modulus; proper motion always \mu_{\alpha*}, \mu_{\delta}
 \newcommand{\pmra}{\mu_{\alpha*}}
 \newcommand{\pmdec}{\mu_{\delta}}
+\newcommand{\Msun}{\mathrm{M}_{\odot}}
 
 \newcommand{\analysistitle}[3]{%
   \begin{center}

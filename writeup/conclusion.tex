@@ -17,7 +17,8 @@ dedicated $d<100\,\mathrm{pc}$ draw ($N=21{,}964$) emphasises nearby dwarfs
 while the broader field reaches giants the sphere misses
 (Sections~1.2--1.3, 2.3). Field ridges and a $\RUWE$ split show population
 structure and binary/blend excess without claiming mass ratios; photometric
-ridge-excess and $\RUWE>1.4$ overlap only in part (Sections~2.1--2.2).
+ridge-excess and $\RUWE>1.4$ share only partial overlap, consistent with a
+$q$-space anti-correlation (Sections~2.1--2.2).
 
 \paragraph{Diverge (Part~III).}
 Dust shifts colour and magnitude by sightline; map and stellar extinction
@@ -26,19 +27,21 @@ and the local white-dwarf locus are coeval or remnant benchmarks
 (Sections~3.2--3.3). In Upper Scorpius, $1{,}304$ members sit at least
 $1\,\mathrm{mag}$ above a turnoff-truncated field ridge ($1{,}231$ cool/faint;
 only $5$ hot/bright); those bins are observational, and MESA bend ages enter
-only as order-of-magnitude checks (Section~3.4).
+only as order-of-magnitude checks amid LOS depth and reddening degeneracy
+(Section~3.4).
 
 \paragraph{Correct / alternate estimators (Parts~IV--V).}
 Extinction-corrected CMDs and specialised pipeline labels replace proxies but
 remain model-dependent (Section~4.1). Phot versus Spec metallicities organise
 CMDs and Kiel diagrams yet tilt off equality: the median
 $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ is
-$+0.20\,\mathrm{dex}$ (Section~4.2). RVS chemistry separates $\alpha$ (Mg, Si)
-from iron-peak (Ni) under a bright, cool selection (Section~4.3). Variability
-classes and NSS \texttt{solution\_type} families diverge in CMD locus and
-period; among stars with published RUWE, $\approx 96\%$ of Orbital solutions
-exceed $\RUWE>1.4$ versus $\approx 5\%$ of EclipsingBinary under teaching caps
-(Sections~5.1--5.3).
+$+0.05\,\mathrm{dex}$ on a flag-conditioned Spec subset (Section~4.2). RVS
+chemistry separates $\alpha$ (Mg, Si) from iron-peak (Ni) under a bright, cool
+selection (Section~4.3); map versus stellar $A_0$ is its own diverge
+(Section~4.4). Variability classes and NSS \texttt{solution\_type} families
+diverge in CMD locus and period; among stars with published RUWE,
+$\approx 96\%$ of Orbital solutions exceed $\RUWE>1.4$ versus $\approx 5\%$ of
+EclipsingBinary under HEALPix-targeted draws (Sections~5.1--5.3).
 
 \noindent
 Every result above is a \emph{stated subsample} --- not a complete luminosity
@@ -54,7 +57,9 @@ comparison: RUWE versus NSS orbits, Phot versus Spec labels, TGE maps versus
 stellar $A_{0}$. Disagreement between estimators is evidence, not noise to
 hide. As astrophysics, the simple models hold on clean local sequences and
 coeval benchmarks; they diverge under dust, pipeline priors, and incomplete
-binary or variability tracers.
+binary or variability tracers. Across all five Parts the gap between
+observational measurements and latent physical parameters remains the
+organising theme.
 
 The chapters stop where the figures stop. The next section names avenues this
 pass left open on purpose; the closing fence lists claims the text will not
@@ -65,16 +70,20 @@ make.
 
 The analyses above are a spine, not a census. A reader who keeps the same Sample
 Card discipline can push further in several directions this handbook
-deliberately left unexplored.
+deliberately left unexplored. Two norms apply to every supervised or clustering
+extension: \textbf{baseline-first} (beat the handbook's own physical rule ---
+box cut, Wesenheit slope, or linear boundary --- before claiming ML gain) and
+\textbf{calibration over accuracy} (reliability diagrams and Brier scores
+alongside confusion matrices whenever probabilities feed population inference).
 
 \paragraph{Deeper catalogue products.}
 XP and RVS \emph{coefficient spectra} and epoch light curves (via archive
 DataLink, when reachable) move from pipeline labels and variability classes to
 the measurements behind them. A fuller \texttt{ap\_chem} element set beyond the
 Mg/Si/Ni teaser of Section~4.3 would test whether other $\alpha$ and iron-peak
-species follow the same planes. NSS without fixed-$N$ teaching caps would let
+species follow the same planes. NSS without fixed-$N$ archive caps would let
 \texttt{solution\_type} family sizes speak as relative abundances rather than
-equal-size panels (Section~5.3).
+equal-target panels (Section~5.3).
 
 \paragraph{Selection and representation.}
 How the field parent is drawn --- contiguous catalogue windows, stratified
@@ -85,13 +94,28 @@ what moves on the CMD, is itself a data-science project. Volume-complete versus
 magnitude-complete luminosity-function questions remain open: the handbook
 refused both claims on purpose (Section~2.3).
 
-\paragraph{Alternate estimators and methods.}
-Closed-form abundance cuts versus mixture models, kinematic windows versus
-density clustering, and simple classifiers on \texttt{vari\_*} remain open
-comparisons --- sketched in optional in-repo \texttt{analyses/18-*} folders,
-not in the handbook figures. External 3D dust maps compared with catalogue
-$A_G$, TGE, and stellar $A_{0}$ would add another diverge panel beside
-Section~3.1.
+\paragraph{ML and statistical modelling (sequenced).}
+Each row addresses a bottleneck already exposed above; none is a generic
+``apply a neural net'' exercise.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\linewidth}p{0.28\linewidth}p{0.40\linewidth}@{}}
+\toprule
+Handbook area & Method & Pitfall it teaches \\
+\midrule
+1.1 jackknife & HEALPix block CV & Random splits leak scanning-law / dust \\
+2.2 binaries & Heteroscedastic GMM / XD & Hard cuts conflate $q$, noise, [Fe/H] \\
+2.3 \texttt{blended} & Anomaly detection post-flag & Artifacts dominate unless audited \\
+3.2--3.4 clusters & 5D HDBSCAN / mixtures & Hyperparams move $N$ like binary cuts \\
+4.1 dereddening & Circularity / leakage audit & GSP-Phot $A_G$ already used isochrones \\
+4.2 Spec flags & Propensity + IPW & Clean sample is MNAR \\
+4.4 $\Delta A_0$ & Physics-informed residuals & $A_{0,*}\lesssim A_{0,\mathrm{TGE}}$ as constraint \\
+5.1 variables & Shortcut $(l,b)$ benchmarks & Latitude priors destroy rare-class recall \\
+5.3 NSS & MNAR tabular models & Imputing null RUWE fabricates astrometry \\
+2--3 populations & SBI / forward modeling & Separates $f_b$, age, reddening \\
+\bottomrule
+\end{tabular}
+\end{center}
 
 \paragraph{Theory lane.}
 New interior or track grids, and any mass--luminosity inference from $G$,

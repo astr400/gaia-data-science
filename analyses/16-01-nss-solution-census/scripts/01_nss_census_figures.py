@@ -85,7 +85,7 @@ def main() -> None:
     ax.set_xticks(range(len(counts)))
     ax.set_xticklabels(list(counts.index), rotation=30, ha="right", fontsize=8)
     ax.set_ylabel("Stars in teaching join")
-    ax.set_title("NSS solution_type counts (teaching subsets, N=2500 cap)")
+    ax.set_title(r"NSS solution\_type counts (HEALPix target$_n\approx 2500$)")
     for i, v in enumerate(counts.values):
         ax.text(i, v + max(counts.values) * 0.02, f"{int(v):,}", ha="center", fontsize=7)
     fig.tight_layout()
@@ -147,7 +147,14 @@ def main() -> None:
     )
     for i, (frac, n) in enumerate(zip(fracs, n_ruwe)):
         if n == 0:
-            ax.text(i, 0.05, "N(ruwe)=0", ha="center", va="bottom", fontsize=7, rotation=90)
+            ax.text(
+                i,
+                0.08,
+                "no published\nRUWE",
+                ha="center",
+                va="bottom",
+                fontsize=7,
+            )
         else:
             ax.text(i, frac + 0.02, f"{frac:.0%}\n(n={n})", ha="center", va="bottom", fontsize=6)
     ax.set_xticks(range(len(TYPE_COLORS)))

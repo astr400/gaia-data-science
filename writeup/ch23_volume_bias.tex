@@ -30,8 +30,9 @@ $\sim 455$ nearby stars that happen to fall in the field-parent pixels
 
 \samplecard
   {Dedicated $\parallax>10\,\mathrm{mas}$ HEALPix cluster sample vs field parent}
-  {Baseline quality + $\parallax>10\,\mathrm{mas}$ on the volume draw}
-  {Volume $N=21{,}964$; field parent $N=219{,}086$}
+  {Baseline quality + $\parallax>10\,\mathrm{mas}$ on the volume draw;
+   \texttt{blended = false} hygiene panel}
+  {Volume $N=21{,}964$ (of which $1{,}025$ blended); field parent $N=219{,}086$}
   {Volume misses distant giants; field misses faint nearby dwarfs; parent
    subset alone under-samples the local sphere}
 
@@ -46,11 +47,29 @@ dwarfs drop out before the volume edge. Reading one panel as a complete
 luminosity function of the other is a selection error, not a population
 discovery.
 
+The volume panel also shows a faint red bridge
+($\BpRp\approx 1.3$--$2.5$, $\MG\approx 14$--$16$) between the white-dwarf
+cooling sequence and the faint main sequence. Figure~\ref{fig:volume-blended}
+applies DR4's \texttt{blended} flag (Section~1.3): setting
+$\texttt{blended}=\mathrm{false}$ strips that bridge --- crowded/low-latitude
+sources whose BP/RP excess pulls faint white dwarfs redward, even inside
+$100\,\mathrm{pc}$. One physical caveat: genuine unresolved WD+M-dwarf
+binaries (compact post-common-envelope systems) occupy that same bridge and
+can survive the flag; \texttt{blended} clears chance-alignment / crowding
+blends, not the entire physical WD+MS population.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{volume_vs_poc.png}
   \caption{Volume-limited sample ($\parallax>10\,\mathrm{mas}$) versus the field CMD.}
   \label{fig:volume-vs-poc}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{volume_blended.png}
+  \caption{Local volume CMD before and after $\texttt{blended}=\mathrm{false}$.}
+  \label{fig:volume-blended}
 \end{figure}
 
 \subsection{Key findings}
@@ -59,6 +78,8 @@ discovery.
     yields $N=21{,}964$ and emphasises nearby dwarfs and white dwarfs.
   \item The field parent ($N=219{,}086$) reaches giants and the red clump that
     the volume sphere misses, while missing faint stars the sphere retains.
-  \item Volume and S/N limits are different selections; neither is a complete
-    luminosity function.
+  \item Even inside $100\,\mathrm{pc}$, cutting on \texttt{blended = false}
+    removes the faint red WD--MS bridge of crowding blends; compact physical
+    WD+MS binaries can remain --- the flag is not a claim that the bridge is
+    wholly spurious.
 }

@@ -35,4 +35,13 @@ description: >-
 7. Code names: `parallax`, `absolute_g_mag`, `bp_rp`.
 8. Paths: `analysis_paths("<id>", namespace=globals())`.
 
+## Handbook anti-bleed (when touching writeup/)
+
+- Field-parent sampling is HEALPix level-8 cluster; do not reintroduce `random_index` window language in Part openers.
+- Figure titles: `Gaia DR4 field CMD`, never `POC`.
+- Reader prose names companion modules, not filesystem globs or `writeup/figures/`.
+- Colophon: full ESA/DPAC credit block (see [tex-writeup-style](../tex-writeup-style/SKILL.md)).
+- After regenerating figures, refresh Sample Card $N$ / flag cuts in the same PR as the exporter output.
+- Explore / guide voice — not “teach”, not prompt constraints copied into frontmatter.
+
 Also: [notebook-style](../notebook-style/SKILL.md), [tex-writeup-style](../tex-writeup-style/SKILL.md).

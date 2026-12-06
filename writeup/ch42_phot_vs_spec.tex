@@ -8,7 +8,13 @@ $[\mathrm{M/H}]$ under different data and priors. Inverse-parallax and
 GSP-Phot distances need not agree. Unflagged GSP-Spec solutions can carry
 large systematics --- \texttt{flags\_gspspec} separates clean from degraded
 Spec solutions; figures below use a clean-flag cut where Spec labels enter
-1:1 compares.
+1:1 compares. That cut is not neutral quality control: dropping from
+$14{,}209$ joined Spec stars to $421$ clean ($\sim 97\%$ attrition) keeps
+bright, slow-rotating, metal-rich G/K giants and discards cool M stars
+(molecular blends), hot stars (broad Paschen lines), fast rotators, and
+metal-poor halo stars (weak Ca~II). The Phot--Spec planes below are
+\emph{flag-conditioned} chemistry and parameters, not a volume-limited
+Galactic census.
 
 \subsection{Terms \& DR4 columns}
 
@@ -29,17 +35,19 @@ Kiel diagram & $\log g$ vs $T_{\mathrm{eff}}$ \\
 Compare $d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ to
 \texttt{distance\_gspphot}, and Phot vs Spec $[\mathrm{M/H}]$ /
 $T_{\mathrm{eff}}$ on stars with both solutions. A clean Spec subset keeps
-rows whose \texttt{flags\_gspspec} string is all zeros (no raised quality
-bits); degraded flags remain visible as Kiel / abundance artifacts when the
-cut is omitted.
+rows whose leading \texttt{flags\_gspspec} quality bits are inactive or zero
+(``9'' = not applicable in unused slots); degraded flags remain visible as
+Kiel / abundance artifacts when the cut is omitted.
 
 \samplecard
   {GSP-Phot (\texttt{ap\_xp}) and GSP-Spec (\texttt{ap\_rvs}) joined to
    \texttt{gaia\_source}}
-  {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use
-   all-zero \texttt{flags\_gspspec}}
-  {Subsets $\sim 5\times 10^{3}$ before flag cut}
-  {RVS is bright/cool; unflagged Spec mixes bad fits with true disagreement}
+  {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use a
+   clean leading-\texttt{flags\_gspspec} cut}
+  {GSP-Phot HEALPix sample $N=100{,}000$; joined Spec $N=14{,}209$; clean
+   leading-flag cut $N=421$ ($\approx 3\%$ of joined Spec)}
+  {RVS is bright/cool; clean-flag survival is MNAR; unflagged Spec mixes bad
+   fits with true disagreement}
 
 \subsection{Gaia analysis}
 
@@ -49,9 +57,29 @@ Spec CMD/Kiel and Phot--Spec 1:1 compares on the clean-flag subset --- tilts
 off 1:1 reflect pipelines and priors, not noise alone. Without the flag cut,
 Kiel diagrams show a horizontal pileup near $\log g=5$ and spurious
 high-$[\alpha/\mathrm{Fe}]$ at hot $T_{\mathrm{eff}}$; those are degraded
-fits, not new chemistry. On the joined clean Phot--Spec subsample, the median
-$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ offset is
-$+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
+fits, not new chemistry. On the joined clean Phot--Spec subsample ($N=421$),
+the median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
+offset is $+0.05\,\mathrm{dex}$ (median absolute difference
+$0.28\,\mathrm{dex}$). Table~\ref{tab:spec-attrition} and
+Figure~\ref{fig:gspspec-reject} show who the flag cut removes: rejected stars
+are slightly fainter (median $G=13.99$ vs $13.65$) and the clean survivors
+prefer a redder locus (median $\BpRp=1.34$ vs $1.16$) --- a population filter,
+not a uniform noise trim.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subset & $N$ & median $G$ & median $\BpRp$ \\
+\midrule
+Joined Spec & $14{,}209$ & --- & --- \\
+Clean flags & $421$ & $13.65$ & $1.34$ \\
+Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{GSP-Spec flag attrition on the joined Phot--Spec sample.}
+\label{tab:spec-attrition}
+\end{center}
 
 \begin{figure}[H]
   \centering
@@ -96,14 +124,22 @@ $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
   \label{fig:gspspec-teff}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{gspspec_clean_vs_reject.png}
+  \caption{Break-it diagnostic: clean ($N=421$) vs rejected Spec stars on the
+    CMD --- the flag cut is a population filter, not just noise removal.}
+  \label{fig:gspspec-reject}
+\end{figure}
+
 \subsection{Key findings}
 \keyfindings{
   \item Phot and Spec labels organise CMDs and Kiel diagrams, but 1:1 compares
     tilt off equality --- pipelines and priors, not noise alone.
   \item Median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
-    is $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$)
-    on the clean-flag Spec subset.
-  \item Geometric vs GSP-Phot distances scatter; \texttt{flags\_gspspec}
-    hygiene removes degraded Kiel / abundance artifacts before reading Spec
-    disagreements as physics.
+    is $+0.05\,\mathrm{dex}$ (median absolute difference $0.28\,\mathrm{dex}$)
+    on the clean-flag Spec subset ($N=421$).
+  \item The $14{,}209\to 421$ flag cut is MNAR survival bias; geometric vs
+    GSP-Phot distances scatter, and Spec disagreements are read only after
+    that conditioned sample is stated.
 }

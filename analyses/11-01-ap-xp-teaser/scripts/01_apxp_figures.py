@@ -65,7 +65,7 @@ def main() -> None:
     cb2.set_label(r"$[\mathrm{M/H}]$ (dex)")
     fig.tight_layout()
     out1 = fig_dir / "cmd_teff_kiel.png"
-    fig.savefig(out1, dpi=160)
+    fig.savefig(out1, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7.5, 6.5))
@@ -88,7 +88,7 @@ def main() -> None:
     cb.set_label(r"$[\mathrm{M/H}]$ (dex)")
     fig.tight_layout()
     out2 = fig_dir / "cmd_mh.png"
-    fig.savefig(out2, dpi=160)
+    fig.savefig(out2, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     # Observe → diverge: inverse-parallax distance vs GSP-Phot distance.
@@ -125,7 +125,7 @@ def main() -> None:
     cb.set_label(r"$\varpi/\sigma_{\varpi}$")
     fig.tight_layout()
     out3 = fig_dir / "distance_parallax_vs_gspphot.png"
-    fig.savefig(out3, dpi=160)
+    fig.savefig(out3, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     figures = ["cmd_teff_kiel.png", "cmd_mh.png", "distance_parallax_vs_gspphot.png"]

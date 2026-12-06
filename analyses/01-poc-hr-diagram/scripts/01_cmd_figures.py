@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export POC CMD / sky / threshold-EDA figures into writeup/figures/."""
+"""Export field CMD / sky / threshold-EDA figures for the course reader."""
 
 from __future__ import annotations
 
@@ -9,12 +9,14 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
 
 from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.cmd_filters import apply_cmd_exploration_cuts
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import annotate_cmd_ridges, configure_plots, plot_cmd
-from gaia_common.sample import load_sample
+from gaia_common.sample import SOURCE_IDS_PER_PIXEL, load_sample
 
 
 def _save(fig, *dests) -> None:
@@ -22,6 +24,45 @@ def _save(fig, *dests) -> None:
         dest.parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(dest, dpi=160, bbox_inches="tight")
     plt.close(fig)
+
+
+def _pixel_jackknife(sample: pd.DataFrame) -> dict[str, float]:
+    """Delete-a-pixel jackknife SE for plane fraction and high-RUWE fraction."""
+    sid = sample["source_id"].astype("int64")
+    pix = (sid // SOURCE_IDS_PER_PIXEL).to_numpy()
+    abs_b = sample["b"].abs().to_numpy(dtype=float)
+    ruwe = pd.to_numeric(sample["ruwe"], errors="coerce").to_numpy(dtype=float)
+    plane = abs_b < 10.0
+    high_ruwe = np.isfinite(ruwe) & (ruwe > 1.4)
+
+    uniq, inverse = np.unique(pix, return_inverse=True)
+    n_pix = len(uniq)
+    n = len(sample)
+    g_plane = float(plane.mean())
+    g_ruwe = float(high_ruwe.mean())
+
+    # Per-pixel totals for leave-one-out means without re-scanning rows.
+    n_k = np.bincount(inverse, minlength=n_pix).astype(float)
+    plane_k = np.bincount(inverse, weights=plane.astype(float), minlength=n_pix)
+    ruwe_k = np.bincount(inverse, weights=high_ruwe.astype(float), minlength=n_pix)
+
+    leave_n = n - n_k
+    theta_plane = (plane.sum() - plane_k) / leave_n
+    theta_ruwe = (high_ruwe.sum() - ruwe_k) / leave_n
+    # Standard delete-one jackknife variance with unequal cluster sizes.
+    se_plane = float(
+        np.sqrt(((n_pix - 1) / n_pix) * np.sum((theta_plane - theta_plane.mean()) ** 2))
+    )
+    se_ruwe = float(
+        np.sqrt(((n_pix - 1) / n_pix) * np.sum((theta_ruwe - theta_ruwe.mean()) ** 2))
+    )
+    return {
+        "n_pixels_observed": int(n_pix),
+        "frac_abs_b_lt_10": g_plane,
+        "se_frac_abs_b_lt_10": se_plane,
+        "frac_ruwe_gt_1_4": g_ruwe,
+        "se_frac_ruwe_gt_1_4": se_ruwe,
+    }
 
 
 def main() -> None:
@@ -33,13 +74,14 @@ def main() -> None:
 
     sample = add_absolute_g_mag(load_sample(paths.sample_parquet_path))
     n = len(sample)
+    design = _pixel_jackknife(sample)
 
     fig, ax = plot_cmd(
         sample["bp_rp"],
         sample["absolute_g_mag"],
         gridsize=140,
         mincnt=3,
-        title=rf"Gaia DR4 POC CMD ($N={n:,}$)",
+        title=rf"Gaia DR4 field CMD ($N={n:,}$)",
     )
     annotate_cmd_ridges(ax)
     ax.text(
@@ -58,7 +100,7 @@ def main() -> None:
     # Threshold EDA: known ridges persist; selection reveals interesting structure.
     panels = [
         (
-            "Baseline (parent POC)",
+            "Baseline (field parent)",
             sample,
             True,
         ),
@@ -143,7 +185,7 @@ def main() -> None:
     axes[1].set_xlabel(r"$\ell$ (deg)")
     axes[1].set_ylabel(r"$b$ (deg)")
     axes[1].set_title("Galactic footprint")
-    fig.colorbar(hb[3], ax=axes[1], label="star count per bin")
+    fig.colorbar(hb[3], ax=axes[1], label="star count per bin", pad=0.02, fraction=0.046)
     fig.tight_layout()
     _save(fig, fig_dir / "sky_footprint.png", paths.img_dir / "sky_footprint.png")
 
@@ -153,9 +195,14 @@ def main() -> None:
         "threshold_panels": [
             {"title": t, "n": int(len(f))} for t, f, _ in panels
         ],
+        "design_variance_jackknife": design,
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"Exported {n} stars → {fig_dir}")
+    print(
+        f"Exported {n} stars → {fig_dir}; "
+        f"|b|<10° = {design['frac_abs_b_lt_10']:.4f}±{design['se_frac_abs_b_lt_10']:.4f}; "
+        f"RUWE>1.4 = {design['frac_ruwe_gt_1_4']:.4f}±{design['se_frac_ruwe_gt_1_4']:.4f}"
+    )
 
 
 if __name__ == "__main__":

@@ -16,8 +16,65 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths, cache_root
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_selection, write_simple_manifest
+from gaia_common.query_cache import fetch_adql_cached, fetch_selection, write_simple_manifest
 from gaia_common.sample import load_sample
+
+
+def _nss_for_parent_source_ids(
+    parent: pd.DataFrame,
+    *,
+    cache_dir,
+    batch_size: int = 800,
+) -> tuple[pd.DataFrame, list[dict]]:
+    """Fetch NSS orbits for parent ``source_id``s via small IN-list queries.
+
+    Avoids the heavy ``nss_two_body_orbit ⋈ gaia_source`` TAP join that public
+    TAP often ABORTs; photometry comes from the local parent sample.
+    """
+    ids = parent["source_id"].astype("int64").to_numpy()
+    parts: list[pd.DataFrame] = []
+    metas: list[dict] = []
+    for i in range(0, len(ids), batch_size):
+        chunk = ids[i : i + batch_size]
+        id_list = ",".join(str(int(x)) for x in chunk)
+        adql = f"""
+SELECT source_id, solution_type, period, eccentricity, significance
+FROM gaiadr4.nss_two_body_orbit
+WHERE period > 0
+  AND source_id IN ({id_list})
+""".strip()
+        name = f"nss_parent_in_{i // batch_size:03d}"
+        frame = fetch_adql_cached(adql, cache_dir=cache_dir, name=name, verbose=True)
+        parts.append(frame)
+        metas.append(
+            {
+                "name": name,
+                "n_rows": int(len(frame)),
+                "n_ids_queried": int(len(chunk)),
+                "sampling_mode": "parent_source_id_in",
+            }
+        )
+        print(f"  NSS IN-batch {i // batch_size:03d}: {len(frame)} orbits / {len(chunk)} ids", flush=True)
+    if not parts:
+        return pd.DataFrame(), metas
+    nss = pd.concat(parts, ignore_index=True).drop_duplicates("source_id")
+    cols = [
+        "source_id",
+        "ra",
+        "dec",
+        "l",
+        "b",
+        "parallax",
+        "parallax_over_error",
+        "phot_g_mean_mag",
+        "bp_rp",
+        "pmra",
+        "pmdec",
+        "ruwe",
+    ]
+    keep = [c for c in cols if c in parent.columns]
+    merged = nss.merge(parent[keep], on="source_id", how="inner")
+    return merged, metas
 
 
 def build_pulsators() -> None:
@@ -187,32 +244,22 @@ def build_nss_orbits() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    nss_f = fetch_selection(
-        "s.source_id, s.ra, s.dec, s.l, s.b, s.parallax, s.parallax_over_error,\n"
-        "  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe,\n"
-        "  n.solution_type, n.period, n.eccentricity, n.significance",
-        """
-FROM gaiadr4.nss_two_body_orbit AS n
-JOIN gaiadr4.gaia_source AS s USING (source_id)
-WHERE s.parallax_over_error >= 10
-  AND s.parallax > 0
-  AND s.bp_rp IS NOT NULL
-  AND s.phot_g_mean_mag IS NOT NULL
-  AND n.period > 0
-""".strip(),
-        name="nss_orbit_join",
-        cache_dir=paths.cache_dir,
-        target_n=5000,
-    )
-    nss = add_absolute_g_mag(nss_f.frame)
+    # Heavy nss⋈gaia_source joins ABORT on public TAP; pull NSS rows for the
+    # cached field-parent source_ids instead (small IN-list queries).
+    poc = add_absolute_g_mag(load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path))
+    nss_raw, nss_metas = _nss_for_parent_source_ids(poc, cache_dir=paths.cache_dir)
+    nss = add_absolute_g_mag(nss_raw)
     nss.to_parquet(paths.sample_parquet_path, index=False)
     write_simple_manifest(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=nss,
-        queries=[nss_f.meta("nss_orbit_join")],
-        notes="nss_two_body_orbit ⋈ gaia_source; compare orbital solutions to RUWE proxy on POC.",
-        table="gaiadr4.nss_two_body_orbit⋈gaia_source",
+        queries=nss_metas,
+        notes=(
+            "NSS orbits for field-parent source_ids via batched IN-list TAP "
+            f"(parent N={len(poc):,}); photometry from local parent join."
+        ),
+        table="gaiadr4.nss_two_body_orbit ⋉ parent gaia_source",
     )
 
     poc = add_absolute_g_mag(load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path))

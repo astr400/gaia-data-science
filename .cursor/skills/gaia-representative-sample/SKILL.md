@@ -36,6 +36,53 @@ straight into `write_simple_manifest(queries=[…])`. It records `n_total` (exac
 from `COUNT(*)`, or estimated as $n/p$), so Sample Cards can state *N retained
 of N total*.
 
+## Avoiding TAP ABORTs (batch size)
+
+Anonymous ESA TAP often **ABORTs** jobs near ~60 s. Do not fight that with
+retries of the same oversized query — shrink the request.
+
+Ladder on `ap_rvs` ⋈ `gaia_source` ⋈ `ap_xp` (+ optional `ap_chem`), 2026-12-06:
+
+| Batch | Result | Notes |
+| --- | --- | --- |
+| L8 × 50 | COMPLETED | **Production default** (~11 s, best margin under load) |
+| L8 × 80–120 | COMPLETED | Fine when archive is quiet |
+| L8 × 150 | COMPLETED | ~43 s — little margin |
+| L7 × 80 | COMPLETED* | Fast when quiet; under load poll GETs often `RemoteDisconnected` |
+| L7 × 100 | COMPLETED | ~64 s — risky |
+| L7 × 150 | ABORTED | Do not use for 3-table joins |
+
+\*Distinguish **UWS `ABORTED`** (query too heavy) from **HTTP connection abort**
+while polling (retry the same job URL — `gaia_common.tap` reconnects).
+
+**Defaults in code** (`fetch_selection`):
+
+- `max_pixels_per_query=50` (`DEFAULT_MAX_PIXELS_PER_QUERY`)
+- `SAMPLE_LEVELS = (8, 7, 6, 5, 4)` — prefer level 8 for join draws
+- Multi-table builds: `try_count=False` and a stated `n_total=` so COUNT/probe
+  queries (which abort easily) are skipped
+- TAP poll: reconnect on `RemoteDisconnected` without restarting the UWS job
+
+**Agent rules when fetching:**
+
+1. Prefer `fetch_selection` / `fetch_adql_cached` with HEALPix pixel clauses —
+   never bare truncating `TOP`.
+2. For joins (`ap_rvs`, `ap_xp`, `ap_chem`, NSS+source): keep
+   `max_pixels_per_query≤50` unless a fresh ladder on that ADQL shows larger
+   batches finish in ≲30 s under current archive load.
+3. If UWS phase is `ABORTED`, cut pixels per request (try 30, then 20) — do not
+   only bump retries. If the error is `RemoteDisconnected` / connection abort,
+   rely on tap reconnect (same job); only then shrink batches.
+4. Skip full-selection `COUNT(*)` on heavy joins (`try_count=False`, pass
+   `n_total`); COUNT probes abort as often as the data query.
+5. Cache every batch under `quests/`; resume is free on rerun.
+6. Field parent (`fetch_sample`) stays level-8 / 1400 pixels — separate from
+   join batch tuning.
+7. If a multi-table join keeps ABORTing even at ≤50 pixels (e.g.
+   `nss_two_body_orbit` ⋈ `gaia_source`), **do not keep retrying the join**.
+   Fetch the small table keyed by parent `source_id` (`IN (...)` batches of
+   ~500–800) and merge photometry locally from the cached field parent.
+
 ## Cache
 
 Bulk under `{GAIA_DS_CACHE_ROOT}/<analysis-id>/` (default
@@ -46,6 +93,7 @@ Bulk under `{GAIA_DS_CACHE_ROOT}/<analysis-id>/` (default
 {cache_root}/<id>/chunks/progress.json
 {cache_root}/<id>/gaia_source_sample.parquet
 {cache_root}/<id>/manifest.json
+{cache_root}/<id>/quests/   # join / one-shot ADQL batches
 ```
 
 ## API and CLI

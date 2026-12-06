@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export pulsator CMD / P–L figures from cached Phase-3 sample."""
+"""Export pulsator CMD / P–L / Wesenheit figures from cached Phase-3 sample."""
 
 from __future__ import annotations
 
@@ -9,11 +9,15 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 
 from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
 from gaia_common.sample import load_sample
+
+# Gaia G, BP−RP Wesenheit coefficient (Ripepi et al. 2019–style convention).
+WESENHEIT_R = 1.90
 
 
 def main() -> None:
@@ -27,16 +31,29 @@ def main() -> None:
         )
 
     frame = add_absolute_g_mag(load_sample(paths.sample_parquet_path))
-    poc = add_absolute_g_mag(load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path))
+    poc = add_absolute_g_mag(
+        load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path)
+    )
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
+    g = frame["phot_g_mean_mag"].astype(float)
+    bp_rp = frame["bp_rp"].astype(float)
+    # Absolute Wesenheit: same distance modulus as M_G, reddening-free colour combo.
+    frame = frame.copy()
+    frame["w_g_bprp"] = (
+        g
+        - WESENHEIT_R * bp_rp
+        + 5.0 * np.log10(frame["parallax"].astype(float))
+        - 10.0
+    )
+
+    fig, axes = plt.subplots(1, 3, figsize=(16.5, 6.0), constrained_layout=True)
     plot_cmd(
         poc["bp_rp"],
         poc["absolute_g_mag"],
         ax=axes[0],
         gridsize=80,
         mincnt=2,
-        title="POC field CMD",
+        title="Gaia DR4 field CMD",
         xlim=(-0.5, 3.5),
         ylim=(-4, 14),
     )
@@ -50,7 +67,8 @@ def main() -> None:
             alpha=0.55,
             label=f"{fam} (N={len(sub):,})",
         )
-    axes[0].legend(loc="lower left", fontsize=8)
+    axes[0].legend(loc="lower left", fontsize=8, framealpha=0.9)
+
     for fam, color, marker in [("Cepheid", "C3", "o"), ("RRLyrae", "C1", "s")]:
         sub = frame.loc[frame["var_family"] == fam]
         axes[1].scatter(
@@ -66,18 +84,40 @@ def main() -> None:
     axes[1].set_xlabel(r"Period (day)")
     axes[1].set_ylabel(r"$M_G$ (mag)")
     axes[1].invert_yaxis()
-    axes[1].set_title("Period–luminosity sketch")
-    axes[1].legend(loc="upper right", fontsize=8)
-    fig.tight_layout()
+    axes[1].set_title(r"$M_G$ vs period")
+    axes[1].legend(loc="upper right", fontsize=8, framealpha=0.9)
+
+    for fam, color, marker in [("Cepheid", "C3", "o"), ("RRLyrae", "C1", "s")]:
+        sub = frame.loc[frame["var_family"] == fam]
+        axes[2].scatter(
+            sub["period_day"],
+            sub["w_g_bprp"],
+            s=12,
+            c=color,
+            alpha=0.55,
+            marker=marker,
+            label=fam,
+        )
+    axes[2].set_xscale("log")
+    axes[2].set_xlabel(r"Period (day)")
+    axes[2].set_ylabel(rf"$W_{{G,\mathrm{{BP}}-\mathrm{{RP}}}}=M_G-{WESENHEIT_R}(\mathrm{{BP}}-\mathrm{{RP}})$")
+    axes[2].invert_yaxis()
+    axes[2].set_title("Absolute Wesenheit vs period")
+    axes[2].legend(loc="upper right", fontsize=8, framealpha=0.9)
+
     out = fig_dir / "cmd_pulsators_pl.png"
-    fig.savefig(out, dpi=160)
+    fig.savefig(out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    cep = frame.loc[frame["var_family"] == "Cepheid"]
     meta = {
         "figures": ["cmd_pulsators_pl.png"],
         "n": len(frame),
         "n_cep": int((frame["var_family"] == "Cepheid").sum()),
         "n_rr": int((frame["var_family"] == "RRLyrae").sum()),
+        "wesenheit_r": WESENHEIT_R,
+        "cep_mg_scatter": float(cep["absolute_g_mag"].std()) if len(cep) else None,
+        "cep_w_scatter": float(cep["w_g_bprp"].std()) if len(cep) else None,
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {out}")

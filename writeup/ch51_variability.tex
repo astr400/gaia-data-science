@@ -2,14 +2,13 @@
 
 \subsection{Concept}
 
-Different variability classes \citep{Eyer2023} occupy different evolutionary
-and binary regimes. Placing several \texttt{vari\_*} families on one
-absolute-magnitude CMD shows those loci. Galactic latitude $|b|$ further
-separates populations --- but not always as a simple thin-disk vs halo story.
-Cepheids hug the mid-plane; nearby YSOs in Gaia's \texttt{vari\_yso} sample
-peak near $|b|\sim 20^{\circ}$ because Gould Belt associations
-(Taurus--Auriga, Orion, Upper Scorpius/Ophiuchus, Chamaeleon) are nearby and
-low-extinction, while distant mid-plane YSOs are extinguished.
+Different variability classes \citep{Eyer2018,Eyer2023,Rimoldini2023} occupy
+different evolutionary and binary regimes. Placing several \texttt{vari\_*}
+families on one absolute-magnitude CMD shows those loci. Galactic latitude $|b|$
+further separates populations. Cepheids and YSOs trace the thin gas /
+Population~I disk; RR~Lyrae reach higher latitudes as a thicker older
+disk and halo tracer; nearby flaring M~dwarfs look more isotropic because
+their detection horizons sit inside a single disk scale height.
 
 \subsection{Terms \& DR4 columns}
 
@@ -20,25 +19,28 @@ Term / table & Meaning \\
 \midrule
 \texttt{vari\_*} & Classified variable-star tables \\
 Eclipsing binary & $P=1/\mathrm{frequency}$ (day); $P/2$ aliases possible \\
-Gould Belt & Nearby young associations at $|b|\sim 15^{\circ}$--$25^{\circ}$ \\
+Thin disk / Pop~I & Gas-rich young tracers (Cepheids, YSOs) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Mathematics}
 
-$\MG$ as in Part~I. Class counts here are capped subsamples, not relative
-abundances in the full catalogues. For eclipsing binaries, period aliases at
-$P$ and $P/2$ are a data-science diverge: the published period and a
-half-period interpretation can place the same object on different
-period--luminosity tracks.
+$\MG$ as in Part~I. Class counts here are HEALPix-targeted subsamples, not
+relative abundances in the full catalogues --- retained $N$ can overshoot the
+\texttt{target\_n} when selected pixels are rich. For eclipsing binaries,
+period aliases at $P$ and $P/2$ are a data-science diverge: the published
+period and a half-period interpretation can place the same object on
+different period--luminosity tracks.
 
 \samplecard
   {Classified variables (\texttt{vari\_*}) joined to \texttt{gaia\_source};
    field CMD parent as backdrop}
-  {Baseline quality on joined sources; fixed-$N$ class caps}
-  {Per-class $N\sim 10^{3}$--$4\times 10^{3}$}
-  {Caps are not abundances; YSO $|b|$ peaks reflect nearby Gould Belt sightlines}
+  {Baseline quality on joined sources; HEALPix \texttt{target\_n} per class}
+  {Cepheid $N=725$ (complete under cuts); RR~Lyrae $3{,}692$;
+   EclipsingBinary $6{,}132$; YSO $3{,}274$; Flaring $3{,}030$}
+  {Targets are not abundances; HEALPix draws can overshoot \texttt{target\_n}
+   (EB); YSO $|b|$ is a nearby thin-disk tracer, not a Gould Belt spike}
 
 \subsection{Gaia analysis}
 
@@ -46,11 +48,12 @@ Figures~\ref{fig:varicensus-cmd}--\ref{fig:varicensus-pl}: class loci on the
 CMD, Galactic latitude $|b|$ by family, and period--luminosity sketches.
 Cepheids hug the plane (median $|b|\approx 2^{\circ}$). RR~Lyrae reach higher
 latitudes (median $|b|\approx 11^{\circ}$) as a thick-disk/halo tracer. YSOs
-peak near median $|b|\approx 20^{\circ}$ --- higher than RR~Lyrae --- because
-the retained \texttt{vari\_yso} sample is dominated by nearby Gould Belt
-associations rather than a volume-complete thin-disk census. On the
-period--luminosity panel, eclipsing-binary aliases at $P$ vs $P/2$ blur class
-separations under the fixed-$N$ caps.
+peak near median $|b|\approx 7^{\circ}$ --- comparable to eclipsing binaries,
+below RR~Lyrae --- as a nearby thin-disk / gas tracer rather than a volume
+census of the mid-plane. Flaring stars sit near median $|b|\approx 11^{\circ}$:
+local detection horizons make them look nearly isotropic within one scale
+height. On the period--luminosity panel, eclipsing-binary aliases at $P$ vs
+$P/2$ blur class separations under the fixed-$N$ draws.
 
 \begin{figure}[H]
   \centering
@@ -62,7 +65,7 @@ separations under the fixed-$N$ caps.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{varicensus_b.png}
-  \caption{Density of $|b|$ by variability family (capped subsamples).}
+  \caption{Density of $|b|$ by variability family (HEALPix-targeted subsamples).}
   \label{fig:varicensus-b}
 \end{figure}
 
@@ -76,10 +79,10 @@ separations under the fixed-$N$ caps.
 \subsection{Key findings}
 \keyfindings{
   \item Variability classes occupy distinct CMD and period--luminosity loci
-    under fixed-$N$ caps.
-  \item Cepheids hug the plane (median $|b|\approx 2^{\circ}$); RR~Lyrae reach
-    median $|b|\approx 11^{\circ}$; YSOs peak near $|b|\approx 20^{\circ}$ as a
-    Gould Belt selection effect.
+    under HEALPix-targeted draws.
+  \item Cepheids hug the plane (median $|b|\approx 2^{\circ}$); YSOs peak near
+    $|b|\approx 7^{\circ}$ as a thin-disk tracer; RR~Lyrae reach
+    $|b|\approx 11^{\circ}$ as a thicker older population.
   \item Eclipsing-binary $P$ vs $P/2$ aliases are a stated diverge on the
     period--luminosity sketch.
 }

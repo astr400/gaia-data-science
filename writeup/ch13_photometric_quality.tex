@@ -27,19 +27,20 @@ Cut stack & Same parent, graded photometric/astrometric cuts \\
 
 On one parent field sample,
 \begin{align*}
-  \text{loose:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.10,\\
-  \text{baseline:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.05,\quad
+  \text{loose:}&\quad \sigBpRp \le 0.10,\\
+  \text{baseline:}&\quad \sigBpRp \le 0.05,\quad
     (\poe)\ge 10,\\
-  \text{strict:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.02,\quad
+  \text{strict:}&\quad \sigBpRp \le 0.02,\quad
     (\poe)\ge 20.
 \end{align*}
 The baseline stacks below use colour-error and parallax S/N floors;
-\texttt{blended} is retained for later photometric hygiene but is not applied
-as a hard cut in these figures.
+\texttt{blended} is retained for later photometric hygiene. Section~2.3
+applies $\texttt{blended}=\mathrm{false}$ on the local volume CMD to show what
+the flag removes.
 
 \samplecard
   {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
-  {Graded $\sigma_{\BpRp}$ and $\poe$ stacks above}
+  {Graded $\sigBpRp$ and $\poe$ stacks above}
   {Loose $226{,}453$; baseline $219{,}086$; strict $109{,}535$}
   {Strict stacks remove faint/red/giant ends; unresolved blends remain}
 
@@ -64,5 +65,6 @@ under the strict stack. That thinning is the selection function made visible
     function visible: faint red dwarfs and distant giants thin first.
   \item Strict cuts shrink $N$ from $226{,}453$ (loose) to $109{,}535$;
     ridges persist but ends are truncated.
-  \item DR4 \texttt{blended} is a hygiene flag, not a hard cut in these stacks.
+  \item DR4 \texttt{blended} is introduced here as a hygiene flag; Section~2.3
+    applies it on the $d<100\,\mathrm{pc}$ CMD.
 }

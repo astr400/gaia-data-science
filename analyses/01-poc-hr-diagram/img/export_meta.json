@@ -7,7 +7,7 @@
   ],
   "threshold_panels": [
     {
-      "title": "Baseline (parent POC)",
+      "title": "Baseline (field parent)",
       "n": 219086
     },
     {
@@ -22,5 +22,12 @@
       "title": "Local volume ($\\varpi > 5\\,\\mathrm{mas}$)",
       "n": 2580
     }
-  ]
+  ],
+  "design_variance_jackknife": {
+    "n_pixels_observed": 1400,
+    "frac_abs_b_lt_10": 0.43864053385428553,
+    "se_frac_abs_b_lt_10": 0.020215201572201264,
+    "frac_ruwe_gt_1_4": 0.02590307002729522,
+    "se_frac_ruwe_gt_1_4": 0.0003938173978673381
+  }
 }

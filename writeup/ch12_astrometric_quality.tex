@@ -43,8 +43,19 @@ error is large \citep{BailerJones2015}. Relaxing to $\poe\sim 5$ (Part~V
 pulsators) admits Lutz--Kelker asymmetry \citep{LutzKelker1973} and
 $\sim$10--20\,$\mu\mathrm{as}$ zero-point systematics
 \citep{Lindegren2021}; those regimes need an explicit caveat.
-$\RUWE$ is normalised so a well-behaved single star scatters around 1
-\citep{Lindegren2018}.
+Inside $\sim 100\,\mathrm{pc}$ at high S/N, $d\approx 1/\parallax$ is safe;
+for distant giants, Cepheids, or associations, naive inversion injects
+asymmetric distance errors and luminosity bias. A linear-in-parallax
+alternative is Astrometry-Based Luminosity
+\begin{equation}
+  \mathrm{ABL}
+  \equiv 10^{0.2\,\MG}
+  = \parallax_{\mathrm{mas}}\cdot 10^{0.2\,\Gmag - 2},
+  \label{eq:abl}
+\end{equation}
+which keeps the working quantity proportional to $\parallax$ rather than
+cutting hard on $\poe$ for population statistics. $\RUWE$ is normalised so a
+well-behaved single star scatters around 1 \citep{Lindegren2018}.
 
 \samplecard
   {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
@@ -74,5 +85,7 @@ Mathematics above.
   \item Baseline $\poe\ge 10$ keeps inverse-parallax usable in the local volume
     and already shapes who appears on the density CMD.
   \item Relaxing toward $\poe\sim 5$ (Part~V) admits Lutz--Kelker and
-    zero-point systematics; $\RUWE$ remains a later proxy, not a mass-ratio cut.
+    zero-point systematics; ABL (equation~\eqref{eq:abl}) is the
+    linear-in-$\parallax$ alternative when avoiding hard $\poe$ cuts;
+    $\RUWE$ remains a later proxy, not a mass-ratio cut.
 }

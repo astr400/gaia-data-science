@@ -9,10 +9,13 @@ House map: [`STYLE.md`](../../STYLE.md). Analyses do **not** ship their own PDFs
 Dual mission: **astrophysics fundamentals** and **proper data science**. Concise prose that explores and guides (not “teaches”).
 
 - Concept → simple model → sample/cuts → Gaia demonstrates → Gaia diverges.
-- Support or cut: no weak claims the figures cannot show.
+- Support or cut: no weak claims the figures cannot show — state that in authorial voice, not as a pasted style-prompt sentence.
 - Foils / false-method panels are rare.
-- No sibling-repo names; no TAP/ops jargon in reader prose (Sample Cards may name tables/cuts).
+- No sibling-repo names; no TAP/ops jargon; no filesystem paths or filename globs in reader prose (Sample Cards may name tables/cuts; appendices may name companion module ids).
+- No developmental labels (`POC`) in published figure titles.
 - Captions: feature + axes/units (and density scale). Avoid repeated disclaimers.
+- Colophon: full ESA/DPAC credit block, never an unfulfilled “follow citation guidelines” prompt line.
+- Sample Cards and Key findings $N$ must match the figures gathered in the same build.
 
 ## Structure
 
@@ -44,7 +47,7 @@ Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 - Part openers: one question + italic summary.
 - `conclusion.tex` — Key analyses synthesis, Conclusion, Open avenues.
 - `coda.tex` — boundaries (what the handbook does not claim).
-- Appendices: glossary, ADQL manifest, figure→script map.
+- Appendices: glossary; Appendix~B *Repository and query provenance* (module map + representative ADQL templates); Appendix~C figure→companion-module map.
 
 ## Notation
 

@@ -28,8 +28,22 @@ def main() -> None:
         )
 
     raw = load_sample(paths.sample_parquet_path)
+    flag_cut = "none"
     if "flags_gspspec" in raw.columns:
-        frame = raw.loc[flags_gspspec_clean(raw["flags_gspspec"])].copy()
+        from gaia_common.gspspec_flags import flags_gspspec_mild
+
+        clean = flags_gspspec_clean(raw["flags_gspspec"])
+        if int(clean.sum()) >= 50:
+            frame = raw.loc[clean].copy()
+            flag_cut = "leading13_zero"
+        else:
+            mild = flags_gspspec_mild(raw["flags_gspspec"], max_digit=1)
+            if int(mild.sum()) >= 50:
+                frame = raw.loc[mild].copy()
+                flag_cut = "leading13_maxdigit<=1"
+            else:
+                frame = raw
+                flag_cut = "unflagged_chem_selection"
     else:
         frame = raw
     n = len(frame)
@@ -70,9 +84,8 @@ def main() -> None:
     axes[1].set_title(r"$[\mathrm{Mg/Fe}]$ vs $[\mathrm{M/H}]$")
     cb2 = fig.colorbar(sc2, ax=axes[1], pad=0.02)
     cb2.set_label(r"$T_{\mathrm{eff,Spec}}$ (K)")
-    fig.tight_layout()
     out1 = fig_dir / "cmd_mgfe_mh.png"
-    fig.savefig(out1, dpi=160)
+    fig.savefig(out1, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     mg = frame["mgfe_gspspec"].to_numpy(dtype=float)
@@ -101,9 +114,8 @@ def main() -> None:
     ax.legend(loc="upper left", frameon=False)
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$ (dex)")
-    fig.tight_layout()
     out2 = fig_dir / "mgfe_vs_alphafe.png"
-    fig.savefig(out2, dpi=160)
+    fig.savefig(out2, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     ca = frame["cafe_gspspec"].to_numpy(dtype=float)
@@ -130,16 +142,16 @@ def main() -> None:
     ax.legend(loc="upper left", frameon=False)
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$T_{\mathrm{eff,Spec}}$ (K)")
-    fig.tight_layout()
     out3 = fig_dir / "cafe_vs_mgfe.png"
-    fig.savefig(out3, dpi=160)
+    fig.savefig(out3, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     figures = [out1.name, out2.name, out3.name]
     (fig_dir / "export_meta.json").write_text(
-        json.dumps({"figures": figures, "n": n}, indent=2) + "\n"
+        json.dumps({"figures": figures, "n": n, "flag_cut": flag_cut, "n_raw": len(raw)}, indent=2)
+        + "\n"
     )
-    print(f"Wrote {', '.join(figures)}")
+    print(f"Wrote {', '.join(figures)} (n={n}, flag_cut={flag_cut})")
 
 
 if __name__ == "__main__":

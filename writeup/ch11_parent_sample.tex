@@ -37,7 +37,7 @@ population the sample represents.
 \samplecard
   {HQ consolidated \texttt{gaiadr4.gaia\_source}; HEALPix level-8 cluster
    sample ($1{,}400$ pixels, seed $20261205$)}
-  {$\poe\ge 10$, $\parallax>0$, BP/RP flux S/N $>10$; local $\sigma_{\BpRp}\le 0.05$}
+  {$\poe\ge 10$, $\parallax>0$, BP/RP flux S/N $>10$; local $\sigBpRp\le 0.05$}
   {$N=219{,}086$ after local colour-error cut ($227{,}122$ server-side)}
   {S/N and magnitude limits favour nearby bright stars; residual footprint is
    discrete random pixels, not full-sky coverage}
@@ -47,6 +47,13 @@ population the sample represents.
 Figure~\ref{fig:poc-sky} shows the parent footprint as scattered level-8
 patches --- the spatial signature of the cluster draw, not an accidental Dec
 strip. Section~1.4 shows the matching density CMD.
+
+Delete-a-pixel jackknife on the observed level-8 clusters turns the design
+warning into a number: the plane fraction $|b|<10^{\circ}$ is
+$0.439\pm 0.020$, while the high-$\RUWE$ fraction ($\RUWE>1.4$) is only
+$0.0259\pm 0.0004$ (fraction of all parent rows, including null RUWE;
+Section~2.2 quotes $2.8\%$ among rows with published RUWE). Localised
+tracers feel the cluster design; a nearly isotropic quality flag does not.
 
 \begin{figure}[H]
   \centering
@@ -60,8 +67,10 @@ strip. Section~1.4 shows the matching density CMD.
 \keyfindings{
   \item A HEALPix cluster draw plus stated quality cuts yields a usable field
     parent ($N=219{,}086$ after the local colour-error cut).
-  \item Residual footprint structure is discrete random pixels under that
-    design, not uniform full-sky coverage.
+  \item Jackknife SE across the observed pixels: $|b|<10^{\circ}$ fraction
+    $0.439\pm 0.020$ vs $\RUWE>1.4$ fraction $0.0259\pm 0.0004$ (all parent
+    rows, including null RUWE) --- design variance bites localised tracers
+    harder than near-isotropic flags.
   \item S/N and magnitude floors still favour nearby bright stars
     (Malmquist / volume bias).
 }

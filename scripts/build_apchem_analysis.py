@@ -176,6 +176,9 @@ def main() -> None:
         cache_dir=paths.cache_dir,
         target_n=TARGET_N,
         try_count=False,
+        n_total=10_000_000,
+        max_pixels_per_query=50,
+        rows_per_query=8000,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
