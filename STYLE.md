@@ -36,7 +36,7 @@ Arc in every chapter: **concept → simple model → sample/cuts → Gaia demons
 | IV | Stellar parameters & chemistry | 4.1 Extinction-corrected CMDs; 4.2 Phot vs Spec; 4.3 RVS chemistry |
 | V | Time-domain & variability | 5.1 Variability classes; 5.2 Pulsators / P–L; 5.3 NSS overlap |
 
-Front matter: `frontmatter.tex`. Closing: `coda.tex`. Appendices: glossary, ADQL manifest, figure map.
+Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclusion, Open avenues) then `coda.tex` (boundaries). Appendices: glossary, ADQL manifest, figure map.
 
 | Beat | Owns |
 | --- | --- |

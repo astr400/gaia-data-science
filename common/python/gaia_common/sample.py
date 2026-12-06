@@ -8,7 +8,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -44,36 +44,63 @@ SAMPLE_COLUMNS: tuple[str, ...] = (
     "random_index",
 )
 
-# Public ESA TAP aborts anonymous jobs at 60 s. A TOP that truncates returns
-# archive (HEALPix) order, ORDER BY random_index on large bands aborts, and a
-# TOP cap or quality WHERE clauses can move the planner off the random_index
-# index. Design that works: tile a contiguous random_index range with bare
-# bands of width chunk_size (every index exists, so each band returns exactly
-# chunk_size rows) and apply the quality cuts locally (≈6.5% pass).
-DEFAULT_PAGE_SIZE = 10_000  # with server_cuts, expected rows per band must stay below this
-DEFAULT_CHUNK_SIZE = 50_000
+# Public ESA TAP aborts anonymous jobs at 60 s. A truncating TOP returns
+# archive (HEALPix) order, and random_index access costs a random heap read per
+# row (~25 s fixed + ~3.5 ms/row), so random_index windows cannot deliver 1e5
+# rows. gaia_source is stored in source_id order, and source_id encodes the
+# HEALPix level-12 pixel (source_id // 2**35), so a level-8 pixel is one
+# contiguous source_id range that scans sequentially. The parent is a cluster
+# sample: the first n_pixels of a fixed random permutation of all level-8
+# pixels, keeping every star in them. Each star's inclusion probability is
+# n_pixels / N_PIXELS regardless of where it sits on the sky.
+HEALPIX_LEVEL = 8
+N_PIXELS = 12 * 4**HEALPIX_LEVEL  # 786,432 pixels of ≈0.052 deg²
+SOURCE_IDS_PER_PIXEL = 2**35 * 4 ** (12 - HEALPIX_LEVEL)
+PIXEL_SEED = 20261205
+DEFAULT_N_PIXELS = 1_400
+DEFAULT_PIXELS_PER_QUERY = 100
 DEFAULT_WORKERS = 4
-# 60 bands × 50k indices ≈ 1.9e5 rows after the cuts
-DEFAULT_RANDOM_INDEX_MAX = 2_999_999
 DEFAULT_PARALLAX_OVER_ERROR_MIN = 10.0
 DEFAULT_COLOUR_ERROR_MAX = 0.05
 DEFAULT_FLUX_OVER_ERROR_MIN = 10.0
 TABLE_NAME = "gaiadr4.gaia_source"
 
 
+def pixel_order(seed: int = PIXEL_SEED) -> np.ndarray:
+    """Fixed random permutation of all level-8 pixels; samples take a prefix."""
+    return np.random.default_rng(seed).permutation(N_PIXELS)
+
+
+def pixel_fraction(n_pixels: int) -> float:
+    return n_pixels / N_PIXELS
+
+
+def pixel_clause(pixels: np.ndarray | list[int], column: str = "source_id") -> str:
+    """``(column BETWEEN … OR …)`` covering every source in ``pixels``."""
+    ranges = [
+        f"{column} BETWEEN {int(p) * SOURCE_IDS_PER_PIXEL} AND {(int(p) + 1) * SOURCE_IDS_PER_PIXEL - 1}"
+        for p in sorted(int(p) for p in pixels)
+    ]
+    return "(" + "\n    OR ".join(ranges) + ")"
+
+
+def pixel_batches(n_pixels: int, per_query: int, seed: int = PIXEL_SEED) -> list[np.ndarray]:
+    order = pixel_order(seed)[:n_pixels]
+    return [order[i : i + per_query] for i in range(0, n_pixels, per_query)]
+
+
 @dataclass(frozen=True)
 class SampleConfig:
-    """Parameters for a stratified representative ``gaia_source`` sample."""
+    """Parameters for the HEALPix cluster ``gaia_source`` sample."""
 
-    random_index_max: int = DEFAULT_RANDOM_INDEX_MAX
+    n_pixels: int = DEFAULT_N_PIXELS
+    pixels_per_query: int = DEFAULT_PIXELS_PER_QUERY
+    pixel_seed: int = PIXEL_SEED
     parallax_over_error_min: float = DEFAULT_PARALLAX_OVER_ERROR_MIN
     colour_error_max: float = DEFAULT_COLOUR_ERROR_MAX
     flux_over_error_min: float = DEFAULT_FLUX_OVER_ERROR_MIN
-    chunk_size: int = DEFAULT_CHUNK_SIZE
-    page_size: int = DEFAULT_PAGE_SIZE
     table: str = TABLE_NAME
     columns: tuple[str, ...] = SAMPLE_COLUMNS
-    server_cuts: bool = False
 
 
 def colour_uncertainty_mag(
@@ -99,9 +126,13 @@ def apply_local_quality_cuts(frame: pd.DataFrame, config: SampleConfig) -> pd.Da
     return out.loc[mask.to_numpy()].reset_index(drop=True)
 
 
+def _num(value: float) -> int | float:
+    return int(value) if float(value).is_integer() else value
+
+
 def _server_where(cfg: SampleConfig) -> str:
-    poe = int(cfg.parallax_over_error_min) if float(cfg.parallax_over_error_min).is_integer() else cfg.parallax_over_error_min
-    foe = int(cfg.flux_over_error_min) if float(cfg.flux_over_error_min).is_integer() else cfg.flux_over_error_min
+    poe = _num(cfg.parallax_over_error_min)
+    foe = _num(cfg.flux_over_error_min)
     return f"""
 parallax_over_error >= {poe}
   AND parallax > 0
@@ -112,66 +143,38 @@ parallax_over_error >= {poe}
 """.strip()
 
 
-def apply_selection_cuts(frame: pd.DataFrame, cfg: SampleConfig) -> pd.DataFrame:
-    """Pandas twin of :func:`_server_where`."""
-    num = lambda c: pd.to_numeric(frame[c], errors="coerce")  # noqa: E731
-    mask = (
-        num("parallax_over_error").ge(cfg.parallax_over_error_min)
-        & num("parallax").gt(0)
-        & num("phot_g_mean_mag").notna()
-        & num("bp_rp").notna()
-        & num("phot_bp_mean_flux_over_error").gt(cfg.flux_over_error_min)
-        & num("phot_rp_mean_flux_over_error").gt(cfg.flux_over_error_min)
-    )
-    return frame.loc[mask.to_numpy()].reset_index(drop=True)
+def chunk_stem(index: int) -> str:
+    return f"chunk_{index:04d}"
 
 
-def random_index_chunks(random_index_max: int, chunk_size: int) -> Iterator[tuple[int, int]]:
-    lo = 0
-    while lo <= random_index_max:
-        hi = min(lo + chunk_size - 1, random_index_max)
-        yield lo, hi
-        lo = hi + 1
+def chunk_path(chunks_dir: Path, index: int) -> Path:
+    return chunks_dir / f"{chunk_stem(index)}.parquet"
 
 
-def chunk_stem(lo: int, hi: int) -> str:
-    return f"chunk_{lo:010d}_{hi:010d}"
+def build_sample_adql(config: SampleConfig | None = None, *, pixels: np.ndarray | None = None) -> str:
+    """ADQL for one batch of level-8 pixels (every passing star; no ``TOP``).
 
-
-def chunk_path(chunks_dir: Path, lo: int, hi: int) -> Path:
-    return chunks_dir / f"{chunk_stem(lo, hi)}.parquet"
-
-
-def build_sample_adql(
-    config: SampleConfig | None = None,
-    *,
-    random_index_lo: int | None = None,
-    random_index_hi: int | None = None,
-) -> str:
-    """ADQL for one contiguous ``random_index`` slice (spatially honest).
-
-    No ``TOP``. With ``server_cuts`` the quality cuts run in the archive;
-    otherwise the band is bare and :func:`apply_selection_cuts` runs locally.
+    Without ``pixels`` the first batch is shown as a template.
     """
     cfg = config or SampleConfig()
-    lo = 0 if random_index_lo is None else random_index_lo
-    hi = cfg.random_index_max if random_index_hi is None else random_index_hi
+    if pixels is None:
+        pixels = pixel_batches(cfg.n_pixels, cfg.pixels_per_query, cfg.pixel_seed)[0]
     cols = ",\n       ".join(cfg.columns)
-    where = f"{_server_where(cfg)}\n  AND " if cfg.server_cuts else ""
     return f"""
 SELECT {cols}
 FROM {cfg.table}
-WHERE {where}random_index BETWEEN {lo} AND {hi}
+WHERE {_server_where(cfg)}
+  AND {pixel_clause(pixels)}
 """.strip()
 
 
 def build_count_adql(config: SampleConfig | None = None) -> str:
+    """All-sky ``COUNT(*)`` of the server-side selection (slow; for calibration)."""
     cfg = config or SampleConfig()
     return f"""
 SELECT COUNT(*) AS n
 FROM {cfg.table}
 WHERE {_server_where(cfg)}
-  AND random_index BETWEEN 0 AND {cfg.random_index_max}
 """.strip()
 
 
@@ -192,29 +195,25 @@ def list_cached_chunks(chunks_dir: Path) -> list[Path]:
 def write_request_cache(
     chunks_dir: Path,
     *,
-    lo: int,
-    hi: int,
+    index: int,
+    pixels: np.ndarray,
     query: str,
     frame: pd.DataFrame,
-    n_band: int | None = None,
-    local_cuts: bool = False,
 ) -> Path:
     """Persist one TAP request immediately (parquet + ADQL + JSON)."""
-    stem = chunk_stem(lo, hi)
+    stem = chunk_stem(index)
     parquet_path = chunks_dir / f"{stem}.parquet"
-    # Atomic-ish: write temp then replace
     tmp = chunks_dir / f"{stem}.parquet.tmp"
     frame.to_parquet(tmp, index=False)
     tmp.replace(parquet_path)
     (chunks_dir / f"{stem}.adql").write_text(query.strip() + "\n", encoding="utf-8")
     meta = {
         "cached_utc": datetime.now(timezone.utc).isoformat(),
-        "random_index_lo": lo,
-        "random_index_hi": hi,
+        "batch": index,
+        "healpix_level": HEALPIX_LEVEL,
+        "pixels": [int(p) for p in pixels],
         "n_rows": int(len(frame)),
-        "n_band": int(len(frame)) if n_band is None else int(n_band),
-        "local_cuts": local_cuts,
-        "mode": "contiguous_random_index_slice",
+        "mode": "healpix_cluster",
         "parquet": parquet_path.name,
         "columns": list(frame.columns),
     }
@@ -245,7 +244,8 @@ def assemble_chunks(
 ) -> tuple[pd.DataFrame, int]:
     """Load cached chunks → (filtered frame, raw row count)."""
     cfg = config or SampleConfig()
-    paths = list_cached_chunks(chunks_dir)
+    n_batches = len(pixel_batches(cfg.n_pixels, cfg.pixels_per_query, cfg.pixel_seed))
+    paths = [p for i in range(n_batches) if (p := chunk_path(chunks_dir, i)).is_file()]
     if not paths:
         return pd.DataFrame(), 0
     raw = pd.concat([pd.read_parquet(p) for p in paths], ignore_index=True)
@@ -264,24 +264,27 @@ def write_manifest(
     chunk_meta: list[dict[str, Any]],
     n_rows_raw: int,
 ) -> None:
+    p = pixel_fraction(config.n_pixels)
     manifest: dict[str, Any] = {
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "table": config.table,
         "config": asdict(config),
         "adql": build_sample_adql(config),
-        "selection_where": _server_where(config),
         "representative": True,
-        "sampling_mode": "contiguous_random_index_slices",
+        "sampling_mode": "healpix_cluster",
+        "healpix_level": HEALPIX_LEVEL,
+        "n_pixels_sky": N_PIXELS,
+        "sample_fraction": p,
+        "n_rows_server": n_rows_raw,
+        "n_total_server_estimate": int(round(n_rows_raw / p)),
         "sampling_note": (
-            "Every row passing the quality cuts in random_index "
-            f"0…{config.random_index_max}, fetched in uncapped bands of width "
-            f"{config.chunk_size} "
-            + ("with the cuts applied in the archive. " if config.server_cuts
-               else "as bare windows with the cuts applied locally (same predicates). ")
-            + "The window is a uniform random subset of gaia_source, so "
-            "the sample is all-sky modulo the quality cuts. Each request is "
-            "cached under {cache_root}/<analysis>/chunks/ as .parquet + .adql + "
-            ".json before the next quest."
+            f"Every star passing the quality cuts inside {config.n_pixels} HEALPix "
+            f"level-{HEALPIX_LEVEL} pixels, the first pixels of a fixed random permutation "
+            f"(seed {config.pixel_seed}) of all {N_PIXELS:,}. Each pixel is one contiguous "
+            "source_id range. Every star has inclusion probability "
+            f"p = {config.n_pixels}/{N_PIXELS} = {p:.5f}, so totals are estimated as n/p. "
+            "Each request is cached under {cache_root}/<analysis>/chunks/ as "
+            ".parquet + .adql + .json."
         ),
         "chunks": chunk_meta,
         "n_rows_raw": n_rows_raw,
@@ -300,28 +303,6 @@ def write_manifest(
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
 
 
-def _meta_from_disk(chunks_dir: Path) -> list[dict[str, Any]]:
-    meta: list[dict[str, Any]] = []
-    for path in list_cached_chunks(chunks_dir):
-        stem = path.stem.removeprefix("chunk_")
-        lo_s, hi_s = stem.split("_", 1)
-        sidecar = path.with_suffix(".json")
-        if sidecar.is_file():
-            meta.append(json.loads(sidecar.read_text(encoding="utf-8")) | {"chunk_file": path.name, "source": "cache"})
-        else:
-            n_raw = int(len(pd.read_parquet(path, columns=["source_id"])))
-            meta.append(
-                {
-                    "random_index_lo": int(lo_s),
-                    "random_index_hi": int(hi_s),
-                    "n_rows": n_raw,
-                    "chunk_file": path.name,
-                    "source": "cache",
-                }
-            )
-    return meta
-
-
 def fetch_sample(
     output_parquet: Path,
     *,
@@ -331,98 +312,57 @@ def fetch_sample(
     max_new_chunks: int | None = None,
     assemble_only: bool = False,
 ) -> pd.DataFrame:
-    """Fetch stratified bands; **cache each request before the next**; assemble."""
+    """Fetch pixel batches; **cache each request as it lands**; assemble."""
     cfg = config or SampleConfig()
     output_parquet.parent.mkdir(parents=True, exist_ok=True)
     chunks_dir = output_parquet.parent / "chunks"
     chunks_dir.mkdir(parents=True, exist_ok=True)
+    batches = pixel_batches(cfg.n_pixels, cfg.pixels_per_query, cfg.pixel_seed)
 
     chunk_meta: list[dict[str, Any]] = []
-    new_downloads = 0
+    todo: list[int] = []
+    for i in range(len(batches)):
+        path = chunk_path(chunks_dir, i)
+        if path.is_file():
+            n_rows = int(len(pd.read_parquet(path, columns=["source_id"])))
+            chunk_meta.append({"batch": i, "n_rows": n_rows, "chunk_file": path.name, "source": "cache"})
+        else:
+            todo.append(i)
+    if verbose and chunk_meta:
+        print(f"[cache hit] {len(chunk_meta)} of {len(batches)} batches", flush=True)
 
     if not assemble_only:
-        todo: list[tuple[int, int]] = []
-        for lo, hi in random_index_chunks(cfg.random_index_max, cfg.chunk_size):
-            path = chunk_path(chunks_dir, lo, hi)
-            if path.is_file():
-                n_raw = int(len(pd.read_parquet(path, columns=["source_id"])))
-                if verbose:
-                    print(f"[cache hit] {path.name} ({n_raw} rows)", flush=True)
-                chunk_meta.append(
-                    {
-                        "random_index_lo": lo,
-                        "random_index_hi": hi,
-                        "n_rows": n_raw,
-                        "chunk_file": path.name,
-                        "source": "cache",
-                    }
-                )
-            else:
-                todo.append((lo, hi))
         if max_new_chunks is not None:
             todo = todo[:max_new_chunks]
 
-        def quest(band: tuple[int, int]) -> dict[str, Any]:
-            lo, hi = band
-            query = build_sample_adql(cfg, random_index_lo=lo, random_index_hi=hi)
+        def quest(i: int) -> dict[str, Any]:
+            query = build_sample_adql(cfg, pixels=batches[i])
             chunk = run_adql(query, verbose=False, prefer_sync=False)
-            n_band = int(len(chunk))
-            if cfg.server_cuts:
-                if n_band >= cfg.page_size:
-                    raise RuntimeError(
-                        f"Band {lo}–{hi} returned {n_band} rows (≥ page_size {cfg.page_size}); "
-                        "narrow chunk_size so bands stay within the 60 s TAP limit."
-                    )
-            else:
-                chunk = apply_selection_cuts(chunk, cfg)
-            # Cache THIS request as soon as it lands.
-            path = write_request_cache(
-                chunks_dir, lo=lo, hi=hi, query=query, frame=chunk, n_band=n_band,
-                local_cuts=not cfg.server_cuts,
-            )
-            return {
-                "random_index_lo": lo,
-                "random_index_hi": hi,
-                "n_band": n_band,
-                "n_rows": int(len(chunk)),
-                "chunk_file": path.name,
-                "source": "tap",
-            }
+            path = write_request_cache(chunks_dir, index=i, pixels=batches[i], query=query, frame=chunk)
+            return {"batch": i, "n_rows": int(len(chunk)), "chunk_file": path.name, "source": "tap"}
 
         if todo and verbose:
-            print(f"{len(todo)} bands to fetch with {DEFAULT_WORKERS} workers …", flush=True)
+            print(f"{len(todo)} pixel batches to fetch with {DEFAULT_WORKERS} workers …", flush=True)
         with ThreadPoolExecutor(max_workers=DEFAULT_WORKERS) as pool:
-            futures = {pool.submit(quest, band): band for band in todo}
-            for future in as_completed(futures):
+            futures = [pool.submit(quest, i) for i in todo]
+            for done, future in enumerate(as_completed(futures), start=1):
                 meta = future.result()
                 chunk_meta.append(meta)
-                new_downloads += 1
                 if verbose:
-                    print(
-                        f"  cached request {new_downloads}/{len(todo)} → {meta['chunk_file']} "
-                        f"({meta['n_rows']} of {meta['n_band']} rows pass)",
-                        flush=True,
-                    )
-        chunk_meta.sort(key=lambda m: m["random_index_lo"])
+                    print(f"  cached request {done}/{len(todo)} → {meta['chunk_file']} ({meta['n_rows']} rows)", flush=True)
+    chunk_meta.sort(key=lambda m: m["batch"])
 
     frame, n_rows_raw = assemble_chunks(chunks_dir, config=cfg)
     frame.to_parquet(output_parquet, index=False)
     write_progress(
         chunks_dir,
-        n_chunks=len(list_cached_chunks(chunks_dir)),
+        n_chunks=len(chunk_meta),
         n_rows_raw=n_rows_raw,
         n_rows_filtered=len(frame),
     )
     if verbose:
-        print(
-            f"Wrote {len(frame)} filtered rows "
-            f"(from {n_rows_raw} raw) → {output_parquet}",
-            flush=True,
-        )
-
+        print(f"Wrote {len(frame)} filtered rows (from {n_rows_raw} raw) → {output_parquet}", flush=True)
     if manifest_path is not None:
-        if not chunk_meta:
-            chunk_meta = _meta_from_disk(chunks_dir)
         write_manifest(
             manifest_path=manifest_path,
             output_parquet=output_parquet,

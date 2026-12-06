@@ -11,6 +11,7 @@ Single PDF: [`main.pdf`](main.pdf) — five parts with Arabic `N.M` sections, pl
 | V | Time-domain & variability | `ch51_variability`, `ch52_pulsators`, `ch53_nss_overlap` |
 
 Each section: **Concept → Terms & DR4 columns → Mathematics → Sample Card → Gaia analysis → Key findings**.
+After Part V: **Key analyses → Conclusion → Open avenues**, then the boundaries coda.
 
 ```bash
 uv run build-writeup

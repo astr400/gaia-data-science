@@ -381,7 +381,7 @@ WHERE 1 = CONTAINS(
         name="upper_sco_cone",
         cache_dir=paths.cache_dir,
         target_n=50_000,
-        random_index_column="random_index",
+        source_id_column="source_id",
     )
     if fetched.sampling_mode != "complete":
         raise RuntimeError("Upper Sco cone should be fetched complete")

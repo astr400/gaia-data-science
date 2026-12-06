@@ -176,7 +176,6 @@ def main() -> None:
         cache_dir=paths.cache_dir,
         target_n=TARGET_N,
         try_count=False,
-        probe_fraction=0.03,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -186,7 +185,7 @@ def main() -> None:
         frame=frame,
         queries=[fetched.meta("ap_chem_rvs_join")],
         notes=(
-            "ap_chem abundances ⋈ ap_rvs ⋈ gaia_source; random_index window with Mg required; "
+            "ap_chem abundances ⋈ ap_rvs ⋈ gaia_source; random HEALPix pixel sample with Mg required; "
             "Mg vs [α/Fe] and Ca vs Mg diverge beats."
         ),
         table="gaiadr4.ap_chem⋈ap_rvs⋈gaia_source",

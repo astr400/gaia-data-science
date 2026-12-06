@@ -2,7 +2,7 @@
 """Build Phase-4 samples: extinction-corrected CMD (10-01) and GSP-Phot teaser (11-01).
 
 10-01 is the field-parent subset with published ``ag``/``ebpminrp``; 11-01 is
-every row inside a ``random_index`` window of the ``ap_xp`` join.
+every row inside a random HEALPix pixel sample of the ``ap_xp`` join.
 Figures come from each analysis' ``scripts/01_*.py`` exporter.
 """
 
@@ -73,7 +73,6 @@ WHERE s.parallax_over_error >= 5
         cache_dir=paths.cache_dir,
         target_n=5_000,
         try_count=False,
-        probe_fraction=0.0005,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -82,7 +81,7 @@ WHERE s.parallax_over_error >= 5
         output_parquet=paths.sample_parquet_path,
         frame=frame,
         queries=[fetched.meta("ap_xp_join")],
-        notes="ap_xp GSP-Phot labels + distance joined to gaia_source; random_index window.",
+        notes="ap_xp GSP-Phot labels + distance joined to gaia_source; random HEALPix pixel sample.",
         table="gaiadr4.ap_xp⋈gaia_source",
     )
     print(f"  n={len(frame)} total≈{fetched.n_total}", flush=True)

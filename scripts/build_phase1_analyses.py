@@ -215,7 +215,7 @@ def build_volume_limited() -> None:
     poc_sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
     n_poc_vol = int((poc_sample["parallax"] > 10).sum())
 
-    # Every star with parallax > 10 mas inside a uniform random_index window
+    # Every star with parallax > 10 mas inside a random HEALPix pixel sample
     # (COUNT(*) of the full selection is recorded as n_total).
     fetched = fetch_selection(
         COLS,
@@ -231,7 +231,7 @@ WHERE parallax > 10
         name="vol_plx10",
         cache_dir=paths.cache_dir,
         target_n=25_000,
-        random_index_column="random_index",
+        source_id_column="source_id",
     )
     queries = [fetched.meta("vol_plx10")]
     raw = fetched.frame.drop_duplicates(subset=["source_id"]).reset_index(drop=True)
@@ -246,7 +246,7 @@ WHERE parallax > 10
         notes=(
             f"Volume-limited: parallax > 10 mas (d < 100 pc). "
             f"POC cache alone had only {n_poc_vol} such stars; dedicated fetch of every "
-            f"such star in random_index window ({fetched.window_fraction:.1%} of the "
+            f"such star in a random HEALPix pixel sample ({fetched.sample_fraction:.1%} of the "
             f"{fetched.n_total:,}-star selection)."
         ),
     )
@@ -315,7 +315,7 @@ poc_sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
 display(Markdown(
     f"Volume-limited **{len(sample):,}** stars (`{paths.sample_parquet_path}`).\\n\\n"
     f"POC had only **{(poc_sample['parallax'] > 10).sum():,}** stars with $\\varpi>10$ mas — "
-    f"dedicated random_index-window fetch under `{cache_root()}/03-volume-limited-cmd/`."
+    f"dedicated HEALPix pixel-sample fetch under `{cache_root()}/03-volume-limited-cmd/`."
 ))
 """
             ),
@@ -336,7 +336,7 @@ display(Markdown(
     "**Notes**\\n\\n"
     "- Volume cut removes distant luminous giants that dominate a magnitude-limited CMD.\\n"
     "- Nearby M dwarfs become relatively more visible.\\n"
-    "- Sampling: every $\\\\varpi>10$ mas star inside a uniform `random_index` window (manifest records the window fraction and the full-selection count).\\n"
+    "- Sampling: every $\\\\varpi>10$ mas star inside a random HEALPix pixel sample (manifest records the window fraction and the full-selection count).\\n"
     "- Residual bias: $\\varpi/\\sigma_\\varpi$ and colour S/N cuts still favour cleaner photometry."
 ))
 """
@@ -466,46 +466,26 @@ def build_extinction_sightlines() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    def sightline(name: str, b_clause: str):
-        # Every star of the |b| selection inside a uniform random_index window.
-        return fetch_selection(
-            COLS,
-            f"""
-FROM gaiadr4.gaia_source
-WHERE {b_clause}
-  AND parallax_over_error >= 10
-  AND parallax > 0
-  AND phot_g_mean_mag IS NOT NULL
-  AND bp_rp IS NOT NULL
-  AND phot_bp_mean_flux_over_error > 10
-  AND phot_rp_mean_flux_over_error > 10
-""".strip(),
-            name=name,
-            cache_dir=paths.cache_dir,
-            target_n=15_000,
-            random_index_column="random_index",
-            try_count=False,
-            probe_fraction=1e-4,
+    poc = analysis_paths("01-poc-hr-diagram")
+    parent = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
+    absb = parent["b"].abs()
+    plane = parent.loc[absb < 10].reset_index(drop=True)
+    pole = parent.loc[absb > 50].reset_index(drop=True)
+    queries = [
+        {
+            "name": name,
+            "source": "01-poc-hr-diagram",
+            "sampling_mode": "derived",
+            "filter": flt,
+            "n_parent": int(len(parent)),
+            "n_rows": int(len(sub)),
+        }
+        for name, flt, sub in (
+            ("plane_absb_lt10", "ABS(b) < 10", plane),
+            ("pole_absb_gt50", "ABS(b) > 50", pole),
         )
+    ]
 
-    plane_f = sightline("plane_absb_lt10", "ABS(b) < 10")
-    pole_f = sightline("pole_absb_gt50", "ABS(b) > 50")
-    plane_parts = [plane_f.frame]
-    pole_parts = [pole_f.frame]
-    queries = [plane_f.meta("plane_absb_lt10"), pole_f.meta("pole_absb_gt50")]
-
-    plane = add_absolute_g_mag(
-        apply_local_quality_cuts(
-            pd.concat(plane_parts, ignore_index=True).drop_duplicates("source_id"),
-            SampleConfig(),
-        )
-    )
-    pole = add_absolute_g_mag(
-        apply_local_quality_cuts(
-            pd.concat(pole_parts, ignore_index=True).drop_duplicates("source_id"),
-            SampleConfig(),
-        )
-    )
     plane.to_parquet(paths.cache_dir / "plane_sample.parquet", index=False)
     pole.to_parquet(paths.cache_dir / "pole_sample.parquet", index=False)
     combined = pd.concat([plane.assign(sightline="plane"), pole.assign(sightline="pole")], ignore_index=True)
@@ -515,7 +495,7 @@ WHERE {b_clause}
         output_parquet=paths.sample_parquet_path,
         frame=combined,
         queries=queries,
-        notes="Plane |b|<10 vs high latitude |b|>50; every star in a random_index window; observational reddening only.",
+        notes="Field parent split into plane |b|<10 and high latitude |b|>50; observational reddening only.",
     )
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), sharex=True, sharey=True)
@@ -594,7 +574,7 @@ display(Markdown(
     "**Notes**\\n\\n"
     "- Plane sightlines look redder / more extinguished; blue stars are harder to recover.\\n"
     "- No $A_G$ or dust-map correction in Phase 1.\\n"
-    "- POC northern bias forced a dedicated $|b|$-selected TAP fetch."
+    "- Both sightlines are subsets of the all-sky field parent, so they share its cuts."
 ))
 """
             ),
@@ -629,7 +609,7 @@ WHERE 1 = CONTAINS(
         name="pleiades_cone_r2",
         cache_dir=paths.cache_dir,
         target_n=50_000,
-        random_index_column="random_index",
+        source_id_column="source_id",
     )
     if fetched.sampling_mode != "complete":
         raise RuntimeError("Pleiades cone should be fetched complete")

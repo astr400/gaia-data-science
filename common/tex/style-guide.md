@@ -42,7 +42,8 @@ Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 
 - `frontmatter.tex` — how to use, DR4 architecture, notation.
 - Part openers: one question + italic summary.
-- `coda.tex` — boundaries.
+- `conclusion.tex` — Key analyses synthesis, Conclusion, Open avenues.
+- `coda.tex` — boundaries (what the handbook does not claim).
 - Appendices: glossary, ADQL manifest, figure→script map.
 
 ## Notation

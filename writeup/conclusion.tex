@@ -1,0 +1,104 @@
+\section*{Key analyses}
+\addcontentsline{toc}{section}{Key analyses}
+
+The five parts share one through-line: observe the CMD under a stated sample,
+name where the simple model diverges, then bring in specialised labels or
+alternate estimators without erasing model dependence. Every hard number below
+appears in a section Key findings list; this page synthesises rather than
+duplicates the chapters.
+
+\paragraph{Observe (Parts~I--II).}
+Absolute magnitude under the HQ parent and quality stack yields a usable field
+density CMD ($N\approx 270{,}149$): main sequence, giant branch / red clump, and
+a sparse white-dwarf locus already appear (Sections~1.1--1.4). Graded
+$\poe$ and colour-error stacks make the selection function visible --- faint
+red dwarfs and distant giants thin first --- and a $d<100\,\mathrm{pc}$ volume
+cut ($N\approx 23{,}062$) emphasises nearby dwarfs while the broader field
+reaches giants the sphere misses (Sections~1.2--1.3, 2.3). Field ridges and a
+$\RUWE$ split show population structure and binary/blend excess without
+claiming mass ratios (Sections~2.1--2.2).
+
+\paragraph{Diverge (Part~III).}
+Dust shifts colour and magnitude by sightline; map and stellar extinction
+estimators can disagree on the same stars (Section~3.1). Open-cluster sequences
+and the local white-dwarf locus are coeval or remnant benchmarks
+(Sections~3.2--3.3). In Upper Scorpius, $1{,}000$ members sit at least
+$1\,\mathrm{mag}$ above the field ridge ($867$ cool/faint, $77$ hot/bright);
+those bins are observational, and MESA bend ages enter only as
+order-of-magnitude checks (Section~3.4).
+
+\paragraph{Correct / alternate estimators (Parts~IV--V).}
+Extinction-corrected CMDs and specialised pipeline labels replace proxies but
+remain model-dependent (Section~4.1). Phot versus Spec metallicities organise
+CMDs and Kiel diagrams yet tilt off equality: the median
+$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ is
+$+0.20\,\mathrm{dex}$ (Section~4.2). RVS chemistry separates $\alpha$ (Mg, Si)
+from iron-peak (Ni) under a bright, cool selection (Section~4.3). Variability
+classes and NSS \texttt{solution\_type} families diverge in CMD locus and
+period; among stars with published RUWE, $\approx 96\%$ of Orbital solutions
+exceed $\RUWE>1.4$ versus $\approx 5\%$ of EclipsingBinary under teaching caps
+(Sections~5.1--5.3).
+
+\noindent
+Every result above is a \emph{stated subsample} --- not a complete luminosity
+function or a full specialised catalogue.
+
+\section*{Conclusion}
+\addcontentsline{toc}{section}{Conclusion}
+
+This handbook has three jobs at once. As exploratory data analysis, it starts
+from $\MG(\parallax)$ and the cuts that define who enters the diagram. As data
+science, it insists on Sample Cards, reproducible draws, and honest estimator
+comparison: RUWE versus NSS orbits, Phot versus Spec labels, TGE maps versus
+stellar $A_{0}$. Disagreement between estimators is evidence, not noise to
+hide. As astrophysics, the simple models hold on clean local sequences and
+coeval benchmarks; they diverge under dust, pipeline priors, and incomplete
+binary or variability tracers.
+
+The chapters stop where the figures stop. The next section names avenues this
+pass left open on purpose; the closing fence lists claims the text will not
+make.
+
+\section*{Open avenues}
+\addcontentsline{toc}{section}{Open avenues}
+
+The analyses above are a spine, not a census. A reader who keeps the same Sample
+Card discipline can push further in several directions this handbook
+deliberately left unexplored.
+
+\paragraph{Deeper catalogue products.}
+XP and RVS \emph{coefficient spectra} and epoch light curves (via archive
+DataLink, when reachable) move from pipeline labels and variability classes to
+the measurements behind them. A fuller \texttt{ap\_chem} element set beyond the
+Mg/Si/Ni teaser of Section~4.3 would test whether other $\alpha$ and iron-peak
+species follow the same planes. NSS without fixed-$N$ teaching caps would let
+\texttt{solution\_type} family sizes speak as relative abundances rather than
+equal-size panels (Section~5.3).
+
+\paragraph{Selection and representation.}
+How the field parent is drawn --- contiguous catalogue windows, stratified
+bands, or equal-area sky-pixel cluster samples --- changes design variance for
+localised populations (clusters, associations, plane variables) even when
+first-order inclusion probabilities match. Stating that design, and checking
+what moves on the CMD, is itself a data-science project. Volume-complete versus
+magnitude-complete luminosity-function questions remain open: the handbook
+refused both claims on purpose (Section~2.3).
+
+\paragraph{Alternate estimators and methods.}
+Closed-form cuts versus second estimators --- abundance thresholds versus
+mixtures, kinematic windows versus density clustering, simple classifiers on
+\texttt{vari\_*} --- extend the Part~IV--V comparison habit. External 3D
+dust maps compared with catalogue $A_G$, TGE, and stellar $A_{0}$ would add
+another diverge panel beside Section~3.1. Optional in-repo exploration folders
+under \texttt{analyses/18-*} sketch some of these comparisons without entering
+the handbook figures.
+
+\paragraph{Theory lane.}
+New interior or track grids, and any mass--luminosity inference from $G$,
+$\BpRp$, and $\parallax$ alone, belong in the theory lane. Section~3.4 used
+existing tracks only as order-of-magnitude bend-age benchmarks.
+
+\noindent
+The coda lists claims this text will not make. Open avenues list claims a
+reader might earn next --- with the same honesty about samples, cuts, and
+residual uncertainty.

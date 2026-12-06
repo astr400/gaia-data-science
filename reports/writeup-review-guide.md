@@ -315,8 +315,6 @@ Where $\Delta A_0$ is the extinction residual, $A_{0,\mathrm{TGE}}$ is the TGE m
 
 ## Priority Fixes (this revision)
 
-1. Fix isochrone legend mathtext (`\,Myr`); PDF bookmark for $\alpha$ via `\texorpdfstring`.
-2. Print section numbers as `I.1`, `II.1`, …; keep $\mu$ for distance modulus; proper motion always $\mu_{\alpha*}$, $\mu_{\delta}$; expand glossary jargon.
-3. Disclose teaching query caps; remove uninformative equal-$N$ NSS counts chart; clarify northern footprint residual.
-4. Expand thin Gaia analysis sections (what figures show; why models diverge).
-5. Align frontmatter with Concept / Terms / Mathematics / Gaia analysis; fix noun uses of “diverge”; light copy-edit.
+1. ~~Expand thin Gaia analysis sections~~ — §1.2, §1.4, §2.3, §5.2 deepened; handbook closes with Key analyses / Conclusion / Open avenues (`conclusion.tex`) before the boundaries coda.
+2. Keep Sample Cards aligned with gathered figures; teaching-cap disclosure where equal-$N$ draws appear.
+3. Light copy-edit pass on remaining chapters as needed; do not import `18-*` exploration results into Key analyses.

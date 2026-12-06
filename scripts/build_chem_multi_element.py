@@ -213,7 +213,6 @@ def main() -> None:
         cache_dir=paths.cache_dir,
         target_n=TARGET_N,
         try_count=False,
-        probe_fraction=0.03,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)

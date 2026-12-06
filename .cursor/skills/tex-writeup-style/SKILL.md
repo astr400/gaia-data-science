@@ -13,7 +13,7 @@ description: >-
 ## Checklist
 
 1. Edit `writeup/main.tex` + `writeup/chPS_*.tex` (part $P$, section $S$; one `\section` per chapter).
-2. Keep the five-part narrative: `frontmatter.tex` → Parts I–V → `coda.tex` → glossary + ADQL + figure-map appendices.
+2. Keep the five-part narrative: `frontmatter.tex` → Parts I–V → `conclusion.tex` (Key analyses / Conclusion / Open avenues) → `coda.tex` → glossary + ADQL + figure-map appendices.
 3. Dual mission (astrophysics + data science); explore and guide (not “teach”); concise; support or cut; foils rare.
 4. Subsections: **Concept**, **Terms & DR4 columns**, **Mathematics**, **Sample Card**, **Gaia analysis**, **Key findings**.
 5. Parallax `\parallax`; colour `\BpRp`; magnitude `\MG`; Sample Card `\samplecard`; Key findings `\keyfindings`.

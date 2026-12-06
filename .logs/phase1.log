@@ -1,0 +1,167 @@
+cache_root=/home/plastic/.cache/gaia-data-science
+=== 02-02-cmd-selection-bias ===
+  wrote /home/plastic/Data/src/gaia-data-science/analyses/02-02-cmd-selection-bias/notebooks/02-02-cmd-selection-bias.ipynb; loss:\n      stack       N  ...  N_giants  frac_kept_giants
+0     loose  226453  ...     18225          1.001044
+1  baseline  219086  ...     18206          1.000000
+2    strict  109535  ...     10602          0.582335
+
+[3 rows x 9 columns]
+=== 03-volume-limited-cmd ===
+[quest] vol_plx10_count → TAP …
+TAP sync attempt 1/4 …
+  cached → vol_plx10_count_914684e21956.parquet (1 rows)
+[quest] vol_plx10_L4_b000 → TAP …
+TAP async attempt 1/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/62468a61-f146-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 1/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/62468a61-f146-11f1-8bc2-bc97e148b76b-O
+  sleeping 4s …
+TAP async attempt 2/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/8993e49f-f146-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 2/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/8993e49f-f146-11f1-8bc2-bc97e148b76b-O
+  sleeping 8s …
+TAP async attempt 3/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/b37bc059-f146-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 3/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/b37bc059-f146-11f1-8bc2-bc97e148b76b-O
+  sleeping 12s …
+TAP async attempt 4/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/dfe0d15c-f146-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 4/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/dfe0d15c-f146-11f1-8bc2-bc97e148b76b-O
+  sleeping 16s …
+Traceback (most recent call last):
+  File "/home/plastic/Data/src/gaia-data-science/scripts/build_phase1_analyses.py", line 748, in <module>
+    main()
+  File "/home/plastic/Data/src/gaia-data-science/scripts/build_phase1_analyses.py", line 740, in main
+    build_volume_limited()
+  File "/home/plastic/Data/src/gaia-data-science/scripts/build_phase1_analyses.py", line 220, in build_volume_limited
+    fetched = fetch_selection(
+              ^^^^^^^^^^^^^^^^
+  File "/home/plastic/Data/src/gaia-data-science/common/python/gaia_common/query_cache.py", line 203, in fetch_selection
+    parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_L{level}_b{i // per_batch:03d}", verbose=verbose))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plastic/Data/src/gaia-data-science/common/python/gaia_common/query_cache.py", line 45, in fetch_adql_cached
+    frame = run_adql(query, verbose=verbose, prefer_sync=prefer_sync)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plastic/Data/src/gaia-data-science/common/python/gaia_common/tap.py", line 145, in run_adql
+    raise last_error
+  File "/home/plastic/Data/src/gaia-data-science/common/python/gaia_common/tap.py", line 135, in run_adql
+    return run_adql_async(query, session=sess, verbose=verbose, timeout_s=120.0)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/plastic/Data/src/gaia-data-science/common/python/gaia_common/tap.py", line 103, in run_adql_async
+    raise RuntimeError(f"TAP job ended in phase={phase}: {job_url}")
+RuntimeError: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/dfe0d15c-f146-11f1-8bc2-bc97e148b76b-O

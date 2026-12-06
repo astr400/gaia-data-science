@@ -239,7 +239,7 @@ def main() -> None:
         frame=frame_unique,
         queries=query_meta,
         notes=(
-            "NSS census by solution_type (complete or random_index window per type); "
+            "NSS census by solution_type (complete or HEALPix pixel sample per type); "
             "CMD/period/RUWE diverge; "
             f"full stacked frame also at {full_path.name}."
         ),
@@ -285,7 +285,7 @@ display(frame['solution_type'].value_counts().to_frame('N'))
             md_cell(
                 "# Notes\n\n"
                 "- Per `solution_type`: complete if small, else every row in a uniform "
-                "`random_index` window — not a full NSS download.\\n"
+                "random HEALPix pixel sample — not a full NSS download.\\n"
                 "- RUWE is a proxy; orbital solutions are the correction path — they are not identical.\\n"
                 "- DataLink epoch products remain deferred while the archive endpoint is down."
             ),

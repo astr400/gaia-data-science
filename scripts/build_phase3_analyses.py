@@ -318,7 +318,7 @@ display(Markdown(f"NSS orbits **{len(nss):,}**; median period {nss['period'].med
 display(Markdown(
     "**Notes**\\n\\n"
     "- NSS tables publish orbital parameters; RUWE alone does not yield $q$ or $P$.\\n"
-    "- Every NSS orbit inside a uniform `random_index` window, not a complete NSS census.\\n"
+    "- Every NSS orbit inside a random HEALPix pixel sample, not a complete NSS census.\\n"
     "- Extends Part II Chapter 3 (binary proxy) with a true DR4 product."
 ))
 """

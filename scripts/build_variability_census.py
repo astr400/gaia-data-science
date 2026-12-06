@@ -37,7 +37,7 @@ _COLS = (
 )
 
 # family -> (select, from_where, target_n). Small selections come back complete;
-# larger ones as every row inside a random_index window sized to target_n.
+# larger ones as every row inside random HEALPix pixels sized to target_n.
 QUERIES: dict[str, tuple[str, str, int]] = {
     "Cepheid": (
         f"{_COLS},\n  c.pf AS period_day",
@@ -204,7 +204,7 @@ def main() -> None:
         queries=query_meta,
         notes=(
             "Variability census: Cepheid and RR Lyrae selections complete; EB, YSO, "
-            "flaring as every row in a random_index window (see per-query n_total)."
+            "flaring as every row in random HEALPix pixels (see per-query n_total)."
         ),
         table="gaiadr4.vari_*⋈gaia_source",
     )
@@ -248,7 +248,7 @@ display(frame['var_family'].value_counts().to_frame('N'))
             md_cell(
                 "# Notes\n\n"
                 "- Cepheid / RR Lyrae are complete for the stated cuts; EB, YSO and flaring are "
-                "uniform `random_index` windows, so class counts are not relative abundances.\n"
+                "random HEALPix pixel samples, so class counts are not relative abundances.\n"
                 "- DataLink epoch photometry (light curves) remains deferred while the "
                 "archive DataLink endpoint is unavailable.\n"
                 "- Selection ($\\\\varpi/\\\\sigma_\\\\varpi\\\\ge 5$) biases nearby / better-measured variables."

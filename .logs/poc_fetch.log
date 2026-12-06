@@ -1,1 +1,19 @@
-60 bands to fetch with 4 workers …
+14 pixel batches to fetch with 4 workers …
+  cached request 1/14 → chunk_0001.parquet (13321 rows)
+  cached request 2/14 → chunk_0003.parquet (16909 rows)
+  cached request 3/14 → chunk_0002.parquet (16663 rows)
+  cached request 4/14 → chunk_0000.parquet (17503 rows)
+  cached request 5/14 → chunk_0004.parquet (18221 rows)
+  cached request 6/14 → chunk_0005.parquet (15090 rows)
+  cached request 7/14 → chunk_0007.parquet (13093 rows)
+  cached request 8/14 → chunk_0006.parquet (18984 rows)
+  cached request 9/14 → chunk_0008.parquet (15800 rows)
+  cached request 10/14 → chunk_0009.parquet (12377 rows)
+  cached request 11/14 → chunk_0010.parquet (19276 rows)
+  cached request 12/14 → chunk_0011.parquet (17007 rows)
+  cached request 13/14 → chunk_0012.parquet (16731 rows)
+  cached request 14/14 → chunk_0013.parquet (16147 rows)
+Wrote 219086 filtered rows (from 227122 raw) → /home/plastic/.cache/gaia-data-science/01-poc-hr-diagram/gaia_source_sample.parquet
+sample_rows=219086
+parquet=/home/plastic/.cache/gaia-data-science/01-poc-hr-diagram/gaia_source_sample.parquet
+manifest=/home/plastic/.cache/gaia-data-science/01-poc-hr-diagram/manifest.json

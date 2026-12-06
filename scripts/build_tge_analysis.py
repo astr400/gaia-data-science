@@ -189,7 +189,6 @@ def main() -> None:
         cache_dir=paths.cache_dir,
         target_n=TARGET_N,
         try_count=False,
-        probe_fraction=0.001,
     )
     stars = fetched.frame.copy()
     stars["healpix_tge"] = _healpix9(stars["source_id"].to_numpy())

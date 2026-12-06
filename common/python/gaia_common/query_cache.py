@@ -9,9 +9,10 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
-from gaia_common.sample import sha256_file
+from gaia_common.sample import N_PIXELS, PIXEL_SEED, sha256_file
 from gaia_common.tap import run_adql
 
 
@@ -60,10 +61,27 @@ def fetch_adql_cached(
     return frame
 
 
-# Upper bound of gaiadr4.gaia_source.random_index (MAX queried 2026-12).
-RANDOM_INDEX_MAX = 2_000_033_275
+SAMPLING_MODES = ("complete", "healpix_cluster", "cone_complete", "derived")
 
-SAMPLING_MODES = ("complete", "random_index_window", "strip", "cone_complete", "derived")
+# Finest-first HEALPix levels for cluster samples; a sample uses the finest
+# level whose pixel count stays under MAX_SAMPLE_PIXELS (ADQL clause length).
+SAMPLE_LEVELS = (8, 7, 6, 5, 4)
+MAX_SAMPLE_PIXELS = 600
+PROBE_LEVEL = 5
+
+
+def n_pixels_at(level: int) -> int:
+    return 12 * 4**level
+
+
+def pixel_order_at(level: int, seed: int = PIXEL_SEED) -> np.ndarray:
+    return np.random.default_rng(seed + level).permutation(n_pixels_at(level))
+
+
+def pixel_clause_at(level: int, pixels: np.ndarray | list[int], column: str) -> str:
+    width = 2**35 * 4 ** (12 - level)
+    ranges = [f"{column} BETWEEN {p * width} AND {(p + 1) * width - 1}" for p in sorted(int(p) for p in pixels)]
+    return "(" + "\n    OR ".join(ranges) + ")"
 
 
 @dataclass
@@ -75,13 +93,14 @@ class SelectionFetch:
     sampling_mode: str
     n_total: int | None
     n_total_is_estimate: bool
-    random_index_hi: int | None
+    healpix_level: int | None = None
+    n_pixels: int | None = None
 
     @property
-    def window_fraction(self) -> float:
-        if self.random_index_hi is None:
+    def sample_fraction(self) -> float:
+        if self.healpix_level is None or self.n_pixels is None:
             return 1.0
-        return (self.random_index_hi + 1) / (RANDOM_INDEX_MAX + 1)
+        return self.n_pixels / n_pixels_at(self.healpix_level)
 
     def meta(self, name: str) -> dict[str, Any]:
         return {
@@ -91,8 +110,9 @@ class SelectionFetch:
             "sampling_mode": self.sampling_mode,
             "n_total": self.n_total,
             "n_total_is_estimate": self.n_total_is_estimate,
-            "random_index_hi": self.random_index_hi,
-            "window_fraction": self.window_fraction,
+            "healpix_level": self.healpix_level,
+            "n_pixels": self.n_pixels,
+            "sample_fraction": self.sample_fraction,
         }
 
 
@@ -102,35 +122,24 @@ def _count_cached(from_where: str, *, cache_dir: Path, name: str, verbose: bool)
         frame = fetch_adql_cached(query, cache_dir=cache_dir, name=f"{name}_count", verbose=verbose, prefer_sync=True)
     except Exception as exc:  # noqa: BLE001
         if verbose:
-            print(f"  count failed for {name} ({exc}); estimating from a window", flush=True)
+            print(f"  count failed for {name} ({exc}); estimating from probe pixels", flush=True)
         return None
     return int(frame["n"].iloc[0])
 
 
-def _window(column: str, lo: int, hi: int) -> str:
-    return f"\n  AND {column} BETWEEN {lo} AND {hi}"
-
-
-def _fetch_window_bands(
-    select: str,
-    from_where: str,
-    *,
-    column: str,
-    hi: int,
-    n_expected: int,
-    rows_per_query: int,
-    name: str,
-    cache_dir: Path,
-    verbose: bool,
+def _fetch_slices(
+    select: str, from_where: str, *, column: str, n_expected: int, rows_per_query: int,
+    name: str, cache_dir: Path, verbose: bool,
 ) -> pd.DataFrame:
-    # Public TAP aborts anonymous jobs at 60 s, and a TOP cap can switch the
-    # planner off the random_index index, so fetch uncapped sub-bands instead.
-    n_bands = max(1, -(-n_expected // rows_per_query))
-    edges = [round(i * (hi + 1) / n_bands) for i in range(n_bands + 1)]
+    """Every row of the selection, in contiguous all-sky ``source_id`` slices."""
+    n_slices = max(1, -(-n_expected // rows_per_query))
+    width = 2**35 * 4**4  # level-8 pixel
+    edges = [round(i * N_PIXELS / n_slices) for i in range(n_slices + 1)]
     parts = []
-    for i in range(n_bands):
-        adql = f"SELECT\n  {select}\n{from_where}{_window(column, edges[i], edges[i + 1] - 1)}"
-        parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_b{i:03d}", verbose=verbose))
+    for i in range(n_slices):
+        lo, hi = edges[i] * width, edges[i + 1] * width - 1
+        adql = f"SELECT\n  {select}\n{from_where}\n  AND {column} BETWEEN {lo} AND {hi}"
+        parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_s{i:03d}", verbose=verbose))
     return pd.concat(parts, ignore_index=True)
 
 
@@ -141,61 +150,62 @@ def fetch_selection(
     name: str,
     cache_dir: Path,
     target_n: int,
-    random_index_column: str = "s.random_index",
+    source_id_column: str = "s.source_id",
     n_total: int | None = None,
-    probe_fraction: float = 0.01,
     try_count: bool = True,
-    rows_per_query: int = 6000,
+    rows_per_query: int = 8000,
     verbose: bool = True,
 ) -> SelectionFetch:
-    """Fetch a selection completely, or completely inside a ``random_index`` window.
+    """Fetch a selection completely, or every row inside random HEALPix pixels.
 
     ``select`` is the column list (no ``SELECT``/``TOP``); ``from_where`` starts at
-    ``FROM`` and must contain a ``WHERE``. Rows are never truncated by ``TOP``:
-    ``COUNT(*)`` queries size the window, then every row in it is fetched in
-    uncapped sub-bands. A ``random_index`` window of ``gaia_source`` is a uniform
-    random subset, so the window count also estimates the selection total.
+    ``FROM`` and must contain a ``WHERE``. Rows are never truncated by ``TOP``.
+    A cluster sample takes the first K pixels of a fixed random permutation at
+    one HEALPix level, so every star has inclusion probability p = K / N_pix and
+    the selection total is estimated as n / p.
     """
     if n_total is None and try_count:
         n_total = _count_cached(from_where, cache_dir=cache_dir, name=name, verbose=verbose)
     estimate = n_total is None
-    fetch = dict(
-        column=random_index_column, rows_per_query=rows_per_query,
-        name=name, cache_dir=cache_dir, verbose=verbose,
-    )
+    full_adql = f"SELECT\n  {select}\n{from_where}"
+    slices = dict(column=source_id_column, rows_per_query=rows_per_query, name=name, cache_dir=cache_dir, verbose=verbose)
 
-    def summary_adql(hi: int | None) -> str:
-        window = "" if hi is None else _window(random_index_column, 0, hi)
-        return f"SELECT\n  {select}\n{from_where}{window}"
+    if estimate:
+        order = pixel_order_at(PROBE_LEVEL)
+        k = 24
+        while True:
+            probe = pixel_clause_at(PROBE_LEVEL, order[:k], source_id_column)
+            count = _count_cached(f"{from_where}\n  AND {probe}", cache_dir=cache_dir, name=f"{name}_p{k}", verbose=verbose)
+            if count is None:
+                raise RuntimeError(f"{name}: probe count failed on {k} level-{PROBE_LEVEL} pixels")
+            if count >= 50 or 4 * k > MAX_SAMPLE_PIXELS:
+                break
+            k *= 4
+        n_total = int(round(count * n_pixels_at(PROBE_LEVEL) / k))
+        if verbose:
+            print(f"  {name}: probe {count} rows in {k} level-{PROBE_LEVEL} pixels → total ≈ {n_total:,}", flush=True)
 
-    if n_total is not None and n_total <= target_n:
-        frame = _fetch_window_bands(
-            select, from_where, hi=RANDOM_INDEX_MAX, n_expected=n_total, **fetch
-        )
-        return SelectionFetch(frame, summary_adql(None), "complete", n_total, False, None)
+    if n_total <= target_n:
+        frame = _fetch_slices(select, from_where, n_expected=max(n_total, 1), **slices)
+        return SelectionFetch(frame, full_adql, "complete", len(frame), False)
 
-    fraction = min(1.0, target_n / n_total) if n_total else probe_fraction
-    for _ in range(10):
-        hi = max(0, int(fraction * (RANDOM_INDEX_MAX + 1)) - 1)
-        fraction = (hi + 1) / (RANDOM_INDEX_MAX + 1)
-        n_window = _count_cached(
-            from_where + _window(random_index_column, 0, hi),
-            cache_dir=cache_dir, name=f"{name}_w{hi}", verbose=verbose,
-        )
-        if n_window is None:
-            raise RuntimeError(f"{name}: window count failed at random_index ≤ {hi}")
-        if estimate:
-            n_total = int(round(n_window / fraction))
-        if fraction >= 1.0 or 0.6 * target_n <= n_window <= 1.4 * target_n:
+    fraction = target_n / n_total
+    for level in SAMPLE_LEVELS:
+        k = max(1, round(fraction * n_pixels_at(level)))
+        if k <= MAX_SAMPLE_PIXELS:
             break
-        fraction = min(1.0, fraction * target_n / max(n_window, 1))
-    else:
-        raise RuntimeError(f"{name}: could not size a random_index window for target {target_n}")
-
-    frame = _fetch_window_bands(select, from_where, hi=hi, n_expected=n_window, **fetch)
-    if fraction >= 1.0:
-        return SelectionFetch(frame, summary_adql(None), "complete", len(frame), False, None)
-    return SelectionFetch(frame, summary_adql(hi), "random_index_window", n_total, estimate, hi)
+    pixels = pixel_order_at(level)[:k]
+    per_batch = max(1, min(150, int(rows_per_query * k / target_n)))
+    parts = []
+    for i in range(0, k, per_batch):
+        clause = pixel_clause_at(level, pixels[i : i + per_batch], source_id_column)
+        adql = f"{full_adql}\n  AND {clause}"
+        parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_L{level}_b{i // per_batch:03d}", verbose=verbose))
+    frame = pd.concat(parts, ignore_index=True)
+    result = SelectionFetch(frame, full_adql, "healpix_cluster", n_total, estimate, level, k)
+    if estimate:
+        result.n_total = int(round(len(frame) / result.sample_fraction))
+    return result
 
 
 def write_simple_manifest(

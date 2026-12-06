@@ -7,11 +7,10 @@ import sys
 
 from gaia_common.paths import analysis_paths
 from gaia_common.sample import (
-    DEFAULT_CHUNK_SIZE,
     DEFAULT_COLOUR_ERROR_MAX,
-    DEFAULT_PAGE_SIZE,
+    DEFAULT_N_PIXELS,
     DEFAULT_PARALLAX_OVER_ERROR_MIN,
-    DEFAULT_RANDOM_INDEX_MAX,
+    DEFAULT_PIXELS_PER_QUERY,
     SampleConfig,
     build_count_adql,
     build_sample_adql,
@@ -24,8 +23,9 @@ from gaia_common.tap import run_adql
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Fetch Gaia DR4 gaia_source in uncapped random_index bands; cache each chunk "
-            "under GAIA_DS_CACHE_ROOT/<id>/chunks/ and assemble the sample Parquet."
+            "Fetch every gaia_source star passing the cuts inside a random set of HEALPix "
+            "level-8 pixels; cache each batch under GAIA_DS_CACHE_ROOT/<id>/chunks/ and "
+            "assemble the sample Parquet."
         ),
     )
     parser.add_argument(
@@ -34,22 +34,16 @@ def main(argv: list[str] | None = None) -> int:
         help="Analysis folder under analyses/ (default: 01-poc-hr-diagram)",
     )
     parser.add_argument(
-        "--random-index-max",
+        "--n-pixels",
         type=int,
-        default=DEFAULT_RANDOM_INDEX_MAX,
-        help="Upper bound on random_index (inclusive)",
+        default=DEFAULT_N_PIXELS,
+        help="Number of random HEALPix level-8 pixels (sample fraction = n / 786432)",
     )
     parser.add_argument(
-        "--page-size",
+        "--pixels-per-query",
         type=int,
-        default=DEFAULT_PAGE_SIZE,
-        help="Refuse a band returning at least this many rows (keeps quests under the 60 s TAP limit)",
-    )
-    parser.add_argument(
-        "--chunk-size",
-        type=int,
-        default=DEFAULT_CHUNK_SIZE,
-        help="random_index window width per quest",
+        default=DEFAULT_PIXELS_PER_QUERY,
+        help="Pixels per TAP quest (keeps quests under the 60 s TAP limit)",
     )
     parser.add_argument(
         "--max-new-chunks",
@@ -96,11 +90,10 @@ def main(argv: list[str] | None = None) -> int:
 
     paths = analysis_paths(args.analysis_id, require=("data",), ensure_cache=True)
     config = SampleConfig(
-        random_index_max=args.random_index_max,
+        n_pixels=args.n_pixels,
+        pixels_per_query=args.pixels_per_query,
         parallax_over_error_min=args.parallax_over_error_min,
         colour_error_max=args.colour_error_max,
-        page_size=args.page_size,
-        chunk_size=args.chunk_size,
     )
     chunks_dir = paths.chunks_dir
 

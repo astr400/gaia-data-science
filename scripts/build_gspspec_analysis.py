@@ -179,7 +179,6 @@ def main() -> None:
         cache_dir=paths.cache_dir,
         target_n=TARGET_N,
         try_count=False,
-        probe_fraction=0.01,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -190,7 +189,7 @@ def main() -> None:
         queries=[fetched.meta("ap_rvs_xp_join")],
         notes=(
             "ap_rvs GSP-Spec ⋈ gaia_source ⋈ ap_xp (GSP-Phot) with optional ap_chem; "
-            "every row in a random_index window for Phot vs Spec diverge."
+            "every row in random HEALPix pixels for Phot vs Spec diverge."
         ),
         table="gaiadr4.ap_rvs⋈gaia_source⋈ap_xp(+ap_chem)",
     )
