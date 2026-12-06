@@ -1,0 +1,10 @@
+{
+  "n_filtered": 219030,
+  "n_ok": 190048,
+  "phot_true_ruwe_true": 1528,
+  "phot_true_ruwe_false": 53751,
+  "phot_false_ruwe_true": 3728,
+  "phot_false_ruwe_false": 131041,
+  "n_phot": 55279,
+  "n_ruwe_hi": 5256
+}

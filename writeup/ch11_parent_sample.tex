@@ -3,10 +3,10 @@
 \subsection{Concept}
 
 A CMD is only as honest as its sample. Magnitude limits and parallax S/N
-prefer bright, nearby stars (Malmquist / volume bias). The data-science model
-is a representative draw across \texttt{gaia\_source} using the catalogue
-\texttt{random\_index} permutation so the retained set can stand in for the
-field --- not a complete luminosity function.
+prefer bright, nearby stars (Malmquist / volume bias). Here the working draw
+across \texttt{gaia\_source} is a random equal-area HEALPix cluster sample:
+inclusion probability is known, the filtered field is represented only under
+that design, and the result is not a complete luminosity function.
 
 \subsection{Terms \& DR4 columns}
 
@@ -16,31 +16,35 @@ field --- not a complete luminosity function.
 Term / column & Meaning \\
 \midrule
 \texttt{gaia\_source} & HQ consolidated DR4 table (upstream selection) \\
-\texttt{random\_index} & Random permutation $0\ldots N-1$ for unbiased subsets \\
-Footprint & Sky distribution of the retained sample \\
+HEALPix level-8 & Equal-area sky pixels encoded in \texttt{source\_id} \\
+Footprint & Sky distribution of the retained pixel patches \\
 \bottomrule
 \end{tabular}
 \end{center}
 
 \subsection{Mathematics}
 
-A representative draw uses the \texttt{random\_index} permutation so the
-subset is all-sky modulo the quality selection. Quality filters then define
-the \emph{filtered} population the sample represents.
+The field parent keeps every star that passes the quality cuts inside the
+first $n_{\mathrm{pix}}=1{,}400$ pixels of a fixed random permutation of all
+$N_{\mathrm{pix}}=786{,}432$ level-8 pixels (seed $20261205$). Inclusion
+probability $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}\approx 0.178\%$ is uniform per
+star; the sample is still spatially clustered, so localised populations carry
+extra design variance. Quality filters then define the \emph{filtered}
+population the sample represents.
 
 \samplecard
-  {HQ consolidated \texttt{gaiadr4.gaia\_source}; \texttt{random\_index}
-   representative draw}
+  {HQ consolidated \texttt{gaiadr4.gaia\_source}; HEALPix level-8 cluster
+   sample ($1{,}400$ pixels, seed $20261205$)}
   {$\poe\ge 10$, $\parallax>0$, BP/RP flux S/N $>10$; local $\sigma_{\BpRp}\le 0.05$}
-  {$\approx 2.7\times 10^{5}$ after quality filters}
-  {S/N and magnitude limits favour nearby bright stars; residual footprint
-   structure is stated sampling error}
+  {$N=219{,}086$ after local colour-error cut ($227{,}122$ server-side)}
+  {S/N and magnitude limits favour nearby bright stars; residual footprint is
+   discrete random pixels, not full-sky coverage}
 
 \subsection{Gaia analysis}
 
-Figure~\ref{fig:poc-sky} shows the parent footprint. Residual sky structure
-after the stated \texttt{random\_index} draw is sampling error, not a claim of
-uniform full-sky coverage. Section~1.4 shows the matching density CMD.
+Figure~\ref{fig:poc-sky} shows the parent footprint as scattered level-8
+patches --- the spatial signature of the cluster draw, not an accidental Dec
+strip. Section~1.4 shows the matching density CMD.
 
 \begin{figure}[H]
   \centering
@@ -52,10 +56,10 @@ uniform full-sky coverage. Section~1.4 shows the matching density CMD.
 
 \subsection{Key findings}
 \keyfindings{
-  \item A \texttt{random\_index} draw plus stated quality cuts yields a usable
-    all-sky parent ($\approx 2.7\times 10^{5}$ after filters).
-  \item Residual footprint structure is sampling error under that draw, not
-    uniform full-sky coverage.
+  \item A HEALPix cluster draw plus stated quality cuts yields a usable field
+    parent ($N=219{,}086$ after the local colour-error cut).
+  \item Residual footprint structure is discrete random pixels under that
+    design, not uniform full-sky coverage.
   \item S/N and magnitude floors still favour nearby bright stars
     (Malmquist / volume bias).
 }

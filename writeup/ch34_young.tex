@@ -6,8 +6,8 @@ A fully convective pre-main-sequence star contracts along a cool boundary: its
 photosphere stays near one effective temperature while the luminosity falls.
 That boundary is the Hayashi limit \citep{Hayashi1961}. Once a radiative core
 grows, the track turns hotter (the Henyey track; \citealt{Henyey1955}); an
-evolutionary model gives the age of that turn. Gaia does not measure that age. It counts stars above the field main
-sequence and records their colour.
+evolutionary model gives the age of that turn. Gaia does not measure that age.
+It counts stars above the field main sequence and records their colour.
 
 \subsection{Terms \& DR4 columns}
 
@@ -39,32 +39,37 @@ order-of-magnitude benchmarks, not fits to the Gaia CMD. Comparison ages:
 $\sim 10\,\mathrm{Myr}$ for Upper Scorpius, and $50\,\mathrm{Myr}$ for the
 youngest schematic isochrone of Section~3.2.
 
+The empirical field ridge uses the volume-limited MS median only for
+$\BpRp\ge 0.65$ (local turnoff). Blueward of that, the $d<100\,\mathrm{pc}$
+sample lacks upper-MS stars and the bin median falls onto the white-dwarf
+sequence --- so stars with $\BpRp<0.65$ are not scored as ``above MS.''
+
 \samplecard
   {Upper Scorpius cone on \texttt{gaia\_source}; field ridge from the
-   $d<100\,\mathrm{pc}$ sample (Section~2.3)}
+   $d<100\,\mathrm{pc}$ sample (Section~2.3), truncated at $\BpRp\ge 0.65$}
   {Cone parallax $5$--$10\,\mathrm{mas}$; membership
    $5.5<\parallax<9$, $-30<\pmra<5$, $-40<\pmdec<-10$}
-  {Members $N=2{,}418$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}000$}
+  {Members $N=3{,}010$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}304$}
   {Heuristic membership; the $10\,\mathrm{Myr}$ age is an order of magnitude}
 
 \subsection{Gaia analysis}
 
 Figure~\ref{fig:young-sco} shows the cone members and the stars at least
-$1\,\mathrm{mag}$ above the field ridge. Of those $1{,}000$, $867$ are cool and
-faint ($\BpRp\in[1.5,4]$; median $\MG=8.6$), $77$ are hot and bright
-($\BpRp<0.8$; median $\MG=2.1$), and $56$ fall in the remaining colour bins.
-A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that MESA
-grid; it is already past every bend at $2$--$15\,M_\odot$. Colour and
-magnitude here are observational bins, not masses inferred from $G$, $\BpRp$,
-and $\parallax$. The $50\,\mathrm{Myr}$ isochrone is past the $36\,\mathrm{Myr}$
-marker.
+$1\,\mathrm{mag}$ above the truncated field ridge. Of those $1{,}304$,
+$1{,}231$ are cool and faint ($\BpRp\in[1.5,4]$), $5$ are hot and bright
+($\BpRp<0.8$), and $68$ fall in the remaining colour bins --- the blue
+false-above-MS pileup against a white-dwarf baseline is gone. A
+$\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that MESA
+grid; it is already past the $2\,M_\odot$ bend. Colour and magnitude here are
+observational bins, not masses inferred from $G$, $\BpRp$, and $\parallax$.
+The $50\,\mathrm{Myr}$ isochrone is past the $36\,\mathrm{Myr}$ marker.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.78\linewidth]{young_upper_sco.png}
   \caption{Upper Scorpius cone: members (blue) and stars $\ge 1\,\mathrm{mag}$
-    above the field MS ridge (red; dashed ridge). Axes: $M_G$ vs
-    $\mathrm{BP}-\mathrm{RP}$ (mag).}
+    above the field MS ridge (red; dashed ridge for $\BpRp\ge 0.65$). Axes:
+    $M_G$ vs $\mathrm{BP}-\mathrm{RP}$ (mag).}
   \label{fig:young-sco}
 \end{figure}
 
@@ -74,9 +79,9 @@ marker.
     fits), the cool boundary bends at $6.0\,\mathrm{Myr}$ ($1\,M_\odot$) and
     $0.95\,\mathrm{Myr}$ ($2\,M_\odot$); massive tracks have essentially no
     Hayashi phase.
-  \item Of $1{,}000$ Upper Scorpius stars $\ge 1\,\mathrm{mag}$ above the field
-    ridge, $867$ are cool/faint ($\BpRp\in[1.5,4]$), $77$ are hot/bright
-    ($\BpRp<0.8$), and $56$ lie in other colour bins.
+  \item Of $1{,}304$ Upper Scorpius stars $\ge 1\,\mathrm{mag}$ above the
+    truncated field ridge, $1{,}231$ are cool/faint ($\BpRp\in[1.5,4]$) and
+    only $5$ are hot/bright ($\BpRp<0.8$).
   \item A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that
     grid and is already past the $2\,M_\odot$ bend; colour and magnitude are
     observational bins, not masses from $G$, $\BpRp$, and $\parallax$.

@@ -31,16 +31,23 @@ With $\parallax$ in mas and $\parallax > 0$,
   \label{eq:mg-parallax}
 \end{equation}
 The baseline cut $\poe\ge 10$ keeps inverse-parallax usable in the local
-volume. Relaxing to $\poe\sim 5$ (Part~V pulsators) admits Lutz--Kelker
-asymmetry \citep{LutzKelker1973} and $\sim$10--20\,$\mu\mathrm{as}$
-zero-point systematics \citep{Lindegren2021}; those regimes need an explicit
-caveat. $\RUWE$ is normalised so a well-behaved single star scatters around
-1 \citep{Lindegren2018}.
+volume. Differentiating equation~\eqref{eq:mg-parallax} gives a parallax-noise
+scale bar
+\begin{equation}
+  \sigma_{\MG}\approx\frac{5}{\ln 10}\,\frac{\sigma_{\parallax}}{\parallax}
+  \approx 2.17\,(\sigma_{\parallax}/\parallax),
+\end{equation}
+about $0.22\,\mathrm{mag}$ at $\poe=10$ and $0.43\,\mathrm{mag}$ at $\poe=5$.
+Relaxing to $\poe\sim 5$ (Part~V pulsators) admits Lutz--Kelker asymmetry
+\citep{LutzKelker1973} and $\sim$10--20\,$\mu\mathrm{as}$ zero-point
+systematics \citep{Lindegren2021}; those regimes need an explicit caveat.
+$\RUWE$ is normalised so a well-behaved single star scatters around 1
+\citep{Lindegren2018}.
 
 \samplecard
   {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
   {$\parallax>0$, $\poe\ge 10$ (baseline); RUWE examined later as a proxy}
-  {Same parent after astrometric floors ($\approx 2.7\times 10^{5}$)}
+  {Same parent after astrometric floors ($N=219{,}086$ after colour-error cut)}
   {Inverse-parallax bias grows as $\poe$ falls; zero-point not corrected here}
 
 \subsection{Gaia analysis}

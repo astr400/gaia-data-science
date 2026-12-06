@@ -42,7 +42,7 @@ from gaia_common.sample import load_sample
 def _save(fig: plt.Figure, *dests: Path) -> None:
     for dest in dests:
         dest.parent.mkdir(parents=True, exist_ok=True)
-        fig.savefig(dest, dpi=160)
+        fig.savefig(dest, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
 

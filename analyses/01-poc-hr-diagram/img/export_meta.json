@@ -1,5 +1,5 @@
 {
-  "n_rows": 270149,
+  "n_rows": 219086,
   "figures": [
     "cmd_density.png",
     "cmd_threshold_eda.png",
@@ -8,19 +8,19 @@
   "threshold_panels": [
     {
       "title": "Baseline (parent POC)",
-      "n": 270149
+      "n": 219086
     },
     {
       "title": "Strict $\\varpi/\\sigma_\\varpi\\geq 20$",
-      "n": 147139
+      "n": 116847
     },
     {
       "title": "High RUWE ($>1.4$) \u2014 binary/blend proxy",
-      "n": 6762
+      "n": 5675
     },
     {
       "title": "Local volume ($\\varpi > 5\\,\\mathrm{mas}$)",
-      "n": 1947
+      "n": 2580
     }
   ]
 }

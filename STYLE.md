@@ -101,7 +101,8 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Python naming
 
-- `parallax`, `absolute_g_mag`, `bp_rp`. Sample with `random_index`, not bare `TOP`.
+- `parallax`, `absolute_g_mag`, `bp_rp`. Sample with HEALPix cluster / complete /
+  cone draws, not bare `TOP`.
 
 ## Reports
 

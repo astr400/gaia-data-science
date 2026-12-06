@@ -48,7 +48,7 @@ def main() -> None:
     )
     fig.tight_layout()
     split = fig_dir / "cmd_ruwe_split.png"
-    fig.savefig(split, dpi=160)
+    fig.savefig(split, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7.5, 6.5))
@@ -70,7 +70,7 @@ def main() -> None:
     ax.legend(loc="lower left")
     fig.tight_layout()
     overlay = fig_dir / "cmd_ruwe_overlay.png"
-    fig.savefig(overlay, dpi=160)
+    fig.savefig(overlay, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     summary = pd.DataFrame(

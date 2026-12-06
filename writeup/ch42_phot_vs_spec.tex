@@ -6,8 +6,9 @@ GSP-Phot (XP; \citealt{Andrae2023}) and GSP-Spec (RVS;
 \citealt{RecioBlanco2023}) both estimate $T_{\mathrm{eff}}$, $\log g$, and
 $[\mathrm{M/H}]$ under different data and priors. Inverse-parallax and
 GSP-Phot distances need not agree. Unflagged GSP-Spec solutions can carry
-large systematics --- \texttt{flags\_gspspec} should be used to separate clean
-from degraded Spec solutions.
+large systematics --- \texttt{flags\_gspspec} separates clean from degraded
+Spec solutions; figures below use a clean-flag cut where Spec labels enter
+1:1 compares.
 
 \subsection{Terms \& DR4 columns}
 
@@ -27,21 +28,28 @@ Kiel diagram & $\log g$ vs $T_{\mathrm{eff}}$ \\
 
 Compare $d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ to
 \texttt{distance\_gspphot}, and Phot vs Spec $[\mathrm{M/H}]$ /
-$T_{\mathrm{eff}}$ on stars with both solutions.
+$T_{\mathrm{eff}}$ on stars with both solutions. A clean Spec subset keeps
+rows whose \texttt{flags\_gspspec} string is all zeros (no raised quality
+bits); degraded flags remain visible as Kiel / abundance artifacts when the
+cut is omitted.
 
 \samplecard
   {GSP-Phot (\texttt{ap\_xp}) and GSP-Spec (\texttt{ap\_rvs}) joined to
    \texttt{gaia\_source}}
-  {Baseline quality; published Phot/Spec labels}
-  {Subsets $\sim 5\times 10^{3}$}
-  {RVS is bright/cool; unflagged Spec can mix bad fits with true disagreement}
+  {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use
+   all-zero \texttt{flags\_gspspec}}
+  {Subsets $\sim 5\times 10^{3}$ before flag cut}
+  {RVS is bright/cool; unflagged Spec mixes bad fits with true disagreement}
 
 \subsection{Gaia analysis}
 
 Figures~\ref{fig:apxp-teff}--\ref{fig:apxp-dist}: Phot labels and geometric vs
 GSP-Phot distance scatter. Figures~\ref{fig:gspspec-cmd}--\ref{fig:gspspec-teff}:
-Spec CMD/Kiel and Phot--Spec 1:1 compares --- tilts off 1:1 reflect pipelines
-and priors, not noise alone. On the joined Phot--Spec subsample, the median
+Spec CMD/Kiel and Phot--Spec 1:1 compares on the clean-flag subset --- tilts
+off 1:1 reflect pipelines and priors, not noise alone. Without the flag cut,
+Kiel diagrams show a horizontal pileup near $\log g=5$ and spurious
+high-$[\alpha/\mathrm{Fe}]$ at hot $T_{\mathrm{eff}}$; those are degraded
+fits, not new chemistry. On the joined clean Phot--Spec subsample, the median
 $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ offset is
 $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
 
@@ -69,21 +77,22 @@ $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{gspspec_cmd_kiel.png}
-  \caption{CMD by GSP-Spec $[\mathrm{M/H}]$; Kiel by $[\alpha/\mathrm{Fe}]$.}
+  \caption{CMD by GSP-Spec $[\mathrm{M/H}]$; Kiel by $[\alpha/\mathrm{Fe}]$
+    (clean \texttt{flags\_gspspec}).}
   \label{fig:gspspec-cmd}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{gspspec_mh_compare.png}
-  \caption{GSP-Phot vs GSP-Spec $[\mathrm{M/H}]$; dashed 1:1.}
+  \caption{GSP-Phot vs GSP-Spec $[\mathrm{M/H}]$ (clean flags); dashed 1:1.}
   \label{fig:gspspec-mh}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{gspspec_teff_compare.png}
-  \caption{GSP-Phot vs GSP-Spec $T_{\mathrm{eff}}$; dashed 1:1.}
+  \caption{GSP-Phot vs GSP-Spec $T_{\mathrm{eff}}$ (clean flags); dashed 1:1.}
   \label{fig:gspspec-teff}
 \end{figure}
 
@@ -92,7 +101,9 @@ $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
   \item Phot and Spec labels organise CMDs and Kiel diagrams, but 1:1 compares
     tilt off equality --- pipelines and priors, not noise alone.
   \item Median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
-    is $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
-  \item Geometric vs GSP-Phot distances scatter; use \texttt{flags\_gspspec}
-    before reading Spec disagreements as physics.
+    is $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$)
+    on the clean-flag Spec subset.
+  \item Geometric vs GSP-Phot distances scatter; \texttt{flags\_gspspec}
+    hygiene removes degraded Kiel / abundance artifacts before reading Spec
+    disagreements as physics.
 }

@@ -45,7 +45,10 @@ def build_extcorr() -> None:
                 "filter": "ag IS NOT NULL AND ebpminrp IS NOT NULL",
             }
         ],
-        notes="Field parent rows that carry published ag and ebpminrp (GSP-Phot).",
+        notes=(
+            "Field parent rows that carry published gaia_source.ag and ebpminrp "
+            "(catalogue extinction labels; not a verified azero_gspphot join)."
+        ),
     )
     print(f"  n={len(frame)} of parent {len(parent)}", flush=True)
 

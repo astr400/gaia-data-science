@@ -10,7 +10,8 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 - **Analyses** (`analyses/<NN>-…/`): notebooks, scripts, `img/` — no per-concept LaTeX PDF.
 - **Writeup** (`writeup/`): single course reader → `writeup/main.pdf`.
 - Pipeline: explore in analysis notebooks → export figures to `img/` → `uv run build-writeup`.
-- Never download wholesale Gaia tables (~400 TB). Sample with `random_index`.
+- Never download wholesale Gaia tables (~400 TB). Sample with HEALPix cluster
+  draws (or complete/cone selections); see gaia-representative-sample skill.
 
 ## Environment
 

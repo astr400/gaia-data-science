@@ -25,21 +25,30 @@ Mass ratio $q$ & Secondary-to-primary mass; not measured by RUWE \\
 
 $\Delta\MG \approx 0.75\,\mathrm{mag}$ for equal-mass unresolved pairs. Split
 at $\RUWE = 1.4$ (the conventional threshold of \citealt{Lindegren2018}, not a
-$q$ cut).
+$q$ cut). Unequal-mass pairs ($0.3\lesssim q\lesssim 0.8$) shift redward as
+well as upward ($\Delta\MG<0.75$), and short-period / wide systems can decouple
+photometric excess from astrometric wobble --- so photometric ridge-excess and
+$\RUWE>1.4$ need not select the same stars.
 
 \samplecard
-  {Field CMD parent (Section~1.4; HQ \texttt{gaia\_source} draw)}
-  {Baseline quality; split $\RUWE\le 1.4$ vs $>1.4$}
-  {Low RUWE $\approx 245{,}194$; high RUWE $\approx 6{,}762$}
-  {RUWE contaminants and blends remain; not dynamical orbits}
+  {Field CMD parent (Section~1.4; $N=219{,}086$)}
+  {Baseline quality; split on non-null $\RUWE$ at $1.4$}
+  {Low $\RUWE$ $198{,}865$; high $\RUWE$ $5{,}675$; null $\RUWE$ $14{,}546$}
+  {RUWE contaminants and blends remain; nulls excluded from the split totals}
 
 \subsection{Gaia analysis}
 
 Figures~\ref{fig:ruwe-split}--\ref{fig:ruwe-overlay}: high-$\RUWE$ stars
-preferentially sit above the single-star main sequence. Only
-$\approx 2.7\%$ of the parent pass $\RUWE>1.4$ ($6{,}762$ of
-$251{,}956$). Contaminants remain; elevated RUWE is a proxy, not an
-orbital solution.
+preferentially sit above the single-star main sequence. Of the parent,
+$14{,}546$ rows lack $\RUWE$; among the $204{,}540$ with published values,
+$5{,}675$ ($2.8\%$) exceed $1.4$. Contaminants remain; elevated RUWE is a
+proxy, not an orbital solution. Cross-tabulating independent photometric
+ridge-excess ($\Delta\MG\ge 0.75$ above the single-star ridge, without feeding
+$\RUWE$ into the photometric flag) against $\RUWE>1.4$ on the common parent
+links Sections~2.1--2.2. On $190{,}048$ stars with a defined ridge and
+published $\RUWE$, $55{,}279$ meet photometric ridge-excess
+($\Delta\MG\ge 0.75$) and $5{,}256$ meet $\RUWE>1.4$, but only $1{,}528$ meet
+both --- partial overlap, as unequal-$q$ and period geometry predict.
 
 \begin{figure}[H]
   \centering
@@ -58,7 +67,9 @@ orbital solution.
 \subsection{Key findings}
 \keyfindings{
   \item High-$\RUWE$ stars preferentially sit above the single-star main sequence.
-  \item Only $\approx 2.7\%$ of the parent pass $\RUWE>1.4$ ($6{,}762$ of
-    $251{,}956$).
-  \item Elevated RUWE remains a binary/blend proxy, not an orbital solution.
+  \item Among stars with published $\RUWE$, $5{,}675$ of $204{,}540$ ($2.8\%$)
+    exceed $1.4$; $14{,}546$ parent rows have null $\RUWE$.
+  \item Elevated RUWE remains a binary/blend proxy, not an orbital solution;
+    photometric ridge-excess and $\RUWE>1.4$ share only $1{,}528$ stars on the
+    common parent.
 }

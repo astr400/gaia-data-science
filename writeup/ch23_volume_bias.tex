@@ -23,25 +23,28 @@ Local sample & Stars inside a stated distance sphere \\
 \subsection{Mathematics}
 
 $d_{\mathrm{pc}} = 1000/\parallax_{\mathrm{mas}}$. Here $d < 100\,\mathrm{pc}$
-($\parallax > 10\,\mathrm{mas}$) with the baseline quality family.
+($\parallax > 10\,\mathrm{mas}$) with the baseline quality family. The volume
+panel is a \emph{dedicated} HEALPix cluster draw of that selection --- not the
+$\sim 455$ nearby stars that happen to fall in the field-parent pixels
+(Section~1.1). Comparing designs is part of the data-science question.
 
 \samplecard
-  {Field CMD parent (Section~1.4) with local volume cut $d<100\,\mathrm{pc}$}
-  {Baseline quality + $\parallax>10\,\mathrm{mas}$}
-  {Volume $N\approx 23{,}062$; full field $N\approx 270{,}149$}
-  {Volume misses distant giants; field misses faint nearby dwarfs}
+  {Dedicated $\parallax>10\,\mathrm{mas}$ HEALPix cluster sample vs field parent}
+  {Baseline quality + $\parallax>10\,\mathrm{mas}$ on the volume draw}
+  {Volume $N=21{,}964$; field parent $N=219{,}086$}
+  {Volume misses distant giants; field misses faint nearby dwarfs; parent
+   subset alone under-samples the local sphere}
 
 \subsection{Gaia analysis}
 
-Figure~\ref{fig:volume-vs-poc} places the same quality family under two
-selections. The volume sphere ($d<100\,\mathrm{pc}$, $N\approx 23{,}062$)
-emphasises nearby dwarfs and white dwarfs: every luminous giant outside
-$100\,\mathrm{pc}$ is excluded by construction. The broader field CMD of
-Section~1.4 ($N\approx 270{,}149$) reaches those giants and the red clump, but
-it is magnitude- and S/N-limited --- faint nearby dwarfs drop out before the
-volume edge. The two panels therefore answer different questions; reading
-one as a complete luminosity function of the other is a selection error, not
-a population discovery.
+Figure~\ref{fig:volume-vs-poc} places two selections side by side. The volume
+sphere ($d<100\,\mathrm{pc}$, $N=21{,}964$) emphasises nearby dwarfs and white
+dwarfs: every luminous giant outside $100\,\mathrm{pc}$ is excluded by
+construction. The field parent of Section~1.4 ($N=219{,}086$) reaches those
+giants and the red clump, but it is magnitude- and S/N-limited --- faint nearby
+dwarfs drop out before the volume edge. Reading one panel as a complete
+luminosity function of the other is a selection error, not a population
+discovery.
 
 \begin{figure}[H]
   \centering
@@ -52,11 +55,10 @@ a population discovery.
 
 \subsection{Key findings}
 \keyfindings{
-  \item A $d<100\,\mathrm{pc}$ cut ($\parallax>10\,\mathrm{mas}$) yields
-    $N\approx 23{,}062$ and emphasises nearby dwarfs and white dwarfs.
-  \item The broader field ($N\approx 270{,}149$) reaches giants and the red
-    clump that the volume sphere misses, while missing faint stars the sphere
-    retains.
+  \item A dedicated $d<100\,\mathrm{pc}$ draw ($\parallax>10\,\mathrm{mas}$)
+    yields $N=21{,}964$ and emphasises nearby dwarfs and white dwarfs.
+  \item The field parent ($N=219{,}086$) reaches giants and the red clump that
+    the volume sphere misses, while missing faint stars the sphere retains.
   \item Volume and S/N limits are different selections; neither is a complete
     luminosity function.
 }

@@ -123,16 +123,19 @@ def main() -> None:
     fig.savefig(out3, dpi=160)
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(9.0, 4.8))
+    fig, ax = plt.subplots(figsize=(9.0, 4.8), constrained_layout=True)
     fracs = []
+    n_ruwe = []
     ruwe_frac_meta: dict[str, float] = {}
     for stype in TYPE_COLORS:
         sub = frame.loc[frame["solution_type"] == stype]
         if sub.empty or "ruwe" not in sub.columns:
             fracs.append(0.0)
+            n_ruwe.append(0)
             ruwe_frac_meta[stype] = 0.0
         else:
             ruwe = sub["ruwe"].dropna()
+            n_ruwe.append(int(len(ruwe)))
             frac = float((ruwe > 1.4).mean()) if len(ruwe) else 0.0
             fracs.append(frac)
             ruwe_frac_meta[stype] = round(frac, 3)
@@ -142,15 +145,19 @@ def main() -> None:
         color=[TYPE_COLORS[k] for k in TYPE_COLORS],
         alpha=0.85,
     )
+    for i, (frac, n) in enumerate(zip(fracs, n_ruwe)):
+        if n == 0:
+            ax.text(i, 0.05, "N(ruwe)=0", ha="center", va="bottom", fontsize=7, rotation=90)
+        else:
+            ax.text(i, frac + 0.02, f"{frac:.0%}\n(n={n})", ha="center", va="bottom", fontsize=6)
     ax.set_xticks(range(len(TYPE_COLORS)))
     ax.set_xticklabels(list(TYPE_COLORS), rotation=30, ha="right", fontsize=8)
     ax.set_ylabel(r"Fraction with RUWE $> 1.4$ (published RUWE)")
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.15)
     ax.set_title("NSS solutions vs RUWE proxy (diverge)")
     ax.axhline(0.5, color="k", ls="--", lw=0.8, alpha=0.5)
-    fig.tight_layout()
     out4 = fig_dir / "nss_ruwe_fraction_by_type.png"
-    fig.savefig(out4, dpi=160)
+    fig.savefig(out4, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     figures = [out1.name, out2.name, out3.name, out4.name]

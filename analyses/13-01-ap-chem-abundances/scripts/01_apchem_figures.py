@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from gaia_common.gspspec_flags import flags_gspspec_clean
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
 from gaia_common.sample import load_sample
@@ -26,10 +27,14 @@ def main() -> None:
             f"Missing {paths.sample_parquet_path}; run scripts/build_apchem_analysis.py"
         )
 
-    frame = load_sample(paths.sample_parquet_path)
+    raw = load_sample(paths.sample_parquet_path)
+    if "flags_gspspec" in raw.columns:
+        frame = raw.loc[flags_gspspec_clean(raw["flags_gspspec"])].copy()
+    else:
+        frame = raw
     n = len(frame)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), constrained_layout=True)
     sc = axes[0].scatter(
         frame["bp_rp"],
         frame["absolute_g_mag"],

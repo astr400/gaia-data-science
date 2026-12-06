@@ -1,9 +1,9 @@
 \section*{How to use this handbook}
 \addcontentsline{toc}{section}{How to use this handbook}
 
-This handbook has two jobs: explore \textbf{astrophysics fundamentals} that Gaia
-\citep{Prusti2016} can test, and guide \textbf{proper data science} on a large survey ---
-stated samples, selection, and honest uncertainty.
+This handbook explores \textbf{astrophysics fundamentals} that Gaia
+\citep{Prusti2016} can test, and \textbf{proper data science} as applied to a
+large survey --- stated samples, selection, and honest uncertainty.
 
 The spine is the observational colour--magnitude diagram,
 \begin{equation*}
@@ -37,21 +37,24 @@ lives in \texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
 \section*{How samples are drawn}
 \addcontentsline{toc}{section}{How samples are drawn}
 
-Every sample returns \emph{all} rows of a stated selection, or all rows inside
-a stated window of \texttt{random\_index} --- a random permutation of
-\texttt{gaia\_source} ($0\ldots 2.0\times 10^{9}$). No query relies on an
-unordered \texttt{TOP}, which would return rows in archive (sky-pixel) order.
-Three modes appear on the Sample Cards:
+Every sample returns \emph{all} rows of a stated selection. No query relies on
+an unordered \texttt{TOP}, which would return rows in archive
+(\texttt{source\_id} / HEALPix) order. Three modes appear on the Sample Cards:
 \begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
   \item \textbf{complete} --- the whole selection (small tables, cluster cones);
-  \item \textbf{window} --- every selected row with
-    $\texttt{random\_index}\le k$, a uniform random fraction
-    $p=(k+1)/(2.0\times 10^{9})$ of the catalogue;
-  \item \textbf{bands} --- the field parent, the same idea tiled into
-    contiguous \texttt{random\_index} bands.
+  \item \textbf{HEALPix cluster} --- every selected star inside a fixed random
+    set of equal-area level-8 pixels (field parent: $1{,}400$ of $786{,}432$,
+    seed $20261205$). Each star has inclusion probability
+    $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}$; totals are estimated as $n/p$. The
+    draw is spatially clustered --- design variance is higher for localised
+    populations than for a pure catalogue permutation;
+  \item \textbf{cone} --- a complete geometric cone (associations / clusters).
 \end{itemize}
-A window also estimates the size of the full selection, $\hat N=n/p$; the
-Sample Cards quote it as ``$n$ of $\hat N$''.
+Catalogue \texttt{random\_index} is a natural permutation key, but contiguous
+windows of it are too slow on public TAP at these sizes. The HEALPix cluster
+draw is the working field parent used throughout --- a design choice with
+stated $p$ and spatial clustering, not a claim of catalogue-SRS purity.
+Sample Cards quote retained $N$ and, when relevant, $\hat N=n/p$.
 
 \section*{Notation and units}
 \addcontentsline{toc}{section}{Notation and units}

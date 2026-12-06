@@ -45,10 +45,13 @@ def main() -> None:
         vol = add_absolute_g_mag(
             load_sample(analysis_paths("03-volume-limited-cmd").sample_parquet_path)
         )
+        ridge_lo = 0.65
         field = vol.loc[
-            (vol["absolute_g_mag"] > 2) & (vol["bp_rp"] > -0.2) & (vol["bp_rp"] < 3.5)
+            (vol["absolute_g_mag"] > 2)
+            & (vol["bp_rp"] >= ridge_lo)
+            & (vol["bp_rp"] < 3.5)
         ].copy()
-        bins = np.arange(-0.2, 3.51, 0.15)
+        bins = np.arange(ridge_lo, 3.51, 0.15)
         field = field.assign(cbin=pd.cut(field["bp_rp"], bins))
         ridge_s = field.groupby("cbin", observed=True)["absolute_g_mag"].median()
         centers = np.array([(iv.left + iv.right) / 2 for iv in ridge_s.index])
@@ -94,7 +97,7 @@ def main() -> None:
     ax.legend(loc="lower left", fontsize=8)
     fig.tight_layout()
     out = fig_dir / "cmd_upper_sco.png"
-    fig.savefig(out, dpi=160)
+    fig.savefig(out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     meta = {

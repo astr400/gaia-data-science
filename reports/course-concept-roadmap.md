@@ -11,8 +11,9 @@ supplies physics language; analyses here demonstrate both on DR4 samples.
   Support or cut: omit weak claims the figures cannot show; foils rare.
 - Keep interiors / MESA runs in the theory lane; didactic isochrone overlays
   are allowed where coeval data justify them.
-- Never download wholesale Gaia tables. Sample with `random_index` and record
-  every fetch in a manifest ([gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md)).
+- Never download wholesale Gaia tables. Sample with HEALPix cluster draws
+  (or complete/cone selections) and record every fetch in a manifest
+  ([gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md)).
   Fetch mechanics stay in skills / README.
 
 ## Entry point
@@ -61,9 +62,9 @@ Each theme lists driving questions, Gaia levers, course vocabulary pointers, a p
 
 **Analysis.** Baseline path in `01-poc-hr-diagram` ([gaia-hr-cmd](../.cursor/skills/gaia-hr-cmd/SKILL.md)).
 
-**Representative sampling.** What sample size and `random_index` tiling make a diagram representative vs pretty?
+**Representative sampling.** What HEALPix cluster size and seed make a diagram representative vs pretty?
 
-**Gaia levers.** Stratified `TOP` bands; `manifest.json` (ADQL, cuts, SHA-256).
+**Gaia levers.** Level-8 pixel cluster sample; `manifest.json` (ADQL, cuts, SHA-256).
 
 **Analysis.** `01-poc-hr-diagram`.
 

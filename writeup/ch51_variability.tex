@@ -3,10 +3,13 @@
 \subsection{Concept}
 
 Different variability classes \citep{Eyer2023} occupy different evolutionary
-and binary regimes. Placing several \texttt{vari\_*} families on one absolute-magnitude
-CMD shows those loci. Galactic latitude $|b|$ further separates thin-disk
-populations (Cepheids, YSOs) from thick-disk/halo RR~Lyrae --- a stronger
-physical contrast than fixed-$N$ class count bars.
+and binary regimes. Placing several \texttt{vari\_*} families on one
+absolute-magnitude CMD shows those loci. Galactic latitude $|b|$ further
+separates populations --- but not always as a simple thin-disk vs halo story.
+Cepheids hug the mid-plane; nearby YSOs in Gaia's \texttt{vari\_yso} sample
+peak near $|b|\sim 20^{\circ}$ because Gould Belt associations
+(Taurus--Auriga, Orion, Upper Scorpius/Ophiuchus, Chamaeleon) are nearby and
+low-extinction, while distant mid-plane YSOs are extinguished.
 
 \subsection{Terms \& DR4 columns}
 
@@ -17,6 +20,7 @@ Term / table & Meaning \\
 \midrule
 \texttt{vari\_*} & Classified variable-star tables \\
 Eclipsing binary & $P=1/\mathrm{frequency}$ (day); $P/2$ aliases possible \\
+Gould Belt & Nearby young associations at $|b|\sim 15^{\circ}$--$25^{\circ}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -24,30 +28,29 @@ Eclipsing binary & $P=1/\mathrm{frequency}$ (day); $P/2$ aliases possible \\
 \subsection{Mathematics}
 
 $\MG$ as in Part~I. Class counts here are capped subsamples, not relative
-abundances in the full catalogues. Published \texttt{vari\_*} family labels are
-the closed-form classes. A second estimator compares multinomial logistic
-regression to a two-hidden-layer network (widths $32$, $16$) on standardized
-$\BpRp$, $\MG$, $\log_{10}$ period (missing-period flag), and $|b|$, with a
-stratified $70/30$ holdout.
+abundances in the full catalogues. For eclipsing binaries, period aliases at
+$P$ and $P/2$ are a data-science diverge: the published period and a
+half-period interpretation can place the same object on different
+period--luminosity tracks.
 
 \samplecard
   {Classified variables (\texttt{vari\_*}) joined to \texttt{gaia\_source};
    field CMD parent as backdrop}
   {Baseline quality on joined sources; fixed-$N$ class caps}
-  {Per-class $N\sim 10^{3}$--$4\times 10^{3}$; holdout $N=4{,}324$}
-  {Caps are not abundances; YSO/Cepheid vs RR Lyrae differ in $|b|$}
+  {Per-class $N\sim 10^{3}$--$4\times 10^{3}$}
+  {Caps are not abundances; YSO $|b|$ peaks reflect nearby Gould Belt sightlines}
 
 \subsection{Gaia analysis}
 
 Figures~\ref{fig:varicensus-cmd}--\ref{fig:varicensus-pl}: class loci on the
 CMD, Galactic latitude $|b|$ by family, and period--luminosity sketches.
-Cepheids hug the plane (median $|b|\approx 2^{\circ}$) while RR~Lyrae reach
-higher latitudes (median $|b|\approx 11^{\circ}$) --- a clearer disk vs
-thick-disk/halo contrast than the fixed-$N$ caps listed on the Sample Card.
-On the stratified holdout ($N=4{,}324$), logistic and network labels differ for
-$9.7\%$ of stars. Both mix RR~Lyrae with eclipsing binaries, and young stellar
-objects with flaring stars --- estimator disagreement on the published class
-loci inside the cap.
+Cepheids hug the plane (median $|b|\approx 2^{\circ}$). RR~Lyrae reach higher
+latitudes (median $|b|\approx 11^{\circ}$) as a thick-disk/halo tracer. YSOs
+peak near median $|b|\approx 20^{\circ}$ --- higher than RR~Lyrae --- because
+the retained \texttt{vari\_yso} sample is dominated by nearby Gould Belt
+associations rather than a volume-complete thin-disk census. On the
+period--luminosity panel, eclipsing-binary aliases at $P$ vs $P/2$ blur class
+separations under the fixed-$N$ caps.
 
 \begin{figure}[H]
   \centering
@@ -75,8 +78,8 @@ loci inside the cap.
   \item Variability classes occupy distinct CMD and period--luminosity loci
     under fixed-$N$ caps.
   \item Cepheids hug the plane (median $|b|\approx 2^{\circ}$); RR~Lyrae reach
-    higher latitudes (median $|b|\approx 11^{\circ}$).
-  \item On a stratified holdout ($N=4{,}324$), logistic vs network labels differ
-    for $9.7\%$; shared mixes are RR~Lyrae/eclipsing binary and YSO/flaring.
-  \item Latitude contrast is clearer physics than equal-height class count bars.
+    median $|b|\approx 11^{\circ}$; YSOs peak near $|b|\approx 20^{\circ}$ as a
+    Gould Belt selection effect.
+  \item Eclipsing-binary $P$ vs $P/2$ aliases are a stated diverge on the
+    period--luminosity sketch.
 }

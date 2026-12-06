@@ -11,6 +11,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
+from gaia_common.gspspec_flags import flags_gspspec_clean
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
 from gaia_common.sample import load_sample
@@ -26,10 +27,17 @@ def main() -> None:
             f"Missing {paths.sample_parquet_path}; run scripts/build_gspspec_analysis.py"
         )
 
-    frame = load_sample(paths.sample_parquet_path)
+    raw = load_sample(paths.sample_parquet_path)
+    n_raw = len(raw)
+    if "flags_gspspec" in raw.columns:
+        clean = flags_gspspec_clean(raw["flags_gspspec"])
+        frame = raw.loc[clean].copy()
+    else:
+        clean = None
+        frame = raw
     n = len(frame)
 
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), constrained_layout=True)
     sc = axes[0].scatter(
         frame["bp_rp"],
         frame["absolute_g_mag"],
@@ -65,40 +73,52 @@ def main() -> None:
     axes[1].set_title(r"Kiel diagram coloured by $[\alpha/\mathrm{Fe}]$")
     cb2 = fig.colorbar(sc2, ax=axes[1], pad=0.02)
     cb2.set_label(r"$[\alpha/\mathrm{Fe}]$ (dex)")
-    fig.tight_layout()
     out1 = fig_dir / "cmd_mh_kiel_alpha.png"
-    fig.savefig(out1, dpi=160)
+    fig.savefig(out1, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     mh_p = frame["mh_gspphot"].to_numpy(dtype=float)
     mh_s = frame["mh_gspspec"].to_numpy(dtype=float)
     teff_s = frame["teff_gspspec"].to_numpy(dtype=float)
     ok = np.isfinite(mh_p) & np.isfinite(mh_s)
-    fig, ax = plt.subplots(figsize=(7.5, 6.5))
+    fig, ax = plt.subplots(figsize=(7.5, 6.5), constrained_layout=True)
     sc = ax.scatter(
         mh_p[ok],
         mh_s[ok],
         c=teff_s[ok],
         s=8,
         cmap="plasma",
-        alpha=0.55,
+        alpha=0.35,
         vmin=3500,
         vmax=7000,
+        rasterized=True,
     )
+    # Binned median Spec [M/H] vs Phot to expose the conditional trend.
+    if ok.sum() > 50:
+        hb = ax.hexbin(
+            mh_p[ok],
+            mh_s[ok],
+            C=mh_s[ok],
+            reduce_C_function=np.median,
+            gridsize=25,
+            mincnt=5,
+            cmap="Greys",
+            alpha=0.35,
+            linewidths=0,
+        )
     lim_lo, lim_hi = -1.5, 0.8
     ax.plot([lim_lo, lim_hi], [lim_lo, lim_hi], "k--", lw=1.2, label="1:1")
     ax.set_xlim(lim_lo, lim_hi)
     ax.set_ylim(lim_lo, lim_hi)
     ax.set_xlabel(r"$[\mathrm{M/H}]_{\mathrm{Phot}}$ (dex)")
     ax.set_ylabel(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$ (dex)")
-    ax.set_title("GSP-Phot vs GSP-Spec metallicity")
+    ax.set_title("GSP-Phot vs GSP-Spec metallicity (clean flags)")
     ax.set_aspect("equal", adjustable="box")
     ax.legend(loc="upper left", frameon=False)
-    cb = fig.colorbar(sc, ax=ax, pad=0.02)
+    cb = fig.colorbar(sc, ax=ax, pad=0.02, fraction=0.046)
     cb.set_label(r"$T_{\mathrm{eff,Spec}}$ (K)")
-    fig.tight_layout()
     out2 = fig_dir / "mh_phot_vs_spec.png"
-    fig.savefig(out2, dpi=160)
+    fig.savefig(out2, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     teff_p = frame["teff_gspphot"].to_numpy(dtype=float)
@@ -125,26 +145,24 @@ def main() -> None:
     ax.legend(loc="upper left", frameon=False)
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$ (dex)")
-    fig.tight_layout()
     out3 = fig_dir / "teff_phot_vs_spec.png"
-    fig.savefig(out3, dpi=160)
+    fig.savefig(out3, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     delta_mh = mh_p[ok] - mh_s[ok]
     figures = [out1.name, out2.name, out3.name]
-    (fig_dir / "export_meta.json").write_text(
-        json.dumps(
-            {
-                "figures": figures,
-                "n": n,
-                "mh_phot_minus_spec_median": round(float(np.median(delta_mh)), 3),
-                "mh_abs_diff_median": round(float(np.median(np.abs(delta_mh))), 3),
-            },
-            indent=2,
-        )
-        + "\n"
-    )
-    print(f"Wrote {', '.join(figures)}")
+    meta = {
+        "figures": figures,
+        "n": n,
+        "n_raw": n_raw,
+        "n_clean_flags": n,
+        "mh_phot_minus_spec_median": round(float(np.median(delta_mh)), 3) if ok.any() else None,
+        "mh_abs_diff_median": round(float(np.median(np.abs(delta_mh))), 3) if ok.any() else None,
+    }
+    if clean is not None:
+        meta["frac_clean_flags"] = round(float(clean.mean()), 3)
+    (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
+    print(f"Wrote {', '.join(figures)} (clean N={n:,} / raw {n_raw:,})")
 
 
 if __name__ == "__main__":

@@ -3,8 +3,10 @@
 \subsection{Concept}
 
 Part~III showed plane and pole CMDs diverge under dust. Per-star catalogue
-$A_G$ and $E(\BpRp)$ are the correction model. Requiring published extinction
-is itself a selection.
+$A_G$ and $E(\BpRp)$ on \texttt{gaia\_source} are the working correction.
+Those labels are pipeline products --- often coupled to stellar-parameter
+priors --- not a purely empirical dust map. Requiring published extinction is
+itself a selection.
 
 \subsection{Terms \& DR4 columns}
 
@@ -13,8 +15,8 @@ is itself a selection.
 \toprule
 Term / column & Meaning \\
 \midrule
-$A_G$ / \texttt{ag} & Extinction in $G$ (mag) \\
-$E(\BpRp)$ / \texttt{ebpminrp} & Colour excess (mag) \\
+$A_G$ / \texttt{ag} & Published extinction in $G$ (mag) \\
+$E(\BpRp)$ / \texttt{ebpminrp} & Published colour excess (mag) \\
 $M_{G,0}$ & $\MG - A_G$ \\
 \bottomrule
 \end{tabular}
@@ -26,17 +28,25 @@ $M_{G,0}$ & $\MG - A_G$ \\
   M_{G,0} &= \MG - A_G,\\
   (\BpRp)_0 &= (\BpRp) - E(\BpRp).
 \end{align*}
+When $A_G$ and $E(\BpRp)$ are inferred jointly with $T_{\mathrm{eff}}$,
+$\log g$, and $[\mathrm{M/H}]$ under evolutionary priors, subtracting them
+pulls stars along the reddening vector toward the prior grid ---
+\emph{model-coupled} dereddening, not dust removal from photometry alone.
 
 \samplecard
   {HQ \texttt{gaia\_source} stars with published \texttt{ag}, \texttt{ebpminrp}}
   {Baseline quality + non-null extinction labels}
   {$N=12{,}000$ (fixed-size subsample)}
-  {Requiring published $A_G$ is a selection function}
+  {Requiring published $A_G$ is a selection; corrections inherit pipeline priors}
 
 \subsection{Gaia analysis}
 
-Figure~\ref{fig:extcorr-cmd}: sequences tighten after correction.
-Figure~\ref{fig:extcorr-hist}: published parameter distributions --- median
+Figure~\ref{fig:extcorr-cmd}: sequences tighten after correction --- including
+a sharper main sequence and a more bifurcated subgiant/giant branch than a
+purely empirical dust screen would suggest under random photometric noise.
+Figure~\ref{fig:extcorr-hist}: published $A_G$ is often multimodal (here peaks
+near $\sim 0.1$ and $\sim 0.45$--$0.55\,\mathrm{mag}$), consistent with
+discrete prior/grid structure as well as real extinction. Median
 $A_G\approx 0.55\,\mathrm{mag}$ on this $N=12{,}000$ subsample
 (90th percentile $\approx 3.2\,\mathrm{mag}$).
 
@@ -58,7 +68,7 @@ $A_G\approx 0.55\,\mathrm{mag}$ on this $N=12{,}000$ subsample
 \keyfindings{
   \item Per-star $A_G$ / $E(\BpRp)$ corrections tighten CMD sequences relative
     to the observed diagram.
-  \item Median published $A_G\approx 0.55\,\mathrm{mag}$ on this
-    $N=12{,}000$ subsample (90th percentile $\approx 3.2\,\mathrm{mag}$).
+  \item Sharpening and $A_G$ multimodality are consistent with model-coupled
+    dereddening under pipeline priors, not dust removal alone.
   \item Requiring published extinction is itself a selection function.
 }

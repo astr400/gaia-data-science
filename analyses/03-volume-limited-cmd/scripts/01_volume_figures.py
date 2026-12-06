@@ -51,7 +51,7 @@ def main() -> None:
     )
     fig.tight_layout()
     out = fig_dir / "cmd_volume_vs_poc.png"
-    fig.savefig(out, dpi=160)
+    fig.savefig(out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
     meta = {

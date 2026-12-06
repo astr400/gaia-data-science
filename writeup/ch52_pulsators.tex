@@ -27,13 +27,16 @@ Wesenheit $W$ & Reddening-free magnitude combination \\
 
 P--L sketch: $\MG$ vs $\log_{10}P$ for $(\poe)\ge 5$ and
 $\parallax > 0.2\,\mathrm{mas}$ (out to $\sim 5\,\mathrm{kpc}$). No calibrated
-fit; at this S/N, flag Lutz--Kelker and zero-point systematics.
+fit. At this S/N the Section~1.2 scale bar is
+$\sigma_{\MG}\approx 2.17\,(\sigma_{\parallax}/\parallax)\approx 0.43\,\mathrm{mag}$,
+and Lutz--Kelker / zero-point systematics apply.
 
 \samplecard
   {Cepheid and RR~Lyrae tables (\texttt{vari\_*}) joined to \texttt{gaia\_source}}
-  {$(\poe)\ge 5$, $\parallax>0.2\,\mathrm{mas}$; no $A_G$ correction}
+  {$(\poe)\ge 5$, $\parallax>0.2\,\mathrm{mas}$, $\texttt{pf}>0$; no $A_G$ correction}
   {Cepheid / RR~Lyrae capped subsamples}
-  {Extinction scatter; relaxed $\poe$ admits distance bias}
+  {Extinction scatter; relaxed $\poe$ admits distance bias and Magellanic
+   false-nearby RR~Lyrae}
 
 \subsection{Gaia analysis}
 
@@ -43,6 +46,10 @@ magnitude space as the simple pulsator model expects. The P--L panel is only a
 morphology check: $\poe$ is relaxed to $\ge 5$ (Section~1.2), so Lutz--Kelker
 and zero-point systematics enter the distance modulus, and no $A_G$ correction
 is applied --- disk Cepheid scatter is dominated by uncorrected extinction.
+A vertical plume of RR~Lyrae down to $M_G\sim +15$ at $P\sim 0.5$--$0.8\,\mathrm{d}$
+is not a physical P--L branch: Magellanic Cloud RR~Lyrae with noisy positive
+parallaxes ($\parallax>0.2\,\mathrm{mas}$ under $\poe\ge 5$) are placed
+artificially inside $\sim 5\,\mathrm{kpc}$ instead of $50$--$60\,\mathrm{kpc}$.
 A reddening-free Wesenheit magnitude is the literature path to a calibrated
 relation; it is not used here.
 
@@ -59,6 +66,7 @@ relation; it is not used here.
     sketches under relaxed $\poe\ge 5$.
   \item That S/N floor admits Lutz--Kelker and zero-point systematics
     (Section~1.2); uncorrected extinction dominates disk Cepheid scatter.
-  \item The figure is a morphology check, not a calibrated P--L fit; Wesenheit
-    magnitudes are the literature path and are not applied here.
+  \item The faint vertical RR~Lyrae plume is Magellanic parallax noise under
+    the relaxed cut, not a calibrated P--L sequence; Wesenheit magnitudes are
+    not applied here.
 }

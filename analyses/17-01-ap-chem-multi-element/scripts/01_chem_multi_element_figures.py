@@ -12,6 +12,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 
 from gaia_common.cmd import add_absolute_g_mag
+from gaia_common.gspspec_flags import flags_gspspec_clean
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
 from gaia_common.sample import load_sample
@@ -54,7 +55,11 @@ def main() -> None:
             f"Missing {paths.sample_parquet_path}; run scripts/build_chem_multi_element.py"
         )
 
-    frame = add_absolute_g_mag(load_sample(paths.sample_parquet_path))
+    raw = add_absolute_g_mag(load_sample(paths.sample_parquet_path))
+    if "flags_gspspec" in raw.columns:
+        frame = raw.loc[flags_gspspec_clean(raw["flags_gspspec"])].copy()
+    else:
+        frame = raw
     n = len(frame)
     figures: list[str] = []
 
@@ -64,7 +69,7 @@ def main() -> None:
     mh = frame["mh_gspspec"].to_numpy(dtype=float)
     teff = frame["teff_gspspec"].to_numpy(dtype=float)
 
-    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.8), sharey=True)
+    fig, axes = plt.subplots(1, 3, figsize=(14.5, 4.8), sharey=True, constrained_layout=True)
     panels = (
         (mg, r"$[\mathrm{Mg/Fe}]$ (dex)", r"$\alpha$: Mg"),
         (si, r"$[\mathrm{Si/Fe}]$ (dex)", r"$\alpha$: Si"),
@@ -88,8 +93,8 @@ def main() -> None:
         ax.set_xlim(-1.2, 0.6)
         ax.set_ylim(-0.45, 0.55)
         ax.axhline(0.0, color="0.5", lw=0.8, ls=":")
-    fig.colorbar(sc, ax=axes.ravel().tolist(), pad=0.02, label=r"$T_{\mathrm{eff,Spec}}$ (K)")
-    fig.suptitle(rf"Chemical planes ($N={n:,}$)", y=1.02)
+    fig.colorbar(sc, ax=axes.ravel().tolist(), pad=0.02, fraction=0.03, label=r"$T_{\mathrm{eff,Spec}}$ (K)")
+    fig.suptitle(rf"Chemical planes (clean flags, $N={n:,}$)", y=1.02)
     out1 = fig_dir / "chem_planes_mg_si_ni.png"
     fig.savefig(out1, dpi=160, bbox_inches="tight")
     plt.close(fig)

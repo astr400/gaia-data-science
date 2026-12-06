@@ -63,7 +63,7 @@ def plot_cmd(
         linewidths=linewidths,
         extent=None if xlim is None or ylim is None else (xlim[0], xlim[1], ylim[0], ylim[1]),
     )
-    fig.colorbar(hb, ax=ax, label=r"$\log_{10}\,N$ per hex", pad=0.02)
+    fig.colorbar(hb, ax=ax, label=r"$\log_{10}\,N$ per hex", pad=0.02, fraction=0.046)
     ax.set_xlabel(r"$\mathrm{BP}-\mathrm{RP}$ (mag)")
     ax.set_ylabel(r"$M_G$ (mag)")
     if xlim is not None:
