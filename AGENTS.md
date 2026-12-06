@@ -34,7 +34,7 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 | Build | [`gaia_common/build_writeup.py`](common/python/gaia_common/build_writeup.py) | Single PDF at `writeup/main.pdf` | Style voice |
 | Paths | [`gaia_common/paths.py`](common/python/gaia_common/paths.py) | `analysis_paths`, `course_writeup_dir` | Sampling science |
 | Course reader | [`writeup/`](writeup/) | `main.pdf` + five-part chapters (Arabic `N.M`) | TAP / notebooks |
-| Reports | [`reports/`](reports/) | Roadmap, field guide, writeup review guide, thin PDF pointer | Full chapter prose |
+| Reports | [`reports/`](reports/) | Roadmap, field guide, writeup review guide, Valency lit audits, thin PDF pointer | Full chapter prose |
 
 ### Skills
 
@@ -46,5 +46,6 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 | [gaia-dr4-access](.cursor/skills/gaia-dr4-access/SKILL.md) | TAP / `gaia_common.tap` | Sampling skill |
 | [gaia-representative-sample](.cursor/skills/gaia-representative-sample/SKILL.md) | Stratified sampling | — |
 | [gaia-hr-cmd](.cursor/skills/gaia-hr-cmd/SKILL.md) | CMD protocol | `cmd.py` + TeX |
+| [valency-handbook-research](.cursor/skills/valency-handbook-research/SKILL.md) | Literature audit via Valency | STYLE; Gaia skills for TAP |
 
 Do not add always-on `.cursor/rules`.

@@ -106,4 +106,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-Field catalogue, roadmap, and writeup review guide under [`reports/`](reports/). Study-guide Markdown is a thin pointer to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.
+Field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/). Study-guide Markdown is a thin pointer to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.

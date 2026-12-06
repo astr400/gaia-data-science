@@ -73,14 +73,14 @@ Where $M_G$ is absolute $G$ magnitude, $G$ is apparent $G$ magnitude, and $\varp
 **Sampling Bias and Representation**
 
 - Magnitude limits and parallax signal-to-noise thresholds preferentially select bright, nearby stars (Malmquist and volume bias).
-- A representative draw across the catalogue using `random_index` (a catalogue key spanning independent slices) allows the retained subset to stand in for the field, though it does not constitute a complete luminosity function.
-- Residual sky-footprint structure (such as northern Dec concentration from banded sampling / scanning-law imprint) after drawing is treated as stated sampling error rather than full-sky coverage.
+- The working field parent is a HEALPix level-8 cluster draw ($1{,}400$ of $786{,}432$ pixels, seed `20261205`): inclusion probability $p\approx 0.178\%$ is uniform per star, with higher design variance for localised populations. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at these sizes.
+- Residual sky-footprint structure is discrete random pixels under that design, not uniform full-sky coverage.
 
 **Baseline Field Cuts**
 
 - Parallax positivity and precision: $\varpi > 0$ and $\varpi / \sigma_{\varpi} \ge 10$.
 - Photometric quality: BP/RP flux signal-to-noise floors and a local colour-error cut.
-- Typical retained field sample size: approximately 270,149 stars (order $3 \times 10^5$).
+- Typical retained field sample size: $N=219{,}086$ after the local colour-error cut ($227{,}122$ server-side).
 - Resulting density CMD (hexbin of $BP - RP$ vs. $M_G$, coloured by $\log_{10} N$ per hex) reveals the main sequence, giant branch, red clump, and sparse white dwarfs.
 
 ### 3. Selection on the CMD
@@ -92,9 +92,9 @@ Where $M_G$ is absolute $G$ magnitude, $G$ is apparent $G$ magnitude, and $\varp
 
 | Cut Stack Level | Colour-Error Threshold | Parallax $S/N$ Threshold | Retained Sample ($N$) | Observed CMD Effect |
 | :--- | :--- | :--- | :--- | :--- |
-| Loose | $\sigma_{BP-RP} \le 0.10$ | Parent baseline | 279,191 | Broadest coverage of faint/red ends |
-| Baseline | $\sigma_{BP-RP} \le 0.05$ | $\varpi / \sigma_{\varpi} \ge 10$ | 270,149 | Standard field CMD ridges intact |
-| Strict | $\sigma_{BP-RP} \le 0.02$ | $\varpi / \sigma_{\varpi} \ge 20$ | 138,542 | Faint, red, and giant ends thin markedly |
+| Loose | $\sigma_{BP-RP} \le 0.10$ | Parent baseline | 226,453 | Broadest coverage of faint/red ends |
+| Baseline | $\sigma_{BP-RP} \le 0.05$ | $\varpi / \sigma_{\varpi} \ge 10$ | 219,086 | Standard field CMD ridges intact |
+| Strict | $\sigma_{BP-RP} \le 0.02$ | $\varpi / \sigma_{\varpi} \ge 20$ | 109,535 | Faint, red, and giant ends thin markedly |
 
 ## Part II: Populations on the Field CMD
 
@@ -103,8 +103,8 @@ Where $M_G$ is absolute $G$ magnitude, $G$ is apparent $G$ magnitude, and $\varp
 **Volume-Limited vs. Field Samples**
 
 - A volume limit imposes a hard distance ceiling ($d_{\max}$, equivalent to a minimum parallax $\varpi_{\min}$).
-- Within $d < 100$ pc ($\varpi > 10$ mas), applying the baseline quality family yields 23,062 stars.
-- The volume-limited CMD emphasises nearby faint dwarfs and white dwarfs, whereas the broader magnitude/S/N-limited field reaches distant giants and the red clump. Neither view alone is a complete luminosity function.
+- Within $d < 100$ pc ($\varpi > 10$ mas), a *dedicated* HEALPix cluster draw of that selection yields $N=21{,}964$ (not the sparse nearby stars that happen to fall in the field-parent pixels).
+- The volume-limited CMD emphasises nearby faint dwarfs and white dwarfs, whereas the broader magnitude/S/N-limited field ($N=219{,}086$) reaches distant giants and the red clump. Neither view alone is a complete luminosity function.
 
 ### 2. Field Sequences and Ridges
 
@@ -155,7 +155,7 @@ Where $A_V$ is visual extinction, $R_V$ is the total-to-selective extinction rat
 - An open cluster represents a coeval, nearly single-composition stellar population, justifying comparison with theoretical isochrones (loci of fixed age and composition in the CMD).
 - Heuristic membership for the Pleiades uses a parallax window ($\sim 5.5\text{--}9.5$ mas) and proper-motion boxes (retaining 1,097 members from a 2,267-star cone).
 - Didactic overlays of solar-$[\mathrm{Fe/H}]$ Gaia-band isochrones at 50, 100, and 150 Myr (with $A_V = 0$) align with the Pleiades cluster sequence.
-- Applying the exact same isochrones to the volume-limited local field ($N = 23,062$) demonstrates divergence: no single age describes a mixed-age field. Overlays illustrate morphology and are not $\chi^2$ age fits.
+- Applying the exact same isochrones to the volume-limited local field ($N = 21{,}964$) demonstrates divergence: no single age describes a mixed-age field. Overlays illustrate morphology and are not $\chi^2$ age fits.
 
 ### 3. White Dwarfs, Kinematics, and Young Stars
 
@@ -289,7 +289,7 @@ Where $\Delta A_0$ is the extinction residual, $A_{0,\mathrm{TGE}}$ is the TGE m
 | Distance modulus ($\mu$) | mag | Difference between apparent and absolute magnitude; $\mu = 5\log_{10}(d_{\mathrm{pc}}) - 5$ |
 | Proper motion ($\mu_{\alpha*}$, $\mu_{\delta}$) | mas yr$^{-1}$ | Angular motion on the sky; never bare $\mu$ in this guide |
 | Density CMD | $\log_{10} N$ per hex | Hexbin plot of $(BP - RP, M_G)$ with bright stars upward and hot/blue stars leftward |
-| `random_index` | Dimensionless integer | Catalogue key spanning independent slices for representative sampling |
+| `random_index` | Dimensionless integer | Catalogue permutation key; contiguous windows unused for the field parent (HEALPix cluster instead) |
 | Selection bias | — | Systematic alteration of the retained CMD population caused by quality or magnitude cuts |
 | Volume limit | pc (or mas) | Hard maximum distance ceiling $d_{\max}$ (minimum parallax $\varpi_{\min}$) |
 | Ridge | mag | Modal density track along an evolutionary sequence at fixed colour |

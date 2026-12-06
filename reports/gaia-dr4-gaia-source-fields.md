@@ -80,28 +80,19 @@ Requires $\varpi > 0$. Implemented in `gaia_common.cmd.absolute_g_magnitude`.
 
 ## Sampling guidance
 
-1. Prefer `random_index` windows over bare `TOP`.
-2. On the **public** ESA TAP, complete small-window scans often abort (~60 s). Large-band `TOP` early-stop completes (~10 s). This project uses **stratified TOP per `random_index` band**, caches each request under `{GAIA_DS_CACHE_ROOT}/<analysis-id>/chunks/`, and reassembles after every success. See [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md).
-3. Within-band TOP order can correlate with sky position (`source_id` / HEALPix). Always plot the footprint. Treat “representative” as stratified across `random_index`, not automatically all-sky until complete windows or `ORDER BY random_index` pagination are feasible.
-4. Quality cuts (`parallax_over_error`, flux S/N, colour error) define a **filtered** population (nearby / high-S/N heavy).
+1. Never use bare truncating `TOP` (archive HEALPix / `source_id` order).
+2. Field parent and large joins: **HEALPix level-8 cluster** — first $K$ pixels of a fixed random permutation (default $K=1400$ of $786432$, seed `20261205`); fetch every selected star inside those pixels. Inclusion probability $p=K/N_{\mathrm{pix}}$. See [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md).
+3. Small selections: `complete`. Associations / clusters: `cone_complete`. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at parent scale.
+4. Always plot the footprint. Cluster samples are spatially patchy by design.
+5. Quality cuts (`parallax_over_error`, flux S/N, colour error) define a **filtered** population (nearby / high-S/N heavy).
 
 Known issues: [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) (parallax columns may be flagged there).
 
 ## Empirical profile (this repo’s sample)
 
-Cached sample assembled 2026-12-05: **270,149** filtered rows from **280,000** raw TAP rows (56 × TOP 5000 bands). Profile file: [`analyses/01-poc-hr-diagram/data/column_profile.csv`](../analyses/01-poc-hr-diagram/data/column_profile.csv).
+HEALPix cluster field parent (2026-12 writeup numbers): **219,086** filtered rows after the local colour-error cut ($227{,}122$ server-side). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeup/ch11_*.tex`.
 
-| Column | Missing | Min | Median | Max |
-| --- | --- | --- | --- | --- |
-| `parallax` (mas) | 0% | 0.063 | 0.66 | 286 |
-| `parallax_over_error` | 0% | 10 | 22 | ~1.2×10⁴ |
-| `phot_g_mean_mag` | 0% | 4.7 | 16.3 | 20.6 |
-| `bp_rp` | 0% | −0.50 | 1.39 | 6.60 |
-| `absolute_g_mag` | 0% | −5.8 | 5.22 | 21.8 |
-| `radial_velocity` | ~58% | — | — | — |
-| `ruwe` | ~6.7% | 0.59 | 1.01 | 67 |
-
-**Footprint note (this sample):** equatorial Dec is concentrated at high northern latitudes in the current cache (archive TOP order within bands). Revisit sampling when TAP allows `ORDER BY random_index` or complete windows if an all-sky draw is required.
+**Footprint note:** scattered level-8 patches under the cluster draw, not a Dec strip from archive `TOP` order.
 
 ## Credits
 
