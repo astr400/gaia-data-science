@@ -15,15 +15,16 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 
 
 ANALYSIS_ID = "17-01-ap-chem-multi-element"
 
 # Require Mg + Si + Ni so α vs iron-peak compare is defined on the same stars.
-ADQL = """
-SELECT TOP 6000
-  s.source_id, s.ra, s.dec, s.l, s.b,
+TARGET_N = 6000
+
+SELECT = """
+s.source_id, s.ra, s.dec, s.l, s.b,
   s.parallax, s.parallax_over_error,
   s.phot_g_mean_mag, s.bp_rp,
   r.teff_gspspec, r.logg_gspspec, r.mh_gspspec, r.alphafe_gspspec,
@@ -31,6 +32,9 @@ SELECT TOP 6000
   c.mgfe_gspspec, c.sife_gspspec, c.cafe_gspspec, c.tife_gspspec,
   c.nife_gspspec,
   c.mgfe_gspspec_nlines, c.sife_gspspec_nlines, c.nife_gspspec_nlines
+""".strip()
+
+FROM_WHERE = """
 FROM gaiadr4.ap_chem AS c
 JOIN gaiadr4.ap_rvs AS r USING (source_id)
 JOIN gaiadr4.gaia_source AS s USING (source_id)
@@ -42,7 +46,6 @@ WHERE s.parallax_over_error >= 10
   AND c.sife_gspspec IS NOT NULL
   AND c.nife_gspspec IS NOT NULL
   AND r.mh_gspspec IS NOT NULL
-  AND s.random_index BETWEEN 0 AND 120000000
 """.strip()
 
 
@@ -203,14 +206,22 @@ def main() -> None:
     paths.scripts_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    frame = fetch_adql_cached(ADQL, cache_dir=paths.cache_dir, name="ap_chem_multi_element")
-    frame = add_absolute_g_mag(frame)
+    fetched = fetch_selection(
+        SELECT,
+        FROM_WHERE,
+        name="ap_chem_multi_element",
+        cache_dir=paths.cache_dir,
+        target_n=TARGET_N,
+        try_count=False,
+        probe_fraction=0.03,
+    )
+    frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
     write_simple_manifest(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=frame,
-        queries=[{"name": "ap_chem_multi_element", "adql": ADQL, "n_rows": len(frame)}],
+        queries=[fetched.meta("ap_chem_multi_element")],
         notes=(
             "ap_chem ⋈ ap_rvs ⋈ gaia_source; Mg+Si+Ni required; "
             "α (Si vs Mg) track vs iron-peak (Ni vs Mg) diverge."

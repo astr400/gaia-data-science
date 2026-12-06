@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build Phase-9 NSS solution-type census (TOP per major solution_type)."""
+"""Build Phase-9 NSS solution-type census (one capped selection per major solution_type)."""
 
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 from gaia_common.sample import load_sample
 
 
 ANALYSIS_ID = "16-01-nss-solution-census"
 
-# Major families (teaching TOP each) — not a full NSS download.
+# Major families, each capped near TARGET_PER_TYPE — not a full NSS download.
 # OrbitalPoorlyConstrained aborts on public TAP with period cuts — omit.
 SOLUTION_TYPES = (
     "Orbital",
@@ -41,13 +41,18 @@ TYPE_COLORS = {
 }
 
 
-def _adql_for(solution_type: str, top: int = 2500) -> str:
+TARGET_PER_TYPE = 2500
+
+_SELECT = (
+    "s.source_id, s.ra, s.dec, s.l, s.b,\n"
+    "  s.parallax, s.parallax_over_error,\n"
+    "  s.phot_g_mean_mag, s.bp_rp, s.ruwe,\n"
+    "  n.solution_type, n.period, n.eccentricity, n.significance"
+)
+
+
+def _from_where_for(solution_type: str) -> str:
     return f"""
-SELECT TOP {top}
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error,
-  s.phot_g_mean_mag, s.bp_rp, s.ruwe,
-  n.solution_type, n.period, n.eccentricity, n.significance
 FROM gaiadr4.nss_two_body_orbit AS n
 JOIN gaiadr4.gaia_source AS s USING (source_id)
 WHERE n.solution_type = '{solution_type}'
@@ -55,7 +60,6 @@ WHERE n.solution_type = '{solution_type}'
   AND s.parallax > 0
   AND s.bp_rp IS NOT NULL
   AND s.phot_g_mean_mag IS NOT NULL
-  AND n.period IS NOT NULL
   AND n.period > 0
 """.strip()
 
@@ -108,8 +112,8 @@ def export_figures(frame: pd.DataFrame, fig_dir) -> list[str]:
     )
     ax.set_xticks(range(len(counts)))
     ax.set_xticklabels(list(counts.index), rotation=30, ha="right", fontsize=8)
-    ax.set_ylabel("Stars in teaching join")
-    ax.set_title("NSS solution_type counts (teaching subsets, N=2500 cap)")
+    ax.set_ylabel("Stars retained")
+    ax.set_title(f"NSS solution_type counts (capped near N={TARGET_PER_TYPE})")
     for i, v in enumerate(counts.values):
         ax.text(i, v + max(counts.values) * 0.02, f"{int(v):,}", ha="center", fontsize=7)
     fig.tight_layout()
@@ -200,16 +204,21 @@ def main() -> None:
     parts: list[pd.DataFrame] = []
     query_meta: list[dict] = []
     for stype in SOLUTION_TYPES:
-        adql = _adql_for(stype)
         safe = stype.lower().replace(" ", "_")
         try:
-            part = fetch_adql_cached(adql, cache_dir=paths.cache_dir, name=f"nss_{safe}")
+            fetched = fetch_selection(
+                _SELECT,
+                _from_where_for(stype),
+                name=f"nss_{safe}",
+                cache_dir=paths.cache_dir,
+                target_n=TARGET_PER_TYPE,
+            )
         except Exception as exc:  # noqa: BLE001
             print(f"  SKIP {stype}: {exc}", flush=True)
             continue
-        parts.append(part)
-        query_meta.append({"name": f"nss_{safe}", "adql": adql, "n_rows": len(part)})
-        print(f"  {stype}: {len(part)}", flush=True)
+        parts.append(fetched.frame)
+        query_meta.append(fetched.meta(f"nss_{safe}") | {"solution_type": stype})
+        print(f"  {stype}: {len(fetched.frame)} ({fetched.sampling_mode}, total {fetched.n_total})", flush=True)
     if not parts:
         raise RuntimeError("No NSS solution-type joins succeeded")
 
@@ -230,7 +239,8 @@ def main() -> None:
         frame=frame_unique,
         queries=query_meta,
         notes=(
-            "NSS census by solution_type (TOP teaching joins); CMD/period/RUWE diverge; "
+            "NSS census by solution_type (complete or random_index window per type); "
+            "CMD/period/RUWE diverge; "
             f"full stacked frame also at {full_path.name}."
         ),
         table="gaiadr4.nss_two_body_orbit⋈gaia_source",
@@ -274,7 +284,8 @@ display(frame['solution_type'].value_counts().to_frame('N'))
             ),
             md_cell(
                 "# Notes\n\n"
-                "- Still TOP teaching subsets per `solution_type` — not a full NSS download.\\n"
+                "- Per `solution_type`: complete if small, else every row in a uniform "
+                "`random_index` window — not a full NSS download.\\n"
                 "- RUWE is a proxy; orbital solutions are the correction path — they are not identical.\\n"
                 "- DataLink epoch products remain deferred while the archive endpoint is down."
             ),

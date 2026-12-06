@@ -15,19 +15,23 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_adql_cached, fetch_selection, write_simple_manifest
 
 
 ANALYSIS_ID = "14-01-tge-vs-stellar-extinction"
 
-# Two-step fetch: star⋈ap_xp first (archive aborts heavy 3-way TOP joins), then
+# Two-step fetch: star⋈ap_xp first (archive aborts heavy 3-way joins), then
 # map_opt rows for the HEALPix-9 ids implied by source_id (level-12 = // 2^35).
-STARS_ADQL = """
-SELECT TOP 5000
-  s.source_id, s.ra, s.dec, s.l, s.b,
+TARGET_N = 5000
+
+STARS_SELECT = """
+s.source_id, s.ra, s.dec, s.l, s.b,
   s.parallax, s.parallax_over_error,
   s.phot_g_mean_mag, s.bp_rp, s.ag, s.ebpminrp,
   a.azero_gspphot
+""".strip()
+
+STARS_FROM_WHERE = """
 FROM gaiadr4.gaia_source AS s
 JOIN gaiadr4.ap_xp AS a USING (source_id)
 WHERE s.parallax_over_error >= 10
@@ -36,7 +40,6 @@ WHERE s.parallax_over_error >= 10
   AND s.phot_g_mean_mag IS NOT NULL
   AND s.ag IS NOT NULL
   AND a.azero_gspphot IS NOT NULL
-  AND s.random_index BETWEEN 0 AND 50000000
 """.strip()
 
 HPX12_DIV = 2**35  # Gaia nested HEALPix level-12 in source_id
@@ -179,8 +182,16 @@ def main() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    stars = fetch_adql_cached(STARS_ADQL, cache_dir=paths.cache_dir, name="stars_apxp_ag")
-    stars = stars.copy()
+    fetched = fetch_selection(
+        STARS_SELECT,
+        STARS_FROM_WHERE,
+        name="stars_apxp_ag",
+        cache_dir=paths.cache_dir,
+        target_n=TARGET_N,
+        try_count=False,
+        probe_fraction=0.001,
+    )
+    stars = fetched.frame.copy()
     stars["healpix_tge"] = _healpix9(stars["source_id"].to_numpy())
     tge = _fetch_tge_for_healpix(paths.cache_dir, stars["healpix_tge"].to_numpy())
     frame = stars.merge(tge, left_on="healpix_tge", right_on="healpix_id", how="inner")
@@ -192,11 +203,12 @@ def main() -> None:
         output_parquet=paths.sample_parquet_path,
         frame=frame,
         queries=[
-            {"name": "stars_apxp_ag", "adql": STARS_ADQL, "n_rows": len(stars)},
+            fetched.meta("stars_apxp_ag"),
             {
                 "name": "tge_hpx_chunks",
                 "adql": "SELECT … FROM total_galactic_extinction_map_opt WHERE healpix_id IN (…)",
                 "n_rows": len(tge),
+                "sampling_mode": "derived",
             },
         ],
         notes=(

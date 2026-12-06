@@ -41,15 +41,15 @@ SAMPLE_COLUMNS: tuple[str, ...] = (
     "random_index",
 )
 
-# Public ESA TAP aborts long anonymous jobs (~60s). Large-band TOP without
-# ORDER BY early-stops in HEALPix order (northern Dec imprint). ORDER BY
-# random_index on large bands also aborts. Spatially honest design that works:
-# tile a contiguous random_index range with bands of width page_size and
-# SELECT TOP page_size inside each band (≈ complete scan of that slice).
-DEFAULT_PAGE_SIZE = 5_000
-DEFAULT_CHUNK_SIZE = 5_000  # = page_size: one contiguous permutation slice
-# 60 bands × 5k ≈ 300k raw rows across random_index 0…299_999
-DEFAULT_RANDOM_INDEX_MAX = 299_999
+# Public ESA TAP aborts anonymous jobs at 60 s. A TOP that truncates returns
+# archive (HEALPix) order, and ORDER BY random_index on large bands aborts.
+# Design that works: tile a contiguous random_index range with bands of width
+# chunk_size and fetch *every* passing row in each band; page_size is only a
+# safety cap well above the expected count (≈6.5% of indices pass the cuts).
+DEFAULT_PAGE_SIZE = 40_000
+DEFAULT_CHUNK_SIZE = 250_000
+# 17 bands × 250k indices ≈ 2.8e5 rows after server-side cuts
+DEFAULT_RANDOM_INDEX_MAX = 4_249_999
 DEFAULT_PARALLAX_OVER_ERROR_MIN = 10.0
 DEFAULT_COLOUR_ERROR_MAX = 0.05
 DEFAULT_FLUX_OVER_ERROR_MIN = 10.0
@@ -130,8 +130,8 @@ def build_sample_adql(
 ) -> str:
     """ADQL for one contiguous ``random_index`` slice (spatially honest).
 
-    Band width should equal ``page_size`` so ``TOP page_size`` nearly completes
-    the window without ``ORDER BY`` (large-band ORDER BY aborts on public TAP).
+    ``TOP page_size`` is a safety cap above the band's passing-row count, so the
+    band is fetched completely; :func:`fetch_sample` refuses a capped band.
     """
     cfg = config or SampleConfig()
     lo = 0 if random_index_lo is None else random_index_lo
@@ -249,11 +249,11 @@ def write_manifest(
         "representative": True,
         "sampling_mode": "contiguous_random_index_slices",
         "sampling_note": (
-            "Spatially honest design under public TAP limits: tile a contiguous "
-            "random_index range with bands of width page_size and SELECT TOP "
-            "page_size inside each band (≈ complete scan of that permutation "
-            "slice; all-sky modulo quality cuts). Large-band ORDER BY aborts; "
-            "large-band unordered TOP imprints HEALPix/Dec. Each request is "
+            "Every row passing the server-side cuts in random_index "
+            f"0…{config.random_index_max}, fetched in complete bands of width "
+            f"{config.chunk_size} (TOP {config.page_size} is a safety cap, never "
+            "reached). The window is a uniform random subset of gaia_source, so "
+            "the sample is all-sky modulo the quality cuts. Each request is "
             "cached under {cache_root}/<analysis>/chunks/ as .parquet + .adql + "
             ".json before the next quest."
         ),
@@ -349,6 +349,11 @@ def fetch_sample(
                 )
             chunk = run_adql(query, verbose=verbose, prefer_sync=False)
             n_raw = int(len(chunk))
+            if n_raw >= cfg.page_size:
+                raise RuntimeError(
+                    f"Band {lo}–{hi} hit the TOP {cfg.page_size} cap; narrow chunk_size "
+                    "so every band is fetched completely."
+                )
 
             # Cache THIS request before starting another.
             write_request_cache(chunks_dir, lo=lo, hi=hi, query=query, frame=chunk)

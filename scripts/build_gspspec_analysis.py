@@ -15,20 +15,24 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 
 
 ANALYSIS_ID = "12-01-ap-rvs-gspspec"
 
-ADQL = """
-SELECT TOP 5000
-  s.source_id, s.ra, s.dec, s.l, s.b,
+TARGET_N = 5000
+
+SELECT = """
+s.source_id, s.ra, s.dec, s.l, s.b,
   s.parallax, s.parallax_over_error,
   s.phot_g_mean_mag, s.bp_rp,
   r.teff_gspspec, r.logg_gspspec, r.mh_gspspec,
   r.alphafe_gspspec, r.feh_gspspec, r.flags_gspspec,
   x.teff_gspphot, x.logg_gspphot, x.mh_gspphot,
   c.mgfe_gspspec
+""".strip()
+
+FROM_WHERE = """
 FROM gaiadr4.ap_rvs AS r
 JOIN gaiadr4.gaia_source AS s USING (source_id)
 JOIN gaiadr4.ap_xp AS x USING (source_id)
@@ -42,7 +46,6 @@ WHERE s.parallax_over_error >= 10
   AND r.mh_gspspec IS NOT NULL
   AND x.teff_gspphot IS NOT NULL
   AND x.mh_gspphot IS NOT NULL
-  AND s.random_index BETWEEN 0 AND 50000000
 """.strip()
 
 
@@ -169,17 +172,25 @@ def main() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    frame = fetch_adql_cached(ADQL, cache_dir=paths.cache_dir, name="ap_rvs_xp_join")
-    frame = add_absolute_g_mag(frame)
+    fetched = fetch_selection(
+        SELECT,
+        FROM_WHERE,
+        name="ap_rvs_xp_join",
+        cache_dir=paths.cache_dir,
+        target_n=TARGET_N,
+        try_count=False,
+        probe_fraction=0.01,
+    )
+    frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
     write_simple_manifest(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=frame,
-        queries=[{"name": "ap_rvs_xp_join", "adql": ADQL, "n_rows": len(frame)}],
+        queries=[fetched.meta("ap_rvs_xp_join")],
         notes=(
             "ap_rvs GSP-Spec ⋈ gaia_source ⋈ ap_xp (GSP-Phot) with optional ap_chem; "
-            "teaching TOP subset for Phot vs Spec diverge."
+            "every row in a random_index window for Phot vs Spec diverge."
         ),
         table="gaiadr4.ap_rvs⋈gaia_source⋈ap_xp(+ap_chem)",
     )
@@ -232,7 +243,7 @@ display(Markdown(
     "**Notes**\\n\\n"
     "- Requiring both `ap_rvs` and `ap_xp` is itself a selection (bright enough for RVS).\\n"
     "- Scatter off the Phot–Spec 1:1 line is the diverge beat — neither silently corrects the other.\\n"
-    "- `ap_chem` abundances (e.g. Mg) are sparse in this TOP window; $[\\\\alpha/\\\\mathrm{Fe}]$ carries the chemistry theme."
+    "- `ap_chem` abundances (e.g. Mg) are sparse in this window; $[\\\\alpha/\\\\mathrm{Fe}]$ carries the chemistry theme."
 ))
 """
             ),

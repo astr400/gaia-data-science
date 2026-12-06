@@ -16,7 +16,7 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths, cache_root
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 from gaia_common.sample import load_sample
 
 
@@ -26,37 +26,33 @@ def build_pulsators() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    cep_q = """
-SELECT TOP 3000
-  s.source_id, s.ra, s.dec, s.parallax, s.parallax_over_error,
-  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe,
-  c.pf AS period_day, c.type_best_classification AS var_class,
-  'Cepheid' AS var_family
-FROM gaiadr4.vari_cepheid AS c
+    cols = (
+        "s.source_id, s.ra, s.dec, s.l, s.b, s.parallax, s.parallax_over_error,\n"
+        "  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe"
+    )
+    where = """
 JOIN gaiadr4.gaia_source AS s USING (source_id)
 WHERE s.parallax_over_error >= 5
   AND s.parallax > 0.2
   AND s.bp_rp IS NOT NULL
   AND s.phot_g_mean_mag IS NOT NULL
-  AND c.pf IS NOT NULL
 """.strip()
-    rr_q = """
-SELECT TOP 5000
-  s.source_id, s.ra, s.dec, s.parallax, s.parallax_over_error,
-  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe,
-  r.pf AS period_day, r.best_classification AS var_class,
-  'RRLyrae' AS var_family
-FROM gaiadr4.vari_rrlyrae AS r
-JOIN gaiadr4.gaia_source AS s USING (source_id)
-WHERE s.parallax_over_error >= 5
-  AND s.parallax > 0.2
-  AND s.bp_rp IS NOT NULL
-  AND s.phot_g_mean_mag IS NOT NULL
-  AND r.pf IS NOT NULL
-""".strip()
-
-    cep = fetch_adql_cached(cep_q, cache_dir=paths.cache_dir, name="vari_cepheid_join")
-    rr = fetch_adql_cached(rr_q, cache_dir=paths.cache_dir, name="vari_rrlyrae_join")
+    cep_f = fetch_selection(
+        f"{cols},\n  c.pf AS period_day, c.type_best_classification AS var_class",
+        f"FROM gaiadr4.vari_cepheid AS c\n{where}\n  AND c.pf IS NOT NULL",
+        name="vari_cepheid_join",
+        cache_dir=paths.cache_dir,
+        target_n=3000,
+    )
+    rr_f = fetch_selection(
+        f"{cols},\n  r.pf AS period_day, r.best_classification AS var_class",
+        f"FROM gaiadr4.vari_rrlyrae AS r\n{where}\n  AND r.pf IS NOT NULL",
+        name="vari_rrlyrae_join",
+        cache_dir=paths.cache_dir,
+        target_n=5000,
+    )
+    cep = cep_f.frame.assign(var_family="Cepheid")
+    rr = rr_f.frame.assign(var_family="RRLyrae")
     frame = pd.concat([cep, rr], ignore_index=True).drop_duplicates("source_id")
     frame = add_absolute_g_mag(frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -64,10 +60,7 @@ WHERE s.parallax_over_error >= 5
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=frame,
-        queries=[
-            {"name": "vari_cepheid_join", "adql": cep_q, "n_rows": len(cep)},
-            {"name": "vari_rrlyrae_join", "adql": rr_q, "n_rows": len(rr)},
-        ],
+        queries=[cep_f.meta("vari_cepheid_join"), rr_f.meta("vari_rrlyrae_join")],
         notes="Cepheid + RR Lyrae joined to gaia_source; period_day from pf; didactic CMD / P–L sketch.",
         table="gaiadr4.vari_cepheid+vari_rrlyrae⋈gaia_source",
     )
@@ -194,28 +187,30 @@ def build_nss_orbits() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    nss_q = """
-SELECT TOP 5000
-  s.source_id, s.ra, s.dec, s.parallax, s.parallax_over_error,
-  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe,
-  n.solution_type, n.period, n.eccentricity, n.significance
+    nss_f = fetch_selection(
+        "s.source_id, s.ra, s.dec, s.l, s.b, s.parallax, s.parallax_over_error,\n"
+        "  s.phot_g_mean_mag, s.bp_rp, s.pmra, s.pmdec, s.ruwe,\n"
+        "  n.solution_type, n.period, n.eccentricity, n.significance",
+        """
 FROM gaiadr4.nss_two_body_orbit AS n
 JOIN gaiadr4.gaia_source AS s USING (source_id)
 WHERE s.parallax_over_error >= 10
   AND s.parallax > 0
   AND s.bp_rp IS NOT NULL
   AND s.phot_g_mean_mag IS NOT NULL
-  AND n.period IS NOT NULL
   AND n.period > 0
-""".strip()
-    nss = fetch_adql_cached(nss_q, cache_dir=paths.cache_dir, name="nss_orbit_join")
-    nss = add_absolute_g_mag(nss)
+""".strip(),
+        name="nss_orbit_join",
+        cache_dir=paths.cache_dir,
+        target_n=5000,
+    )
+    nss = add_absolute_g_mag(nss_f.frame)
     nss.to_parquet(paths.sample_parquet_path, index=False)
     write_simple_manifest(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=nss,
-        queries=[{"name": "nss_orbit_join", "adql": nss_q, "n_rows": len(nss)}],
+        queries=[nss_f.meta("nss_orbit_join")],
         notes="nss_two_body_orbit ⋈ gaia_source; compare orbital solutions to RUWE proxy on POC.",
         table="gaiadr4.nss_two_body_orbit⋈gaia_source",
     )
@@ -323,7 +318,7 @@ display(Markdown(f"NSS orbits **{len(nss):,}**; median period {nss['period'].med
 display(Markdown(
     "**Notes**\\n\\n"
     "- NSS tables publish orbital parameters; RUWE alone does not yield $q$ or $P$.\\n"
-    "- TOP early-stop join is a teaching subset, not a complete NSS census.\\n"
+    "- Every NSS orbit inside a uniform `random_index` window, not a complete NSS census.\\n"
     "- Extends Part II Chapter 3 (binary proxy) with a true DR4 product."
 ))
 """

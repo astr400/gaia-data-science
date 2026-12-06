@@ -16,7 +16,7 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths, cache_root
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 from gaia_common.sample import SAMPLE_COLUMNS, load_sample
 
 COLS = ",\n       ".join(SAMPLE_COLUMNS)
@@ -365,8 +365,9 @@ def build_young_association() -> None:
     # Upper Scorpius: RA≈243°, Dec≈−23°, d≈145 pc, ϖ≈6.9 mas
     # Typical PM ~ (−10, −25) mas/yr (order of magnitude; window stated in Notes).
     ra0, dec0, radius_deg = 243.0, -23.0, 5.0
-    query = f"""
-SELECT TOP 5000 {COLS}
+    fetched = fetch_selection(
+        COLS,
+        f"""
 FROM gaiadr4.gaia_source
 WHERE 1 = CONTAINS(
         POINT('ICRS', ra, dec),
@@ -376,9 +377,15 @@ WHERE 1 = CONTAINS(
   AND parallax_over_error >= 5
   AND phot_g_mean_mag IS NOT NULL
   AND bp_rp IS NOT NULL
-""".strip()
-    cone = fetch_adql_cached(query, cache_dir=paths.cache_dir, name="upper_sco_cone")
-    cone = add_absolute_g_mag(cone)
+""".strip(),
+        name="upper_sco_cone",
+        cache_dir=paths.cache_dir,
+        target_n=50_000,
+        random_index_column="random_index",
+    )
+    if fetched.sampling_mode != "complete":
+        raise RuntimeError("Upper Sco cone should be fetched complete")
+    cone = add_absolute_g_mag(fetched.frame)
 
     members = cone.loc[
         (cone["parallax"] > 5.5)
@@ -412,9 +419,9 @@ WHERE 1 = CONTAINS(
         output_parquet=paths.sample_parquet_path,
         frame=members,
         queries=[
-            {
-                "name": "upper_sco_cone",
-                "adql": query,
+            fetched.meta("upper_sco_cone")
+            | {
+                "sampling_mode": "cone_complete",
                 "n_cone": len(cone),
                 "n_members": len(members),
                 "n_above_ms": len(above_ms),

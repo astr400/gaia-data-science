@@ -17,7 +17,7 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths, cache_root
 from gaia_common.plotting import annotate_cmd_ridges, configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 from gaia_common.sample import (
     SAMPLE_COLUMNS,
     SampleConfig,
@@ -215,14 +215,11 @@ def build_volume_limited() -> None:
     poc_sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
     n_poc_vol = int((poc_sample["parallax"] > 10).sum())
 
-    # Nearby stars are sparse: large random_index windows with parallax>10 abort on
-    # public TAP. Use Dec-strip TOP early-stop (dense enough to finish ~10s).
-    queries = []
-    frames = []
-    dec_strips = [(-90, -45), (-45, -15), (-15, 15), (15, 45), (45, 90)]
-    for lo, hi in dec_strips:
-        query = f"""
-SELECT TOP 5000 {COLS}
+    # Every star with parallax > 10 mas inside a uniform random_index window
+    # (COUNT(*) of the full selection is recorded as n_total).
+    fetched = fetch_selection(
+        COLS,
+        """
 FROM gaiadr4.gaia_source
 WHERE parallax > 10
   AND parallax_over_error >= 10
@@ -230,14 +227,14 @@ WHERE parallax > 10
   AND bp_rp IS NOT NULL
   AND phot_bp_mean_flux_over_error > 10
   AND phot_rp_mean_flux_over_error > 10
-  AND dec >= {lo} AND dec < {hi}
-""".strip()
-        name = f"vol_dec_{lo}_{hi}".replace("-", "m")
-        frame = fetch_adql_cached(query, cache_dir=paths.cache_dir, name=name)
-        frames.append(frame)
-        queries.append({"name": name, "adql": query, "n_rows": len(frame)})
-
-    raw = pd.concat(frames, ignore_index=True).drop_duplicates(subset=["source_id"]).reset_index(drop=True)
+""".strip(),
+        name="vol_plx10",
+        cache_dir=paths.cache_dir,
+        target_n=25_000,
+        random_index_column="random_index",
+    )
+    queries = [fetched.meta("vol_plx10")]
+    raw = fetched.frame.drop_duplicates(subset=["source_id"]).reset_index(drop=True)
     sample = add_absolute_g_mag(apply_local_quality_cuts(raw, SampleConfig()))
     out_parquet = paths.sample_parquet_path
     sample.to_parquet(out_parquet, index=False)
@@ -248,8 +245,9 @@ WHERE parallax > 10
         queries=queries,
         notes=(
             f"Volume-limited: parallax > 10 mas (d < 100 pc). "
-            f"POC cache alone had only {n_poc_vol} such stars; dedicated Dec-strip TOP fetch "
-            "(sparse parallax>10 + large random_index windows abort on public TAP)."
+            f"POC cache alone had only {n_poc_vol} such stars; dedicated fetch of every "
+            f"such star in random_index window ({fetched.window_fraction:.1%} of the "
+            f"{fetched.n_total:,}-star selection)."
         ),
     )
 
@@ -280,7 +278,7 @@ WHERE parallax > 10
             md_cell(
                 """# Volume-limited CMD
 
-Local volume view: $\\varpi > 10\\,\\mathrm{mas}$ ($d < 100\\,\\mathrm{pc}$) with the same quality family as the POC. Contrasts the magnitude-limited feel of the stratified TOP sample.
+Local volume view: $\\varpi > 10\\,\\mathrm{mas}$ ($d < 100\\,\\mathrm{pc}$) with the same quality family as the POC. Contrasts the magnitude-limited feel of the stratified POC sample.
 
 | Symbol | Code name | Content |
 | --- | --- | --- |
@@ -317,7 +315,7 @@ poc_sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
 display(Markdown(
     f"Volume-limited **{len(sample):,}** stars (`{paths.sample_parquet_path}`).\\n\\n"
     f"POC had only **{(poc_sample['parallax'] > 10).sum():,}** stars with $\\varpi>10$ mas — "
-    f"dedicated Dec-strip TOP fetch under `{cache_root()}/03-volume-limited-cmd/`."
+    f"dedicated random_index-window fetch under `{cache_root()}/03-volume-limited-cmd/`."
 ))
 """
             ),
@@ -338,7 +336,7 @@ display(Markdown(
     "**Notes**\\n\\n"
     "- Volume cut removes distant luminous giants that dominate a magnitude-limited CMD.\\n"
     "- Nearby M dwarfs become relatively more visible.\\n"
-    "- Sampling: Dec-strip TOP early-stop (not random_index bands) — within-strip archive order can still imprint sky structure.\\n"
+    "- Sampling: every $\\\\varpi>10$ mas star inside a uniform `random_index` window (manifest records the window fraction and the full-selection count).\\n"
     "- Residual bias: $\\varpi/\\sigma_\\varpi$ and colour S/N cuts still favour cleaner photometry."
 ))
 """
@@ -468,36 +466,33 @@ def build_extinction_sightlines() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    def sightline_query(name: str, b_clause: str, l_lo: float, l_hi: float) -> tuple[str, pd.DataFrame]:
-        # Longitude strips + |b| cut: TOP early-stop without sparse random_index scans.
-        query = f"""
-SELECT TOP 5000 {COLS}
+    def sightline(name: str, b_clause: str):
+        # Every star of the |b| selection inside a uniform random_index window.
+        return fetch_selection(
+            COLS,
+            f"""
 FROM gaiadr4.gaia_source
 WHERE {b_clause}
-  AND l >= {l_lo} AND l < {l_hi}
   AND parallax_over_error >= 10
   AND parallax > 0
   AND phot_g_mean_mag IS NOT NULL
   AND bp_rp IS NOT NULL
   AND phot_bp_mean_flux_over_error > 10
   AND phot_rp_mean_flux_over_error > 10
-""".strip()
-        frame = fetch_adql_cached(query, cache_dir=paths.cache_dir, name=name)
-        return query, frame
+""".strip(),
+            name=name,
+            cache_dir=paths.cache_dir,
+            target_n=15_000,
+            random_index_column="random_index",
+            try_count=False,
+            probe_fraction=1e-4,
+        )
 
-    plane_parts = []
-    pole_parts = []
-    queries = []
-    l_strips = [(0, 120), (120, 240), (240, 360)]
-    for l_lo, l_hi in l_strips:
-        name = f"plane_l_{l_lo}_{l_hi}"
-        q, f = sightline_query(name, "ABS(b) < 10", l_lo, l_hi)
-        plane_parts.append(f)
-        queries.append({"name": name, "adql": q, "n_rows": len(f)})
-        name = f"pole_l_{l_lo}_{l_hi}"
-        q, f = sightline_query(name, "ABS(b) > 50", l_lo, l_hi)
-        pole_parts.append(f)
-        queries.append({"name": name, "adql": q, "n_rows": len(f)})
+    plane_f = sightline("plane_absb_lt10", "ABS(b) < 10")
+    pole_f = sightline("pole_absb_gt50", "ABS(b) > 50")
+    plane_parts = [plane_f.frame]
+    pole_parts = [pole_f.frame]
+    queries = [plane_f.meta("plane_absb_lt10"), pole_f.meta("pole_absb_gt50")]
 
     plane = add_absolute_g_mag(
         apply_local_quality_cuts(
@@ -520,7 +515,7 @@ WHERE {b_clause}
         output_parquet=paths.sample_parquet_path,
         frame=combined,
         queries=queries,
-        notes="Plane |b|<10 vs high latitude |b|>50; stratified TOP; observational reddening only.",
+        notes="Plane |b|<10 vs high latitude |b|>50; every star in a random_index window; observational reddening only.",
     )
 
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), sharex=True, sharey=True)
@@ -618,8 +613,9 @@ def build_open_cluster() -> None:
     # Pleiades: RA≈56.75°, Dec≈24.12°, d≈136 pc, ϖ≈7.4 mas; pmra≈20, pmdec≈−45
     # Public TAP aborts large soft cones; keep radius modest and pre-filter parallax.
     ra0, dec0, radius_deg = 56.75, 24.12, 2.0
-    query = f"""
-SELECT TOP 5000 {COLS}
+    fetched = fetch_selection(
+        COLS,
+        f"""
 FROM gaiadr4.gaia_source
 WHERE 1 = CONTAINS(
         POINT('ICRS', ra, dec),
@@ -629,9 +625,16 @@ WHERE 1 = CONTAINS(
   AND parallax_over_error >= 5
   AND phot_g_mean_mag IS NOT NULL
   AND bp_rp IS NOT NULL
-""".strip()
-    cone = fetch_adql_cached(query, cache_dir=paths.cache_dir, name="pleiades_cone_r2")
-    cone = add_absolute_g_mag(cone)
+""".strip(),
+        name="pleiades_cone_r2",
+        cache_dir=paths.cache_dir,
+        target_n=50_000,
+        random_index_column="random_index",
+    )
+    if fetched.sampling_mode != "complete":
+        raise RuntimeError("Pleiades cone should be fetched complete")
+    query = fetched.adql
+    cone = add_absolute_g_mag(fetched.frame)
 
     # Membership window (literature-ish; stated in Notes)
     members = cone.loc[
@@ -649,7 +652,10 @@ WHERE 1 = CONTAINS(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=members,
-        queries=[{"name": "pleiades_cone", "adql": query, "n_cone": len(cone), "n_members": len(members)}],
+        queries=[
+            fetched.meta("pleiades_cone")
+            | {"sampling_mode": "cone_complete", "n_cone": len(cone), "n_members": len(members)}
+        ],
         notes=(
             "Pleiades cone 2° around (56.75, 24.12) with TAP parallax 4–12 mas. "
             "Membership: 5.5<parallax<9.5 mas, 10<pmra<30, -55<pmdec<-35 mas/yr. Heuristic only."

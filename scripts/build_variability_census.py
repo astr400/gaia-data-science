@@ -16,7 +16,7 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_adql_cached, write_simple_manifest
+from gaia_common.query_cache import fetch_selection, write_simple_manifest
 from gaia_common.sample import load_sample
 
 
@@ -31,51 +31,31 @@ WHERE s.parallax_over_error >= 5
   AND s.phot_g_mean_mag IS NOT NULL
 """.strip()
 
-QUERIES: dict[str, str] = {
-    "Cepheid": f"""
-SELECT TOP 2000
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp,
-  c.pf AS period_day, 'Cepheid' AS var_family
-FROM gaiadr4.vari_cepheid AS c
-{_JOIN}
-  AND c.pf IS NOT NULL
-""".strip(),
-    "RRLyrae": f"""
-SELECT TOP 4000
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp,
-  r.pf AS period_day, 'RRLyrae' AS var_family
-FROM gaiadr4.vari_rrlyrae AS r
-{_JOIN}
-  AND r.pf IS NOT NULL
-""".strip(),
-    "EclipsingBinary": f"""
-SELECT TOP 4000
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp,
-  1.0 / e.frequency AS period_day, 'EclipsingBinary' AS var_family
-FROM gaiadr4.vari_eclipsing_binary AS e
-{_JOIN}
-  AND e.frequency IS NOT NULL
-  AND e.frequency > 0
-""".strip(),
-    "YSO": f"""
-SELECT TOP 3000
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp,
-  'YSO' AS var_family
-FROM gaiadr4.vari_yso AS y
-{_JOIN}
-""".strip(),
-    "Flaring": f"""
-SELECT TOP 3000
-  s.source_id, s.ra, s.dec, s.l, s.b,
-  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp,
-  'Flaring' AS var_family
-FROM gaiadr4.vari_flaring_star AS f
-{_JOIN}
-""".strip(),
+_COLS = (
+    "s.source_id, s.ra, s.dec, s.l, s.b,\n"
+    "  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp"
+)
+
+# family -> (select, from_where, target_n). Small selections come back complete;
+# larger ones as every row inside a random_index window sized to target_n.
+QUERIES: dict[str, tuple[str, str, int]] = {
+    "Cepheid": (
+        f"{_COLS},\n  c.pf AS period_day",
+        f"FROM gaiadr4.vari_cepheid AS c\n{_JOIN}\n  AND c.pf IS NOT NULL",
+        2000,
+    ),
+    "RRLyrae": (
+        f"{_COLS},\n  r.pf AS period_day",
+        f"FROM gaiadr4.vari_rrlyrae AS r\n{_JOIN}\n  AND r.pf IS NOT NULL",
+        4000,
+    ),
+    "EclipsingBinary": (
+        f"{_COLS},\n  1.0 / e.frequency AS period_day",
+        f"FROM gaiadr4.vari_eclipsing_binary AS e\n{_JOIN}\n  AND e.frequency > 0",
+        4000,
+    ),
+    "YSO": (_COLS, f"FROM gaiadr4.vari_yso AS y\n{_JOIN}", 3000),
+    "Flaring": (_COLS, f"FROM gaiadr4.vari_flaring_star AS f\n{_JOIN}", 3000),
 }
 
 FAMILY_COLORS = {
@@ -201,15 +181,18 @@ def main() -> None:
 
     parts: list[pd.DataFrame] = []
     query_meta: list[dict] = []
-    for fam, adql in QUERIES.items():
-        part = fetch_adql_cached(adql, cache_dir=paths.cache_dir, name=f"vari_{fam.lower()}")
-        part = part.copy()
+    for fam, (select, from_where, target_n) in QUERIES.items():
+        name = f"vari_{fam.lower()}"
+        fetched = fetch_selection(
+            select, from_where, name=name, cache_dir=paths.cache_dir, target_n=target_n
+        )
+        part = fetched.frame.copy()
         part["var_family"] = fam
         if "period_day" not in part.columns:
             part["period_day"] = np.nan
         parts.append(part)
-        query_meta.append({"name": f"vari_{fam.lower()}", "adql": adql, "n_rows": len(part)})
-        print(f"  {fam}: {len(part)}", flush=True)
+        query_meta.append(fetched.meta(name) | {"var_family": fam})
+        print(f"  {fam}: {len(part)} ({fetched.sampling_mode}, total {fetched.n_total})", flush=True)
 
     frame = pd.concat(parts, ignore_index=True).drop_duplicates("source_id")
     frame = add_absolute_g_mag(frame)
@@ -220,8 +203,8 @@ def main() -> None:
         frame=frame,
         queries=query_meta,
         notes=(
-            "Expanded variability census: Cepheid, RR Lyrae, EB, YSO, flaring "
-            "TOP joins to gaia_source; class loci diverge on the CMD."
+            "Variability census: Cepheid and RR Lyrae selections complete; EB, YSO, "
+            "flaring as every row in a random_index window (see per-query n_total)."
         ),
         table="gaiadr4.vari_*⋈gaia_source",
     )
@@ -264,7 +247,8 @@ display(frame['var_family'].value_counts().to_frame('N'))
             ),
             md_cell(
                 "# Notes\n\n"
-                "- Still TOP teaching subsets — not a full DR4 variability census.\n"
+                "- Cepheid / RR Lyrae are complete for the stated cuts; EB, YSO and flaring are "
+                "uniform `random_index` windows, so class counts are not relative abundances.\n"
                 "- DataLink epoch photometry (light curves) remains deferred while the "
                 "archive DataLink endpoint is unavailable.\n"
                 "- Selection ($\\\\varpi/\\\\sigma_\\\\varpi\\\\ge 5$) biases nearby / better-measured variables."
