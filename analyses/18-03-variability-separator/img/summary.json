@@ -1,0 +1,22 @@
+{
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": {
+    "logistic": 0.079,
+    "network": 3.677
+  },
+  "n": 14411,
+  "n_train": 10087,
+  "n_holdout": 4324,
+  "class_counts": {
+    "Cepheid": 725,
+    "RRLyrae": 3692,
+    "EclipsingBinary": 4000,
+    "YSO": 2999,
+    "Flaring": 2995
+  },
+  "off_diagonal_logistic": 575,
+  "off_diagonal_network": 331,
+  "prediction_differ_frac": 0.0969,
+  "verdict": "support"
+}

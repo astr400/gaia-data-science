@@ -1,0 +1,8 @@
+{
+  "figures": [
+    "cmd_teff_kiel.png",
+    "cmd_mh.png",
+    "distance_parallax_vs_gspphot.png"
+  ],
+  "n": 5000
+}

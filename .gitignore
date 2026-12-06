@@ -1,0 +1,33 @@
+.venv/
+.ipynb_checkpoints/
+__pycache__/
+*.py[cod]
+.ipython/
+tmp/
+*.egg-info/
+dist/
+build/
+.env
+.DS_Store
+
+# Large Gaia products if ever written under analyses/*/data/
+analyses/**/data/*.parquet
+analyses/**/data/chunks/
+analyses/**/data/chunks/**
+!analyses/**/data/chunks/.gitkeep
+analyses/**/data/*.fits
+analyses/**/data/*.vot
+analyses/**/data/*.csv
+!analyses/**/data/.gitkeep
+# Bulk caches live under GAIA_DS_CACHE_ROOT (external); never commit them
+
+# LaTeX writeup auxiliaries (keep writeup/main.pdf)
+writeup/*.aux
+writeup/*.log
+writeup/*.out
+writeup/*.toc
+writeup/*.fls
+writeup/*.fdb_latexmk
+writeup/*.synctex.gz
+writeup/missfont.log
+

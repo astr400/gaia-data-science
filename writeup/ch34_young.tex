@@ -1,0 +1,79 @@
+\section{Young stars and the cool convective boundary}
+
+\subsection{Concept}
+
+A fully convective star has a cool boundary: at fixed mass the photosphere sits
+near one effective temperature while the luminosity falls. That boundary is the
+Hayashi limit. Integrating it gives an age at which the track bends hotter.
+Gaia does not measure that age. It counts stars above the field main sequence
+and records their colour.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Cool convective boundary & Nearly fixed $\log T_{\mathrm{eff}}$ while $L$ falls \\
+Bend age & Age when the integrated track leaves that boundary \\
+Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at fixed $\BpRp$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+The Hayashi limit is a nearly vertical cool boundary in $\log T_{\mathrm{eff}}$
+at high $L$ for a fully convective star. Bend ages and the $1\,M_\odot$
+surface-convection marker come from MESA r26.4.1 histories already on disk
+($1$, $2$, $5$, $13$, and $15\,M_\odot$): the cool stretch bends at
+$6.0\,\mathrm{Myr}$ ($1\,M_\odot$), $0.95\,\mathrm{Myr}$ ($2\,M_\odot$),
+$0.010\,\mathrm{Myr}$ ($5\,M_\odot$), and $6.7\times 10^{-4}\,\mathrm{Myr}$
+($13$ and $15\,M_\odot$); the $1\,M_\odot$ surface convection zone has
+retreated by $36\,\mathrm{Myr}$. These ages are order-of-magnitude
+benchmarks, not fits to the Gaia CMD. Comparison ages:
+$\sim 10\,\mathrm{Myr}$ for Upper Scorpius, and $50\,\mathrm{Myr}$ for the
+youngest schematic isochrone of Section~3.2.
+
+\samplecard
+  {Upper Scorpius cone on \texttt{gaia\_source}; field ridge from the
+   $d<100\,\mathrm{pc}$ sample (Section~2.3)}
+  {Cone parallax $5$--$10\,\mathrm{mas}$; membership
+   $5.5<\parallax<9$, $-30<\pmra<5$, $-40<\pmdec<-10$}
+  {Members $N=2{,}418$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}000$}
+  {Heuristic membership; the $10\,\mathrm{Myr}$ age is an order of magnitude}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:young-sco} shows the cone members and the stars at least
+$1\,\mathrm{mag}$ above the field ridge. Of those $1{,}000$, $867$ are cool and
+faint ($\BpRp\in[1.5,4]$; median $\MG=8.6$), $77$ are hot and bright
+($\BpRp<0.8$; median $\MG=2.1$), and $56$ fall in the remaining colour bins.
+A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that MESA
+grid; it is already past every bend at $2$--$15\,M_\odot$. Colour and
+magnitude here are observational bins, not masses inferred from $G$, $\BpRp$,
+and $\parallax$. The $50\,\mathrm{Myr}$ isochrone is past the $36\,\mathrm{Myr}$
+marker.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{young_upper_sco.png}
+  \caption{Upper Scorpius cone: members (blue) and stars $\ge 1\,\mathrm{mag}$
+    above the field MS ridge (red; dashed ridge). Axes: $M_G$ vs
+    $\mathrm{BP}-\mathrm{RP}$ (mag).}
+  \label{fig:young-sco}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item On the MESA r26.4.1 grid, the cool convective boundary bends at
+    $6.0\,\mathrm{Myr}$ ($1\,M_\odot$), $0.95\,\mathrm{Myr}$ ($2\,M_\odot$),
+    and well under $1\,\mathrm{Myr}$ at $5$--$15\,M_\odot$.
+  \item Of $1{,}000$ Upper Scorpius stars $\ge 1\,\mathrm{mag}$ above the field
+    ridge, $867$ are cool/faint ($\BpRp\in[1.5,4]$), $77$ are hot/bright
+    ($\BpRp<0.8$), and $56$ lie in other colour bins.
+  \item A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that
+    grid and is already past every bend at $2$--$15\,M_\odot$; colour is not a
+    mass assignment.
+}

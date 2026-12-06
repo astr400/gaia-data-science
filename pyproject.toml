@@ -1,0 +1,42 @@
+[project]
+name = "gaia-data-science"
+version = "0.1.0"
+description = "Gaia DR4 data-science explorations: sampling, CMD/HR diagrams, agent skills."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Brent Allen Thorne", email = "bathorne@berkeley.edu" }]
+requires-python = ">=3.12"
+dependencies = [
+    "gaia-common",
+    "astropy>=7.0",
+    "astroquery>=0.4.10",
+    "ipykernel>=6.29",
+    "jupyterlab>=4.0",
+    "matplotlib>=3.9",
+    "numpy>=2.0",
+    "pandas>=2.2",
+    "pyarrow>=17.0",
+    "requests>=2.32",
+    "ipywidgets>=8.1.9",
+    "ipympl>=0.10.0",
+    "scikit-learn>=1.9.1",
+    "opencv-python-headless>=5.1.0.95",
+    "hdbscan>=0.8.44",
+]
+
+[project.urls]
+Homepage = "https://github.com/astr400/gaia-data-science"
+Repository = "https://github.com/astr400/gaia-data-science"
+Issues = "https://github.com/astr400/gaia-data-science/issues"
+
+[dependency-groups]
+gpu = ["torch>=2.7"]
+
+[tool.uv.sources]
+gaia-common = { path = "common/python", editable = true }
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true

@@ -1,0 +1,64 @@
+\section{Open clusters and isochrones}
+
+\subsection{Concept}
+
+A coeval, nearly single-composition cluster is one age and composition on the
+CMD. An isochrone --- the locus of fixed age and composition --- is the simple
+model. Overlays illustrate morphology; they are not $\chi^2$ age fits. The mixed
+field should diverge from any single isochrone.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Isochrone & Fixed age and composition in the CMD \\
+Membership window & Heuristic cuts in $(\parallax,\pmra,\pmdec)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Pleiades: parallax window $\sim$5.5--9.5\,mas and proper-motion boxes.
+Overlays: solar-[Fe/H] Gaia-band tracks at 50, 100, 150\,Myr with $A_V=0$
+(didactic; Pleiades $A_V\approx 0.12\,\mathrm{mag}$).
+
+\samplecard
+  {Pleiades cone search + heuristic membership; volume field contrast
+   (Section~2.3)}
+  {Parallax / proper-motion boxes; $A_V=0$ isochrone overlays}
+  {Members $\approx 1{,}097$ from cone $2{,}267$; volume field $N\approx 23{,}062$}
+  {Heuristic membership; overlays $\neq$ fitted ages}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:pleiades}: tracks meet the cluster sequence, including a
+parallel equal-mass binary sequence. Figure~\ref{fig:field-iso}: the same
+tracks on a volume-limited field --- a mix of ages, not one fit.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{pleiades_isochrones.png}
+  \caption{Pleiades CMD with solar-[Fe/H] isochrone overlays
+    (50 / 100 / 150\,Myr, $A_V=0$).}
+  \label{fig:pleiades}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{field_isochrone_contrast.png}
+  \caption{Same overlays on a volume-limited field CMD.}
+  \label{fig:field-iso}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Heuristic Pleiades membership ($\approx 1{,}097$ stars) aligns with
+    didactic solar-[Fe/H] overlays at 50--150\,Myr, including a binary sequence.
+  \item The same tracks fail on a mixed-age volume field --- overlays guide
+    morphology reading, not fitted ages.
+  \item Membership windows and $A_V=0$ tracks remain stated approximations.
+}

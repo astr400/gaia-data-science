@@ -1,0 +1,66 @@
+# Writeup style guide (LaTeX)
+
+Single product: repo-root [`writeup/`](../../writeup/) → `main.pdf`. Use with [`gaiads.sty`](gaiads.sty).
+
+House map: [`STYLE.md`](../../STYLE.md). Analyses do **not** ship their own PDFs.
+
+## Voice
+
+Dual mission: **astrophysics fundamentals** and **proper data science**. Concise prose that explores and guides (not “teaches”).
+
+- Concept → simple model → sample/cuts → Gaia demonstrates → Gaia diverges.
+- Support or cut: no weak claims the figures cannot show.
+- Foils / false-method panels are rare.
+- No sibling-repo names; no TAP/ops jargon in reader prose (Sample Cards may name tables/cuts).
+- Captions: feature + axes/units (and density scale). Avoid repeated disclaimers.
+
+## Structure
+
+Five parts (Arabic section numbers `N.M`):
+
+```text
+writeup/
+├── main.tex
+├── preamble.tex
+├── part1_open.tex … part5_open.tex
+├── ch11_….tex … ch14_….tex   % Part I → 1.1–1.4
+├── ch21_….tex … ch23_….tex   % Part II → 2.1–2.3
+├── ch31_….tex … ch34_….tex   % Part III → 3.1–3.4
+├── ch41_….tex … ch43_….tex   % Part IV → 4.1–4.3
+├── ch51_….tex … ch53_….tex   % Part V → 5.1–5.3
+├── chA_glossary.tex
+├── chB_adql_manifest.tex
+├── chC_figure_map.tex
+└── figures/
+```
+
+Each chapter: one `\section` with **Concept**, **Terms & DR4 columns**, **Mathematics**, **Sample Card** (`\samplecard`), **Gaia analysis**, **Key findings** (`\keyfindings`). Section counters reset per `\part`; printed numbers are `1.1`, `2.1`, … (`\arabic{part}.\arabic{section}`). Never use `I.1` as a section ID. Key findings: 2–4 bullets after the figures; no new claims beyond the analysis.
+
+Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
+
+## Narrative
+
+- `frontmatter.tex` — how to use, DR4 architecture, notation.
+- Part openers: one question + italic summary.
+- `coda.tex` — boundaries.
+- Appendices: glossary, ADQL manifest, figure→script map.
+
+## Notation
+
+- Parallax: $\varpi$ (`\parallax`), never $\pi$. Code: `parallax`.
+- Absolute magnitude: $M_G$ (`\MG`); code `absolute_g_mag`.
+- Colour: $\mathrm{BP}-\mathrm{RP}$ (`\BpRp`); code `bp_rp`.
+- Parallax S/N: `\poe`. Macros in `gaiads.sty`.
+
+## Figures
+
+- Exporters → `analyses/<id>/img/`; gather → `writeup/figures/`.
+- One clear figure set per idea; density CMDs for large $N$; bright $M_G$ up.
+
+## Build
+
+```bash
+uv run build-writeup
+uv run build-writeup --clean
+uv run build-writeup --skip-exporters
+```

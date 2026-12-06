@@ -1,0 +1,64 @@
+\section{Extinction-corrected CMDs}
+
+\subsection{Concept}
+
+Part~III showed plane and pole CMDs diverge under dust. Per-star catalogue
+$A_G$ and $E(\BpRp)$ are the correction model. Requiring published extinction
+is itself a selection.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+$A_G$ / \texttt{ag} & Extinction in $G$ (mag) \\
+$E(\BpRp)$ / \texttt{ebpminrp} & Colour excess (mag) \\
+$M_{G,0}$ & $\MG - A_G$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+\begin{align*}
+  M_{G,0} &= \MG - A_G,\\
+  (\BpRp)_0 &= (\BpRp) - E(\BpRp).
+\end{align*}
+
+\samplecard
+  {HQ \texttt{gaia\_source} stars with published \texttt{ag}, \texttt{ebpminrp}}
+  {Baseline quality + non-null extinction labels}
+  {$N=12{,}000$ (fixed-size subsample)}
+  {Requiring published $A_G$ is a selection function}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:extcorr-cmd}: sequences tighten after correction.
+Figure~\ref{fig:extcorr-hist}: published parameter distributions --- median
+$A_G\approx 0.55\,\mathrm{mag}$ on this $N=12{,}000$ subsample
+(90th percentile $\approx 3.2\,\mathrm{mag}$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{extcorr_cmd.png}
+  \caption{Observed vs extinction-corrected CMDs.}
+  \label{fig:extcorr-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{extcorr_hists.png}
+  \caption{Histograms of published $A_G$ and $E(\BpRp)$ (mag).}
+  \label{fig:extcorr-hist}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Per-star $A_G$ / $E(\BpRp)$ corrections tighten CMD sequences relative
+    to the observed diagram.
+  \item Median published $A_G\approx 0.55\,\mathrm{mag}$ on this
+    $N=12{,}000$ subsample (90th percentile $\approx 3.2\,\mathrm{mag}$).
+  \item Requiring published extinction is itself a selection function.
+}

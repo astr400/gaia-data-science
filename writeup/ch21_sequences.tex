@@ -1,0 +1,63 @@
+\section{Main sequence, giants, and evolutionary ridges}
+
+\subsection{Concept}
+
+Mass, age, and metallicity are latent. Stellar evolution maps them onto
+elongated CMD ridges (main sequence, giant branch, red clump, white dwarfs).
+A simple model is a modal ridge in $\MG$ at fixed colour; residual density
+highlights overdensities (including binaries above the single-star MS).
+Labels here are morphological, not spectral types or masses.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Ridge & Modal density track along a sequence \\
+Residual density & Data density minus the ridge model \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Work in $(\BpRp,\,\MG)$. Residuals of order $\sim$0.75\,mag above the MS match
+the equal-mass binary offset of Section~2.2.
+
+\samplecard
+  {Field density CMD parent (Section~1.4; $N\approx 270{,}149$)}
+  {Baseline quality family ($\poe\ge 10$, colour-error floor)}
+  {Full parent; residual binary-proxy candidates $\sim 4$--$5\times 10^{4}$}
+  {Morphological boxes only; not spectroscopic types}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:clusters-known} names morphological sequences.
+Figure~\ref{fig:clusters-residual} shows residual density after subtracting
+the modal ridge --- overdensities where the single-star model leaves stars
+behind.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{clusters_known_sequences.png}
+  \caption{Morphological sequence labels on the field CMD.}
+  \label{fig:clusters-known}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{clusters_residual.png}
+  \caption{Residual CMD density after subtracting a modal $M_G$ ridge.}
+  \label{fig:clusters-residual}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Morphological ridges (MS, giants, red clump, WD) organise the field CMD
+    without spectral types or masses.
+  \item Residual density after a modal ridge leaves $\sim 4$--$5\times 10^{4}$
+    candidates above the single-star track.
+  \item Labels remain boxes, not spectroscopic classifications.
+}

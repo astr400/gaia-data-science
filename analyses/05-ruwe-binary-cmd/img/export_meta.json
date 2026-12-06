@@ -1,0 +1,9 @@
+{
+  "figures": [
+    "cmd_ruwe_split.png",
+    "cmd_ruwe_overlay.png"
+  ],
+  "threshold": 1.4,
+  "n_low": 245194,
+  "n_high": 6762
+}

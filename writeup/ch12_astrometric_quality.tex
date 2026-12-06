@@ -1,0 +1,56 @@
+\section{Astrometric quality}
+
+\subsection{Concept}
+
+Luminosity is distance-independent brightness. Combining apparent $G$ with
+geometric parallax yields $\MG$. Noisy or non-positive parallaxes make $\MG$
+untrustworthy --- the first divergence before population science. Elevated
+$\RUWE$ and (when used) parallax zero-point offsets further bound the ideal
+inverse-parallax model.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}llp{0.40\linewidth}@{}}
+\toprule
+Term & Column / symbol & Meaning \\
+\midrule
+Parallax & \texttt{parallax} / $\parallax$ & Annual shift (mas) \\
+Parallax S/N & \texttt{parallax\_over\_error} / $\poe$ & Usability of $1/\parallax$ \\
+RUWE & \texttt{ruwe} & Excess noise vs single-star model \\
+Distance modulus & $\distmod$ & $5\log_{10}(d_{\mathrm{pc}})-5$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+With $\parallax$ in mas and $\parallax > 0$,
+\begin{equation}
+  \MG = \Gmag + 5\log_{10}(\parallax_{\mathrm{mas}}) - 10.
+\end{equation}
+The baseline cut $\poe\ge 10$ keeps inverse-parallax usable in the local
+volume. Relaxing to $\poe\sim 5$ (Part~V pulsators) admits Lutz--Kelker
+asymmetry and $\sim$10--20\,$\mu\mathrm{as}$ zero-point systematics; those
+regimes need an explicit caveat.
+
+\samplecard
+  {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
+  {$\parallax>0$, $\poe\ge 10$ (baseline); RUWE examined later as a proxy}
+  {Same parent after astrometric floors ($\approx 2.7\times 10^{5}$)}
+  {Inverse-parallax bias grows as $\poe$ falls; zero-point not corrected here}
+
+\subsection{Gaia analysis}
+
+All later absolute-magnitude figures use this $\MG$ definition under the
+baseline $\poe$ floor. Section~1.3 grades photometric cuts on the same parent;
+Section~2.2 splits on $\RUWE$ without treating it as a mass ratio.
+
+\subsection{Key findings}
+\keyfindings{
+  \item Absolute magnitude is $\MG=\Gmag+5\log_{10}(\parallax_{\mathrm{mas}})-10$
+    for $\parallax>0$.
+  \item Baseline $\poe\ge 10$ keeps inverse-parallax usable in the local volume;
+    relaxing toward $\poe\sim 5$ admits Lutz--Kelker and zero-point systematics.
+  \item $\RUWE$ is reserved as a later proxy, not a mass-ratio cut.
+}

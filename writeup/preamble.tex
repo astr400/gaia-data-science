@@ -1,0 +1,63 @@
+% ---------- Document Class ----------
+\documentclass[11pt,letterpaper]{article}
+
+% ---------- Encoding & language ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ---------- Font ----------
+\IfFileExists{XCharter.sty}{\usepackage{XCharter}}{\usepackage{charter}}
+
+% ---------- Gaia macros + layout helpers ----------
+\usepackage{gaiads}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+
+\usepackage[hidelinks]{hyperref}
+% Arabic N.M / N.M.K section numbers (part counter is Arabic in \thesection)
+\renewcommand{\theHsection}{\arabic{part}.\arabic{section}}
+\renewcommand{\theHsubsection}{\arabic{part}.\arabic{section}.\arabic{subsection}}
+\renewcommand{\thesection}{\arabic{part}.\arabic{section}}
+\renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{listings}
+\usepackage{tocloft}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+% Room for N.M / N.M.K (e.g. 5.3.4)
+\setlength{\cftsecnumwidth}{2.6em}
+\setlength{\cftsubsecnumwidth}{3.4em}
+\setlength{\cftsecindent}{0em}
+\setlength{\cftsubsecindent}{1.5em}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+\lstdefinestyle{gaiapython}{
+    language=Python,
+    basicstyle=\ttfamily\footnotesize,
+    keywordstyle=\color{blue!70!black},
+    commentstyle=\color{gray},
+    stringstyle=\color{teal!60!black},
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!25},
+    backgroundcolor=\color{black!3},
+    columns=fullflexible,
+    keepspaces=true,
+}
+\lstset{style=gaiapython}
+
+\setlength{\parskip}{0.65em}
+\setlength{\parindent}{0pt}

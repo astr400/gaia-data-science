@@ -1,0 +1,10 @@
+{
+  "figures": [
+    "cmd_mh_kiel_alpha.png",
+    "mh_phot_vs_spec.png",
+    "teff_phot_vs_spec.png"
+  ],
+  "n": 5000,
+  "mh_phot_minus_spec_median": 0.199,
+  "mh_abs_diff_median": 0.397
+}

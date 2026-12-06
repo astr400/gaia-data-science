@@ -1,0 +1,60 @@
+\section{Pulsators and period--luminosity relations}
+
+\subsection{Concept}
+
+Classical pulsators occupy distinctive CMD loci and obey period--luminosity
+relations. Fundamental period $P$ orders luminosity at fixed class. Uncorrected
+extinction dominates disk Cepheid scatter in $M_G$--$\log P$ sketches; a
+reddening-free Wesenheit magnitude
+$W_{G,\BpRp}=\Gmag - R\cdot(\BpRp)$ is how Gaia P--L relations are tightened
+in the literature.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+\texttt{vari\_cepheid}, \texttt{vari\_rrlyrae} & Class tables \\
+\texttt{pf} & Fundamental period (day) \\
+Wesenheit $W$ & Reddening-free magnitude combination \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+P--L sketch: $\MG$ vs $\log_{10}P$ for $(\poe)\ge 5$ and
+$\parallax > 0.2\,\mathrm{mas}$ (out to $\sim 5\,\mathrm{kpc}$). No calibrated
+fit; at this S/N, flag Lutz--Kelker and zero-point systematics.
+
+\samplecard
+  {Cepheid and RR~Lyrae tables (\texttt{vari\_*}) joined to \texttt{gaia\_source}}
+  {$(\poe)\ge 5$, $\parallax>0.2\,\mathrm{mas}$; no $A_G$ correction}
+  {Cepheid / RR~Lyrae capped subsamples}
+  {Extinction scatter; relaxed $\poe$ admits distance bias}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:pulsators}: Cepheids and RR~Lyrae on the field CMD with a
+qualitative P--L sketch. Scatter includes uncorrected extinction --- especially
+for disk Cepheids --- so the figure is a morphology check, not a calibrated
+relation.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{pulsators_cmd_pl.png}
+  \caption{Cepheids and RR~Lyrae on the CMD; $M_G$ vs period $P$.}
+  \label{fig:pulsators}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Cepheids and RR~Lyrae separate on the CMD and in $M_G$--$\log P$
+    sketches under relaxed $\poe\ge 5$.
+  \item Uncorrected extinction dominates disk Cepheid scatter --- morphology
+    check, not a calibrated P--L fit.
+  \item Wesenheit magnitudes are the literature path to tighten relations;
+    they are not applied in this figure.
+}

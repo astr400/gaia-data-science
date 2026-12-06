@@ -1,0 +1,56 @@
+\section{The clean local CMD}
+
+\subsection{Concept}
+
+With a stated parent and quality stack, the density CMD is the observational
+HR diagram: $\MG$ bright upward against $\BpRp$ hot/blue leftward. The simple
+model is a single-star field population; the diagram also shows giants, the
+red clump, and sparse white dwarfs.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Density CMD & Hexbin of $(\BpRp,\,\MG)$; colour $\log_{10}N$ per hex \\
+Absolute $G$ & $\MG$ from Section~1.2 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+$\MG$ as in Section~1.2 under the baseline cuts of Sections~1.1--1.3.
+
+\samplecard
+  {Local HQ \texttt{gaia\_source} parent after Sections~1.1--1.3 quality stack}
+  {$\poe\ge 10$, $\parallax>0$, flux S/N $>10$, $\sigma_{\BpRp}\le 0.05$}
+  {$N\approx 270{,}149$}
+  {Not a complete luminosity function; footprint residual as in Section~1.1}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:poc-cmd} is the working field CMD for Parts~II--V: main
+sequence, giant branch / red clump, and a sparse white-dwarf locus. Later
+chapters overlay specialised selections on this backbone rather than
+redefining absolute magnitude.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.92\linewidth]{poc_cmd_density.png}
+  \caption{Field density CMD: $M_G$ (mag; bright up) vs
+    $\mathrm{BP}-\mathrm{RP}$ (mag; blue left). Colour: $\log_{10} N$ per hex.}
+  \label{fig:poc-cmd}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item The baseline density CMD ($N\approx 270{,}149$) is the working field
+    HR diagram for later parts.
+  \item Main sequence, giant branch / red clump, and a sparse white-dwarf
+    locus are already visible under the stated quality stack.
+  \item Later chapters overlay specialised selections on this backbone rather
+    than redefining $\MG$.
+}

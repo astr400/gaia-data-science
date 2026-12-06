@@ -1,0 +1,68 @@
+\section{Photometric quality}
+
+\subsection{Concept}
+
+Quality cuts are a selection function. Tightening colour-error ceilings or
+parallax S/N thins faint main-sequence stars, cool dwarfs, and distant giants
+first. Blended BP/RP photometry (crowded fields) is a separate contaminant. In DR4
+\texttt{gaia\_source}, the HQ table exposes a \texttt{blended} flag (the classic
+\texttt{phot\_bp\_rp\_excess\_factor} / $C^*$ column is not published on this
+table). Colour-error floors alone do not remove all neighbours.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+$\sigma_{\BpRp}$ & Colour uncertainty from BP/RP flux S/N \\
+\texttt{blended} & DR4 HQ blend / crowding flag on \texttt{gaia\_source} \\
+Cut stack & Same parent, graded photometric/astrometric cuts \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+On one parent field sample,
+\begin{align*}
+  \text{loose:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.10,\\
+  \text{baseline:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.05,\quad
+    (\poe)\ge 10,\\
+  \text{strict:}&\quad \sigma_{\mathrm{BP}-\mathrm{RP}} \le 0.02,\quad
+    (\poe)\ge 20.
+\end{align*}
+The baseline stacks below use colour-error and parallax S/N floors;
+\texttt{blended} is retained for later photometric hygiene but is not applied
+as a hard cut in these figures.
+
+\samplecard
+  {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
+  {Graded $\sigma_{\BpRp}$ and $\poe$ stacks above}
+  {Loose $\sim 2.8\times 10^{5}$; baseline $\sim 2.7\times 10^{5}$; strict $\sim 1.4\times 10^{5}$}
+  {Strict stacks remove faint/red/giant ends; unresolved blends remain}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:selection-stacks} keeps the same parent under three cut
+stacks. Ridges persist, but faint red dwarfs and distant giants thin first
+under the strict stack. That thinning is the selection function made visible
+--- not a reweighted complete luminosity function.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{selection_cut_stacks.png}
+  \caption{Quality-cut stacks on one parent sample: $M_G$ (mag; bright up) vs
+    $\mathrm{BP}-\mathrm{RP}$ (mag); colour $\log_{10} N$ per hex.}
+  \label{fig:selection-stacks}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Graded colour-error and $\poe$ stacks on one parent make the selection
+    function visible: faint red dwarfs and distant giants thin first.
+  \item Strict cuts shrink $N$ from $\sim 2.8\times 10^{5}$ (loose) to
+    $\sim 1.4\times 10^{5}$; ridges persist but ends are truncated.
+  \item DR4 \texttt{blended} is a hygiene flag, not a hard cut in these stacks.
+}

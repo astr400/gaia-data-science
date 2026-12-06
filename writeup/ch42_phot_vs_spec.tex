@@ -1,0 +1,97 @@
+\section{Photometric versus spectroscopic parameters}
+
+\subsection{Concept}
+
+GSP-Phot (XP) and GSP-Spec (RVS) both estimate $T_{\mathrm{eff}}$, $\log g$,
+and $[\mathrm{M/H}]$ under different data and priors. Inverse-parallax and
+GSP-Phot distances need not agree. Unflagged GSP-Spec solutions can carry
+large systematics --- \texttt{flags\_gspspec} should be used to separate clean
+from degraded Spec solutions.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+GSP-Phot & XP $T_{\mathrm{eff}}$, $\log g$, $[\mathrm{M/H}]$, distances \\
+GSP-Spec & RVS labels; \texttt{flags\_gspspec} quality string \\
+Kiel diagram & $\log g$ vs $T_{\mathrm{eff}}$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Compare $d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ to
+\texttt{distance\_gspphot}, and Phot vs Spec $[\mathrm{M/H}]$ /
+$T_{\mathrm{eff}}$ on stars with both solutions.
+
+\samplecard
+  {GSP-Phot (\texttt{ap\_xp}) and GSP-Spec (\texttt{ap\_rvs}) joined to
+   \texttt{gaia\_source}}
+  {Baseline quality; published Phot/Spec labels}
+  {Subsets $\sim 5\times 10^{3}$}
+  {RVS is bright/cool; unflagged Spec can mix bad fits with true disagreement}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:apxp-teff}--\ref{fig:apxp-dist}: Phot labels and geometric vs
+GSP-Phot distance scatter. Figures~\ref{fig:gspspec-cmd}--\ref{fig:gspspec-teff}:
+Spec CMD/Kiel and Phot--Spec 1:1 compares --- tilts off 1:1 reflect pipelines
+and priors, not noise alone. On the joined Phot--Spec subsample, the median
+$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ offset is
+$+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{apxp_teff_kiel.png}
+  \caption{CMD by GSP-Phot $T_{\mathrm{eff}}$; Kiel by $[\mathrm{M/H}]$.}
+  \label{fig:apxp-teff}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{apxp_mh_cmd.png}
+  \caption{CMD coloured by GSP-Phot $[\mathrm{M/H}]$ (dex).}
+  \label{fig:apxp-mh}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{apxp_dist_compare.png}
+  \caption{$d_{\varpi}$ vs $d_{\mathrm{GSP}}$ (pc, log--log); dashed 1:1.}
+  \label{fig:apxp-dist}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{gspspec_cmd_kiel.png}
+  \caption{CMD by GSP-Spec $[\mathrm{M/H}]$; Kiel by $[\alpha/\mathrm{Fe}]$.}
+  \label{fig:gspspec-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{gspspec_mh_compare.png}
+  \caption{GSP-Phot vs GSP-Spec $[\mathrm{M/H}]$; dashed 1:1.}
+  \label{fig:gspspec-mh}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{gspspec_teff_compare.png}
+  \caption{GSP-Phot vs GSP-Spec $T_{\mathrm{eff}}$; dashed 1:1.}
+  \label{fig:gspspec-teff}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Phot and Spec labels organise CMDs and Kiel diagrams, but 1:1 compares
+    tilt off equality --- pipelines and priors, not noise alone.
+  \item Median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
+    is $+0.20\,\mathrm{dex}$ (median absolute difference $0.40\,\mathrm{dex}$).
+  \item Geometric vs GSP-Phot distances scatter; use \texttt{flags\_gspspec}
+    before reading Spec disagreements as physics.
+}

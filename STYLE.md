@@ -1,0 +1,108 @@
+# gaia-data-science style
+
+House style for Gaia DR4 **analyses** and the single course-reader **writeup**. Agents: [gaia-data-science-style](.cursor/skills/gaia-data-science-style/SKILL.md). Setup: [`README.md`](README.md). Map: [`AGENTS.md`](AGENTS.md).
+
+Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeup are separate trees**: notebooks explore under `analyses/`; one textbook PDF lives under repo-root [`writeup/`](writeup/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
+
+Cross-cutting Markdown: [`reports/`](reports/). Canonical PDF: [`writeup/main.pdf`](writeup/main.pdf).
+
+## Separation
+
+| Tree | Owns | Does not own |
+| --- | --- | --- |
+| `analyses/<id>/` | `plan.md`, notebooks, scripts, `img/` figures, cache under `GAIA_DS_CACHE_ROOT` | LaTeX / `main.pdf` |
+| `writeup/` | Single course reader (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
+
+## Pedagogy (dual mission)
+
+The course reader explores and guides **both**:
+
+1. **Astrophysics fundamentals** — concepts and simple models Gaia can test.
+2. **Proper data science** — stated selection, reproducible samples, honest uncertainty and estimator comparison.
+
+Arc in every chapter: **concept → simple model → sample/cuts → Gaia demonstrates → Gaia diverges**. Deepen with isochrone/track overlays only where coeval data justify them. Engineering (TAP, cache) stays in README/skills. Voice: guide exploration; avoid “teach/teaching” as the handbook’s mission word.
+
+**Evidence rules**
+
+- Support or cut: drop claims the sample cannot show.
+- Foils and false-method panels are rare; prefer positive demonstration + honest diverge.
+- Concise prose and captions; one clear figure set per idea.
+
+| Part | Theme | Sections |
+| --- | --- | --- |
+| I | Foundations & sample hygiene | 1.1 Parent sample; 1.2 Astrometric quality; 1.3 Photometric quality; 1.4 Clean local CMD |
+| II | Populations & binaries | 2.1 Sequences; 2.2 Binaries / RUWE; 2.3 Volume vs magnitude bias |
+| III | Galactic context & benchmarks | 3.1 Dust; 3.2 Open clusters; 3.3 White dwarfs; 3.4 Young stars |
+| IV | Stellar parameters & chemistry | 4.1 Extinction-corrected CMDs; 4.2 Phot vs Spec; 4.3 RVS chemistry |
+| V | Time-domain & variability | 5.1 Variability classes; 5.2 Pulsators / P–L; 5.3 NSS overlap |
+
+Front matter: `frontmatter.tex`. Closing: `coda.tex`. Appendices: glossary, ADQL manifest, figure map.
+
+| Beat | Owns |
+| --- | --- |
+| Concept | Supported astrophysics idea + simple model |
+| Terms & DR4 columns | Symbols and exact catalogue fields |
+| Mathematics | Ideal used in the analysis |
+| Sample Card | Parent, cuts, $N$, biases (`\samplecard`) |
+| Gaia analysis | Figure + interpretation; residual uncertainty |
+| Key findings | Short skim review (`\keyfindings`); match / diverge / one hard number |
+
+Printed section numbers are Arabic `N.M` (never `I.1` as a section ID). Reader prose: physical language and selection honesty — not TAP status language.
+
+## Analysis folder
+
+Ids are **chapter–section prefixed**:
+
+| Pattern | Meaning | Example |
+| --- | --- | --- |
+| `NN-<slug>` | Chapter $N$ | `01-poc-hr-diagram` |
+| `NN-SS-<slug>` | Chapter $N$, section $S$ | `02-01-interactive-cmd` |
+
+```text
+analyses/<analysis-id>/
+├── plan.md
+├── notebooks/<analysis-id>.ipynb
+├── scripts/          # optional NN_*.py figure exporters → img/
+├── data/             # thin (.gitkeep)
+└── img/              # figures consumed by writeup/scripts/01_gather_figures.py
+```
+
+## Writeup (single PDF)
+
+```text
+writeup/
+├── main.tex
+├── preamble.tex
+├── part1_open.tex … part5_open.tex
+├── ch11_….tex … ch53_….tex
+├── chA_glossary.tex
+├── chB_adql_manifest.tex
+├── chC_figure_map.tex
+├── figures/
+├── scripts/01_gather_figures.py
+└── rubric/
+```
+
+```bash
+uv run build-writeup
+uv run build-writeup --clean
+uv run build-writeup --skip-exporters
+```
+
+## Notebook
+
+1. Heading names analysis **and** concept.
+2. Learning goal + selection summary; symbol table when needed.
+3. Never bind `pi` for parallax.
+4. Export figures to `paths.img_dir`.
+5. Long prose belongs in `writeup/`.
+
+Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-style](.cursor/skills/tex-writeup-style/SKILL.md).
+
+## Python naming
+
+- `parallax`, `absolute_g_mag`, `bp_rp`. Sample with `random_index`, not bare `TOP`.
+
+## Reports
+
+Field catalogue, roadmap, and writeup review guide under [`reports/`](reports/). Study-guide Markdown is a thin pointer to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.

@@ -1,0 +1,27 @@
+\section{ADQL query manifest}
+
+Each Sample Card states parent table, cuts, and $N$. The corresponding ADQL
+and fetch records live with the analysis under
+\texttt{analyses/<id>/} and the sample cache for that id.
+
+\begin{center}
+\begin{tabular}{@{}llp{0.42\linewidth}@{}}
+\toprule
+Section & Analysis & Role \\
+\midrule
+1.1--1.4 & \texttt{01-poc-hr-diagram} & Parent sample \\
+1.3 & \texttt{02-02-cmd-selection-bias} & Cut stacks \\
+2.1 & \texttt{04-cmd-population-clusters} & Ridges \\
+2.2 & \texttt{05-ruwe-binary-cmd} & RUWE split \\
+2.3 & \texttt{03-volume-limited-cmd} & Volume vs field \\
+3.1 & \texttt{06-extinction-sightlines} & Plane vs pole \\
+3.2 & \texttt{07-open-cluster-cmd} & Pleiades \\
+3.3 & \texttt{08-01-local-wd-sequence} & WD box \\
+3.4 & \texttt{08-03-young-association-cmd} & Upper Scorpius cone \\
+4.1 & \texttt{10-01-extinction-corrected-cmd} & $A_G$ CMD \\
+4.2 & \texttt{11-01-ap-xp-teaser}, \texttt{12-01-ap-rvs-gspspec} & Phot / Spec \\
+4.3 & \texttt{13-01}, \texttt{14-01}, \texttt{17-01} & Chemistry / TGE \\
+5.1--5.3 & \texttt{15-01}, \texttt{09-01}, \texttt{09-02}, \texttt{16-01} & Variability / NSS \\
+\bottomrule
+\end{tabular}
+\end{center}

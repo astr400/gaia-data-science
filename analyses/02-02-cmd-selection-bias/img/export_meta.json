@@ -1,0 +1,11 @@
+{
+  "figures": [
+    "cmd_cut_stacks.png"
+  ],
+  "n_raw": 280000,
+  "n_stacks": {
+    "loose": 279191,
+    "baseline": 270149,
+    "strict": 138542
+  }
+}

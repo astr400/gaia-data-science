@@ -1,0 +1,14 @@
+{
+  "n_cone": 2267,
+  "n_members": 1097,
+  "n_field": 23062,
+  "isochrone_ages_myr": [
+    50,
+    100,
+    150
+  ],
+  "figures": [
+    "cmd_pleiades_isochrones.png",
+    "cmd_field_isochrone_contrast.png"
+  ]
+}

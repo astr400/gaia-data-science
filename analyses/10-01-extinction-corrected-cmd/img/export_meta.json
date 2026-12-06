@@ -1,0 +1,9 @@
+{
+  "figures": [
+    "cmd_obs_vs_corrected.png",
+    "extinction_params_hist.png"
+  ],
+  "n": 12000,
+  "ag_median": 0.553,
+  "ag_p90": 3.167
+}

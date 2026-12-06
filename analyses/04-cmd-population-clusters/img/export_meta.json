@@ -1,0 +1,64 @@
+{
+  "n_parent": 270149,
+  "n_filtered": 263344,
+  "method": "ridge+HDBSCAN+residual; k-means foil",
+  "known_counts": {
+    "main sequence": 106714,
+    "other": 99217,
+    "binary/blend proxy": 40025,
+    "RGB / giants": 12352,
+    "red clump": 4875,
+    "WD": 161
+  },
+  "hdbscan": {
+    "n_clusters": 2,
+    "n_noise": 10713,
+    "n_fit": 40000
+  },
+  "binary_sequence_candidates": 47810,
+  "residual_peaks": [
+    {
+      "bp_rp": 1.0833333333333333,
+      "absolute_g_mag": 4.6,
+      "count": 387
+    },
+    {
+      "bp_rp": 0.9833333333333334,
+      "absolute_g_mag": 4.2,
+      "count": 385
+    },
+    {
+      "bp_rp": 0.9166666666666667,
+      "absolute_g_mag": 3.8,
+      "count": 377
+    },
+    {
+      "bp_rp": 1.2166666666666666,
+      "absolute_g_mag": 5.266666666666667,
+      "count": 374
+    },
+    {
+      "bp_rp": 1.35,
+      "absolute_g_mag": 5.8,
+      "count": 310
+    }
+  ],
+  "kmeans_foil": {
+    "best_k": 4,
+    "silhouette": 0.3678430855743185,
+    "cluster_names": {
+      "0": "main sequence",
+      "1": "lower MS",
+      "2": "binary/blend proxy",
+      "3": "nearby / high-poe"
+    }
+  },
+  "figures": [
+    "cmd_known_sequences.png",
+    "cmd_hdbscan.png",
+    "cmd_residual.png",
+    "cmd_kmeans_foil.png",
+    "cmd_opencv.png",
+    "pca_scree.png"
+  ]
+}

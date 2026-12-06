@@ -1,0 +1,23 @@
+{
+  "figures": [
+    "cmd_nss_solution_types.png",
+    "nss_solution_type_counts.png",
+    "nss_period_by_type.png",
+    "nss_ruwe_fraction_by_type.png"
+  ],
+  "n": 12500,
+  "counts": {
+    "Orbital": 2500,
+    "EclipsingBinary": 2500,
+    "SB1": 2500,
+    "AstroSpectroSB1": 2500,
+    "OrbitalAlternative": 2500
+  },
+  "ruwe_gt_1p4_frac": {
+    "Orbital": 0.964,
+    "EclipsingBinary": 0.045,
+    "SB1": 0.237,
+    "AstroSpectroSB1": 0.0,
+    "OrbitalAlternative": 0.367
+  }
+}

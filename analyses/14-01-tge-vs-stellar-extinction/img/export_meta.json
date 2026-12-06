@@ -1,0 +1,8 @@
+{
+  "figures": [
+    "sky_a0_tge_vs_star.png",
+    "a0_star_vs_tge.png",
+    "a0_residual_vs_b.png"
+  ],
+  "n": 5000
+}

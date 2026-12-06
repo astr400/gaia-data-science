@@ -1,0 +1,63 @@
+\section{Unresolved binaries}
+
+\subsection{Concept}
+
+Unresolved binaries brighten the CMD at fixed colour. An equal-mass pair is
+up to $2.5\log_{10}(2)\approx 0.75\,\mathrm{mag}$ brighter than a single
+star. Elevated $\RUWE$ flags excess noise versus a single-star astrometric
+model --- a binary/blend \textbf{proxy}, not a mass ratio. Part~V tests that
+proxy against published NSS orbits.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+\texttt{ruwe} / $\RUWE$ & Excess noise vs single-star astrometry \\
+Mass ratio $q$ & Secondary-to-primary mass; not measured by RUWE \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+$\Delta\MG \approx 0.75\,\mathrm{mag}$ for equal-mass unresolved pairs. Split
+at $\RUWE = 1.4$ (conventional threshold, not a $q$ cut).
+
+\samplecard
+  {Field CMD parent (Section~1.4; HQ \texttt{gaia\_source} draw)}
+  {Baseline quality; split $\RUWE\le 1.4$ vs $>1.4$}
+  {Low RUWE $\approx 245{,}194$; high RUWE $\approx 6{,}762$}
+  {RUWE contaminants and blends remain; not dynamical orbits}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:ruwe-split}--\ref{fig:ruwe-overlay}: high-$\RUWE$ stars
+preferentially sit above the single-star main sequence. Only
+$\approx 2.7\%$ of the parent pass $\RUWE>1.4$ ($6{,}762$ of
+$251{,}956$). Contaminants remain; elevated RUWE is a proxy, not an
+orbital solution.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{ruwe_split.png}
+  \caption{Field CMD split at $\mathrm{RUWE}=1.4$.}
+  \label{fig:ruwe-split}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{ruwe_overlay.png}
+  \caption{High-$\mathrm{RUWE}$ stars overlaid on the field density CMD.}
+  \label{fig:ruwe-overlay}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item High-$\RUWE$ stars preferentially sit above the single-star main sequence.
+  \item Only $\approx 2.7\%$ of the parent pass $\RUWE>1.4$ ($6{,}762$ of
+    $251{,}956$).
+  \item Elevated RUWE remains a binary/blend proxy, not an orbital solution.
+}

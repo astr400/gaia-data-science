@@ -1,0 +1,130 @@
+\section{RVS chemistry}
+
+\subsection{Concept}
+
+Bulk $[\alpha/\mathrm{Fe}]$ summarises $\alpha$-enhancement; elemental
+$[\mathrm{Mg/Fe}]$, $[\mathrm{Si/Fe}]$, $[\mathrm{Ni/Fe}]$ trace species.
+Core-collapse enrichment lifts $\alpha$ relative to Fe; iron-peak Ni tracks
+Fe. The RVS window (845--872\,nm) weights Ca~II and Mg/Si lines differently
+from weak Ni~I, so Mg+Si+Ni intersections favour bright, cool, high-S/N
+giants. Map vs stellar extinction ($A_{0,\mathrm{TGE}}$ vs $A_{0,\star}$) is
+a related estimator disagreement near the plane.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / table & Meaning \\
+\midrule
+\texttt{ap\_rvs} / $[\alpha/\mathrm{Fe}]$ & Bulk alpha \\
+\texttt{ap\_chem} & Elemental ratios (Mg, Si, Ni, \ldots) \\
+TGE map & Total-column $A_0$ on HEALPix-9 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Compare elemental ratios to bulk $[\alpha/\mathrm{Fe}]$ and to each other.
+A stated horizontal cut $[\mathrm{Mg/Fe}]=0.15\,\mathrm{dex}$ is the simple
+magnesium boundary on the $[\mathrm{M/H}]$--$[\mathrm{Mg/Fe}]$ plane. A
+second estimator is a two-component Gaussian mixture on standardized
+$([\mathrm{M/H}],[\mathrm{Mg/Fe}])$ (full covariance); the nickel control uses
+the same fit on $([\mathrm{M/H}],[\mathrm{Ni/Fe}])$ for the $N=6{,}000$
+multi-element subsample.
+$\Delta A_0 = A_{0,\mathrm{TGE}} - A_{0,\star}$.
+
+\samplecard
+  {RVS chemistry (\texttt{ap\_chem}$\bowtie$\texttt{ap\_rvs}) and TGE map
+   extinction, joined to \texttt{gaia\_source}; multi-element residual on the
+   $N=6{,}000$ Mg+Si+Ni subsample}
+  {Published abundances; bright/cool RVS selection}
+  {Abundance teaser $\sim 5\times 10^{3}$; multi-element residual $N=6{,}000$}
+  {Line-strength bias; map $A_0$ includes dust behind the star}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:apchem-cmd}--\ref{fig:apchem-ca}: Mg tracks bulk $\alpha$ with
+residual scatter. Figures~\ref{fig:chemelem-planes}--\ref{fig:chemelem-ni}:
+Si follows Mg; Ni stays near solar. On the $N=6{,}000$ multi-element subsample
+the $[\mathrm{Mg/Fe}]=0.15$ cut and the two-component mixture disagree for
+$1{,}514$ stars; the same mixture on nickel agrees with that magnesium cut
+$63\%$ of the time. Figures~\ref{fig:tge-sky}--\ref{fig:tge-resid}:
+positive $\Delta A_0$ concentrates toward the plane.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{apchem_cmd_mgfe.png}
+  \caption{CMD and chemical plane by $[\mathrm{Mg/Fe}]$.}
+  \label{fig:apchem-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{apchem_mg_vs_alpha.png}
+  \caption{$[\mathrm{Mg/Fe}]$ vs $[\alpha/\mathrm{Fe}]$; dashed 1:1.}
+  \label{fig:apchem-alpha}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{apchem_ca_vs_mg.png}
+  \caption{$[\mathrm{Ca/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \label{fig:apchem-ca}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.98\linewidth]{chemelem_planes.png}
+  \caption{Chemical planes for Mg, Si, and Ni vs $[\mathrm{M/H}]_{\mathrm{Spec}}$.}
+  \label{fig:chemelem-planes}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{chemelem_si_vs_mg.png}
+  \caption{$[\mathrm{Si/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \label{fig:chemelem-si}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{chemelem_ni_vs_mg.png}
+  \caption{$[\mathrm{Ni/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \label{fig:chemelem-ni}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{tge_sky_a0.png}
+  \caption{TGE map $A_0$ vs stellar $A_{0,\star}$ on the sky.}
+  \label{fig:tge-sky}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{tge_a0_compare.png}
+  \caption{$A_{0,\star}$ vs $A_{0,\mathrm{TGE}}$; dashed 1:1.}
+  \label{fig:tge-compare}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{tge_a0_residual_b.png}
+  \caption{$\Delta A_0$ vs Galactic latitude $b$.}
+  \label{fig:tge-resid}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item Elemental $[\mathrm{Mg/Fe}]$ tracks bulk $[\alpha/\mathrm{Fe}]$ with
+    residual scatter; Si follows Mg while Ni stays near solar.
+  \item On $6{,}000$ stars the $[\mathrm{Mg/Fe}]=0.15$ cut and a two-component
+    mixture disagree for $1{,}514$. The same mixture on nickel agrees with
+    that magnesium cut $63\%$ of the time.
+  \item TGE map $A_0$ and stellar $A_{0,\star}$ disagree systematically;
+    positive $\Delta A_0$ concentrates toward the plane.
+  \item Map $A_0$ is a total-column estimator --- it can include dust behind
+    the star.
+}

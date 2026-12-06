@@ -1,0 +1,15 @@
+{
+  "device": "cpu",
+  "elapsed_s": {
+    "mg_mixture": 0.178,
+    "ni_mixture": 0.176
+  },
+  "mg_cut_dex": 0.15,
+  "n_mg": 6000,
+  "n_ni": 6000,
+  "n_disagree_mg": 1514,
+  "mg_mixture_agrees_with_cut": 0.7477,
+  "ni_mixture_agrees_with_mg_cut": 0.626,
+  "verdict": "support",
+  "cut_reason": ""
+}

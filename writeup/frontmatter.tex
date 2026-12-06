@@ -1,0 +1,60 @@
+\section*{How to use this handbook}
+\addcontentsline{toc}{section}{How to use this handbook}
+
+This handbook has two jobs: explore \textbf{astrophysics fundamentals} that Gaia
+can test, and guide \textbf{proper data science} on a large survey ---
+stated samples, selection, and honest uncertainty.
+
+The spine is the observational colour--magnitude diagram,
+\begin{equation*}
+  \MG = \Gmag + 5\log_{10}(\parallax_{\mathrm{mas}}) - 10
+  \qquad (\parallax > 0).
+\end{equation*}
+
+Each numbered section follows six beats:
+\begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
+  \item \textbf{Concept} --- one physical idea and a simple known model.
+  \item \textbf{Terms \& DR4 columns} --- symbols and exact catalogue fields.
+  \item \textbf{Mathematics} --- the ideal relation and its validity regime.
+  \item \textbf{Sample Card} --- parent table, cuts, $N$, and known biases
+    (query records summarised in Appendix~B).
+  \item \textbf{Gaia analysis} --- figure plus interpretation; where the data
+    match the model and where they diverge, with residual uncertainty stated.
+  \item \textbf{Key findings} --- short review of what that section established
+    (match, diverge, and one hard number when available).
+\end{enumerate}
+
+\section*{DR4 architecture}
+\addcontentsline{toc}{section}{DR4 architecture}
+
+Querying \texttt{gaiadr4.gaia\_source} already imposes an upstream selection:
+that table is the high-quality consolidated subset ($\sim 2\times 10^{9}$
+sources with usable astrometry and photometry). The full processed catalogue
+lives in \texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
+($\sim 2.8\times 10^{9}$). Analyses here use \texttt{gaia\_source} subsamples.
+
+\section*{Notation and units}
+\addcontentsline{toc}{section}{Notation and units}
+
+\begin{center}
+\begin{tabular}{@{}llp{0.48\linewidth}@{}}
+\toprule
+Symbol & Code / column & Meaning \\
+\midrule
+$\parallax$ & \texttt{parallax} & Parallax (mas) \\
+$\poe$ & \texttt{parallax\_over\_error} & Parallax S/N \\
+$\Gmag$, $\MG$ & \texttt{phot\_g\_mean\_mag} & Apparent / absolute $G$ \\
+$\BpRp$ & \texttt{bp\_rp} & Gaia colour (mag) \\
+$\distmod$ & --- & Distance modulus (not proper motion) \\
+$\pmra$, $\pmdec$ & \texttt{pmra}, \texttt{pmdec} & Proper motion \\
+$\RUWE$ & \texttt{ruwe} & Astrometric excess-noise proxy \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Five parts: (I)~sample hygiene and the clean CMD; (II)~populations and
+binaries; (III)~Galactic context and benchmarks; (IV)~parameters and chemistry;
+(V)~time-domain and variability. Claims without support in the figures are
+omitted.
+
+\newpage

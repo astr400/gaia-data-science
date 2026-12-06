@@ -1,0 +1,9 @@
+{
+  "figures": [
+    "chem_planes_mg_si_ni.png",
+    "sife_vs_mgfe.png",
+    "nife_vs_mgfe.png",
+    "cmd_si_ni.png"
+  ],
+  "n": 6000
+}

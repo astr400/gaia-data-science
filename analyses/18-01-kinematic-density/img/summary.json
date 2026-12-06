@@ -1,0 +1,40 @@
+{
+  "device": "cpu",
+  "elapsed_s": 1.824,
+  "n_parent": 23062,
+  "min_cluster_size": 40,
+  "n_box": 259,
+  "best_cluster": null,
+  "n_both": 0,
+  "n_box_only": 259,
+  "n_hdb_only": 0,
+  "n_clusters": 3,
+  "n_noise": 19724,
+  "clusters": [
+    {
+      "cluster": 0,
+      "n": 59,
+      "n_in_window": 0,
+      "pmra_median": 54.75236009575746,
+      "pmdec_median": 26.453975581061787,
+      "parallax_median": 10.299711390937647
+    },
+    {
+      "cluster": 1,
+      "n": 45,
+      "n_in_window": 0,
+      "pmra_median": 59.276441841748344,
+      "pmdec_median": -43.81475478467362,
+      "parallax_median": 10.657270310355944
+    },
+    {
+      "cluster": 2,
+      "n": 3234,
+      "n_in_window": 0,
+      "pmra_median": 7.56210703979055,
+      "pmdec_median": -17.574833219223258,
+      "parallax_median": 10.74092125752198
+    }
+  ],
+  "verdict": "support"
+}

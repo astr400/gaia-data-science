@@ -1,0 +1,88 @@
+\section{Eclipsing binaries, SB1, and astrometric overlap}
+
+\subsection{Concept}
+
+NSS \texttt{solution\_type} marks different data paths (astrometric, eclipsing,
+spectroscopic). Families diverge in CMD locus, period distribution, and
+overlap with $\RUWE>1.4$. Short-period eclipsing and SB1 systems need not
+induce a large astrometric wobble, so their RUWE overlap is weaker than for
+\texttt{Orbital} solutions.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+\texttt{nss\_two\_body\_orbit} & Published orbital solutions \\
+\texttt{solution\_type} & Orbital / EB / SB1 / AstroSpectroSB1 / \ldots \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Per-type RUWE overlap: fraction with $\RUWE>1.4$. Per-type subsamples are
+capped ($N=2{,}500$) --- equal count bars only restate the cap.
+
+\samplecard
+  {NSS two-body orbits joined to \texttt{gaia\_source}; high-RUWE field
+   contrast (Section~2.2)}
+  {Baseline quality; $P>0$; per-type fixed-$N$ caps}
+  {$N=2{,}500$ per type; high-RUWE field $\approx 6{,}762$}
+  {Caps $\neq$ relative abundances; short $P$ $\Rightarrow$ small photocentre wobble}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:nss-cmd}--\ref{fig:nss-period}: high-RUWE vs NSS on the CMD
+and period histogram. Figures~\ref{fig:nsscensus-cmd}--\ref{fig:nsscensus-ruwe}:
+type loci, periods, and RUWE overlap --- among stars with published RUWE,
+$\approx 96\%$ of Orbital solutions exceed $\RUWE>1.4$, versus
+$\approx 5\%$ of EclipsingBinary and $\approx 24\%$ of SB1.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{nss_vs_ruwe.png}
+  \caption{High-$\mathrm{RUWE}$ vs NSS two-body orbits on the field CMD.}
+  \label{fig:nss-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{nss_period_hist.png}
+  \caption{NSS orbital periods: $\log_{10}(P/\mathrm{day})$.}
+  \label{fig:nss-period}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{nsscensus_cmd.png}
+  \caption{Field CMD with NSS \texttt{solution\_type} fixed-$N$ subsamples.}
+  \label{fig:nsscensus-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{nsscensus_period.png}
+  \caption{Period distributions by \texttt{solution\_type}.}
+  \label{fig:nsscensus-period}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{nsscensus_ruwe.png}
+  \caption{Fraction with $\RUWE>1.4$ by \texttt{solution\_type}.}
+  \label{fig:nsscensus-ruwe}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item NSS \texttt{solution\_type} families diverge in CMD locus and period
+    distribution under fixed-$N$ caps.
+  \item Among stars with published RUWE, $\approx 96\%$ of Orbital solutions
+    exceed $\RUWE>1.4$, versus $\approx 5\%$ of EclipsingBinary and
+    $\approx 24\%$ of SB1.
+  \item Short-period EB/SB1 need not induce a large photocentre wobble ---
+    weaker RUWE overlap than astrometric orbits.
+}

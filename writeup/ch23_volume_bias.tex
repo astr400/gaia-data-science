@@ -1,0 +1,53 @@
+\section{Volume-limited versus magnitude-limited bias}
+
+\subsection{Concept}
+
+A volume limit is a hard distance ceiling. Inside a sphere of fixed
+$d_{\max}$, every star above the magnitude floor is in principle reachable. A
+magnitude- or S/N-limited field sample reaches distant giants instead. The two
+views diverge; neither is a complete luminosity function.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Volume limit & Maximum distance (minimum $\parallax$) \\
+Local sample & Stars inside a stated distance sphere \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+$d_{\mathrm{pc}} = 1000/\parallax_{\mathrm{mas}}$. Here $d < 100\,\mathrm{pc}$
+($\parallax > 10\,\mathrm{mas}$) with the baseline quality family.
+
+\samplecard
+  {Field CMD parent (Section~1.4) with local volume cut $d<100\,\mathrm{pc}$}
+  {Baseline quality + $\parallax>10\,\mathrm{mas}$}
+  {Volume $N\approx 23{,}062$; full field $N\approx 270{,}149$}
+  {Volume misses distant giants; field misses faint nearby dwarfs}
+
+\subsection{Gaia analysis}
+
+Figure~\ref{fig:volume-vs-poc}: the volume-limited CMD emphasises nearby
+dwarfs and white dwarfs; the broader field reaches giants and the red clump.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{volume_vs_poc.png}
+  \caption{Volume-limited sample ($\parallax>10\,\mathrm{mas}$) versus the field CMD.}
+  \label{fig:volume-vs-poc}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item A $d<100\,\mathrm{pc}$ cut ($\parallax>10\,\mathrm{mas}$) yields
+    $N\approx 23{,}062$ and emphasises nearby dwarfs and white dwarfs.
+  \item The broader field reaches giants and the red clump that the volume
+    sphere misses.
+  \item Neither view is a complete luminosity function.
+}

@@ -1,0 +1,64 @@
+\section{Dust, extinction, and reddening}
+
+\subsection{Concept}
+
+Dust reddens and dims stars. The simple model is selective extinction,
+$A_V = R_V\,E(B-V)$, with analogous shifts in Gaia bands. Broad Gaia
+passbands imply colour- and extinction-dependent $R_G$ ratios, so the
+$A_V$ form is a conceptual anchor. Before per-star corrections, compare
+sightlines: the Galactic plane should look redder and more scattered than
+the poles.
+
+\subsection{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term & Meaning \\
+\midrule
+Extinction / reddening & Dimming $A_\lambda$; colour excess \\
+Sightline & Line of sight fixed by $(l,b)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Mathematics}
+
+Geometric splits $|b|<10^\circ$ (plane) vs $|b|>50^\circ$ (high latitude), same
+baseline quality family. No star-by-star $A_G$ here (that is Section~4.1).
+
+\samplecard
+  {Field CMD parent (Section~1.4) split by Galactic latitude $|b|$}
+  {Baseline quality; no per-star $A_G$ correction}
+  {Plane ($|b|<10^\circ$) $N\approx 14{,}469$; high latitude ($|b|>50^\circ$) $N\approx 13{,}833$}
+  {Sightline mix of distances; blends more common in the plane}
+
+\subsection{Gaia analysis}
+
+Figures~\ref{fig:extinction-cmd}--\ref{fig:extinction-colour}: the plane CMD
+is redder and more scattered; the colour histogram shifts red. Section~4.1
+applies catalogue $A_G$ as the correction.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{extinction_plane_vs_pole.png}
+  \caption{Plane ($|b|<10^\circ$) vs high-latitude ($|b|>50^\circ$) CMDs.}
+  \label{fig:extinction-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{extinction_colour_hist.png}
+  \caption{Normalised $\mathrm{BP}-\mathrm{RP}$ histograms for the same sightlines.}
+  \label{fig:extinction-colour}
+\end{figure}
+
+\subsection{Key findings}
+\keyfindings{
+  \item At fixed quality cuts, the plane ($|b|<10^\circ$) CMD is redder and more
+    scattered than high latitude ($|b|>50^\circ$).
+  \item Colour histograms shift red toward the plane ($N\approx 14{,}469$ vs
+    $\approx 13{,}833$).
+  \item Sightline geometry shows dust before per-star $A_G$ corrections
+    (Section~4.1).
+}
