@@ -1,0 +1,142 @@
+cache_root=/home/plastic/.cache/gaia-data-science
+=== 10-01-extinction-corrected-cmd ===
+[quest] gaia_source_ag_ebpminrp → TAP …
+TAP async attempt 1/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/01b650bd-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+TAP attempt 1/4 failed: ('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))
+  sleeping 4s …
+TAP async attempt 2/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/088294c6-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=COMPLETED
+  cached → gaia_source_ag_ebpminrp_9c776f081c6c.parquet (26000 rows)
+[quest] gaia_source_ag_ebpminrp → TAP …
+TAP async attempt 1/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/1800f402-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 1/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/1800f402-f140-11f1-8bc2-bc97e148b76b-O
+  sleeping 4s …
+TAP async attempt 2/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/3f11920c-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 2/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/3f11920c-f140-11f1-8bc2-bc97e148b76b-O
+  sleeping 8s …
+TAP async attempt 3/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/68e260f1-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=ABORTED
+TAP attempt 3/4 failed: TAP job ended in phase=ABORTED: https://gea.esac.esa.int/tap-server/tap/async/68e260f1-f140-11f1-8bc2-bc97e148b76b-O
+  sleeping 12s …
+TAP async attempt 4/4 …
+TAP job: https://gea.esac.esa.int/tap-server/tap/async/95b0b88d-f140-11f1-8bc2-bc97e148b76b-O
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING
+  phase=EXECUTING

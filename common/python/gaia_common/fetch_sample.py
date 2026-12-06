@@ -24,7 +24,7 @@ from gaia_common.tap import run_adql
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=(
-            "Fetch Gaia DR4 gaia_source in small TOP quests; cache each chunk "
+            "Fetch Gaia DR4 gaia_source in uncapped random_index bands; cache each chunk "
             "under GAIA_DS_CACHE_ROOT/<id>/chunks/ and assemble the sample Parquet."
         ),
     )
@@ -43,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
         "--page-size",
         type=int,
         default=DEFAULT_PAGE_SIZE,
-        help="ADQL TOP limit per quest (small is safer on public TAP)",
+        help="Refuse a band returning at least this many rows (keeps quests under the 60 s TAP limit)",
     )
     parser.add_argument(
         "--chunk-size",

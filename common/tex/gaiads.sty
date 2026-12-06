@@ -55,8 +55,10 @@
 }
 
 %% Sample Card: parent, cuts, N, biases (full ADQL lives in Appendix B)
+%% Boxed so the heading never separates from its table across a page break.
 \newcommand{\samplecard}[4]{%
   \begin{quote}
+    \begin{minipage}{\linewidth}
     \textbf{Sample card}\\[0.35em]
     \begin{tabular}{@{}lp{0.72\linewidth}@{}}
       Parent & #1 \\
@@ -64,6 +66,7 @@
       $N$ & #3 \\
       Biases & #4 \\
     \end{tabular}
+    \end{minipage}
   \end{quote}
 }
 

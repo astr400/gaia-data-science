@@ -2,11 +2,12 @@
 
 \subsection{Concept}
 
-A fully convective star has a cool boundary: at fixed mass the photosphere sits
-near one effective temperature while the luminosity falls. That boundary is the
-Hayashi limit. Integrating it gives an age at which the track bends hotter.
-Gaia does not measure that age. It counts stars above the field main sequence
-and records their colour.
+A fully convective pre-main-sequence star contracts along a cool boundary: its
+photosphere stays near one effective temperature while the luminosity falls.
+That boundary is the Hayashi limit \citep{Hayashi1961}. Once a radiative core
+grows, the track turns hotter (the Henyey track; \citealt{Henyey1955}); an
+evolutionary model gives the age of that turn. Gaia does not measure that age. It counts stars above the field main
+sequence and records their colour.
 
 \subsection{Terms \& DR4 columns}
 
@@ -16,7 +17,7 @@ and records their colour.
 Term & Meaning \\
 \midrule
 Cool convective boundary & Nearly fixed $\log T_{\mathrm{eff}}$ while $L$ falls \\
-Bend age & Age when the integrated track leaves that boundary \\
+Bend age & Model age when the track leaves that boundary \\
 Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at fixed $\BpRp$ \\
 \bottomrule
 \end{tabular}
@@ -27,12 +28,14 @@ Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at fixed 
 The Hayashi limit is a nearly vertical cool boundary in $\log T_{\mathrm{eff}}$
 at high $L$ for a fully convective star. Bend ages and the $1\,M_\odot$
 surface-convection marker come from MESA r26.4.1 histories already on disk
-($1$, $2$, $5$, $13$, and $15\,M_\odot$): the cool stretch bends at
-$6.0\,\mathrm{Myr}$ ($1\,M_\odot$), $0.95\,\mathrm{Myr}$ ($2\,M_\odot$),
-$0.010\,\mathrm{Myr}$ ($5\,M_\odot$), and $6.7\times 10^{-4}\,\mathrm{Myr}$
-($13$ and $15\,M_\odot$); the $1\,M_\odot$ surface convection zone has
-retreated by $36\,\mathrm{Myr}$. These ages are order-of-magnitude
-benchmarks, not fits to the Gaia CMD. Comparison ages:
+\citep{Paxton2011}: the cool stretch bends at $6.0\,\mathrm{Myr}$
+($1\,M_\odot$) and $0.95\,\mathrm{Myr}$ ($2\,M_\odot$), and the $1\,M_\odot$
+surface convection zone has retreated by $36\,\mathrm{Myr}$. The $5$, $13$,
+and $15\,M_\odot$ tracks on the same grid leave the boundary within
+$\lesssim 0.01\,\mathrm{Myr}$ of the starting model: massive stars have
+essentially no Hayashi phase, so those ages reflect the initial model, not a
+physical contraction time, and are not used below. The two low-mass ages are
+order-of-magnitude benchmarks, not fits to the Gaia CMD. Comparison ages:
 $\sim 10\,\mathrm{Myr}$ for Upper Scorpius, and $50\,\mathrm{Myr}$ for the
 youngest schematic isochrone of Section~3.2.
 

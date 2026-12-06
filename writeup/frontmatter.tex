@@ -2,7 +2,7 @@
 \addcontentsline{toc}{section}{How to use this handbook}
 
 This handbook has two jobs: explore \textbf{astrophysics fundamentals} that Gaia
-can test, and guide \textbf{proper data science} on a large survey ---
+\citep{Prusti2016} can test, and guide \textbf{proper data science} on a large survey ---
 stated samples, selection, and honest uncertainty.
 
 The spine is the observational colour--magnitude diagram,
@@ -16,8 +16,9 @@ Each numbered section follows six beats:
   \item \textbf{Concept} --- one physical idea and a simple known model.
   \item \textbf{Terms \& DR4 columns} --- symbols and exact catalogue fields.
   \item \textbf{Mathematics} --- the ideal relation and its validity regime.
-  \item \textbf{Sample Card} --- parent table, cuts, $N$, and known biases
-    (query records summarised in Appendix~B).
+  \item \textbf{Sample Card} --- parent table, cuts, $N$ retained out of the
+    full selection, how the rows were drawn, and known biases (Appendix~B
+    lists every query).
   \item \textbf{Gaia analysis} --- figure plus interpretation; where the data
     match the model and where they diverge, with residual uncertainty stated.
   \item \textbf{Key findings} --- short review of what that section established
@@ -32,6 +33,25 @@ that table is the high-quality consolidated subset ($\sim 2\times 10^{9}$
 sources with usable astrometry and photometry). The full processed catalogue
 lives in \texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
 ($\sim 2.8\times 10^{9}$). Analyses here use \texttt{gaia\_source} subsamples.
+
+\section*{How samples are drawn}
+\addcontentsline{toc}{section}{How samples are drawn}
+
+Every sample returns \emph{all} rows of a stated selection, or all rows inside
+a stated window of \texttt{random\_index} --- a random permutation of
+\texttt{gaia\_source} ($0\ldots 2.0\times 10^{9}$). No query relies on an
+unordered \texttt{TOP}, which would return rows in archive (sky-pixel) order.
+Three modes appear on the Sample Cards:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{complete} --- the whole selection (small tables, cluster cones);
+  \item \textbf{window} --- every selected row with
+    $\texttt{random\_index}\le k$, a uniform random fraction
+    $p=(k+1)/(2.0\times 10^{9})$ of the catalogue;
+  \item \textbf{bands} --- the field parent, the same idea tiled into
+    contiguous \texttt{random\_index} bands.
+\end{itemize}
+A window also estimates the size of the full selection, $\hat N=n/p$; the
+Sample Cards quote it as ``$n$ of $\hat N$''.
 
 \section*{Notation and units}
 \addcontentsline{toc}{section}{Notation and units}
