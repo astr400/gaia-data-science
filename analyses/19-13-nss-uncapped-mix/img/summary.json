@@ -1,0 +1,65 @@
+{
+  "avenue": "NSS without fixed-N caps",
+  "device": "cpu",
+  "elapsed_s": 0.016,
+  "n_cached": 15492,
+  "n_total_by_type": {
+    "Orbital": 3321956,
+    "SB1": 318381,
+    "AstroSpectroSB1": 257884,
+    "EclipsingBinary": 209702,
+    "OrbitalAlternative": 123341
+  },
+  "n_rows_by_type": {
+    "Orbital": 2771,
+    "SB1": 2876,
+    "AstroSpectroSB1": 3148,
+    "EclipsingBinary": 4164,
+    "OrbitalAlternative": 2533
+  },
+  "capped_frac": {
+    "Orbital": 0.17886651174799897,
+    "SB1": 0.18564420345985025,
+    "AstroSpectroSB1": 0.2032016524657888,
+    "EclipsingBinary": 0.2687838884585593,
+    "OrbitalAlternative": 0.16350374386780273
+  },
+  "abundance_frac": {
+    "Orbital": 0.7850977863825088,
+    "SB1": 0.07524489136106846,
+    "AstroSpectroSB1": 0.06094727249351494,
+    "EclipsingBinary": 0.04956013144062862,
+    "OrbitalAlternative": 0.02914991832227911
+  },
+  "tv_capped_vs_abundance": 0.6062312746345099,
+  "ruwe_high_frac_capped": {
+    "Orbital": 0.9375,
+    "SB1": 0.21432447097124255,
+    "AstroSpectroSB1": NaN,
+    "EclipsingBinary": 0.04563894523326572,
+    "OrbitalAlternative": 0.37650602409638556
+  },
+  "ruwe_high_frac_weighted": {
+    "Orbital": 0.9375,
+    "SB1": 0.21432447097124263,
+    "AstroSpectroSB1": NaN,
+    "EclipsingBinary": 0.045638945233265726,
+    "OrbitalAlternative": 0.3765060240963856
+  },
+  "period_median_capped": {
+    "Orbital": 1017.6871342101479,
+    "SB1": 37.338151711362485,
+    "AstroSpectroSB1": 687.7225729994543,
+    "EclipsingBinary": 0.6262327963357783,
+    "OrbitalAlternative": 665.8789095296847
+  },
+  "period_median_weighted": {
+    "Orbital": 1017.6871342101479,
+    "SB1": 37.305018731583765,
+    "AstroSpectroSB1": 688.0863713404021,
+    "EclipsingBinary": 0.626164254252449,
+    "OrbitalAlternative": 665.8789095296847
+  },
+  "note": "n_total from HEALPix cluster estimates in the 16-01 manifest; not a full NSS download.",
+  "verdict": "support"
+}

@@ -1,0 +1,15 @@
+{
+  "avenue": "fuller ap_chem Ca/Ti",
+  "device": "cpu",
+  "elapsed_s": 0.001,
+  "n": 316,
+  "n_ti": 299,
+  "corr_with_mg": {
+    "si": 0.4656165203982867,
+    "ca": 0.4824917626027413,
+    "ti": 0.20901242724801333,
+    "ni": 0.17709402915164715
+  },
+  "si_minus_min_ca_ti": 0.2566040931502734,
+  "verdict": "support"
+}

@@ -21,7 +21,7 @@ description: >-
 | I Foundations & sample hygiene | `ch11`–`ch14` → 1.1–1.4 | `01-poc`, `02-02` |
 | II Populations & binaries | `ch21`–`ch23` → 2.1–2.3 | `04`, `05`, `03` |
 | III Galactic context | `ch31`–`ch34` → 3.1–3.4 | `06`, `07`, `08-01`, `08-03` |
-| IV Parameters & chemistry | `ch41`–`ch43` → 4.1–4.3 | `10`–`14`, `17` |
+| IV Parameters & chemistry | `ch41`–`ch44` → 4.1–4.4 | `10`–`14`, `17` |
 | V Time-domain & variability | `ch51`–`ch53` → 5.1–5.3 | `15`, `09`, `16` |
 
 ## Scaffolding checklist

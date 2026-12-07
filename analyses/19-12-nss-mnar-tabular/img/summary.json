@@ -1,0 +1,37 @@
+{
+  "avenue": "5.3 NSS MNAR tabular",
+  "device": "cpu",
+  "elapsed_s": 0.179,
+  "n": 15492,
+  "n_complete_ruwe": 6467,
+  "ruwe_missing_by_type": {
+    "AstroSpectroSB1": 1.0,
+    "EclipsingBinary": 0.052833813640730067,
+    "Orbital": 0.9942259112233851,
+    "OrbitalAlternative": 0.7378602447690485,
+    "SB1": 0.3591794158553547
+  },
+  "ruwe_gt_cut_complete": {
+    "AstroSpectroSB1": NaN,
+    "EclipsingBinary": 0.04563894523326572,
+    "Orbital": 0.9375,
+    "OrbitalAlternative": 0.37650602409638556,
+    "SB1": 0.21432447097124255
+  },
+  "ruwe_gt_cut_imputed": {
+    "AstroSpectroSB1": 0.0,
+    "EclipsingBinary": 0.043227665706051875,
+    "Orbital": 0.0054132082280765065,
+    "OrbitalAlternative": 0.0986971969996052,
+    "SB1": 0.13734353268428373
+  },
+  "impute_median": 1.0214938,
+  "max_fabricated_shift_high_miss": 0.9320867917719234,
+  "classifier_acc_complete": 0.8758371973209685,
+  "classifier_acc_imputed": 0.6949225473321858,
+  "ruwe_coef_complete": 0.3030635346705409,
+  "ruwe_coef_imputed": 2.6119500828313753,
+  "n_train_complete": 4526,
+  "n_train_imputed": 10844,
+  "verdict": "support"
+}

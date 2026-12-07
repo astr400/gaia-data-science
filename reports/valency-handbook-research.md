@@ -63,9 +63,12 @@ Gaia-ESO vs GSP-Spec (`2407.04204`); Gaia-band PWZ (`2201.01126`); GSP-Spec exti
 | Plane / pole | 96,100 / 13,713 (`ch31`) | Matches |
 | WD box | 801 (`ch33`) | Matches |
 | Upper Sco ≥1 mag | 1,304 (1,231 cool / 5 hot) (`ch34`) | Matches |
-| Phot−Spec [M/H] median | +0.20 dex (`ch42` / conclusion) | OK |
-| NSS RUWE fractions | ≈96% Orbital / ≈5% EB (`ch53` / conclusion) | OK |
-| High-RUWE field count on NSS Sample Card | ≈6,762 (`ch53`) | **Flag:** §2.2 live count is 5,675 of 204,540 — Sample Card language lags HEALPix parent |
+| Phot−Spec [M/H] median | +0.05 dex on clean Spec $N=421$ (`ch42` / conclusion) | Matches `export_meta` (0.048) |
+| Extinction-corrected parent | $N=218{,}503$ of 219,086 (`ch41`) | Matches |
+| Chem teasers | Mg teaser $N=437$; multi-element $N=316$ (`ch43`) | Matches |
+| Map vs stellar $A_0$ | $N=65{,}000$ (`ch44`) | Matches |
+| NSS RUWE fractions | ≈94% Orbital / ≈5% EB / ≈21% SB1 (`ch53` / conclusion) | Matches `16-01` meta (0.938 / 0.046 / 0.214) |
+| High-RUWE field | $N=5{,}675$ (`ch22` / `ch53`) | Matches |
 
 ## Sources used
 

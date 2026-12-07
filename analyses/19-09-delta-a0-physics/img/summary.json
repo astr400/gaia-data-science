@@ -1,0 +1,18 @@
+{
+  "avenue": "4.4 physics-informed Delta A0",
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": {
+    "unconstrained": 0.018,
+    "constrained": 1.406
+  },
+  "n": 65000,
+  "violation_frac_observed": 0.4450153846153846,
+  "pred_positive_frac_unconstrained": 0.5808307692307693,
+  "pred_positive_frac_constrained": 0.12906153846153845,
+  "corr_absb_pred_unconstrained": 0.48002575561119437,
+  "corr_absb_pred_constrained": 0.3972584965857161,
+  "lambda_hinge": 2.0,
+  "backend": "cuda",
+  "verdict": "support"
+}

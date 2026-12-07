@@ -1,0 +1,20 @@
+{
+  "avenue": "2.2 heteroscedastic GMM / XD",
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": {
+    "sklearn_gmm": 0.937,
+    "torch_em": 0.366
+  },
+  "n": 203086,
+  "n_hard": 84824,
+  "n_gmm_soft": 52007,
+  "agree_frac": 0.832942694228061,
+  "disagree_frac": 0.167057305771939,
+  "ruwe_cut": 1.4,
+  "binary_offset_mag": 0.75,
+  "soft_threshold": 0.5,
+  "torch_em_ran": true,
+  "torch_sklearn_prob_mae": 0.0844492840439179,
+  "verdict": "support"
+}

@@ -20,7 +20,7 @@ Claims from live `writeup/ch41`–`ch43`. Heavy **DR3 proxy** tagging expected.
 
 ## 4.2 Phot vs Spec (`ch42_phot_vs_spec`)
 
-**Claims.** GSP-Phot vs GSP-Spec organise CMD/Kiel; median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.20$ dex; Andrae2023 / RecioBlanco2023 already cited.
+**Claims.** GSP-Phot vs GSP-Spec organise CMD/Kiel; median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05$ dex on clean Spec $N=421$ (post-rebuild); Andrae2023 / RecioBlanco2023 already cited.
 
 | Paper | Tag | Why |
 | --- | --- | --- |

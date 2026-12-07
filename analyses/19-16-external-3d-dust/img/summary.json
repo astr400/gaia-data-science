@@ -1,0 +1,17 @@
+{
+  "avenue": "external SFD dust vs Gaia A0",
+  "device": "cpu",
+  "elapsed_s": 0.506,
+  "n": 65000,
+  "n_sane_ebv_lt_10": 64478,
+  "r_v": 3.1,
+  "corr_sfd_vs_tge": 0.8958701987337557,
+  "corr_sfd_vs_star": 0.5839550711884185,
+  "corr_tge_vs_star": 0.6735937898734908,
+  "median_ebv": 0.20168345421552658,
+  "median_a_sfd": 0.6252187080681324,
+  "sfd_data_dir": "/home/plastic/.cache/gaia-data-science/dustmaps",
+  "sfd_files_present": true,
+  "note": "SFD is 2D; A_V=3.1 E(B-V) is a didactic proxy for A0. Bayestar 3D still deferred.",
+  "verdict": "support"
+}

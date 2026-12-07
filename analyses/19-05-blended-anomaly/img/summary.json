@@ -1,0 +1,23 @@
+{
+  "avenue": "2.3 blended anomaly post-flag",
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 1.335,
+  "n": 19858,
+  "n_blended": 1025,
+  "top_frac": 0.02,
+  "score_threshold": 0.7031323313713074,
+  "n_anomaly": 398,
+  "n_unflagged_anomaly": 309,
+  "n_flagged_not_anomaly": 936,
+  "unflagged_share_of_anomaly": 0.7763819095477387,
+  "features": [
+    "bp_rp",
+    "absolute_g_mag",
+    "ruwe",
+    "parallax",
+    "pmra",
+    "pmdec"
+  ],
+  "verdict": "support"
+}

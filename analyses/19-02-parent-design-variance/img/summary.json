@@ -1,0 +1,37 @@
+{
+  "avenue": "selection parent draw design",
+  "device": "cpu",
+  "elapsed_s": 0.207,
+  "target_n": 40000,
+  "n_parent": 219086,
+  "designs": {
+    "healpix_pixels": {
+      "n": 39960,
+      "plane_frac_absb_lt10": 0.4349099099099099,
+      "bp_rp_median": 1.2767501,
+      "absolute_g_mag_median": 5.197174167680741,
+      "hyades_like_n": 0,
+      "ruwe_gt_1p4_frac": 0.023898898898898898
+    },
+    "source_id_window": {
+      "n": 40000,
+      "plane_frac_absb_lt10": 0.459,
+      "bp_rp_median": 1.43951275,
+      "absolute_g_mag_median": 5.221263167803702,
+      "hyades_like_n": 0,
+      "ruwe_gt_1p4_frac": 0.025525
+    },
+    "latitude_strata": {
+      "n": 40000,
+      "plane_frac_absb_lt10": 0.25,
+      "bp_rp_median": 1.28210735,
+      "absolute_g_mag_median": 5.488501482875624,
+      "hyades_like_n": 1,
+      "ruwe_gt_1p4_frac": 0.026625
+    }
+  },
+  "plane_frac_spread": 0.20900000000000002,
+  "hyades_like_n_spread": 1.0,
+  "verdict": "support",
+  "note": "Draws are equal-N resamples of the HEALPix cluster parent, not independent catalogue fetches."
+}

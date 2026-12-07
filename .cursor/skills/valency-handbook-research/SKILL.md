@@ -57,7 +57,8 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 | --- | --- | --- |
 | 4.1 | `ch41_extcorr` | catalogue $A_G$ / $E(BP-RP)$, extinction-corrected CMDs, selection on published $A_G$ |
 | 4.2 | `ch42_phot_vs_spec` | GSP-Phot vs GSP-Spec, metallicity offset / Kiel diagrams |
-| 4.3 | `ch43_rvs_chemistry` | ap_chem Mg/Si/Ni, $\alpha$ vs iron-peak, TGE vs stellar $A_0$ |
+| 4.3 | `ch43_rvs_chemistry` | ap_chem Mg/Si/Ni, $\alpha$ vs iron-peak |
+| 4.4 | `ch44_map_vs_stellar` | TGE vs stellar $A_0$, map–star extinction diverge |
 
 ### Part V
 

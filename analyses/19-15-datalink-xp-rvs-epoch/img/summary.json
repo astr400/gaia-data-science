@@ -1,0 +1,20 @@
+{
+  "avenue": "XP/RVS DataLink + xp_summary fallback",
+  "device": "cpu",
+  "elapsed_s": 6.071,
+  "datalink": {
+    "retrieval_type": "MEAN_SPECTRUM_XP",
+    "data_release": "Gaia DR4",
+    "n_requested": 5,
+    "ok": false,
+    "status_code": 503,
+    "n_products": 0,
+    "error": "Error 503:\n<!DOCTYPE HTML PUBLIC \"-//IETF//DTD HTML 2.0//EN\">\n<html><head>\n<title>503 Service Unavailable</title>\n</head><body>\n<h1>Service Unavailable</h1>\n<p>The server is temporarily unable to service your\nrequest due to maintenance downtime or capacity\nproblems. Please try again later.</p>\n</body></html>\n"
+  },
+  "n_xp_summary": 200,
+  "corr_bp_chi_dof_vs_a0": -0.05335374207175286,
+  "corr_bp_blended_vs_a0": -0.039839467416797114,
+  "corr_bp_bases_vs_teff": 0.20092227923709624,
+  "fallback": "gaiadr4.xp_summary JOIN ap_xp JOIN gaia_source",
+  "verdict": "support"
+}

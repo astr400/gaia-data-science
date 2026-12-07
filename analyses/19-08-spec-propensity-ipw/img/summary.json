@@ -1,0 +1,20 @@
+{
+  "avenue": "4.2 Spec propensity + IPW",
+  "device": "cpu",
+  "elapsed_s": 0.026,
+  "n": 14209,
+  "n_clean": 421,
+  "propensity_auc_holdout": 0.5966116847190088,
+  "mh_resid_unweighted_mean": 0.29778851675296913,
+  "mh_resid_ipw_mean": 0.2809652958619707,
+  "mh_resid_unweighted_median": 0.047636559999999994,
+  "mh_resid_ipw_median": 0.040411060000000026,
+  "ipw_minus_unweighted_mean": -0.016823220890998414,
+  "mh_resid_all_mean": 0.3354332643040904,
+  "clean_minus_all_mean": -0.03764474755112124,
+  "p_clip": [
+    0.05,
+    0.95
+  ],
+  "verdict": "support"
+}

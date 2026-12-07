@@ -34,7 +34,7 @@ Claims from live `writeup/ch51`–`ch53`.
 
 ## 5.3 NSS overlap (`ch53_nss_overlap`)
 
-**Claims.** `solution_type` families diverge in CMD/period; among published RUWE, ≈96% of Orbital exceed RUWE>1.4 vs ≈5% of EclipsingBinary under teaching caps; Arenou2023 already cited. Sample Card still mentions high-RUWE field ≈6,762 (pre-HEALPix-era figure language — **flag** vs current parent 5,675).
+**Claims.** `solution_type` families diverge in CMD/period; among published RUWE, ≈94% of Orbital exceed RUWE>1.4 vs ≈5% of EclipsingBinary / ≈21% of SB1 (post-rebuild HEALPix-targeted census); Arenou2023 already cited. High-RUWE field $N=5{,}675$.
 
 | Paper | Tag | Why |
 | --- | --- | --- |
@@ -43,7 +43,7 @@ Claims from live `writeup/ch51`–`ch53`.
 | Belokurov2020 / CastroGinard2024 | supports | Already cited — RUWE as astrometric binary proxy. |
 | Extended-mission RUWE thresholds (`2511.02476`) | nuance | Future detectability. |
 
-**Cite actions.** **Add now:** Mowlavi2023. **Hard-number flag:** align Sample Card “high-RUWE field ≈6,762” with live §2.2 counts when next editing TeX (not a literature issue).
+**Cite actions.** **Add now:** Mowlavi2023 (done). Hard numbers synced to `16-01` / `05` export metas.
 
 ## Cite summary (Part V)
 

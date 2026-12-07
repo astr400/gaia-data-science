@@ -46,6 +46,7 @@ Skills: [gaia-dr4-access](../.cursor/skills/gaia-dr4-access/SKILL.md), [gaia-rep
 | **IV** Stellar parameters & chemistry | Extinction-corrected CMDs | `ch41_extcorr` | `10-01-extinction-corrected-cmd` |
 | | Phot vs Spec | `ch42_phot_vs_spec` | `11-01-ap-xp-teaser`, `12-01-ap-rvs-gspspec` |
 | | RVS chemistry | `ch43_rvs_chemistry` | `13-01-ap-chem-abundances`, `17-01-ap-chem-multi-element` |
+| | Map vs stellar $A_0$ | `ch44_map_vs_stellar` | `14-01-tge-vs-stellar-extinction` |
 | **V** Time-domain & variability | Variability classes | `ch51_variability` | `15-01-variability-census` |
 | | Pulsators / P–L | `ch52_pulsators` | `09-01-pulsators-cmd` |
 | | NSS overlap | `ch53_nss_overlap` | `09-02-nss-orbits-cmd`, `16-01-nss-solution-census` |
@@ -199,35 +200,43 @@ Joins beyond bare `gaia_source`. Exporters feed Parts~IV–V.
 
 ### Exploration — not in the handbook
 
-Closed-form cut versus a second estimator, plus MESA histories already on disk. Figures stay under `analyses/`. They are not gathered into `writeup/`.
+Closed-form cut versus a second estimator, plus MESA histories already on disk. Figures stay under `analyses/`. They are not gathered into `writeup/`. Skill: [gaia-ml-exploration](../.cursor/skills/gaia-ml-exploration/SKILL.md). Helpers: `gaia_common.ml_device`, `ml_splits`, `ml_metrics`.
+
+#### Phase 0 — warm-up (complete)
 
 | Analysis id | Status | Goal |
 | --- | --- | --- |
-| `18-01-kinematic-density` | exploration | Hyades-like window vs HDBSCAN on the volume-limited sample |
-| `18-02-abundance-mixture` | exploration | $[\mathrm{Mg/Fe}]=0.15$ vs a two-component mixture; Ni control |
-| `18-03-variability-separator` | exploration | Logistic vs a small network on the capped `vari_*` sample |
-| `18-04-mesa-envelopes` | exploration | Hayashi / Henyey / cool edge on astro-psets MESA tracks vs Upper Sco ages |
+| `18-01-kinematic-density` | complete | Hyades-like window vs HDBSCAN on the volume-limited sample |
+| `18-02-abundance-mixture` | complete | $[\mathrm{Mg/Fe}]=0.15$ vs a two-component mixture; Ni control |
+| `18-03-variability-separator` | complete | Logistic vs a small network on the capped `vari_*` sample |
+| `18-04-mesa-envelopes` | complete | Hayashi / Henyey / cool edge on astro-psets MESA tracks vs Upper Sco ages |
 
-### Later / still deferred
-
-Full XP / RVS coefficient spectra and epoch light curves via DataLink (archive endpoint still unreachable), full twenty-element `ap_chem` census, full multi-million-row NSS download (beyond per-type TOP), external 3D dust cubes (Bayestar / SFD).
-
-### ML / data-science curriculum (Open avenues; not handbook figures yet)
+#### Open-avenue tracker (`19-*`; exploration only)
 
 Baseline-first and calibration-over-accuracy norms apply to every module.
 
-| Handbook bottleneck | Method | Pitfall |
-| --- | --- | --- |
-| L8 jackknife / sky structure | HEALPix block CV | Random splits leak dust / scanning law |
-| Photometric binaries | Heteroscedastic GMM / XD | Hard cuts conflate $q$, noise, [Fe/H] |
-| Volume + `blended` | Anomaly detection post-flag | Artifacts dominate unless audited |
-| Pleiades / Upper Sco | 5D HDBSCAN / mixtures | Hyperparams move $N$ like binary cuts |
-| GSP-Phot dereddening | Circularity / leakage audit | Isochrone priors inflate scores |
-| Spec 14k→421 | Propensity + IPW | Clean sample is MNAR |
-| TGE vs $A_{0,\star}$ | Physics-informed $\Delta A_0$ residuals | Inequality constraint without labels |
-| Variability classes | Shortcut $(l,b)$ benchmarks | Latitude priors destroy rare-class recall |
-| NSS tables | MNAR tabular models | Imputing null RUWE fabricates astrometry |
-| Populations | SBI / forward modeling | Separates $f_b$, age, reddening |
+| Phase | Analysis id | Avenue | Status |
+| --- | --- | --- | --- |
+| A | `19-01-healpix-block-cv` | 1.1 HEALPix block CV | complete (support: block AUC std ↑) |
+| A | `19-02-parent-design-variance` | Selection: parent draw | complete (support: plane frac spread) |
+| A | `19-03-volume-vs-mag-lf` | Selection: volume vs mag LF | complete (support: TV diverge) |
+| B | `19-04-binary-xd-gmm` | 2.2 heteroscedastic GMM / XD | complete (support: 17% disagree) |
+| B | `19-05-blended-anomaly` | 2.3 anomaly post-`blended` | complete (support: 78% unflagged anomalies) |
+| B | `19-06-cluster-5d-membership` | 3.2–3.4 5D HDBSCAN / mixtures | complete (support: Upper Sco $N$ spread 2232) |
+| C | `19-07-deredden-leakage` | 4.1 circularity / leakage | complete (cut: leaky AUC +0.017 only) |
+| C | `19-08-spec-propensity-ipw` | 4.2 propensity + IPW | complete (support: IPW shifts mean residual) |
+| C | `19-09-delta-a0-physics` | 4.4 physics-informed $\Delta A_0$ | complete (support: +Δ frac 0.58→0.13) |
+| C | `19-10-apchem-more-elements` | Fuller `ap_chem` | complete (support: Ti weakly tracks Mg) |
+| D | `19-11-variability-latitude-shortcut` | 5.1 $(l,b)$ shortcuts | complete (cut: CMD+period dominate) |
+| D | `19-12-nss-mnar-tabular` | 5.3 MNAR tabular | complete (support: Orbital RUWE 0.94→0.005) |
+| D | `19-13-nss-uncapped-mix` | NSS without fixed-$N$ caps | complete (support: Orbital ~79% of mix) |
+| E | `19-14-cmd-population-sbi` | 2–3 SBI / forward modeling | complete (support: $f_b$ MAE 0.31→0.06) |
+| F | `19-15-datalink-xp-rvs-epoch` | XP/RVS / epoch DataLink | complete (DataLink 503; TAP `xp_summary` fallback) |
+| F | `19-16-external-3d-dust` | External dust (SFD) | complete (support: SFD–TGE corr 0.90, vs star 0.58) |
+
+### Later / still deferred
+
+Full XP / RVS **coefficient** spectra and epoch light curves via DataLink (endpoint still 503; `19-15` uses TAP `xp_summary` until DataLink recovers), full twenty-element `ap_chem` census, full multi-million-row NSS download, Bayestar-style **3D** dust cubes (`19-16` delivered 2D SFD).
 
 ## Out of scope
 

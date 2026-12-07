@@ -1,0 +1,36 @@
+{
+  "avenue": "2-3 SBI / forward modeling",
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "backend": "cuda",
+  "elapsed_s": 4.579,
+  "n_train_sims": 2500,
+  "n_test_sims": 400,
+  "n_stars_per_sim": 2000,
+  "n_real_ms_box": 155500,
+  "mae_closed_form": {
+    "f_b": 0.311832461618766,
+    "age_shift": 0.2149855133560559,
+    "reddening": 0.0060083553456376235
+  },
+  "mae_neural": {
+    "f_b": 0.05858052576151991,
+    "age_shift": 0.05484239318145773,
+    "reddening": 0.009878681038021565
+  },
+  "mae_improvement_f_b": 0.2532519358572461,
+  "mae_improvement_age": 0.16014312017459817,
+  "mae_improvement_reddening": -0.003870325692383942,
+  "real_closed_form": {
+    "f_b": 1.0,
+    "age_shift": -2.201783362519257,
+    "reddening": 0.15962220000000005
+  },
+  "real_neural": {
+    "f_b": 1.0,
+    "age_shift": -0.08955636620521545,
+    "reddening": 0.1744883805513382
+  },
+  "note": "Toy simulator; real-data params are illustrative under misspecification.",
+  "verdict": "support"
+}

@@ -1,0 +1,54 @@
+{
+  "avenue": "5.1 latitude shortcut ablation",
+  "device": "cuda",
+  "device_note": "NVIDIA GeForce RTX 5060 Ti",
+  "elapsed_s": 0.247,
+  "n": 14721,
+  "n_holdout": 4417,
+  "rare_class": "Cepheid",
+  "recall_with_abs_b": 0.8761467889908257,
+  "recall_no_sky": 0.8761467889908257,
+  "recall_with_l_b": 0.8715596330275229,
+  "delta_abs_b_minus_no_sky": 0.0,
+  "delta_lb_minus_no_sky": -0.004587155963302725,
+  "recalls": {
+    "with_|b|": {
+      "Cepheid": 0.8761467889908257,
+      "RRLyrae": 0.776173285198556,
+      "EclipsingBinary": 0.8758333333333334,
+      "YSO": 0.9317718940936863,
+      "Flaring": 0.9042904290429042
+    },
+    "no_sky": {
+      "Cepheid": 0.8761467889908257,
+      "RRLyrae": 0.7842960288808665,
+      "EclipsingBinary": 0.865,
+      "YSO": 0.9276985743380856,
+      "Flaring": 0.8976897689768977
+    },
+    "with_(l,b)": {
+      "Cepheid": 0.8715596330275229,
+      "RRLyrae": 0.776173285198556,
+      "EclipsingBinary": 0.8758333333333334,
+      "YSO": 0.9307535641547862,
+      "Flaring": 0.8987898789878987
+    }
+  },
+  "net_cepheid_recall_no_sky": 0.8899082568807339,
+  "transfer_low_to_high_abs_b": {
+    "with_|b|": {
+      "cepheid_recall": 0.375,
+      "n_train": 11732,
+      "n_test": 1114,
+      "n_cepheid_test": 8
+    },
+    "no_sky": {
+      "cepheid_recall": 0.375,
+      "n_train": 11732,
+      "n_test": 1114,
+      "n_cepheid_test": 8
+    }
+  },
+  "transfer_cepheid_recall_with_abs_b_minus_no_sky": 0.0,
+  "verdict": "cut"
+}

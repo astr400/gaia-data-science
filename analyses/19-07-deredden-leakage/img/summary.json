@@ -1,0 +1,17 @@
+{
+  "avenue": "4.1 dereddening circularity / leakage",
+  "device": "cpu",
+  "elapsed_s": 2.729,
+  "n": 100000,
+  "positive_frac": 0.05468,
+  "diverge_frac_threshold": 0.25,
+  "phot_auc_mean": 0.7993511457212238,
+  "phot_auc_std": 0.007340449578643656,
+  "leaky_auc_mean": 0.8158827576456087,
+  "leaky_auc_std": 0.0027667725889613057,
+  "auc_gap_leaky_minus_phot": 0.016531611924384904,
+  "phot_brier_mean": 0.04140590198304124,
+  "leaky_brier_mean": 0.03810475513680179,
+  "verdict": "cut",
+  "note": "Leaky features add GSP-Phot Teff/logg/[M/H]/A0 to photometry when predicting distance diverge."
+}

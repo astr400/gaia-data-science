@@ -1,0 +1,14 @@
+{
+  "avenue": "selection volume vs magnitude LF",
+  "device": "cpu",
+  "elapsed_s": 0.032,
+  "n_volume": 21964,
+  "n_magnitude": 21249,
+  "n_sn": 45154,
+  "g_lim": 13.75,
+  "parallax_over_error_floor": 50,
+  "tv_volume_vs_magnitude": 0.8518603429789411,
+  "tv_volume_vs_sn": 0.6288947394180028,
+  "verdict": "support",
+  "claim_refused": "Neither estimator is a complete luminosity function."
+}

@@ -46,6 +46,7 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 | [gaia-dr4-access](.cursor/skills/gaia-dr4-access/SKILL.md) | TAP / `gaia_common.tap` | Sampling skill |
 | [gaia-representative-sample](.cursor/skills/gaia-representative-sample/SKILL.md) | Stratified sampling | — |
 | [gaia-hr-cmd](.cursor/skills/gaia-hr-cmd/SKILL.md) | CMD protocol | `cmd.py` + TeX |
+| [gaia-ml-exploration](.cursor/skills/gaia-ml-exploration/SKILL.md) | Open-avenue ML explorations (`19-*`) | STYLE; sampling / CMD skills |
 | [valency-handbook-research](.cursor/skills/valency-handbook-research/SKILL.md) | Literature audit via Valency | STYLE; Gaia skills for TAP |
 
 Do not add always-on `.cursor/rules`.

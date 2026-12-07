@@ -125,7 +125,7 @@ $$\Delta M_G = 2.5 \log_{10}(2) \approx 0.75 \text{ mag}$$
 Where $\Delta M_G$ is the maximum brightening offset for an equal-mass unresolved binary pair.
 
 - Renormalised Unit Weight Error (RUWE) measures excess astrometric noise relative to a single-star model.
-- Splitting the field sample at the conventional threshold $\text{RUWE} = 1.4$ ($\text{RUWE} \le 1.4$: $N = 245,194$; $\text{RUWE} > 1.4$: $N = 6,762$) shows that high-RUWE stars preferentially sit above the single-star main sequence.
+- Splitting the field sample at the conventional threshold $\text{RUWE} = 1.4$ (low RUWE $N = 198{,}865$; high RUWE $N = 5{,}675$ among published values) shows that high-RUWE stars preferentially sit above the single-star main sequence.
 - Elevated RUWE is a binary/blend proxy, not a mass-ratio ($q$) cut or a confirmed orbital solution; contaminants remain.
 
 ## Part III: Environments and Coeval Systems
@@ -183,7 +183,7 @@ Where $A_V$ is visual extinction, $R_V$ is the total-to-selective extinction rat
 **Orbital Solutions vs. Astrometric Noise**
 
 - Non-Single-Star (NSS) two-body orbital solutions provide orbital period $P$ (`nss_two_body_orbit.period`, in days) and solution type, offering a physical correction path for systems where the single-star astrometric model fails.
-- Selecting stars with $\varpi / \sigma_{\varpi} \ge 10$, $\varpi > 0$, and $P > 0$ ($N = 5,000$ teaching cap) and comparing against the high-RUWE field sample ($\text{RUWE} > 1.4$, $N = 6,762$) shows that the two selections overlap on the CMD but are not identical.
+- Parent-overlap NSS ($N = 7{,}201$) compared against the high-RUWE field sample ($\text{RUWE} > 1.4$, $N = 5{,}675$) shows that the two selections overlap on the CMD but are not identical.
 - Orbital period distributions are examined in $\log_{10}(P / \text{day})$.
 
 ### 3. Extinction-Corrected CMDs
@@ -198,7 +198,7 @@ $$(BP - RP)_0 = (BP - RP) - E(BP - RP)$$
 
 Where $(BP - RP)_0$ is dereddened colour, $BP - RP$ is observed colour, and $E(BP - RP)$ is catalogue colour excess (`ebpminrp`, in mag).
 
-- Requiring published $A_G$ and $E(BP - RP)$ values ($N = 12,000$ teaching subset) introduces its own selection function.
+- Requiring published $A_G$ and $E(BP - RP)$ values ($N = 218{,}503$ of the $219{,}086$ field parent) introduces its own selection function.
 
 ### 4. Astrophysical Parameters from XP Spectra (GSP-Phot)
 
