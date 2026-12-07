@@ -18,7 +18,7 @@ class AnalysisPaths:
 
     Bulk samples live under ``cache_dir`` (external ``ml_cache``). The in-repo
     ``data_dir`` stays thin (``.gitkeep`` only). Exploration notebooks live in
-    ``notebooks_dir``. Figures for the course reader go under ``img_dir``; the
+    ``notebooks_dir``. Figures for the handbook go under ``img_dir``; the
     single LaTeX product lives at repo-root ``writeup/`` (see ``course_writeup_dir``).
     """
 
@@ -59,7 +59,7 @@ class AnalysisPaths:
 
 
 def course_writeup_dir(root: Path | None = None) -> Path:
-    """Single course-reader writeup directory (repo-root ``writeup/``)."""
+    """Gaia Data Analysis Handbook writeup directory (repo-root ``writeup/``)."""
     base = root if root is not None else repo_root()
     return base / WRITEUP_DIRNAME
 

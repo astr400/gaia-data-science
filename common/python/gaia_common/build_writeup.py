@@ -1,4 +1,4 @@
-"""Compile the single course-reader writeup (``writeup/main.tex``) to PDF."""
+"""Compile the Gaia Data Analysis Handbook (``writeup/main.tex``) to PDF."""
 
 from __future__ import annotations
 
@@ -11,7 +11,7 @@ from pathlib import Path
 
 from gaia_common.paths import course_writeup_dir, repo_root
 
-# Figure exporters under analyses/*/scripts/ that feed the course reader.
+# Figure exporters under analyses/*/scripts/ that feed the handbook.
 _EXPORTER_GLOB = "[0-9][0-9]_*.py"
 # Analyses whose exporters regenerate figures gathered into writeup/figures/.
 _FIGURE_ANALYSES = (
@@ -124,7 +124,7 @@ def build_writeup(*, clean: bool = False, skip_exporters: bool = False) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build the single course-reader PDF at writeup/main.pdf"
+        description="Build the Gaia Data Analysis Handbook PDF at writeup/main.pdf"
     )
     parser.add_argument(
         "--clean",
@@ -147,7 +147,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.legacy_analysis_id:
         print(
             "Note: build-writeup no longer takes an analysis id; "
-            "building the single course reader at writeup/main.pdf",
+            "building the Gaia Data Analysis Handbook at writeup/main.pdf",
             file=sys.stderr,
         )
     try:

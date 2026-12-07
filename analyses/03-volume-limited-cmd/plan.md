@@ -26,4 +26,4 @@ Extinction-corrected CMD; full local luminosity function.
 
 ## Status
 
-complete — exporter under `scripts/01_*.py`; figures gathered into course reader.
+complete — exporter under `scripts/01_*.py`; figures gathered into the handbook.

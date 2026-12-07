@@ -1,10 +1,10 @@
 ---
 name: valency-handbook-research
 description: >-
-  Researches gaia-data-science handbook claims with Valency MCP (papers,
-  authors, citing chains). Use when auditing writeup Key findings, refreshing
-  citations, planning Open avenues, or the user asks to research a handbook
-  section with Valency.
+  Researches and validates gaia-data-science handbook Key findings with Valency
+  MCP (papers, authors, citing chains). Use when auditing citations, validating
+  results against literature (historic confirm vs candidate novelty), refreshing
+  Open avenues, or the user asks to research a handbook section with Valency.
 ---
 
 # Valency handbook research
@@ -17,7 +17,7 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 2. Treat [`reports/writeup-review-guide.md`](../../../reports/writeup-review-guide.md) as secondary until refreshed — it may lag HEALPix / $N$ updates.
 3. Do not invent TAP mechanics from papers; defer fetches to Gaia skills.
 
-## Protocol
+## Cite-audit protocol
 
 1. Confirm Valency can search: call `list_sources` once per session (or via the CLI token bridge below).
 2. Prefer categories `astro-ph.GA`, `astro-ph.SR`, `astro-ph.IM` with date floors for DR3/DR4-era practice.
@@ -27,6 +27,24 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 6. Mark DR3 pipeline papers as **DR3 proxy** until a DR4 successor is cited.
 7. Write briefs under `reports/` (not long abstracts into TeX).
 8. Optional cite adds: Valency `export_papers_bibtex` → hand-convert to `\bibitem` in [`writeup/references.tex`](../../../writeup/references.tex). Flag **add now** only when a live claim is uncited.
+
+## Result-validation protocol
+
+Use when verifying handbook **results** against literature (historic observation vs under-documented / candidate novelty). Do **not** claim discovery in TeX.
+
+For each Key-findings bullet (or atomic hard number), assign exactly one primary tag:
+
+| Tag | Meaning |
+| --- | --- |
+| `historic_confirm` | Matches a known result / classic Gaia or stellar-astrophysics observation |
+| `consistent_nuance` | Literature agrees in direction but differs in sample, cuts, or scale |
+| `candidate_novelty` | Quantitative claim or design-specific comparison sparsely covered; Open-avenues watch |
+| `selection_artifact` | Expected once Sample Card cuts are stated (MNAR, caps, HEALPix design variance) |
+| `literature_gap` | Little comparable work found; do not upgrade to novelty without evidence |
+
+Hedge `candidate_novelty` as “not found as a quantified twin for this design,” never “we discovered.”
+
+Validation report schema: [`reports/valency-validation-spine.md`](../../../reports/valency-validation-spine.md) — per-section ledger (claim → anchors → tag → rationale) + historic / novelty summaries + explicit non-claims.
 
 ## Seed topics (live TeX)
 
@@ -74,7 +92,9 @@ Hard numbers: refresh from Sample Cards after exporters run. Do not invent $N$; 
 
 Master index: [`reports/valency-handbook-research.md`](../../../reports/valency-handbook-research.md).
 
-Per-part briefs: `reports/valency-part1-2-research.md`, `valency-part3-research.md`, `valency-part4-research.md`, `valency-part5-research.md`.
+Per-part cite briefs: `reports/valency-part1-2-research.md`, `valency-part3-research.md`, `valency-part4-research.md`, `valency-part5-research.md`.
+
+Result validation: [`reports/valency-validation-spine.md`](../../../reports/valency-validation-spine.md) (historic_confirm vs candidate_novelty ledger).
 
 Each part brief: header → per section claims / keepers / gaps / cite actions.
 

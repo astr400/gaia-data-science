@@ -1,6 +1,6 @@
 # Valency handbook research — master index
 
-Date: 2026-12-06. Full-spine literature audit of the Gaia DR4 course reader (`1.1`–`5.3`). Access: CLI token bridge ([`scripts/valency_mcp_bridge.py`](../scripts/valency_mcp_bridge.py)). Skill: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md).
+Date: 2026-12-06. Full-spine literature audit of the Gaia Data Analysis Handbook (`1.1`–`5.3`). Access: CLI token bridge ([`scripts/valency_mcp_bridge.py`](../scripts/valency_mcp_bridge.py)). Skill: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md).
 
 ## Part reports
 
@@ -10,6 +10,10 @@ Date: 2026-12-06. Full-spine literature audit of the Gaia DR4 course reader (`1.
 | III Galactic context | [valency-part3-research.md](valency-part3-research.md) |
 | IV Parameters & chemistry | [valency-part4-research.md](valency-part4-research.md) |
 | V Time-domain & NSS | [valency-part5-research.md](valency-part5-research.md) |
+
+## Result validation
+
+Full-spine Key findings vs literature (historic confirm vs candidate novelty, hedged): [valency-validation-spine.md](valency-validation-spine.md).
 
 ## Cross-cutting themes
 

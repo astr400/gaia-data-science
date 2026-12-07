@@ -12,9 +12,9 @@ description: >-
 ## Split
 
 - `analyses/<NN>-…/` — notebooks, scripts, `img/` (no LaTeX PDF).
-- `writeup/` — single course reader (`uv run build-writeup` → `writeup/main.pdf`).
+- `writeup/` — Gaia Data Analysis Handbook (`uv run build-writeup` → `writeup/main.pdf`).
 
-## Reader map (five parts)
+## Handbook map (five parts)
 
 | Part | Sections | Driving analyses |
 | --- | --- | --- |
@@ -39,7 +39,7 @@ description: >-
 
 - Field-parent sampling is HEALPix level-8 cluster; do not reintroduce `random_index` window language in Part openers.
 - Figure titles: `Gaia DR4 field CMD`, never `POC`.
-- Reader prose names companion modules, not filesystem globs or `writeup/figures/`.
+- Handbook prose names companion modules, not filesystem globs or `writeup/figures/`.
 - Colophon: full ESA/DPAC credit block (see [tex-writeup-style](../tex-writeup-style/SKILL.md)).
 - After regenerating figures, refresh Sample Card $N$ / flag cuts in the same PR as the exporter output.
 - Explore / guide voice — not “teach”, not prompt constraints copied into frontmatter.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export field CMD / sky / threshold-EDA figures for the course reader."""
+"""Export field CMD / sky / threshold-EDA figures for the handbook."""
 
 from __future__ import annotations
 

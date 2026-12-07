@@ -29,7 +29,7 @@ Variables: `parallax`, `phot_g_mean_mag`, `absolute_g_mag` — never `pi`. Dista
 
 `gaia_common.cmd_filters.apply_cmd_exploration_cuts` for interactive / exploration stacks. Stratified TAP cuts: [gaia-representative-sample](../gaia-representative-sample/SKILL.md). Plane vs high-$|b|$ colour shifts are in scope for extinction *sightlines*; full extinction-corrected CMDs stay out of scope unless requested.
 
-Course-reader chapters that own dedicated figures:
+Handbook chapters that own dedicated figures:
 
 | Theme | Analysis | Writeup |
 | --- | --- | --- |

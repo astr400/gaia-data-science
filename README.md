@@ -1,6 +1,6 @@
 # gaia-data-science
 
-Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, **one** textbook PDF (`writeup/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
+Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeup/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
 
 ## Setup
 
@@ -24,7 +24,7 @@ override with `GAIA_DS_CACHE_ROOT` (for example a fast local disk).
     chunks/
 ```
 
-In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<id>/img/`. Course-reader figures: `writeup/figures/`.
+In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<id>/img/`. Handbook figures: `writeup/figures/`.
 
 ## Fetch a representative sample
 
@@ -39,7 +39,7 @@ uv run fetch-gaia-sample --assemble-only
 | Tree | Role |
 | --- | --- |
 | [`analyses/`](analyses/) | Numbered concept demos (notebooks + `img/`) |
-| [`writeup/`](writeup/) | Single course reader → [`writeup/main.pdf`](writeup/main.pdf) |
+| [`writeup/`](writeup/) | Gaia Data Analysis Handbook → [`writeup/main.pdf`](writeup/main.pdf) |
 
 ```bash
 uv run jupyter lab analyses/01-poc-hr-diagram/notebooks/01-poc-hr-diagram.ipynb

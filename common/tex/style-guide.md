@@ -11,7 +11,7 @@ Dual mission: **astrophysics fundamentals** and **proper data science**. Concise
 - Concept → simple model → sample/cuts → Gaia demonstrates → Gaia diverges.
 - Support or cut: no weak claims the figures cannot show — state that in authorial voice, not as a pasted style-prompt sentence.
 - Foils / false-method panels are rare.
-- No sibling-repo names; no TAP/ops jargon; no filesystem paths or filename globs in reader prose (Sample Cards may name tables/cuts; appendices may name companion module ids).
+- No sibling-repo names; no TAP/ops jargon; no filesystem paths or filename globs in handbook prose (Sample Cards may name tables/cuts; appendices may name companion module ids).
 - No developmental labels (`POC`) in published figure titles.
 - Captions: feature + axes/units (and density scale). Avoid repeated disclaimers.
 - Colophon: full ESA/DPAC credit block, never an unfulfilled “follow citation guidelines” prompt line.

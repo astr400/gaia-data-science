@@ -1,4 +1,4 @@
-# Rubric — course reader (`writeup/main.pdf`)
+# Rubric — Gaia Data Analysis Handbook (`writeup/main.pdf`)
 
 | Criterion | Expectation |
 | --- | --- |

@@ -1,6 +1,6 @@
-# Gaia DR4: Colour-Magnitude Diagrams and Stellar Populations
+# Gaia Data Analysis Handbook
 
-**Review synthesis / claim checklist** for refining the course reader.
+**Review synthesis / claim checklist** for refining the handbook.
 Canonical PDF: [`writeup/main.pdf`](../writeup/main.pdf) (`uv run build-writeup`).
 Thin pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Analysis↔chapter wiring: [`course-concept-roadmap.md`](course-concept-roadmap.md).
 
@@ -13,7 +13,7 @@ Thin pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Analysis↔chapt
 
 Chapter subsections in the PDF use **Concept → Terms → Mathematics → Gaia analysis**; the Sample / Demonstrate / Diverge beats live inside Gaia analysis.
 
-## Reader map
+## Handbook map
 
 Matches the live five-part spine in [`writeup/main.tex`](../writeup/main.tex) / [`STYLE.md`](../STYLE.md).
 

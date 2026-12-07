@@ -1,4 +1,4 @@
-# Gaia HR / CMD study guide
+# Gaia Data Analysis Handbook — HR / CMD pointer
 
 **Canonical output:** [`writeup/main.pdf`](../writeup/main.pdf)
 

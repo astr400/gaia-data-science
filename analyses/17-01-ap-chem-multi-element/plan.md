@@ -18,7 +18,7 @@ enrichment channels **diverge**.
 1. Chemical planes $[X/\mathrm{Fe}]$ vs $[\mathrm{M/H}]$ for Mg, Si, Ni.
 2. Si vs Mg (α track) and Ni vs Mg (iron-peak diverge).
 3. CMD coloured by Si and Ni.
-4. Course-reader chapter `ch51_chemelem`.
+4. Handbook chapter `ch51_chemelem`.
 
 ## Out of scope
 

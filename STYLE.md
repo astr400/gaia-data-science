@@ -1,8 +1,8 @@
 # gaia-data-science style
 
-House style for Gaia DR4 **analyses** and the single course-reader **writeup**. Agents: [gaia-data-science-style](.cursor/skills/gaia-data-science-style/SKILL.md). Setup: [`README.md`](README.md). Map: [`AGENTS.md`](AGENTS.md).
+House style for Gaia DR4 **analyses** and the single **Gaia Data Analysis Handbook** writeup. Agents: [gaia-data-science-style](.cursor/skills/gaia-data-science-style/SKILL.md). Setup: [`README.md`](README.md). Map: [`AGENTS.md`](AGENTS.md).
 
-Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeup are separate trees**: notebooks explore under `analyses/`; one textbook PDF lives under repo-root [`writeup/`](writeup/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
+Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeup are separate trees**: notebooks explore under `analyses/`; one handbook PDF lives under repo-root [`writeup/`](writeup/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
 
 Cross-cutting Markdown: [`reports/`](reports/). Canonical PDF: [`writeup/main.pdf`](writeup/main.pdf).
 
@@ -11,11 +11,11 @@ Cross-cutting Markdown: [`reports/`](reports/). Canonical PDF: [`writeup/main.pd
 | Tree | Owns | Does not own |
 | --- | --- | --- |
 | `analyses/<id>/` | `plan.md`, notebooks, scripts, `img/` figures, cache under `GAIA_DS_CACHE_ROOT` | LaTeX / `main.pdf` |
-| `writeup/` | Single course reader (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
+| `writeup/` | Gaia Data Analysis Handbook (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
 
 ## Pedagogy (dual mission)
 
-The course reader explores and guides **both**:
+The handbook explores and guides **both**:
 
 1. **Astrophysics fundamentals** — concepts and simple models Gaia can test.
 2. **Proper data science** — stated selection, reproducible samples, honest uncertainty and estimator comparison.
@@ -36,7 +36,7 @@ Arc in every chapter: **concept → simple model → sample/cuts → Gaia demons
 | IV | Stellar parameters & chemistry | 4.1 Extinction-corrected CMDs; 4.2 Phot vs Spec; 4.3 RVS chemistry; 4.4 Map vs stellar $A_0$ |
 | V | Time-domain & variability | 5.1 Variability classes; 5.2 Pulsators / P–L; 5.3 NSS overlap |
 
-Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclusion, Open avenues) then `coda.tex` (boundaries). Appendices: glossary; Appendix~B repository/query provenance (module map + representative ADQL); Appendix~C figure→companion-module map. Reader prose: no POC titles, no filesystem globs, no pasted citation-prompt lines; Sample Cards match regenerated figures.
+Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclusion, Open avenues) then `coda.tex` (boundaries). Appendices: glossary; Appendix~B repository/query provenance (module map + representative ADQL); Appendix~C figure→companion-module map. Handbook prose: no POC titles, no filesystem globs, no pasted citation-prompt lines; Sample Cards match regenerated figures.
 
 | Beat | Owns |
 | --- | --- |
@@ -48,7 +48,7 @@ Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclu
 | Gaia analysis | Figure + interpretation; residual uncertainty |
 | Key findings | Short skim review (`\keyfindings`); match / diverge / one hard number |
 
-Printed section numbers are Arabic `N.M` (never `I.1` as a section ID). Reader prose: physical language and selection honesty — not TAP status language.
+Printed section numbers are Arabic `N.M` (never `I.1` as a section ID). Handbook prose: physical language and selection honesty — not TAP status language.
 
 ## Analysis folder
 
@@ -107,4 +107,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-Field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md)). Study-guide Markdown is a thin pointer to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.
+Field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.

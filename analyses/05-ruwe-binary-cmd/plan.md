@@ -25,4 +25,4 @@ NSS solutions; dynamical mass estimates; claiming $L(M)$.
 
 ## Status
 
-complete — exporter under `scripts/01_*.py`; figures gathered into course reader.
+complete — exporter under `scripts/01_*.py`; figures gathered into the handbook.

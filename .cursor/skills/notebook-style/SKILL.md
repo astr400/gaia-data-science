@@ -2,7 +2,7 @@
 name: notebook-style
 description: >-
   Applies gaia-data-science Jupyter conventions. Use when editing
-  analyses/*/notebooks/*.ipynb or exporting figures for the course reader.
+  analyses/*/notebooks/*.ipynb or exporting figures for the handbook.
 ---
 
 # Notebook style

@@ -15,7 +15,7 @@ Proof-of-concept Gaia DR4 colour–magnitude diagram from a representative `gaia
 ## Deliverables
 
 1. Notebook: `notebooks/01-poc-hr-diagram.ipynb` (exploration).
-2. Writeup: `writeup/main.tex` Figures → `img/`; course reader `uv run build-writeup`.
+2. Writeup: `writeup/main.tex` Figures → `img/`; handbook `uv run build-writeup`.
 3. Exporter: `scripts/01_cmd_figures.py` → `writeup/figures/`.
 
 ## Sections (notebook + writeup)

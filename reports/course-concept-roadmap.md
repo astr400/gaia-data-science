@@ -18,9 +18,9 @@ supplies physics language; analyses here demonstrate both on DR4 samples.
 
 ## Entry point
 
-**Study guide / course reader (single PDF):** `uv run build-writeup` → [`writeup/main.pdf`](../writeup/main.pdf). Markdown pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Review synthesis: [`writeup-review-guide.md`](writeup-review-guide.md). Analyses own notebooks only — not per-concept PDFs.
+**Gaia Data Analysis Handbook (single PDF):** `uv run build-writeup` → [`writeup/main.pdf`](../writeup/main.pdf). Markdown pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Review synthesis: [`writeup-review-guide.md`](writeup-review-guide.md). Analyses own notebooks only — not per-concept PDFs.
 
-The reader is **five parts** with Arabic `N.M` sections, framed by a short preface and coda ([STYLE.md](../STYLE.md)). Absolute magnitude (parallax $\varpi$ in mas):
+The handbook is **five parts** with Arabic `N.M` sections, framed by a short preface and coda ([STYLE.md](../STYLE.md)). Absolute magnitude (parallax $\varpi$ in mas):
 
 $$
 M_G = G + 5\log_{10}(\varpi_{\mathrm{mas}}) - 10
@@ -28,7 +28,7 @@ $$
 
 Skills: [gaia-dr4-access](../.cursor/skills/gaia-dr4-access/SKILL.md), [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md), [gaia-hr-cmd](../.cursor/skills/gaia-hr-cmd/SKILL.md).
 
-## Reader map (five parts)
+## Handbook map (five parts)
 
 | Part | Chapter | Writeup | Driving analyses |
 | --- | --- | --- | --- |
@@ -53,7 +53,7 @@ Skills: [gaia-dr4-access](../.cursor/skills/gaia-dr4-access/SKILL.md), [gaia-rep
 
 ## Concept map
 
-Each theme lists driving questions, Gaia levers, course vocabulary pointers, a proposed `analyses/<id>/` target, and prerequisites. Scaffold with `plan.md` → `notebooks/` → `img/` figures; the course reader is the single [`writeup/`](../writeup/) PDF.
+Each theme lists driving questions, Gaia levers, course vocabulary pointers, a proposed `analyses/<id>/` target, and prerequisites. Scaffold with `plan.md` → `notebooks/` → `img/` figures; the handbook is the single [`writeup/`](../writeup/) PDF.
 
 ### Part I — Building the observational HR diagram
 
@@ -115,7 +115,7 @@ Each theme lists driving questions, Gaia levers, course vocabulary pointers, a p
 | Kinematics / moving groups | Week 3 common origin | Coherent $(\mu,\varpi)$ clumps | complete: `08-02-moving-groups-kinematics` (exploration-adjacent; not a dedicated section) |
 | Young / PMS locus | Weeks 11–12 Hayashi / Henyey | Association members above the ZAMS | complete: `08-03-young-association-cmd` → `ch34_young` |
 | Pulsators | Week 10 $\kappa$-strip, P–L | Variability products + parallax | complete: `09-01-pulsators-cmd` → `ch52_pulsators` |
-| High-mass outliers | Weeks 15–16 | Luminous / rare CMD outliers | complete: `09-03-high-mass-outliers` (retired from reader) |
+| High-mass outliers | Weeks 15–16 | Luminous / rare CMD outliers | complete: `09-03-high-mass-outliers` (retired from handbook) |
 | NSS orbits | Week 3 binaries (solutions) | `nss_two_body_orbit` ⋈ `gaia_source` | complete: `09-02-nss-orbits-cmd` → `ch53_nss_overlap` |
 
 ## Prioritized sequence (after the POC)
@@ -160,7 +160,7 @@ Joins beyond bare `gaia_source`. Exporters feed Parts~IV–V.
 | 2 | `09-02-nss-orbits-cmd` | complete | NSS two-body orbits vs RUWE proxy → `ch53_nss_overlap` |
 | 3 | `10-01-extinction-corrected-cmd` | complete | Observed vs $A_G$/$E(\mathrm{BP}-\mathrm{RP})$-corrected CMD → `ch41_extcorr` |
 | 4 | `11-01-ap-xp-teaser` | complete | GSP-Phot $T_{\mathrm{eff}}$/$\log g$/[M/H] + $d_{\varpi}$ vs $d_{\mathrm{GSP}}$ diverge → `ch42_phot_vs_spec` |
-| — | `09-03-high-mass-outliers` | retired | Weak mass language; dropped from reader |
+| — | `09-03-high-mass-outliers` | retired | Weak mass language; dropped from handbook |
 
 ### Phase 5 — complete (GSP-Spec teaser)
 

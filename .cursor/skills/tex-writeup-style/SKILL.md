@@ -1,7 +1,7 @@
 ---
 name: tex-writeup-style
 description: >-
-  Applies gaia-data-science course-reader LaTeX conventions (repo-root writeup/,
+  Applies gaia-data-science handbook LaTeX conventions (repo-root writeup/,
   gaiads.sty, five parts with Arabic N.M sections). Use when editing writeup/*.tex
   or running build-writeup.
 ---
@@ -21,10 +21,10 @@ description: >-
 7. One dedicated figure set per chapter; captions name feature + axes/units/measure.
 8. Section counters reset per `\part`.
 
-## Anti-bleed (reader prose)
+## Anti-bleed (handbook prose)
 
 - **Credits:** colophon prints the ESA/DPAC acknowledgement block (mission URL, DPAC consortium URL, Multilateral Agreement funding, Archive URL, `\citet{Prusti2016}`). Never paste prompt text such as “Follow Gaia data citation guidelines: …”.
-- **No repo paths / globs** in reader prose (`analyses/…`, `writeup/figures/`, `poc_*`, `18-*` folders). Prefer companion-module identifiers or clean analysis names; Appendix~C is a figure→module map.
+- **No repo paths / globs** in handbook prose (`analyses/…`, `writeup/figures/`, `poc_*`, `18-*` folders). Prefer companion-module identifiers or clean analysis names; Appendix~C is a figure→module map.
 - **Appendix~B** is *Repository and query provenance*: companion-module table **plus** representative ADQL templates (HEALPix parent, cone, `ap_rvs`/`ap_chem`, `vari_*`, `nss_two_body_orbit`). Do not promise “lists every query” then point only at local cache paths.
 - **No developmental labels** in published figure titles (`POC`, “Proof of Concept”). Use `Gaia DR4 field CMD` / field parent wording.
 - **No style-prompt voice** (“Claims without support…”, checklist imperatives). Authorial explore voice only.

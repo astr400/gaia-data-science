@@ -1,4 +1,4 @@
-# Course-reader writeup
+# Gaia Data Analysis Handbook
 
 Single PDF: [`main.pdf`](main.pdf) — five parts with Arabic `N.M` sections, plus glossary / ADQL / figure-map appendices.
 

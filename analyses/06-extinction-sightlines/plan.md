@@ -25,4 +25,4 @@ Extinction maps; $A_G$ / $E(BP-RP)$ corrected CMDs; AP joins.
 
 ## Status
 
-complete — exporter under `scripts/01_*.py`; figures gathered into course reader.
+complete — exporter under `scripts/01_*.py`; figures gathered into the handbook.
