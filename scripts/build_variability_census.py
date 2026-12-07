@@ -84,7 +84,7 @@ def export_figures(frame: pd.DataFrame, fig_dir) -> list[str]:
         mincnt=2,
         title="Field CMD + variability classes",
         xlim=(-0.5, 3.5),
-        ylim=(-4, 14),
+        ylim=(-4.5, 14),
     )
     for fam, color in FAMILY_COLORS.items():
         sub = frame.loc[frame["var_family"] == fam]

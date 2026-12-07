@@ -48,15 +48,15 @@ Gaia \texttt{source\_id} encodes nested HEALPix. The level-12 stride is
 $2^{35}=34\,359\,738\,368$; a level-8 pixel spans
 $\texttt{SOURCE\_IDS\_PER\_PIXEL}=2^{35}\times 4^{4}=8\,796\,093\,022\,208$
 contiguous ids. Equivalently,
-$\mathrm{level\text{-}8} =
-\lfloor \mathtt{source\_id} / 8796093022208 \rfloor$.
-Bare $\lfloor \mathtt{source\_id} / 34359738368 \rfloor$ is the
+$\mathrm{level\text{-}8}=
+\lfloor\mathrm{source\_id}/8796093022208\rfloor$.
+Bare $\lfloor\mathrm{source\_id}/34359738368\rfloor$ is the
 \emph{level-12} index and must not be used as a level-8 filter. Production
 fetches use contiguous \texttt{BETWEEN} ranges over a fixed random pixel
 prefix (seed \texttt{20261205}):
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{lstlisting}[style=gaiaadql]
 SELECT source_id, ra, dec,
-       l,   -- Galactic longitude (column name is letter ell)
+       l AS gal_l,  -- Galactic longitude (letter ell, not digit 1)
        b, parallax, parallax_error,
        parallax_over_error, pmra, pmdec, phot_g_mean_mag,
        bp_rp, ruwe, blended
@@ -76,7 +76,7 @@ Local colour-error cuts ($\sigma_{\BpRp}\le 0.05$) are applied after download;
 retained field parent $N=219{,}086$.
 
 \paragraph{2. Local $d < 100\,\mathrm{pc}$ sphere with \texttt{blended} hygiene.}
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{lstlisting}[style=gaiaadql]
 SELECT source_id, ra, dec, parallax, parallax_over_error,
        phot_g_mean_mag, bp_rp, ruwe, blended
 FROM gaiadr4.gaia_source
@@ -92,7 +92,7 @@ WHERE parallax > 10          -- d < 100 pc
 \paragraph{3. Kinematic cone searches (Pleiades / Upper Scorpius).}
 Complete geometric fetch inside a cone, then apply parallax and proper-motion
 membership windows locally:
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{lstlisting}[style=gaiaadql]
 SELECT source_id, ra, dec, parallax, pmra, pmdec, bp_rp,
        phot_g_mean_mag, parallax_over_error
 FROM gaiadr4.gaia_source
@@ -108,7 +108,7 @@ WHERE 1 = CONTAINS(POINT('ICRS', ra, dec),
 \paragraph{4. Multi-table joins
   (\texttt{ap\_xp}, \texttt{ap\_rvs}, \texttt{ap\_chem},
    \texttt{nss\_two\_body\_orbit}, \texttt{vari\_*}).}
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+\begin{lstlisting}[style=gaiaadql]
 -- Phot / Spec / chemistry (flags_gspspec hygiene is local or WHERE-clause)
 SELECT g.source_id, g.bp_rp, g.parallax, g.b,
        x.teff_gspphot, x.mh_gspphot,
@@ -116,23 +116,28 @@ SELECT g.source_id, g.bp_rp, g.parallax, g.b,
        r.alphafe_gspspec, r.flags_gspspec,
        c.mgfe_gspspec, c.sife_gspspec, c.nife_gspspec
 FROM gaiadr4.gaia_source AS g
-JOIN gaiadr4.ap_xp   AS x USING (source_id)
-JOIN gaiadr4.ap_rvs  AS r USING (source_id)
-JOIN gaiadr4.ap_chem AS c USING (source_id)
+JOIN gaiadr4.ap_xp AS x
+  USING (source_id)
+JOIN gaiadr4.ap_rvs AS r
+  USING (source_id)
+JOIN gaiadr4.ap_chem AS c
+  USING (source_id)
 WHERE g.parallax_over_error >= 10
   AND /* HEALPix pixel batch; never bare TOP */
 
 -- Variability class (likewise vari_rrlyrae, vari_yso, ...)
 SELECT g.source_id, g.bp_rp, g.parallax, g.b, v.pf AS period_day
 FROM gaiadr4.vari_cepheid AS v
-JOIN gaiadr4.gaia_source AS g USING (source_id)
+JOIN gaiadr4.gaia_source AS g
+  USING (source_id)
 WHERE g.parallax > 0.2 AND g.parallax_over_error >= 5 AND v.pf > 0
 
 -- NSS two-body orbits
 SELECT g.source_id, g.bp_rp, g.ruwe, g.parallax,
        n.period, n.solution_type
 FROM gaiadr4.nss_two_body_orbit AS n
-JOIN gaiadr4.gaia_source AS g USING (source_id)
+JOIN gaiadr4.gaia_source AS g
+  USING (source_id)
 WHERE g.parallax_over_error >= 10
 \end{lstlisting}
 Cleaning on leading \texttt{flags\_gspspec} is a strong MNAR filter

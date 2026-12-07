@@ -16,7 +16,8 @@
 }
 
 %% Gaia / CMD notation
-\newcommand{\parallax}{\varpi}
+% Robust so \parallax survives moving arguments (TOC, captions, Sample Cards).
+\DeclareRobustCommand{\parallax}{\varpi}
 \newcommand{\MG}{M_{G}}
 % Extra braces so subscripts like $\sigma_{\BpRp}$ keep the whole colour token.
 \newcommand{\BpRp}{{\mathrm{BP}-\mathrm{RP}}}

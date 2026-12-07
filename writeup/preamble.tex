@@ -53,12 +53,26 @@
 \graphicspath{{figures/}}
 \captionsetup{font=small,labelfont=bf}
 
+% Latin Modern Typewriter for listings (full glyph coverage; avoid hollow `l`).
 \lstdefinestyle{gaiapython}{
     language=Python,
-    basicstyle=\ttfamily\footnotesize,
+    basicstyle=\fontfamily{lmtt}\selectfont\footnotesize,
     keywordstyle=\color{blue!70!black},
     commentstyle=\color{gray},
     stringstyle=\color{teal!60!black},
+    showspaces=false,
+    showstringspaces=false,
+    breaklines=true,
+    frame=single,
+    rulecolor=\color{black!25},
+    backgroundcolor=\color{black!3},
+    columns=fullflexible,
+    keepspaces=true,
+}
+\lstdefinestyle{gaiaadql}{
+    language={},
+    basicstyle=\fontfamily{lmtt}\selectfont\scriptsize,
+    showspaces=false,
     showstringspaces=false,
     breaklines=true,
     frame=single,

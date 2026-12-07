@@ -55,7 +55,7 @@ def main() -> None:
         mincnt=2,
         title="Gaia DR4 field CMD",
         xlim=(-0.5, 3.5),
-        ylim=(-4, 14),
+        ylim=(-4.5, 14),
     )
     for fam, color in [("Cepheid", "C3"), ("RRLyrae", "C1")]:
         sub = frame.loc[frame["var_family"] == fam]
