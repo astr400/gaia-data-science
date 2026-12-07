@@ -1,11 +1,16 @@
 {
   "figures": [
     "cmd_volume_vs_poc.png",
-    "cmd_volume_blended.png"
+    "cmd_volume_blended.png",
+    "mg_lf_estimators.png"
   ],
   "n_volume": 21964,
   "n_poc": 219086,
   "n_blended": 1025,
   "n_unblended": 20939,
-  "parallax_floor_mas": 10.0
+  "parallax_floor_mas": 10.0,
+  "g_lim": 13.75,
+  "n_magnitude": 21249,
+  "n_sn": 45154,
+  "tv_volume_vs_magnitude": 0.8519
 }

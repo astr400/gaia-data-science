@@ -68,59 +68,35 @@ make.
 \section*{Open avenues}
 \addcontentsline{toc}{section}{Open avenues}
 
-The analyses above are a spine, not a census. A reader who keeps the same Sample
-Card discipline can push further in several directions this handbook
-deliberately left unexplored. Two norms apply to every supervised or clustering
-extension: \textbf{baseline-first} (beat the handbook's own physical rule ---
-box cut, Wesenheit slope, or linear boundary --- before claiming ML gain) and
+The analyses above are a spine, not a census. Two norms still apply wherever a
+reader extends a supervised or clustering contrast: \textbf{baseline-first}
+(beat the handbook's own physical rule before claiming gain) and
 \textbf{calibration over accuracy} (reliability diagrams and Brier scores
-alongside confusion matrices whenever probabilities feed population inference).
+whenever probabilities feed population inference).
 
-\paragraph{Deeper catalogue products.}
-XP and RVS \emph{coefficient spectra} and epoch light curves (via archive
-DataLink, when reachable) move from pipeline labels and variability classes to
-the measurements behind them. A fuller \texttt{ap\_chem} element set beyond the
-Mg/Si/Ni teaser of Section~4.3 would test whether other $\alpha$ and iron-peak
-species follow the same planes. NSS without fixed-$N$ archive caps would let
-\texttt{solution\_type} family sizes speak as relative abundances rather than
-equal-target panels (Section~5.3).
+\paragraph{Earned into the spine.}
+Five supported contrasts now sit in the same figures as the astrophysics:
+hard $\RUWE\cup$ridge vs soft CMD-residual membership (Section~2.2);
+volume vs magnitude vs S/N $\MG$ estimators that refuse a complete luminosity
+function (Section~2.3); Upper Scorpius window vs 5D density membership whose
+$N$ moves with \texttt{min\_cluster\_size} (Section~3.4); external SFD
+$A_V=3.1\,E(B-V)$ vs TGE / stellar $A_0$ (Section~4.4); and capped teaching
+mix vs manifest $n_{\mathrm{total}}$ NSS abundance (Section~5.3).
 
-\paragraph{Selection and representation.}
-How the field parent is drawn --- contiguous catalogue windows, stratified
-bands, or equal-area sky-pixel cluster samples --- changes design variance for
-localised populations (clusters, associations, plane variables) even when
-first-order inclusion probabilities match. Stating that design, and checking
-what moves on the CMD, is itself a data-science project. Volume-complete versus
-magnitude-complete luminosity-function questions remain open: the handbook
-refused both claims on purpose (Section~2.3).
+\paragraph{Companion explorations.}
+Further supports --- HEALPix block CV, parent-design variance, blended anomaly
+audit, Spec propensity/IPW, physics-informed $\Delta A_0$, Ca/Ti chemistry
+teasers, NSS MNAR tabular checks, and a toy SBI population hinge --- live with
+the analysis notebooks, not as handbook chapters. Cut verdicts (dereddening
+leakage; latitude shortcuts for variables) stay out of the PDF except as
+one-line notes: the closed-form baseline already won.
 
-\paragraph{ML and statistical modelling (sequenced).}
-Each row addresses a bottleneck already exposed above; none is a generic
-``apply a neural net'' exercise.
-\begin{center}
-\small
-\begin{tabular}{@{}p{0.22\linewidth}p{0.28\linewidth}p{0.40\linewidth}@{}}
-\toprule
-Handbook area & Method & Pitfall it teaches \\
-\midrule
-1.1 jackknife & HEALPix block CV & Random splits leak scanning-law / dust \\
-2.2 binaries & Heteroscedastic GMM / XD & Hard cuts conflate $q$, noise, [Fe/H] \\
-2.3 \texttt{blended} & Anomaly detection post-flag & Artifacts dominate unless audited \\
-3.2--3.4 clusters & 5D HDBSCAN / mixtures & Hyperparams move $N$ like binary cuts \\
-4.1 dereddening & Circularity / leakage audit & GSP-Phot $A_G$ already used isochrones \\
-4.2 Spec flags & Propensity + IPW & Clean sample is MNAR \\
-4.4 $\Delta A_0$ & Physics-informed residuals & $A_{0,*}\lesssim A_{0,\mathrm{TGE}}$ as constraint \\
-5.1 variables & Shortcut $(l,b)$ benchmarks & Latitude priors destroy rare-class recall \\
-5.3 NSS & MNAR tabular models & Imputing null RUWE fabricates astrometry \\
-2--3 populations & SBI / forward modeling & Separates $f_b$, age, reddening \\
-\bottomrule
-\end{tabular}
-\end{center}
-
-\paragraph{Theory lane.}
-New interior or track grids, and any mass--luminosity inference from $G$,
-$\BpRp$, and $\parallax$ alone, belong in the theory lane. Section~3.4 used
-existing tracks only as order-of-magnitude bend-age benchmarks.
+\paragraph{Still blocked.}
+DataLink coefficient spectra and epoch light curves, Bayestar-style 3D dust
+cubes, a full uncapped NSS download, and a full \texttt{ap\_chem} census remain
+out of reach for this pass. Theory-lane mass--luminosity inference from $G$,
+$\BpRp$, and $\parallax$ alone stays off-limits; Section~3.4 used existing
+tracks only as order-of-magnitude bend-age benchmarks.
 
 \noindent
 The coda lists claims this text will not make. Open avenues list claims a

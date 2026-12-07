@@ -41,6 +41,11 @@ photometric ridge-excess and $\RUWE>1.4$ need not select the same stars.
   {Baseline quality; split on non-null $\RUWE$ at $1.4$}
   {Low $\RUWE$ $198{,}865$; high $\RUWE$ $5{,}675$; null $\RUWE$ $14{,}546$}
   {RUWE contaminants and blends remain; nulls excluded from the split totals}
+\proxycard
+  {Hard membership: $\RUWE>1.4$ or ridge excess $\Delta\MG\ge 0.75$}
+  {$q$, photocentre noise, and blends in one binary/blend flag}
+  {Soft GMM on CMD residuals disagrees on $17\%$ of stars
+   (hard $N=84{,}824$; soft $N=52{,}007$)}
 
 \subsection{Gaia analysis}
 
@@ -56,6 +61,13 @@ published $\RUWE$, $55{,}279$ meet photometric ridge-excess
 ($\Delta\MG\ge 0.75$) and $5{,}256$ meet $\RUWE>1.4$, but only $1{,}528$ meet
 both --- partial overlap, as unequal-$q$ and period geometry predict.
 
+Figure~\ref{fig:ruwe-hard-soft} contrasts that hard $\RUWE\cup$ridge rule with
+a soft two-component GMM on ridge residuals and colour. The soft membership
+($P(\mathrm{bright})\ge 0.5$) selects $52{,}007$ stars against the hard
+$84{,}824$; the two labels disagree on $17\%$ of the common parent --- the same
+proxy can be stated as a cut or as a probability without selecting the same
+stars.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{ruwe_split.png}
@@ -70,6 +82,14 @@ both --- partial overlap, as unequal-$q$ and period geometry predict.
   \label{fig:ruwe-overlay}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{ruwe_hard_vs_soft.png}
+  \caption{Hard $\mathrm{RUWE}\cup$ridge excess versus soft GMM ridge
+    membership on the field CMD.}
+  \label{fig:ruwe-hard-soft}
+\end{figure}
+
 \subsection{Key findings}
 \keyfindings{
   \item High-$\RUWE$ stars preferentially sit above the single-star main sequence.
@@ -78,4 +98,6 @@ both --- partial overlap, as unequal-$q$ and period geometry predict.
   \item Elevated RUWE remains a binary/blend proxy, not an orbital solution;
     photometric ridge-excess and $\RUWE>1.4$ share only $1{,}528$ stars ---
     consistent with a $q$-space anti-correlation (twins vs intermediate $q$).
+  \item Hard $\RUWE\cup$ridge and soft GMM membership disagree on $17\%$ of
+    stars --- a cut and a probability are not interchangeable labels.
 }

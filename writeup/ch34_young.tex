@@ -59,6 +59,11 @@ sequence --- so stars with $\BpRp<0.65$ are not scored as ``above MS.''
    $5.5<\parallax<9$, $-30<\pmra<5$, and $-40<\pmdec<-10$}
   {Members $N=3{,}010$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}304$}
   {Heuristic membership; the $10\,\mathrm{Myr}$ age is an order of magnitude}
+\proxycard
+  {Didactic $\parallax$--PM window membership ($N=3{,}010$)}
+  {True association membership with a box that moves like a cut}
+  {5D HDBSCAN: membership $N$ spans $0$--$2{,}232$ across
+   \texttt{min\_cluster\_size} (spread $2{,}232$)}
 
 \subsection{Gaia analysis}
 
@@ -76,6 +81,13 @@ $2\,\Msun$ bend. Colour and magnitude here are observational bins, not masses
 inferred from $G$, $\BpRp$, and $\parallax$. The $50\,\mathrm{Myr}$ isochrone
 is past the $36\,\mathrm{Myr}$ marker.
 
+Figure~\ref{fig:young-hdbscan} places the same didactic $\parallax$--PM window
+beside 5D HDBSCAN membership on $(\ell,b,\parallax,\pmra,\pmdec)$. At
+\texttt{min\_cluster\_size}$=40$ the density label keeps $403$ stars; sweeping
+\texttt{min\_cluster\_size} from $20$ to $200$ moves membership $N$ across a
+spread of $2{,}232$ --- a hyperparameter that behaves like a hard cut on who
+counts as young.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.78\linewidth]{young_upper_sco.png}
@@ -83,6 +95,14 @@ is past the $36\,\mathrm{Myr}$ marker.
     above the field MS ridge (red; dashed ridge for $\BpRp\ge 0.65$). Axes:
     $M_G$ vs $\mathrm{BP}-\mathrm{RP}$ (mag).}
   \label{fig:young-sco}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{young_window_vs_hdbscan.png}
+  \caption{Upper Scorpius: didactic window vs 5D HDBSCAN; membership $N$ vs
+    \texttt{min\_cluster\_size}.}
+  \label{fig:young-hdbscan}
 \end{figure}
 
 \subsection{Key findings}
@@ -98,4 +118,7 @@ is past the $36\,\mathrm{Myr}$ marker.
     grid and is already past the $2\,\Msun$ bend; LOS depth, patchy dust,
     binarity, and magnetic inflation keep age reading entangled with
     observational bins --- not masses from $G$, $\BpRp$, and $\parallax$.
+  \item 5D HDBSCAN membership $N$ spans a spread of $2{,}232$ across
+    \texttt{min\_cluster\_size} --- the count moves like a cut, not a unique
+    association census.
 }

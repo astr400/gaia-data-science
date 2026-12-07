@@ -9,12 +9,32 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
+import numpy as np
 import pandas as pd
 
 from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import annotate_cmd_ridges, configure_plots, plot_cmd
 from gaia_common.sample import load_sample
+
+G_LIM_GRID = np.arange(10.0, 14.01, 0.25)
+
+
+def _pick_g_lim(parent: pd.DataFrame, target_n: int) -> float:
+    best_g, best_err = 12.0, abs(len(parent) - target_n)
+    for g in G_LIM_GRID:
+        n = int((parent["phot_g_mean_mag"] < g).sum())
+        err = abs(n - target_n)
+        if err < best_err:
+            best_g, best_err = float(g), err
+    return best_g
+
+
+def _mg_hist(frame: pd.DataFrame, bins: np.ndarray) -> np.ndarray:
+    mg = pd.to_numeric(frame["absolute_g_mag"], errors="coerce").to_numpy(dtype=float)
+    mg = mg[np.isfinite(mg)]
+    counts, _ = np.histogram(mg, bins=bins)
+    return counts / max(counts.sum(), 1)
 
 
 def main() -> None:
@@ -94,16 +114,46 @@ def main() -> None:
     fig.savefig(blend_out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    # Stated M_G estimators: volume vs magnitude vs S/N (not complete LFs).
+    g_lim = _pick_g_lim(poc_sample, len(sample))
+    mag_lim = poc_sample.loc[poc_sample["phot_g_mean_mag"] < g_lim].reset_index(drop=True)
+    sn_lim = poc_sample.loc[
+        pd.to_numeric(poc_sample["parallax_over_error"], errors="coerce") >= 50
+    ].reset_index(drop=True)
+    bins = np.arange(-1.0, 16.01, 0.5)
+    centers = 0.5 * (bins[:-1] + bins[1:])
+    h_vol = _mg_hist(sample, bins)
+    h_mag = _mg_hist(mag_lim, bins)
+    h_sn = _mg_hist(sn_lim, bins)
+    tv_vol_mag = 0.5 * float(np.abs(h_vol - h_mag).sum())
+
+    fig, ax = plt.subplots(figsize=(7.5, 4.5), constrained_layout=True)
+    ax.step(centers, h_vol, where="mid", label=rf"volume $\varpi>10$ ($N={len(sample):,}$)")
+    ax.step(centers, h_mag, where="mid", label=rf"$G<{g_lim:.2f}$ ($N={len(mag_lim):,}$)")
+    ax.step(centers, h_sn, where="mid", label=rf"$\varpi/\sigma_\varpi\geq50$ ($N={len(sn_lim):,}$)")
+    ax.set_xlabel(r"$M_G$")
+    ax.set_ylabel("Fraction per bin")
+    ax.set_title("Stated estimators — not complete luminosity functions")
+    ax.invert_xaxis()
+    ax.legend(frameon=False, fontsize=8)
+    lf_out = fig_dir / "mg_lf_estimators.png"
+    fig.savefig(lf_out, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
     meta = {
-        "figures": ["cmd_volume_vs_poc.png", "cmd_volume_blended.png"],
+        "figures": ["cmd_volume_vs_poc.png", "cmd_volume_blended.png", "mg_lf_estimators.png"],
         "n_volume": len(sample),
         "n_poc": len(poc_sample),
         "n_blended": n_blended,
         "n_unblended": len(clean),
         "parallax_floor_mas": 10.0,
+        "g_lim": g_lim,
+        "n_magnitude": len(mag_lim),
+        "n_sn": len(sn_lim),
+        "tv_volume_vs_magnitude": round(tv_vol_mag, 4),
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"Wrote {out.name}, {blend_out.name} (blended={n_blended})")
+    print(f"Wrote {out.name}, {blend_out.name}, {lf_out.name} (blended={n_blended})")
 
 
 if __name__ == "__main__":

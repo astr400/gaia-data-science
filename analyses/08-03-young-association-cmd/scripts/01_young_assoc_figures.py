@@ -5,17 +5,41 @@ from __future__ import annotations
 
 import json
 
+import hdbscan
 import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
+from sklearn.preprocessing import StandardScaler
 
 from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots
 from gaia_common.sample import load_sample
+
+FEATURE_COLS = ("l", "b", "parallax", "pmra", "pmdec")
+MIN_SIZES = (20, 40, 80, 120, 200)
+
+
+def _upper_sco_window(frame: pd.DataFrame) -> pd.Series:
+    return (
+        (frame["parallax"] > 5.5)
+        & (frame["parallax"] < 9.0)
+        & (frame["pmra"] > -30)
+        & (frame["pmra"] < 5)
+        & (frame["pmdec"] > -40)
+        & (frame["pmdec"] < -10)
+    )
+
+
+def _largest_cluster(labels: np.ndarray) -> np.ndarray:
+    ids = [c for c in set(labels) if c >= 0]
+    if not ids:
+        return np.zeros(len(labels), dtype=bool)
+    best = max(ids, key=lambda c: int((labels == c).sum()))
+    return labels == best
 
 
 def main() -> None:
@@ -100,14 +124,91 @@ def main() -> None:
     fig.savefig(out, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
+    # Window vs 5D HDBSCAN: membership N vs min_cluster_size.
+    dens = cone.dropna(subset=list(FEATURE_COLS)).copy()
+    in_window = _upper_sco_window(dens).to_numpy()
+    scaled = StandardScaler().fit_transform(dens[list(FEATURE_COLS)].to_numpy(dtype=float))
+    sweep: list[dict] = []
+    mid_member = np.zeros(len(dens), dtype=bool)
+    for mcs in MIN_SIZES:
+        labels = hdbscan.HDBSCAN(
+            min_cluster_size=mcs,
+            min_samples=max(5, mcs // 4),
+            metric="euclidean",
+        ).fit_predict(scaled)
+        member = _largest_cluster(labels)
+        if mcs == 40:
+            mid_member = member
+        sweep.append(
+            {
+                "min_cluster_size": mcs,
+                "n_member": int(member.sum()),
+                "n_overlap_window": int(np.sum(member & in_window)),
+            }
+        )
+    n_members_sweep = [row["n_member"] for row in sweep]
+    n_spread = int(max(n_members_sweep) - min(n_members_sweep))
+    n_window = int(in_window.sum())
+
+    fig, axes = plt.subplots(1, 3, figsize=(13.5, 4.5), constrained_layout=True)
+    axes[0].scatter(dens["pmra"], dens["pmdec"], s=3, c="0.75", alpha=0.25, rasterized=True)
+    axes[0].scatter(
+        dens.loc[in_window, "pmra"],
+        dens.loc[in_window, "pmdec"],
+        s=8,
+        c="C0",
+        alpha=0.65,
+        label=rf"window ($N={n_window:,}$)",
+    )
+    axes[0].set_xlabel(r"$\mu_{\alpha*}$")
+    axes[0].set_ylabel(r"$\mu_\delta$")
+    axes[0].set_title("Didactic $\\varpi$–PM window")
+    axes[0].legend(fontsize=7, frameon=False)
+
+    axes[1].scatter(dens["pmra"], dens["pmdec"], s=3, c="0.75", alpha=0.25, rasterized=True)
+    axes[1].scatter(
+        dens.loc[mid_member, "pmra"],
+        dens.loc[mid_member, "pmdec"],
+        s=8,
+        c="C1",
+        alpha=0.65,
+        label=rf"HDBSCAN mcs$=40$ ($N={int(mid_member.sum()):,}$)",
+    )
+    axes[1].set_xlabel(r"$\mu_{\alpha*}$")
+    axes[1].set_ylabel(r"$\mu_\delta$")
+    axes[1].set_title("5D density membership")
+    axes[1].legend(fontsize=7, frameon=False)
+
+    axes[2].plot(
+        [s["min_cluster_size"] for s in sweep],
+        [s["n_member"] for s in sweep],
+        "o-",
+        label="HDBSCAN $N$",
+    )
+    axes[2].axhline(n_window, color="C0", ls="--", label="window $N$")
+    axes[2].set_xlabel("min_cluster_size")
+    axes[2].set_ylabel("Membership $N$")
+    axes[2].set_title(rf"$N$ spread $= {n_spread}$")
+    axes[2].legend(fontsize=7, frameon=False)
+    dens_out = fig_dir / "pm_window_vs_hdbscan.png"
+    fig.savefig(dens_out, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
     meta = {
-        "figures": ["cmd_upper_sco.png"],
+        "figures": ["cmd_upper_sco.png", "pm_window_vs_hdbscan.png"],
         "n_cone": len(cone),
         "n_members": len(members),
         "n_above_ms": len(above_ms),
+        "n_window": n_window,
+        "n_hdbscan_mcs40": int(mid_member.sum()),
+        "n_member_spread": n_spread,
+        "hdbscan_sweep": sweep,
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
-    print(f"Wrote {out.name} (members={len(members)}, above_ms={len(above_ms)})")
+    print(
+        f"Wrote {out.name}, {dens_out.name} "
+        f"(members={len(members)}, above_ms={len(above_ms)}, N_spread={n_spread})"
+    )
 
 
 if __name__ == "__main__":

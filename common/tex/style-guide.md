@@ -37,7 +37,7 @@ writeup/
 └── figures/
 ```
 
-Each chapter: one `\section` with **Concept**, **Terms & DR4 columns**, **Mathematics**, **Sample Card** (`\samplecard`), **Gaia analysis**, **Key findings** (`\keyfindings`). Section counters reset per `\part`; printed numbers are `1.1`, `2.1`, … (`\arabic{part}.\arabic{section}`). Never use `I.1` as a section ID. Key findings: 2–4 bullets after the figures; no new claims beyond the analysis.
+Each chapter: one `\section` with **Concept**, **Terms & DR4 columns**, **Mathematics**, **Sample Card** (`\samplecard`), **Gaia analysis**, **Key findings** (`\keyfindings`). Optional **Proxy / Design card** (`\proxycard`) after the Sample Card when the section rests on a proxy cut or capped join: stated rule, what it conflates, second view + one hard number. Section counters reset per `\part`; printed numbers are `1.1`, `2.1`, … (`\arabic{part}.\arabic{section}`). Never use `I.1` as a section ID. Key findings: 2–4 bullets after the figures; no new claims beyond the analysis.
 
 Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 

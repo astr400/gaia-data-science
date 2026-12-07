@@ -198,9 +198,14 @@ Joins beyond bare `gaia_source`. Exporters feed Parts~IV–V.
 | --- | --- | --- | --- |
 | 1 | `17-01-ap-chem-multi-element` | complete | α (Mg, Si) vs iron-peak (Ni) chemical planes / CMD → `ch43_rvs_chemistry` |
 
-### Exploration — not in the handbook
+### Exploration — companion notebooks
 
-Closed-form cut versus a second estimator, plus MESA histories already on disk. Figures stay under `analyses/`. They are not gathered into `writeup/`. Skill: [gaia-ml-exploration](../.cursor/skills/gaia-ml-exploration/SKILL.md). Helpers: `gaia_common.ml_device`, `ml_splits`, `ml_metrics`.
+Closed-form cut versus a second estimator, plus MESA histories already on disk.
+Most figures stay under `analyses/`. Five **supported** diverge panels were
+re-exported by handbook companions (`03`, `05`, `08-03`, `14`, `16`) into the
+spine; cut verdicts stay out of the PDF. Index: [companion-explorations.md](companion-explorations.md).
+Skill: [gaia-ml-exploration](../.cursor/skills/gaia-ml-exploration/SKILL.md).
+Helpers: `gaia_common.ml_device`, `ml_splits`, `ml_metrics`.
 
 #### Phase 0 — warm-up (complete)
 

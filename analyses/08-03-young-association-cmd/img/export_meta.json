@@ -1,8 +1,39 @@
 {
   "figures": [
-    "cmd_upper_sco.png"
+    "cmd_upper_sco.png",
+    "pm_window_vs_hdbscan.png"
   ],
   "n_cone": 6276,
   "n_members": 3010,
-  "n_above_ms": 1304
+  "n_above_ms": 1304,
+  "n_window": 3010,
+  "n_hdbscan_mcs40": 403,
+  "n_member_spread": 2232,
+  "hdbscan_sweep": [
+    {
+      "min_cluster_size": 20,
+      "n_member": 2232,
+      "n_overlap_window": 2232
+    },
+    {
+      "min_cluster_size": 40,
+      "n_member": 403,
+      "n_overlap_window": 403
+    },
+    {
+      "min_cluster_size": 80,
+      "n_member": 403,
+      "n_overlap_window": 403
+    },
+    {
+      "min_cluster_size": 120,
+      "n_member": 808,
+      "n_overlap_window": 808
+    },
+    {
+      "min_cluster_size": 200,
+      "n_member": 0,
+      "n_overlap_window": 0
+    }
+  ]
 }

@@ -167,7 +167,46 @@ def main() -> None:
     fig.savefig(out4, dpi=160, bbox_inches="tight")
     plt.close(fig)
 
-    figures = [out1.name, out2.name, out3.name, out4.name]
+    # Capped teaching mix vs manifest n_total abundance mix.
+    manifest_path = paths.manifest_path
+    n_total: dict[str, float] = {}
+    if manifest_path.is_file():
+        raw = json.loads(manifest_path.read_text())
+        queries = raw if isinstance(raw, list) else raw.get("queries", [])
+        for q in queries:
+            st = q.get("solution_type")
+            if st and q.get("n_total"):
+                n_total[st] = float(q["n_total"])
+    types = [t for t in TYPE_COLORS if t in n_total and n_total[t] > 0]
+    if not types:
+        types = [t for t in TYPE_COLORS if counts.get(t, 0) > 0]
+    capped_counts = frame["solution_type"].value_counts()
+    capped_frac = {
+        t: float(capped_counts.get(t, 0) / max(len(frame), 1)) for t in types
+    }
+    total_sum = sum(n_total.get(t, 0) for t in types) or 1.0
+    abund_frac = {t: float(n_total.get(t, 0) / total_sum) for t in types}
+    tv = 0.5 * sum(abs(capped_frac[t] - abund_frac[t]) for t in types)
+
+    fig, ax = plt.subplots(figsize=(9.0, 4.8), constrained_layout=True)
+    xpos = np.arange(len(types))
+    ax.bar(xpos - 0.2, [capped_frac[t] for t in types], 0.4, label="capped sample mix")
+    ax.bar(
+        xpos + 0.2,
+        [abund_frac[t] for t in types],
+        0.4,
+        label=r"manifest $n_{\mathrm{total}}$ mix",
+    )
+    ax.set_xticks(xpos)
+    ax.set_xticklabels(types, rotation=30, ha="right", fontsize=8)
+    ax.set_ylabel("Fraction")
+    ax.set_title(rf"Teaching cap vs catalogue abundance (TV$={tv:.2f}$)")
+    ax.legend(fontsize=8, frameon=False)
+    out5 = fig_dir / "nss_capped_vs_abundance.png"
+    fig.savefig(out5, dpi=160, bbox_inches="tight")
+    plt.close(fig)
+
+    figures = [out1.name, out2.name, out3.name, out4.name, out5.name]
     (fig_dir / "export_meta.json").write_text(
         json.dumps(
             {
@@ -175,6 +214,10 @@ def main() -> None:
                 "n": int(len(frame)),
                 "counts": {k: int(v) for k, v in counts.items()},
                 "ruwe_gt_1p4_frac": ruwe_frac_meta,
+                "capped_frac": {t: round(capped_frac[t], 4) for t in types},
+                "abundance_frac": {t: round(abund_frac[t], 4) for t in types},
+                "tv_capped_vs_abundance": round(float(tv), 4),
+                "n_total_by_type": {t: int(n_total.get(t, 0)) for t in types},
             },
             indent=2,
         )

@@ -2,7 +2,12 @@
   "figures": [
     "sky_a0_tge_vs_star.png",
     "a0_star_vs_tge.png",
-    "a0_residual_vs_b.png"
+    "a0_residual_vs_b.png",
+    "sfd_vs_gaia_a0.png"
   ],
-  "n": 65000
+  "n": 65000,
+  "n_sane_ebv_lt_10": 64478,
+  "r_v": 3.1,
+  "corr_sfd_vs_tge": 0.8959,
+  "corr_sfd_vs_star": 0.584
 }

@@ -73,6 +73,21 @@
   \end{quote}
 }
 
+%% Proxy / Design card: optional after Sample Card when a proxy or capped join
+%% carries the section (stated rule, what it conflates, second view + hard number).
+\newcommand{\proxycard}[3]{%
+  \begin{quote}
+    \begin{minipage}{\linewidth}
+    \textbf{Proxy / design card}\\[0.35em]
+    \begin{tabular}{@{}lp{0.72\linewidth}@{}}
+      Stated rule & #1 \\
+      Conflates & #2 \\
+      Second view & #3 \\
+    \end{tabular}
+    \end{minipage}
+  \end{quote}
+}
+
 %% Key findings: 2--4 skim bullets after Gaia analysis figures
 \newcommand{\keyfindings}[1]{%
   \begin{itemize}[leftmargin=1.2em,itemsep=0.2em,topsep=0.35em]

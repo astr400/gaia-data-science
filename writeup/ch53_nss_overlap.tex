@@ -40,6 +40,11 @@ are returned complete --- bars are not equal by construction.
   {IN-list overlap $\neq$ all-sky NSS rate; targets $\neq$ relative abundances;
    short $P$ $\Rightarrow$ small photocentre wobble; AstroSpectroSB1 lacks
    single-star RUWE by pipeline design}
+\proxycard
+  {Equal-target HEALPix panels as the NSS family mix}
+  {Teaching caps with catalogue relative abundances}
+  {Capped vs manifest $n_{\mathrm{total}}$ mix: total variation $0.61$
+   (Orbital $\sim 79\%$ of abundance)}
 
 \subsection{Gaia analysis}
 
@@ -50,6 +55,12 @@ $\approx 94\%$ of Orbital solutions exceed $\RUWE>1.4$, versus
 $\approx 5\%$ of EclipsingBinary and $\approx 21\%$ of SB1. The empty
 \texttt{AstroSpectroSB1} RUWE bar is missingness by design (joint orbit
 replaces the single-star solution), not a measured $0\%$ high-RUWE rate.
+
+Figure~\ref{fig:nsscensus-abundance} compares the capped teaching mix to the
+manifest $n_{\mathrm{total}}$ abundance weights: total variation $0.61$, with
+Orbital rising from $\sim 18\%$ of the capped panel to $\sim 79\%$ of the
+estimated catalogue mix. Equal-target bars are for pedagogy, not relative
+abundances.
 
 \begin{figure}[H]
   \centering
@@ -90,6 +101,14 @@ replaces the single-star solution), not a measured $0\%$ high-RUWE rate.
   \label{fig:nsscensus-ruwe}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{nsscensus_abundance.png}
+  \caption{Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance mix
+    by \texttt{solution\_type}.}
+  \label{fig:nsscensus-abundance}
+\end{figure}
+
 \subsection{Key findings}
 \keyfindings{
   \item NSS \texttt{solution\_type} families diverge in CMD locus and period
@@ -100,4 +119,7 @@ replaces the single-star solution), not a measured $0\%$ high-RUWE rate.
     baseline and drops for short-period EBs.
   \item \texttt{AstroSpectroSB1} lacks published single-star RUWE by design;
     missingness is structural (MNAR), not a low binary fraction.
+  \item Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance disagrees
+    at total variation $0.61$ --- equal-target panels are not relative
+    abundances.
 }

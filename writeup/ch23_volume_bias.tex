@@ -35,6 +35,12 @@ $\sim 455$ nearby stars that happen to fall in the field-parent pixels
   {Volume $N=21{,}964$ (of which $1{,}025$ blended); field parent $N=219{,}086$}
   {Volume misses distant giants; field misses faint nearby dwarfs; parent
    subset alone under-samples the local sphere}
+\proxycard
+  {Stated $\MG$ estimator: volume ($\parallax>10$), magnitude ($G<13.75$),
+   or S/N ($\parallax/\sigma_{\parallax}\ge 50$)}
+  {Completeness with a selection function that is not a luminosity function}
+  {Volume vs magnitude $\MG$ histograms: total variation $0.85$
+   (refuse ``complete LF'')}
 
 \subsection{Gaia analysis}
 
@@ -46,6 +52,12 @@ giants and the red clump, but it is magnitude- and S/N-limited --- faint nearby
 dwarfs drop out before the volume edge. Reading one panel as a complete
 luminosity function of the other is a selection error, not a population
 discovery.
+
+Figure~\ref{fig:volume-mg-lf} makes that refusal quantitative: fraction
+histograms in $\MG$ for the volume draw, a magnitude-matched field cut
+($G<13.75$, $N=21{,}249$), and an S/N cut ($\parallax/\sigma_{\parallax}\ge 50$,
+$N=45{,}154$). Volume vs magnitude disagree at total variation $0.85$ --- three
+stated estimators, not three complete luminosity functions.
 
 The volume panel also shows a faint red bridge
 ($\BpRp\approx 1.3$--$2.5$, $\MG\approx 14$--$16$) between the white-dwarf
@@ -72,12 +84,23 @@ blends, not the entire physical WD+MS population.
   \label{fig:volume-blended}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{volume_mg_lf_estimators.png}
+  \caption{Stated $\MG$ estimators: volume, magnitude, and S/N cuts --- not
+    complete luminosity functions.}
+  \label{fig:volume-mg-lf}
+\end{figure}
+
 \subsection{Key findings}
 \keyfindings{
   \item A dedicated $d<100\,\mathrm{pc}$ draw ($\parallax>10\,\mathrm{mas}$)
     yields $N=21{,}964$ and emphasises nearby dwarfs and white dwarfs.
   \item The field parent ($N=219{,}086$) reaches giants and the red clump that
     the volume sphere misses, while missing faint stars the sphere retains.
+  \item Volume vs magnitude $\MG$ fraction histograms disagree at total
+    variation $0.85$ --- refuse reading either as a complete luminosity
+    function.
   \item Even inside $100\,\mathrm{pc}$, cutting on \texttt{blended = false}
     removes the faint red WD--MS bridge of crowding blends; compact physical
     WD+MS binaries can remain --- the flag is not a claim that the bridge is

@@ -38,6 +38,10 @@ include dust \emph{behind} the star.
   {$N=65{,}000$}
   {Sub-pixel clumpiness; $T_{\mathrm{eff}}$--$A_0$ degeneracy; map includes
    dust behind the star}
+\proxycard
+  {Gaia $A_0$ (TGE map or stellar) as ``the'' extinction}
+  {Map total column, stellar foreground, and external $A_V$ as one object}
+  {SFD $A_V=3.1\,E(B-V)$ vs TGE corr $0.90$, vs stellar corr $0.58$}
 
 \subsection{Gaia analysis}
 
@@ -47,6 +51,12 @@ sky, the 1:1 compare, and $\Delta A_0$ vs latitude. Positive $\Delta A_0$
 total-column estimator. Stars above the 1:1 line ($A_{0,\star}>A_{0,\mathrm{TGE}}$)
 are the diagnostic reverse --- candidates for BP/RP parameter degeneracy
 rather than extra dust.
+
+Figure~\ref{fig:tge-sfd} adds an external 2D column: Schlegel--Finkbeiner--Davis
+$A_V=3.1\,E(B-V)$ against Gaia TGE and stellar $A_0$, with mean residual vs
+$|b|$. SFD tracks the map (corr $0.90$) far better than the stellar
+foreground (corr $0.58$) --- three physical objects, not interchangeable
+extinctions.
 
 \begin{figure}[H]
   \centering
@@ -70,6 +80,14 @@ rather than extra dust.
   \label{fig:tge-resid}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{tge_sfd_vs_gaia.png}
+  \caption{External SFD $A_V=3.1\,E(B-V)$ vs TGE / stellar $A_0$; mean
+    residual vs $|b|$.}
+  \label{fig:tge-sfd}
+\end{figure}
+
 \subsection{Key findings}
 \keyfindings{
   \item TGE map $A_0$ and stellar $A_{0,\star}$ disagree systematically;
@@ -79,4 +97,7 @@ rather than extra dust.
     degeneracy.
   \item Map $A_0$ is a total-column estimator --- it can include dust behind
     the star.
+  \item External SFD $A_V=3.1\,E(B-V)$ correlates $0.90$ with TGE but only
+    $0.58$ with stellar $A_{0,\star}$ --- map, stellar, and external columns
+    are different physical objects.
 }

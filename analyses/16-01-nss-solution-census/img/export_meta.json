@@ -3,7 +3,8 @@
     "cmd_nss_solution_types.png",
     "nss_solution_type_counts.png",
     "nss_period_by_type.png",
-    "nss_ruwe_fraction_by_type.png"
+    "nss_ruwe_fraction_by_type.png",
+    "nss_capped_vs_abundance.png"
   ],
   "n": 15492,
   "counts": {
@@ -19,5 +20,27 @@
     "SB1": 0.214,
     "AstroSpectroSB1": 0.0,
     "OrbitalAlternative": 0.377
+  },
+  "capped_frac": {
+    "Orbital": 0.1789,
+    "EclipsingBinary": 0.2688,
+    "SB1": 0.1856,
+    "AstroSpectroSB1": 0.2032,
+    "OrbitalAlternative": 0.1635
+  },
+  "abundance_frac": {
+    "Orbital": 0.7851,
+    "EclipsingBinary": 0.0496,
+    "SB1": 0.0752,
+    "AstroSpectroSB1": 0.0609,
+    "OrbitalAlternative": 0.0291
+  },
+  "tv_capped_vs_abundance": 0.6062,
+  "n_total_by_type": {
+    "Orbital": 3321956,
+    "EclipsingBinary": 209702,
+    "SB1": 318381,
+    "AstroSpectroSB1": 257884,
+    "OrbitalAlternative": 123341
   }
 }

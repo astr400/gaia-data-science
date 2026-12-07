@@ -44,6 +44,7 @@ Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclu
 | Terms & DR4 columns | Symbols and exact catalogue fields |
 | Mathematics | Ideal used in the analysis |
 | Sample Card | Parent, cuts, $N$, biases (`\samplecard`) |
+| Proxy / Design card | Optional after Sample Card (`\proxycard`): stated rule, conflations, second view + hard number |
 | Gaia analysis | Figure + interpretation; residual uncertainty |
 | Key findings | Short skim review (`\keyfindings`); match / diverge / one hard number |
 
