@@ -1,37 +1,176 @@
-\section{Figure-to-analysis mapping}
+\section{Figure and sample concordance}
+\label{sec:concordance}
 
-Handbook figures come from the companion analysis modules below
-(identifiers match the handbook section map).
+Each handbook figure mapped to its section, parent/sampling mode, retained
+$N$, and primary Uncertainty Budget. Companion module ids match
+Section~\ref{sec:provenance}.
 
-\begin{center}
-\begin{tabular}{@{}llp{0.42\linewidth}@{}}
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\begin{longtable}{@{}cp{0.7cm}p{3.6cm}p{2.4cm}c@{}}
 \toprule
-Figure family & Companion module & Section \\
+Fig & Sec & Parent / mode & Retained $N$ & Budg \\
 \midrule
-Field CMD / footprint & \texttt{01-poc-hr-diagram} & 1.1, 1.4 \\
-Quality-cut stacks & \texttt{02-02-cmd-selection-bias} & 1.3 \\
-Morphological ridges & \texttt{04-cmd-population-clusters} & 2.1 \\
-RUWE binary proxy & \texttt{05-ruwe-binary-cmd} & 2.2 \\
-Hard vs soft binary & \texttt{05-ruwe-binary-cmd}
-  (\texttt{ruwe\_hard\_vs\_soft.png}) & 2.2 \\
-Volume vs field & \texttt{03-volume-limited-cmd} & 2.3 \\
-$\MG$ estimators (TV) & \texttt{03-volume-limited-cmd}
-  (\texttt{volume\_mg\_lf\_estimators.png}) & 2.3 \\
-Plane vs pole & \texttt{06-extinction-sightlines} & 3.1 \\
-Pleiades / field isochrones & \texttt{07-open-cluster-cmd} & 3.2 \\
-Local WD sequence & \texttt{08-01-local-wd-sequence} & 3.3 \\
-Upper Scorpius cone & \texttt{08-03-young-association-cmd} & 3.4 \\
-Window vs HDBSCAN & \texttt{08-03-young-association-cmd}
-  (\texttt{young\_window\_vs\_hdbscan.png}) & 3.4 \\
-Extinction-corrected CMD & \texttt{10-01-extinction-corrected-cmd} & 4.1 \\
-GSP-Phot / GSP-Spec & \texttt{11-01-ap-xp-teaser}, \texttt{12-01-ap-rvs-gspspec} & 4.2 \\
-RVS chemistry & \texttt{13-01}, \texttt{17-01} & 4.3 \\
-Map vs stellar $A_0$ & \texttt{14-01-tge-vs-stellar-extinction} & 4.4 \\
-SFD vs Gaia $A_0$ & \texttt{14-01-tge-vs-stellar-extinction}
-  (\texttt{tge\_sfd\_vs\_gaia.png}) & 4.4 \\
-Variability / pulsators / NSS & \texttt{15-01}, \texttt{09-*}, \texttt{16-01} & 5.1--5.3 \\
-NSS capped vs abundance & \texttt{16-01-nss-solution-census}
-  (\texttt{nsscensus\_abundance.png}) & 5.3 \\
+\endfirsthead
+\toprule
+Fig & Sec & Parent / mode & Retained $N$ & Budg \\
+\midrule
+\endhead
+\midrule
+\multicolumn{5}{r}{\emph{Continued on next page}} \\
+\endfoot
 \bottomrule
-\end{tabular}
-\end{center}
+\endlastfoot
+\ref{fig:poc-sky} & 1.1 &
+  \texttt{gaia\_source}; HEALPix L8 cluster &
+  $219{,}086$ & 2 \\
+\ref{fig:selection-stacks} & 1.3 &
+  Same parent; graded $\poe$/colour stacks &
+  $226{,}453$ / $219{,}086$ / $109{,}535$ & 1 \\
+\ref{fig:poc-cmd} & 1.4 &
+  Field density CMD parent &
+  $219{,}086$ & 1 \\
+\ref{fig:clusters-known} & 2.1 &
+  Field parent; morphological labels &
+  $213{,}353$ & 3 \\
+\ref{fig:clusters-residual} & 2.1 &
+  Residual after modal ridge &
+  excess $35{,}683$ & 3 \\
+\ref{fig:ruwe-split} & 2.2 &
+  Field parent; $\RUWE$ split &
+  high $5{,}675$ & 3 \\
+\ref{fig:ruwe-overlay} & 2.2 &
+  High-$\RUWE$ on field density &
+  $5{,}675$ & 3 \\
+\ref{fig:ruwe-hard-soft} & 2.2 &
+  Hard $\RUWE\cup{}$ ridge vs soft GMM &
+  hard $84{,}824$; soft $52{,}007$ & 3 \\
+\ref{fig:volume-vs-poc} & 2.3 &
+  $\parallax>10\,\mathrm{mas}$ vs field &
+  $21{,}964$ / $219{,}086$ & 2 \\
+\ref{fig:volume-blended} & 2.3 &
+  Volume; \texttt{blended} hygiene &
+  $20{,}939$ clean & 2 \\
+\ref{fig:volume-mg-lf} & 2.3 &
+  Stated $\MG$ estimators (TV) &
+  volume / mag / S/N & 3 \\
+\ref{fig:extinction-cmd} & 3.1 &
+  Field parent; $|b|$ split &
+  $96{,}100$ / $13{,}713$ & 2 \\
+\ref{fig:extinction-colour} & 3.1 &
+  Same $|b|$ sightlines &
+  $96{,}100$ / $13{,}713$ & 2 \\
+\ref{fig:pleiades} & 3.2 &
+  Pleiades $2^{\circ}$ cone + kinematics &
+  members $1{,}097$ & 2 \\
+\ref{fig:field-iso} & 3.2 &
+  Same tracks on $d<100\,\mathrm{pc}$ field &
+  $21{,}964$ & 3 \\
+\ref{fig:wd-highlight} & 3.3 &
+  Volume parent; photometric WD box &
+  WD $801$ & 2 \\
+\ref{fig:wd-zoom} & 3.3 &
+  Local WD sequence zoom &
+  $801$ & 2 \\
+\ref{fig:young-sco} & 3.4 &
+  Upper Sco cone + PM/$\parallax$ window &
+  members $3{,}010$; excess $1{,}304$ & 2 \\
+\ref{fig:young-hdbscan} & 3.4 &
+  Didactic window vs 5D HDBSCAN &
+  $N(\theta)$ up to $2{,}232$ & 3 \\
+\ref{fig:extcorr-cmd} & 4.1 &
+  Field parent + published $A_G$ &
+  $218{,}503$ & 3 \\
+\ref{fig:extcorr-hist} & 4.1 &
+  $A_G$, $E(\BpRp)$ histograms &
+  $218{,}503$ & 3 \\
+\ref{fig:apxp-teff} & 4.2 &
+  \texttt{ap\_xp} join (HEALPix) &
+  Phot $100{,}000$ & 3 \\
+\ref{fig:apxp-mh} & 4.2 &
+  GSP-Phot $[\mathrm{M/H}]$ CMD &
+  $100{,}000$ & 3 \\
+\ref{fig:apxp-dist} & 4.2 &
+  $d_{\varpi}$ vs $d_{\mathrm{GSP}}$ &
+  Phot subset & 3 \\
+\ref{fig:gspspec-cmd} & 4.2 &
+  \texttt{ap\_rvs} clean-flag CMD/Kiel &
+  Spec $421$ & 3 \\
+\ref{fig:gspspec-mh} & 4.2 &
+  Phot vs Spec $[\mathrm{M/H}]$ (clean) &
+  $421$ & 3 \\
+\ref{fig:gspspec-teff} & 4.2 &
+  Phot vs Spec $T_{\mathrm{eff}}$ (clean) &
+  $421$ & 3 \\
+\ref{fig:gspspec-reject} & 4.2 &
+  Clean vs rejected Spec on CMD &
+  $421$ / $13{,}788$ & 2 \\
+\ref{fig:apchem-cmd} & 4.3 &
+  \texttt{ap\_chem} join \texttt{ap\_rvs} &
+  Mg $437$ & 2 \\
+\ref{fig:apchem-alpha} & 4.3 &
+  $[\mathrm{Mg/Fe}]$ vs $[\alpha/\mathrm{Fe}]$ &
+  Mg subset & 3 \\
+\ref{fig:apchem-ca} & 4.3 &
+  $[\mathrm{Ca/Fe}]$ vs $[\mathrm{Mg/Fe}]$ &
+  Mg subset & 3 \\
+\ref{fig:chemelem-planes} & 4.3 &
+  Mg, Si, Ni vs $[\mathrm{M/H}]$ &
+  multi-el $316$ & 2 \\
+\ref{fig:chemelem-si} & 4.3 &
+  $[\mathrm{Si/Fe}]$ vs $[\mathrm{Mg/Fe}]$ &
+  $316$ & 3 \\
+\ref{fig:chemelem-ni} & 4.3 &
+  $[\mathrm{Ni/Fe}]$ vs $[\mathrm{Mg/Fe}]$ &
+  $316$ & 3 \\
+\ref{fig:tge-sky} & 4.4 &
+  TGE join stellar $A_0$ (HEALPix) &
+  $65{,}000$ & 3 \\
+\ref{fig:tge-compare} & 4.4 &
+  $A_{0,\star}$ vs $A_{0,\mathrm{TGE}}$ &
+  $65{,}000$ & 3 \\
+\ref{fig:tge-resid} & 4.4 &
+  $\Delta A_0$ vs $b$ &
+  $65{,}000$ & 2 \\
+\ref{fig:tge-sfd} & 4.4 &
+  External SFD vs TGE / stellar &
+  $65{,}000$ & 3 \\
+\ref{fig:varicensus-cmd} & 5.1 &
+  \texttt{vari\_*} joins; field backdrop &
+  quotas $725$--$6{,}132$ & 2 \\
+\ref{fig:varicensus-b} & 5.1 &
+  $|b|$ by variability family &
+  same quotas & 2 \\
+\ref{fig:varicensus-pl} & 5.1 &
+  $\MG$ vs period (Cep / RR / EB) &
+  same quotas & 3 \\
+\ref{fig:pulsators} & 5.2 &
+  \texttt{vari\_cepheid}/\texttt{rrlyrae};
+  $\poe\ge 5$ &
+  $725$ / $3{,}692$ & 1 \\
+\ref{fig:nss-cmd} & 5.3 &
+  Field NSS overlap vs high-$\RUWE$ &
+  NSS $7{,}201$ & 3 \\
+\ref{fig:nss-period} & 5.3 &
+  NSS period histogram &
+  $7{,}201$ & 3 \\
+\ref{fig:nsscensus-cmd} & 5.3 &
+  HEALPix-targeted \texttt{solution\_type} &
+  census $15{,}492$ & 2 \\
+\ref{fig:nsscensus-period} & 5.3 &
+  Period by \texttt{solution\_type} &
+  $15{,}492$ & 3 \\
+\ref{fig:nsscensus-ruwe} & 5.3 &
+  $\RUWE>1.4$ fraction by type &
+  published-RUWE subset & 3 \\
+\ref{fig:nsscensus-abundance} & 5.3 &
+  Capped vs $n_{\mathrm{total}}$ mix &
+  TV $=0.61$ & 2 \\
+\end{longtable}
+\endgroup
+
+\noindent
+Budget column: $1$ = per-source measurement floors; $2$ = spatial/sampling
+design; $3$ = estimator or definition variance. When a panel illustrates more
+than one budget, the dominant teaching tag is listed.

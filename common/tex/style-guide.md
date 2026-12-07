@@ -16,38 +16,37 @@ Dual mission: **astrophysics fundamentals** and **proper data science**. Concise
 - Captions: feature + axes/units (and density scale). Avoid repeated disclaimers.
 - Colophon: full ESA/DPAC credit block, never an unfulfilled “follow citation guidelines” prompt line.
 - Sample Cards and Key findings $N$ must match the figures gathered in the same build.
+- Dual audience: define field-specific terms in an appositive on first spine appearance; Sample Cards stay clipped; Key findings name Budget~1/2/3; Gaia analysis uses active figure sentences (no colon-only `Figures X–Y:` intros).
 
 ## Structure
 
-Five parts (Arabic section numbers `N.M`):
+Seven Arabic parts (`N.M` sections): Parts~1--5 science spine; Part~6 Findings and outlook; Part~7 Appendices.
 
 ```text
 writeup/
 ├── main.tex
 ├── preamble.tex
-├── part1_open.tex … part5_open.tex
-├── ch11_….tex … ch14_….tex   % Part I → 1.1–1.4
-├── ch21_….tex … ch23_….tex   % Part II → 2.1–2.3
-├── ch31_….tex … ch34_….tex   % Part III → 3.1–3.4
-├── ch41_….tex … ch43_….tex   % Part IV → 4.1–4.3
-├── ch51_….tex … ch53_….tex   % Part V → 5.1–5.3
-├── chA_glossary.tex
-├── chB_adql_manifest.tex
-├── chC_figure_map.tex
+├── part1_open.tex … part7_open.tex
+├── ch11_….tex … ch14_….tex   % Part 1 → 1.1–1.4
+├── ch21_….tex … ch23_….tex   % Part 2 → 2.1–2.3
+├── ch31_….tex … ch34_….tex   % Part 3 → 3.1–3.4
+├── ch41_….tex … ch44_….tex   % Part 4 → 4.1–4.4
+├── ch51_….tex … ch53_….tex   % Part 5 → 5.1–5.3
+├── conclusion.tex / coda.tex % Part 6 → 6.1–6.4
+├── chA_glossary.tex … chC_….tex / references.tex  % Part 7
 └── figures/
 ```
 
-Each chapter: one `\section` with **Concept**, **Terms & DR4 columns**, **Mathematics**, **Sample Card** (`\samplecard`), **Gaia analysis**, **Key findings** (`\keyfindings`). Optional **Proxy / Design card** (`\proxycard`) after the Sample Card when the section rests on a proxy cut or capped join: stated rule, what it conflates, second view + one hard number. Section counters reset per `\part`; printed numbers are `1.1`, `2.1`, … (`\arabic{part}.\arabic{section}`). Never use `I.1` as a section ID. Key findings: 2–4 bullets after the figures; no new claims beyond the analysis.
+Each science chapter: one `\section` with hang `\paragraph` beats **Concept**, **Terms & DR4 columns**, **Mathematics**, **Gaia analysis**, **Key findings** (not TOC entries), plus **Sample Card** (`\samplecard`). Optional **Proxy / Design card** (`\proxycard`). Section counters reset per `\part`; printed numbers are `1.1`, `2.1`, … Never use `I.1` as a section ID. Key findings: 2–4 bullets after the figures; no new claims beyond the analysis.
 
 Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 
 ## Narrative
 
-- `frontmatter.tex` — how to use, DR4 architecture, notation.
-- Part openers: one question + italic summary.
-- `conclusion.tex` — Key analyses synthesis, Conclusion, Open avenues.
-- `coda.tex` — boundaries (what the handbook does not claim).
-- Appendices: glossary; Appendix~B *Repository and query provenance* (module map + representative ADQL templates); Appendix~C figure→companion-module map.
+- Title → `abstract.tex` (Abstract in TOC at part level) → TOC → `frontmatter.tex` (Introduction + five section-level TOC children).
+- Part openers: Arabic `\thepart`; science openers carry the part question/summary.
+- Part~6 Findings and outlook: `conclusion.tex` / `coda.tex` as §§6.1–6.4.
+- Part~7 Appendices: §7.1 glossary; §7.2 provenance (`\label{sec:provenance}`); §7.3 concordance; unnumbered References.
 
 ## Notation
 

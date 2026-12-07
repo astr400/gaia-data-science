@@ -1,107 +1,153 @@
 \section{RVS chemistry}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Bulk $[\alpha/\mathrm{Fe}]$ summarises $\alpha$-enhancement; elemental
-$[\mathrm{Mg/Fe}]$, $[\mathrm{Si/Fe}]$, $[\mathrm{Ni/Fe}]$ trace species.
-Core-collapse enrichment lifts $\alpha$ relative to Fe; iron-peak Ni tracks
-Fe. The RVS window (845--872\,nm) weights Ca~II and Mg/Si lines differently
-from weak Ni~I, so Mg+Si+Ni intersections favour bright, cool, high-S/N
-giants. Strict \texttt{flags\_gspspec} cuts keep that bright G/K giant
-locus --- the chemical planes below are \emph{flag-conditioned}, not a
-volume-limited Galactic census (Section~4.2).
+Stellar surface abundances preserve a fossil record of Galactic chemical
+enrichment. Bulk \textbf{$\alpha$-enhancement} ($[\alpha/\mathrm{Fe}]$)
+summarises the abundance of $\alpha$-capture elements --- forged rapidly in
+massive stars and dispersed by core-collapse (Type~II) supernovae --- relative
+to iron, whereas individual elemental ratios such as $[\mathrm{Mg/Fe}]$,
+$[\mathrm{Si/Fe}]$, and $[\mathrm{Ni/Fe}]$ resolve distinct nucleosynthetic
+channels. Magnesium (Mg) and silicon (Si) are classic $\alpha$-elements that
+rise together at low metallicity in older, rapidly enriched populations,
+whereas nickel (Ni) is an iron-peak element synthesised alongside iron in
+Type~Ia supernovae and therefore tracks $[\mathrm{Fe/H}]$ near
+$[\mathrm{Ni/Fe}]\approx 0$. Because Gaia's RVS wavelength window
+($845$--$872\,\mathrm{nm}$) is anchored by strong ionised calcium (Ca~II)
+triplet lines alongside weaker neutral Mg~I, Si~I, and Ni~I lines, requiring
+clean multi-element detections of Mg+Si+Ni strongly favours bright, cool,
+high-S/N giants. As established in Section~4.2, the resulting chemical planes
+represent \emph{flag-conditioned} stellar chemistry, not a volume-limited
+Galactic census.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term / table & Meaning \\
 \midrule
-\texttt{ap\_rvs} / $[\alpha/\mathrm{Fe}]$ & Bulk alpha \\
-\texttt{ap\_chem} & Elemental ratios (Mg, Si, Ni, \ldots) \\
-\texttt{flags\_gspspec} & Spec quality string (all-zero = clean) \\
+\texttt{ap\_rvs} / $[\alpha/\mathrm{Fe}]$ & Bulk $\alpha$/Fe (dex, solar-relative) \\
+\texttt{ap\_chem} & Elemental ratios (\texttt{mgfe\_gspspec}, \ldots) \\
+\texttt{flags\_gspspec} & Spec quality string (leading zeros = clean) \\
+$\alpha$ vs iron-peak & Mg, Si (core-collapse) vs Ni (Type~Ia control) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Compare elemental ratios to bulk $[\alpha/\mathrm{Fe}]$ and to each other on
-the clean \texttt{flags\_gspspec} subset. Intrinsic scatter and slope of
-$[\mathrm{X/Fe}]$ vs $[\mathrm{M/H}]_{\mathrm{Spec}}$ (and Si vs Mg, Ni vs Mg)
-are the working diverge metrics --- not a second unsupervised clustering of
-the same plane.
+We evaluate individual elemental abundance ratios $[\mathrm{X/Fe}]$ against
+bulk $[\alpha/\mathrm{Fe}]$, spectroscopic metallicity
+$[\mathrm{M/H}]_{\mathrm{Spec}}$, and one another ($[\mathrm{Si/Fe}]$ vs
+$[\mathrm{Mg/Fe}]$, and $[\mathrm{Ni/Fe}]$ vs $[\mathrm{Mg/Fe}]$) on the
+flag-cleaned \texttt{ap\_rvs} join \texttt{ap\_chem}. Intrinsic
+scatter and slope in the $[\mathrm{X/Fe}]$--$[\mathrm{M/H}]_{\mathrm{Spec}}$
+plane serve as the primary nucleosynthetic divergence metrics separating
+$\alpha$-capture enrichment from iron-peak behaviour.
 
 \samplecard
-  {RVS chemistry (\texttt{ap\_chem}$\bowtie$\texttt{ap\_rvs}) joined to
-   \texttt{gaia\_source}; multi-element residual on the Mg+Si+Ni subsample}
+  {RVS chemistry (\texttt{ap\_chem} join \texttt{ap\_rvs}) joined to
+   \texttt{gaiadr4.gaia\_source} under HEALPix field sampling}
   {Published abundances; bright/cool RVS selection; leading
    \texttt{flags\_gspspec} hygiene (mild cut when Mg-selected stars lack an
    all-zero prefix)}
-  {Abundance teaser $N=437$; multi-element residual $N=316$ (Mg-selected
-   stars rarely pass a strict all-zero leading-flag cut)}
-  {Line-strength bias; clean-flag survival is MNAR (bright slow G/K giants
-   preferred); degraded Spec flags inflate $[\mathrm{Mg/Fe}]$ outliers}
+  {Mg teaser $N=437$; multi-element Mg+Si+Ni $N=316$}
+  {Line-strength bias; clean-flag survival is MNAR; degraded flags inflate
+   $[\mathrm{Mg/Fe}]$ outliers}
+\proxycard
+  {Clean \texttt{flags\_gspspec} prefix and bulk $[\alpha/\mathrm{Fe}]$ vs
+   individual Mg, Si, Ni}
+  {Intrinsic Galactic chemical evolution with RVS line-depth detectability}
+  {Without hygiene: spurious $[\mathrm{Mg/Fe}]\sim +0.6\,\mathrm{dex}$ while
+   $[\mathrm{Ca/Fe}]$ / $[\alpha/\mathrm{Fe}]$ stay flat --- Budget~3}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:apchem-cmd}--\ref{fig:apchem-ca}: Mg tracks bulk $\alpha$ with
-residual scatter on the clean-flag subset. Figures~\ref{fig:chemelem-planes}--\ref{fig:chemelem-ni}:
-Si follows Mg along a near-1:1 locus; Ni stays near solar as an iron-peak
-control. Without flag hygiene, $[\mathrm{Mg/Fe}]$ can reach $\sim +0.6\,\mathrm{dex}$
-while $[\mathrm{Ca/Fe}]$ and bulk $[\alpha/\mathrm{Fe}]$ stay flat --- a
-degraded-fit artifact, not a new nucleosynthetic channel.
+Figure~\ref{fig:apchem-cmd} maps $[\mathrm{Mg/Fe}]$ across the CMD on the
+mildly filtered Mg-teaser subset ($N=437$) and the $[\mathrm{Mg/Fe}]$ versus
+$[\mathrm{M/H}]_{\mathrm{Spec}}$ chemical plane, showing that surviving stars
+concentrate on the giant branch and red clump and exhibit the expected rise in
+$[\mathrm{Mg/Fe}]$ toward lower metallicity. Figures~\ref{fig:apchem-alpha}
+and~\ref{fig:apchem-ca} stay on that same $N=437$ subset and compare
+individual $[\mathrm{Mg/Fe}]$ against bulk $[\alpha/\mathrm{Fe}]$ and
+$[\mathrm{Ca/Fe}]$ specifically to expose degraded fits: while magnesium
+tracks bulk $\alpha$-enhancement with noticeable dispersion, the
+$[\mathrm{Ca/Fe}]$ versus $[\mathrm{Mg/Fe}]$ panel shows inflated
+$[\mathrm{Mg/Fe}]$ toward $+0.7\,\mathrm{dex}$ while $[\mathrm{Ca/Fe}]$ and
+bulk $[\alpha/\mathrm{Fe}]$ remain flat near zero --- a line-fitting artifact
+rather than a new nucleosynthetic channel.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{apchem_cmd_mgfe.png}
-  \caption{CMD and chemical plane by $[\mathrm{Mg/Fe}]$.}
+  \caption{CMD and chemical plane by $[\mathrm{Mg/Fe}]$ (Mg teaser,
+    $N=437$).}
   \label{fig:apchem-cmd}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{apchem_mg_vs_alpha.png}
-  \caption{$[\mathrm{Mg/Fe}]$ vs $[\alpha/\mathrm{Fe}]$; dashed 1:1.}
+  \caption{$[\mathrm{Mg/Fe}]$ vs $[\alpha/\mathrm{Fe}]$ (Mg teaser,
+    $N=437$); dashed 1:1.}
   \label{fig:apchem-alpha}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{apchem_ca_vs_mg.png}
-  \caption{$[\mathrm{Ca/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \caption{$[\mathrm{Ca/Fe}]$ vs $[\mathrm{Mg/Fe}]$ on the mild $N=437$
+    subset (exposes inflated $[\mathrm{Mg/Fe}]$ before the $N=316$ cut);
+    dashed 1:1.}
   \label{fig:apchem-ca}
 \end{figure}
+
+Figures~\ref{fig:chemelem-planes}--\ref{fig:chemelem-ni} then apply the
+strict multi-element clean intersection ($N=316$). Both $\alpha$-elements
+($[\mathrm{Mg/Fe}]$ and $[\mathrm{Si/Fe}]$) decline systematically with
+increasing $[\mathrm{M/H}]_{\mathrm{Spec}}$ and follow each other along a
+positive correlation (Figure~\ref{fig:chemelem-si}), whereas iron-peak
+$[\mathrm{Ni/Fe}]$ scatters flatly around the solar value
+($0.0\,\mathrm{dex}$, Figure~\ref{fig:chemelem-ni}) as a nucleosynthetic
+control.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\linewidth]{chemelem_planes.png}
-  \caption{Chemical planes for Mg, Si, and Ni vs $[\mathrm{M/H}]_{\mathrm{Spec}}$.}
+  \caption{Chemical planes for Mg, Si, and Ni vs $[\mathrm{M/H}]_{\mathrm{Spec}}$
+    (clean multi-element $N=316$).}
   \label{fig:chemelem-planes}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{chemelem_si_vs_mg.png}
-  \caption{$[\mathrm{Si/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \caption{$[\mathrm{Si/Fe}]$ vs $[\mathrm{Mg/Fe}]$ (clean $N=316$);
+    dashed 1:1.}
   \label{fig:chemelem-si}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.72\linewidth]{chemelem_ni_vs_mg.png}
-  \caption{$[\mathrm{Ni/Fe}]$ vs $[\mathrm{Mg/Fe}]$; dashed 1:1.}
+  \caption{$[\mathrm{Ni/Fe}]$ vs $[\mathrm{Mg/Fe}]$ (clean $N=316$);
+    dashed 1:1.}
   \label{fig:chemelem-ni}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Elemental $[\mathrm{Mg/Fe}]$ tracks bulk $[\alpha/\mathrm{Fe}]$ with
-    residual scatter; Si follows Mg while Ni stays near solar.
-  \item Clean \texttt{flags\_gspspec} removes spuriously high $[\mathrm{Mg/Fe}]$
-    outliers; the surviving plane is flag-conditioned chemistry, not the
-    volume-limited Galaxy.
-  \item Intrinsic $[\mathrm{X/Fe}]$--$[\mathrm{M/H}]$ scatter is the diverge
-    metric used here.
+  \item Across the clean multi-element RVS sample ($N=316$), individual
+    $\alpha$-elements ($[\mathrm{Mg/Fe}]$ and $[\mathrm{Si/Fe}]$) track bulk
+    $[\alpha/\mathrm{Fe}]$ and decline toward higher metallicity, whereas
+    iron-peak $[\mathrm{Ni/Fe}]$ remains near solar ($0.0\,\mathrm{dex}$),
+    separating core-collapse from iron-peak enrichment.
+  \item Applying \texttt{flags\_gspspec} hygiene removes spurious
+    $[\mathrm{Mg/Fe}]\sim +0.6\,\mathrm{dex}$ outliers that decouple from
+    $[\mathrm{Ca/Fe}]$ (Estimator/definition variance --- Budget~3).
+  \item Because RVS line detectability and quality flags preferentially retain
+    bright, cool G/K giants ($N=437$ Mg teaser; $N=316$ Mg+Si+Ni), these planes
+    represent flag-conditioned chemistry (MNAR --- Sampling design ---
+    Budget~2) rather than an unbiased Galactic abundance census.
 }

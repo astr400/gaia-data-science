@@ -95,6 +95,7 @@ def main() -> None:
 
     fig, ax = plt.subplots(figsize=(8.5, 5.5))
     bins = np.logspace(-1, 4, 40)
+    log_widths = np.diff(np.log10(bins))
     for stype, color in TYPE_COLORS.items():
         sub = frame.loc[
             (frame["solution_type"] == stype)
@@ -103,19 +104,12 @@ def main() -> None:
         ]
         if len(sub) < 20:
             continue
-        ax.hist(
-            sub["period"],
-            bins=bins,
-            histtype="step",
-            density=True,
-            lw=1.6,
-            color=color,
-            label=stype,
-            alpha=0.9,
-        )
+        hist_counts, _ = np.histogram(sub["period"].to_numpy(dtype=float), bins=bins)
+        dens = hist_counts / (hist_counts.sum() * log_widths)
+        ax.stairs(dens, bins, color=color, lw=1.6, label=stype, alpha=0.9)
     ax.set_xscale("log")
     ax.set_xlabel("Orbital period (day)")
-    ax.set_ylabel("Density")
+    ax.set_ylabel(r"Density per $\log_{10}(P/\mathrm{day})$")
     ax.set_title("Period distributions by NSS solution_type")
     ax.legend(loc="upper right", fontsize=7)
     fig.tight_layout()

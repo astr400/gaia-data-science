@@ -33,7 +33,7 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 | Math implementation | [`gaia_common/cmd.py`](common/python/gaia_common/cmd.py) | Numeric $M_G$ | Plot essays |
 | Build | [`gaia_common/build_writeup.py`](common/python/gaia_common/build_writeup.py) | Single PDF at `writeup/main.pdf` | Style voice |
 | Paths | [`gaia_common/paths.py`](common/python/gaia_common/paths.py) | `analysis_paths`, `course_writeup_dir` | Sampling science |
-| Handbook | [`writeup/`](writeup/) | `main.pdf` + five-part chapters (Arabic `N.M`) | TAP / notebooks |
+| Handbook | [`writeup/`](writeup/) | `main.pdf` + seven Arabic parts (`N.M`; 6 = findings; 7 = appendices) | TAP / notebooks |
 | Reports | [`reports/`](reports/) | Roadmap, field guide, writeup review guide, Valency lit audits, thin PDF pointer | Full chapter prose |
 
 ### Skills

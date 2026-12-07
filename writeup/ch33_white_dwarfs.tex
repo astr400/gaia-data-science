@@ -1,45 +1,68 @@
 \section{The white-dwarf sequence}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Local white dwarfs form a faint, blue remnant cooling sequence. A photometric
-box on a volume-limited sample isolates the locus. Gaia can resolve
-atmosphere-driven structure (DA hydrogen vs DB helium bifurcation;
-\citealt{Babusiaux2018}) and the crystallisation Q-branch pileup
-\citep{Tremblay2019} in larger samples; with $N\sim 10^{3}$ the
-box demonstrates the sequence without claiming a full spectroscopic census.
+White dwarfs are the dense, Earth-sized electron-degenerate remnants left
+behind after low- and intermediate-mass stars exhaust their nuclear fuel and
+shed their outer envelopes. Lacking internal fusion, they radiate stored
+thermal energy and cool along a narrow, faint, blue locus far below the main
+sequence. Applying a geometric colour--magnitude box to our $100\,\mathrm{pc}$
+volume sample cleanly isolates this cooling sequence. In larger all-sky Gaia
+samples, high-precision photometry resolves finer atmospheric and interior
+physics --- including the bifurcation between hydrogen-dominated (\textbf{DA})
+and helium-dominated (\textbf{DB}) atmospheres \citep{Babusiaux2018} and the
+\textbf{Q-branch} pileup produced by latent-heat release during core
+crystallisation \citep{Tremblay2019}. With $N\sim 10^{3}$ local stars, our
+volume box demonstrates the primary cooling sequence without claiming a
+complete spectroscopic white-dwarf census.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term & Meaning \\
 \midrule
-White-dwarf sequence & Faint, blue remnant locus \\
-DA / DB & H vs He atmosphere classes (spectroscopic) \\
-Q-branch & Crystallisation pileup on the WD sequence \\
+White-dwarf sequence & Faint, blue remnant cooling locus
+  ($\MG\approx 10$--$15$) \\
+DA / DB & H-rich vs He-rich atmosphere classes (spectroscopic) \\
+Q-branch & Crystallisation pileup on the WD cooling track \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-WD box (volume-limited): $-0.5 < \BpRp < 1$, $10 < \MG < 15$, and
-$\MG > 9 + 4.5(\BpRp)$.
+Within the $d<100\,\mathrm{pc}$ volume-limited sample (Section~2.3), we isolate
+the white-dwarf sequence using a polygonal colour--magnitude box:
+\begin{equation*}
+  -0.5 < \BpRp < 1.0,\qquad
+  10 < \MG < 15,\qquad
+  \MG > 9 + 4.5(\BpRp).
+\end{equation*}
 
 \samplecard
-  {Local volume parent ($d<100\,\mathrm{pc}$; Section~2.3)}
-  {Photometric WD box on colour--magnitude}
-  {$N=801$ in the box}
-  {Photometric box only; DA/DB and Q-branch need larger / spectroscopic samples}
+  {Local $d<100\,\mathrm{pc}$ volume HEALPix cluster sample (Section~2.3;
+   $N=21{,}964$)}
+  {Baseline quality + $\parallax>10\,\mathrm{mas}$ + polygonal photometric WD
+   box}
+  {$N=801$ WD candidates ($3.6\%$ of the $100\,\mathrm{pc}$ volume sample)}
+  {Photometric box only; ultra-cool WDs ($\MG>15$) drop out; DA/DB and
+   Q-branch need larger / spectroscopic samples}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:wd-highlight}--\ref{fig:wd-zoom}: the photometric WD box on
-the local volume CMD. The zoom shows the cooling sequence; DA/DB bifurcation
-and the Q-branch need larger or spectroscopically typed samples than this box
-provides.
+Figure~\ref{fig:wd-highlight} highlights the $801$ photometric white-dwarf
+candidates on the $100\,\mathrm{pc}$ volume CMD, showing how cleanly the
+polygonal box separates degenerate remnants from both the lower main sequence
+and the sparse crowding bridge at redder colours. Figure~\ref{fig:wd-zoom}
+zooms directly onto those $801$ stars, revealing a well-defined cooling track
+stretching from hot, luminous young white dwarfs ($\BpRp\approx -0.3$,
+$\MG\approx 10.5$) down to cool, faint remnants ($\BpRp\approx 1.0$,
+$\MG\approx 15.0$). At $N=801$, Poisson bin counts remain too sparse to
+separate the closely spaced DA/DB atmosphere tracks or the crystallisation
+Q-branch cleanly, illustrating the sample-size threshold required for
+fine-structure remnant astrophysics.
 
 \begin{figure}[H]
   \centering
@@ -55,11 +78,15 @@ provides.
   \label{fig:wd-zoom}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item A photometric box on the local volume isolates the WD cooling sequence
-    ($N=801$).
-  \item The zoom shows the remnant locus under geometric distance.
-  \item DA/DB bifurcation and the crystallisation Q-branch need larger or
-    spectroscopically typed samples than this box provides.
+  \item A polygonal photometric box on the $d<100\,\mathrm{pc}$ volume draw
+    isolates $N=801$ white dwarfs along a clean remnant cooling sequence.
+  \item Geometric parallax distances place the degenerate cooling track
+    unambiguously below the main sequence without requiring spectroscopic
+    labels.
+  \item Resolving fine structure such as the DA/DB atmospheric bifurcation or
+    the crystallisation Q-branch requires larger all-sky or spectroscopically
+    typed samples beyond this $N=801$ draw (Sampling design --- Budget~2;
+    sample-size / Poisson resolution limit).
 }

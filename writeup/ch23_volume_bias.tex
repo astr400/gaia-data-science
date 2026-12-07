@@ -1,38 +1,57 @@
 \section{Volume-limited versus magnitude-limited bias}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-A volume limit is a hard distance ceiling. Inside a sphere of fixed
-$d_{\max}$, every star above the magnitude floor is in principle reachable. A
-magnitude- or S/N-limited field sample reaches distant giants instead. The two
-views diverge; neither is a complete luminosity function.
+A \textbf{volume-limited sample} imposes a hard spherical distance ceiling
+$d<d_{\max}$. Inside a sufficiently small local sphere, every star brighter
+than the survey's apparent magnitude floor is detectable, yielding a fair
+census of intrinsically faint red dwarfs and white dwarfs at the cost of
+excluding rare luminous giants whose space density is too low to appear inside
+a small volume. Conversely, a \textbf{magnitude- and S/N-limited field sample}
+sweeps a vast conical volume for intrinsically bright giants and red-clump
+stars while losing faint dwarfs once their apparent brightness drops below the
+detection threshold. Because the two designs sample radically different
+effective volumes as a function of luminosity, their CMDs and marginal $\MG$
+distributions diverge sharply --- and neither diagram represents a complete,
+unweighted Galactic luminosity function.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
-Term & Meaning \\
+Term / column & Meaning \\
 \midrule
-Volume limit & Maximum distance (minimum $\parallax$) \\
-Local sample & Stars inside a stated distance sphere \\
+Volume limit & Hard $d<d_{\max}$ ($\parallax>\parallax_{\min}$) \\
+Local sphere & Volume sample inside $d<100\,\mathrm{pc}$ \\
+Malmquist selection & Bright stars visible over larger volumes \\
+\texttt{blended} & DR4 flag: BP/RP contaminated by a neighbour \\
+WD--MS bridge & Faint red locus between WDs and M dwarfs \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-$d_{\mathrm{pc}} = 1000/\parallax_{\mathrm{mas}}$. Here $d < 100\,\mathrm{pc}$
-($\parallax > 10\,\mathrm{mas}$) with the baseline quality family. The volume
-panel is a \emph{dedicated} HEALPix cluster draw of that selection --- not the
-$\sim 455$ nearby stars that happen to fall in the field-parent pixels
-(Section~1.1). Comparing designs is part of the data-science question.
+With distance in parsecs given by $d_{\mathrm{pc}}=1000/\parallax_{\mathrm{mas}}$,
+a $100\,\mathrm{pc}$ spherical volume cut corresponds to
+\begin{equation*}
+  \parallax > 10\,\mathrm{mas},
+\end{equation*}
+paired with the baseline astrometric and photometric quality stack. Because
+only $455$ stars in the $1{,}400$-pixel field parent of Section~1.1 lie within
+$100\,\mathrm{pc}$, slicing the field parent directly would leave the local
+sphere too sparsely populated to resolve faint sequences. Instead, we pair the
+Section~1.4 field parent ($N=219{,}086$) with a dedicated HEALPix cluster draw
+of $\parallax>10\,\mathrm{mas}$ stars ($N=21{,}964$), illustrating how survey
+sampling design governs statistical precision across distance regimes.
 
 \samplecard
   {Dedicated $\parallax>10\,\mathrm{mas}$ HEALPix cluster sample vs field parent}
   {Baseline quality + $\parallax>10\,\mathrm{mas}$ on the volume draw;
    \texttt{blended = false} hygiene panel}
-  {Volume $N=21{,}964$ (of which $1{,}025$ blended); field parent $N=219{,}086$}
+  {Volume $N=21{,}964$ (of which $1{,}025$ blended; $20{,}939$ pass
+   \texttt{blended=false}); field parent $N=219{,}086$}
   {Volume misses distant giants; field misses faint nearby dwarfs; parent
    subset alone under-samples the local sphere}
 \proxycard
@@ -42,33 +61,44 @@ $\sim 455$ nearby stars that happen to fall in the field-parent pixels
   {Volume vs magnitude $\MG$ histograms: total variation $0.85$
    (refuse ``complete LF'')}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:volume-vs-poc} places two selections side by side. The volume
-sphere ($d<100\,\mathrm{pc}$, $N=21{,}964$) emphasises nearby dwarfs and white
-dwarfs: every luminous giant outside $100\,\mathrm{pc}$ is excluded by
-construction. The field parent of Section~1.4 ($N=219{,}086$) reaches those
-giants and the red clump, but it is magnitude- and S/N-limited --- faint nearby
-dwarfs drop out before the volume edge. Reading one panel as a complete
-luminosity function of the other is a selection error, not a population
-discovery.
+Figure~\ref{fig:volume-vs-poc} places the dedicated $100\,\mathrm{pc}$ volume
+sample ($N=21{,}964$) side by side with the broader field parent
+($N=219{,}086$) on identical axes. Inside $100\,\mathrm{pc}$, low-mass M dwarfs
+($\MG\approx 9$--$13\,\mathrm{mag}$) and the white-dwarf cooling sequence
+($\MG\approx 10$--$15\,\mathrm{mag}$) dominate the diagram, while luminous
+giants and red-clump stars above $\MG\approx 2\,\mathrm{mag}$ virtually
+disappear because a $100\,\mathrm{pc}$ sphere encloses too little Galactic
+volume to catch rare evolutionary stages. Conversely, the flux- and
+S/N-limited field parent populates the red giant branch and red clump heavily
+while losing faint M dwarfs and white dwarfs beyond a few tens of parsecs.
+Treating either marginal $\MG$ curve as an intrinsic luminosity function without
+volume-completeness weights would mistake survey geometry for stellar
+demographics.
 
 Figure~\ref{fig:volume-mg-lf} makes that refusal quantitative: fraction
 histograms in $\MG$ for the volume draw, a magnitude-matched field cut
 ($G<13.75$, $N=21{,}249$), and an S/N cut ($\parallax/\sigma_{\parallax}\ge 50$,
 $N=45{,}154$). Volume vs magnitude disagree at total variation $0.85$ --- three
-stated estimators, not three complete luminosity functions.
+stated estimators, not three complete luminosity functions
+(Sampling design --- Budget~2; Estimator/definition variance --- Budget~3).
 
-The volume panel also shows a faint red bridge
-($\BpRp\approx 1.3$--$2.5$, $\MG\approx 14$--$16$) between the white-dwarf
-cooling sequence and the faint main sequence. Figure~\ref{fig:volume-blended}
-applies DR4's \texttt{blended} flag (Section~1.3): setting
-$\texttt{blended}=\mathrm{false}$ strips that bridge --- crowded/low-latitude
-sources whose BP/RP excess pulls faint white dwarfs redward, even inside
-$100\,\mathrm{pc}$. One physical caveat: genuine unresolved WD+M-dwarf
-binaries (compact post-common-envelope systems) occupy that same bridge and
-can survive the flag; \texttt{blended} clears chance-alignment / crowding
-blends, not the entire physical WD+MS population.
+Even inside $100\,\mathrm{pc}$, the unfiltered volume panel in
+Figure~\ref{fig:volume-vs-poc} exhibits a diffuse scatter of stars bridging the
+gap between the white-dwarf sequence and the lower main sequence
+($\BpRp\approx 1.3$--$2.5$, $\MG\approx 14$--$16\,\mathrm{mag}$) --- the
+\textbf{WD--MS bridge}. Figure~\ref{fig:volume-blended} tests DR4's
+\texttt{blended} flag on that exact volume sample: requiring
+$\texttt{blended}=\mathrm{false}$ removes $1{,}025$ crowded sources
+($4.7\%$, leaving $N=20{,}939$) and strips away the dense bridge of faint
+white dwarfs whose integrated BP/RP prism spectra were pulled redward by
+background neighbours. One physical caveat remains essential: genuine
+unresolved \textbf{white-dwarf + M-dwarf binaries} (compact post-common-envelope
+systems) occupy that same intermediate region of colour--magnitude space and
+can survive the $\texttt{blended}=\mathrm{false}$ cut. Filtering on
+\texttt{blended} removes chance-alignment crowding blends rather than proving
+that every object between the two sequences is an artifact.
 
 \begin{figure}[H]
   \centering
@@ -92,17 +122,20 @@ blends, not the entire physical WD+MS population.
   \label{fig:volume-mg-lf}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item A dedicated $d<100\,\mathrm{pc}$ draw ($\parallax>10\,\mathrm{mas}$)
-    yields $N=21{,}964$ and emphasises nearby dwarfs and white dwarfs.
-  \item The field parent ($N=219{,}086$) reaches giants and the red clump that
-    the volume sphere misses, while missing faint stars the sphere retains.
-  \item Volume vs magnitude $\MG$ fraction histograms disagree at total
-    variation $0.85$ --- refuse reading either as a complete luminosity
-    function.
-  \item Even inside $100\,\mathrm{pc}$, cutting on \texttt{blended = false}
-    removes the faint red WD--MS bridge of crowding blends; compact physical
-    WD+MS binaries can remain --- the flag is not a claim that the bridge is
-    wholly spurious.
+  \item A dedicated $d<100\,\mathrm{pc}$ HEALPix cluster draw
+    ($\parallax>10\,\mathrm{mas}$, $N=21{,}964$) resolves faint M dwarfs and
+    white dwarfs that drop out of the broader field parent ($N=219{,}086$),
+    whereas the field sample reaches giants and the red clump that the
+    $100\,\mathrm{pc}$ sphere lacks (Sampling design --- Budget~2).
+  \item Comparing marginal $\MG$ shapes across the two designs --- and volume
+    vs magnitude histograms at total variation $0.85$ --- demonstrates why
+    neither raw distribution can be read directly as a complete Galactic
+    luminosity function.
+  \item Even inside $100\,\mathrm{pc}$, requiring \texttt{blended = false}
+    removes $1{,}025$ crowded sources ($4.7\%$, leaving $N=20{,}939$) and
+    clears the spurious WD--MS bridge (Estimator/definition variance ---
+    Budget~3), while leaving room for genuine compact WD+M-dwarf binaries in
+    that locus.
 }

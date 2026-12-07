@@ -1,14 +1,20 @@
 \section{Extinction-corrected CMDs}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Part~III showed plane and pole CMDs diverge under dust. Per-star catalogue
-$A_G$ and $E(\BpRp)$ on \texttt{gaia\_source} are the working correction
-\citep{Danielski2018}. Those labels are pipeline products --- often coupled to
-stellar-parameter priors --- not a purely empirical dust map. Requiring
-published extinction is itself a selection.
+Part~3 demonstrated that sightlines piercing the Galactic mid-plane appear
+systematically redder and more dispersed than high-latitude sightlines because
+interstellar dust dims and reddens starlight. To recover intrinsic stellar
+brightness and colour, \texttt{gaiadr4.gaia\_source} publishes per-star
+estimates of $G$-band \textbf{extinction} ($A_G$, dimming in magnitudes) and
+\textbf{reddening} ($E(\BpRp)$, wavelength-selective colour excess;
+\citealt{Danielski2018}). Crucially, these columns are not read off an
+independent, purely empirical dust map: they are inferred jointly with stellar
+effective temperature, surface gravity, and metallicity from low-resolution
+BP/RP spectra and parallax under stellar-evolution priors. Moreover, requiring
+non-null extinction labels acts as an implicit sample selection filter.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
@@ -17,38 +23,60 @@ Term / column & Meaning \\
 \midrule
 $A_G$ / \texttt{ag} & Published extinction in $G$ (mag) \\
 $E(\BpRp)$ / \texttt{ebpminrp} & Published colour excess (mag) \\
-$M_{G,0}$ & $\MG - A_G$ \\
+$M_{G,0}$ & Intrinsic absolute $G$: $\MG - A_G$ \\
+$(\BpRp)_0$ & Dereddened colour: $(\BpRp) - E(\BpRp)$ \\
+Coupled dereddening & Joint inference of extinction + stellar params \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
+Subtracting per-star extinction and colour excess shifts each star back along
+the reddening vector to its estimated intrinsic CMD coordinates:
 \begin{align*}
   M_{G,0} &= \MG - A_G,\\
   (\BpRp)_0 &= (\BpRp) - E(\BpRp).
 \end{align*}
-When $A_G$ and $E(\BpRp)$ are inferred jointly with $T_{\mathrm{eff}}$,
-$\log g$, and $[\mathrm{M/H}]$ under evolutionary priors, subtracting them
-pulls stars along the reddening vector toward the prior grid ---
-\emph{model-coupled} dereddening, not dust removal from photometry alone.
+When $A_G$ and $E(\BpRp)$ are estimated jointly with effective temperature
+($T_{\mathrm{eff}}$), surface gravity ($\log g$), and metallicity
+($[\mathrm{M/H}]$) using stellar-evolution model grids, subtracting those
+labels pulls stars directly toward the underlying prior tracks --- producing
+model-coupled dereddening rather than purely empirical dust removal from
+photometry alone.
 
 \samplecard
-  {HQ \texttt{gaia\_source} stars with published \texttt{ag}, \texttt{ebpminrp}}
-  {Baseline quality + non-null extinction labels (field parent)}
-  {$N=218{,}503$ (of the $N=219{,}086$ field parent)}
-  {Requiring published $A_G$ is a selection; corrections inherit pipeline priors}
+  {Field CMD parent (Section~1.4; $N=219{,}086$) with published \texttt{ag},
+   \texttt{ebpminrp}}
+  {Baseline quality + non-null extinction labels}
+  {$N=218{,}503$ ($99.7\%$ of parent; $583$ rows lack published extinction)}
+  {Requiring published $A_G$ is a selection; dereddened coords inherit
+   isochrone prior geometry}
+\proxycard
+  {Per-star pipeline $(A_G,\,E(\BpRp))$ joint with atmospheric parameters}
+  {Foreground dust column with template grids and $T_{\mathrm{eff}}$--$A_0$
+   degeneracy}
+  {Sharp low-$A_G$ rise into a broad crest $\sim 0.3$--$0.5\,\mathrm{mag}$
+   (median $\approx 0.55$; p90 $\approx 1.64$) --- Budget~3}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:extcorr-cmd}: sequences tighten after correction --- including
-a sharper main sequence and a more bifurcated subgiant/giant branch than a
-purely empirical dust screen would suggest under random photometric noise.
-Figure~\ref{fig:extcorr-hist}: published $A_G$ is often multimodal (here peaks
-near $\sim 0.1$ and $\sim 0.45$--$0.55\,\mathrm{mag}$), consistent with
-discrete prior/grid structure as well as real extinction. Median
-$A_G\approx 0.55\,\mathrm{mag}$ on this $N=218{,}503$ sample
-(90th percentile $\approx 1.64\,\mathrm{mag}$).
+Figure~\ref{fig:extcorr-cmd} contrasts the observed field CMD ($N=218{,}503$)
+side by side with the extinction-corrected diagram $(\BpRp)_0$ versus
+$M_{G,0}$. Subtracting catalogue $A_G$ and $E(\BpRp)$ collapses the
+dust-smeared mid-plane spread into a substantially narrower main sequence and
+produces a cleaner separation between the subgiant branch, red giant branch,
+and red clump than an independent dust screen would yield in the presence of
+random photometric noise. Figure~\ref{fig:extcorr-hist} displays the
+one-dimensional histograms of published $A_G$ and $E(\BpRp)$ across the same
+sample: $A_G$ rises sharply from near-zero extinction into a single broad crest
+near $0.3$--$0.5\,\mathrm{mag}$ (fine-binning granularity near the mode, not
+distinct secondary peaks), with a sample median of
+$A_G\approx 0.55\,\mathrm{mag}$ and a 90th percentile of
+$\approx 1.64\,\mathrm{mag}$. Both the artificial sequence sharpening in
+Figure~\ref{fig:extcorr-cmd} and the peaked, long-tailed $A_G$ histogram in
+Figure~\ref{fig:extcorr-hist} diagnose discrete pipeline grid and prior
+coupling alongside real Galactic dust structure.
 
 \begin{figure}[H]
   \centering
@@ -64,11 +92,18 @@ $A_G\approx 0.55\,\mathrm{mag}$ on this $N=218{,}503$ sample
   \label{fig:extcorr-hist}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Per-star $A_G$ / $E(\BpRp)$ corrections tighten CMD sequences relative
-    to the observed diagram.
-  \item Sharpening and $A_G$ multimodality are consistent with model-coupled
-    dereddening under pipeline priors, not dust removal alone.
-  \item Requiring published extinction is itself a selection function.
+  \item Applying per-star catalogue $A_G$ and $E(\BpRp)$ corrections
+    ($N=218{,}503$, median $A_G\approx 0.55\,\mathrm{mag}$, 90th percentile
+    $\approx 1.64\,\mathrm{mag}$) tightens the main sequence, red giant
+    branch, and red clump relative to the observed CMD.
+  \item Sequence sharpening and the peaked, long-tailed published $A_G$
+    distribution (broad crest near $0.3$--$0.5\,\mathrm{mag}$) reflect
+    model-coupled dereddening under stellar-evolution pipeline priors
+    (Estimator/definition variance --- Budget~3), rather than empirical dust
+    subtraction alone.
+  \item Requiring non-null extinction labels excludes $583$ stars from the
+    $219{,}086$ field parent, acting as an upstream pipeline availability
+    filter.
 }

@@ -1,85 +1,110 @@
 \section{Young stars and the cool convective boundary}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-A fully convective pre-main-sequence star contracts along a cool boundary: its
-photosphere stays near one effective temperature while the luminosity falls.
-That boundary is the Hayashi limit \citep{Hayashi1961}. Once a radiative core
-grows, the track turns hotter (the Henyey track; \citealt{Henyey1955}); an
-evolutionary model gives the age of that turn. Gaia does not measure that age.
-It counts stars above the field main sequence and records their colour
-\citep[e.g.][]{Luhman2020}. Upper Scorpius ($\sim 5$--$11\,\mathrm{Myr}$) vs
-the Pleiades ($\sim 110$--$130\,\mathrm{Myr}$) is a controlled age contrast,
-but Upper Sco spans tens of parsecs along the line of sight
-($\sim 120$--$170\,\mathrm{pc}$) behind patchy molecular dust: mean-cluster
-parallax, differential reddening, unresolved binarity, and true age spread
-entangle on the pre-MS.
+Newly formed \textbf{pre-main-sequence (pre-MS)} stars have not yet ignited
+steady core hydrogen fusion; instead, they shine by slow gravitational
+contraction. A fully convective pre-MS star contracts nearly vertically on the
+Hertzsprung--Russell diagram: its photospheric temperature stays locked near a
+cool convective wall --- the \textbf{Hayashi limit} \citep{Hayashi1961} ---
+while its radius and luminosity fall. Once an inner radiative core develops,
+the evolutionary track turns leftward toward hotter temperatures along a
+\textbf{Henyey track} \citep{Henyey1955} before arriving on the zero-age main
+sequence. Evolutionary models predict the \textbf{bend age} at which a star of
+a given mass leaves the Hayashi boundary, whereas Gaia directly observes only
+where stars sit in $(\BpRp,\,\MG)$ relative to the older field ridge
+\citep[e.g.][]{Luhman2020}. Contrasting the young \textbf{Upper Scorpius}
+association ($\sim 5$--$11\,\mathrm{Myr}$) against the older \textbf{Pleiades}
+($\sim 110$--$130\,\mathrm{Myr}$, Section~3.2) provides a controlled
+evolutionary test --- with one crucial physical caveat: Upper Scorpius spans
+tens of parsecs along the line of sight ($\sim 120$--$170\,\mathrm{pc}$) behind
+patchy molecular clouds, so mean-cluster distance spread, differential
+reddening, unresolved binarity, and true age spread remain entangled on the
+pre-MS CMD.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term & Meaning \\
 \midrule
-Cool convective boundary & Nearly fixed $\log T_{\mathrm{eff}}$ while $L$ falls \\
+Cool convective boundary & Nearly fixed $\log T_{\mathrm{eff}}$ while $L$ falls
+  (Hayashi limit) \\
 Bend age & Model age when the track leaves that boundary \\
-Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at fixed $\BpRp$ \\
+Above-ridge star & $\MG$ at least $1\,\mathrm{mag}$ above the field MS at
+  fixed $\BpRp$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-The Hayashi limit is a nearly vertical cool boundary in $\log T_{\mathrm{eff}}$
-at high $L$ for a fully convective star. Bend ages and the $1\,\Msun$
-surface-convection marker come from MESA r26.4.1 evolutionary tracks
-\citep{Paxton2011}: the cool stretch bends at $6.0\,\mathrm{Myr}$
-($1\,\Msun$) and $0.95\,\mathrm{Myr}$ ($2\,\Msun$), and the $1\,\Msun$
-surface convection zone has retreated by $36\,\mathrm{Myr}$. The $5$, $13$,
-and $15\,\Msun$ tracks on the same grid leave the boundary within
-$\lesssim 0.01\,\mathrm{Myr}$ of the starting model: massive stars have
-essentially no Hayashi phase, so those ages reflect the initial model, not a
-physical contraction time, and are not used below. The two low-mass ages are
-order-of-magnitude benchmarks, not fits to the Gaia CMD. Young M~dwarfs can
-also be radius-inflated by magnetic activity and starspot coverage, so
-systematic data--track offsets need not be pure age errors. Comparison ages:
-$\sim 10\,\mathrm{Myr}$ for Upper Scorpius, and $50\,\mathrm{Myr}$ for the
-youngest schematic isochrone of Section~3.2.
+To benchmark the contraction timescale, we inspect solar-metallicity
+evolutionary tracks from MESA r26.4.1 \citep{Paxton2011}: the cool convective
+boundary bends leftward at $6.0\,\mathrm{Myr}$ for a $1\,\Msun$ star and at
+$0.95\,\mathrm{Myr}$ for a $2\,\Msun$ star, while a $1\,\Msun$ star's surface
+convection zone retreats completely by $36\,\mathrm{Myr}$. Massive tracks
+($5$, $13$, and $15\,\Msun$) on the same grid leave the boundary within
+$0.01\,\mathrm{Myr}$ of initialization because massive stars possess
+essentially no Hayashi phase; those initial-model transients are excluded. The
+two low-mass bend ages ($6.0\,\mathrm{Myr}$ and $0.95\,\mathrm{Myr}$) serve as
+order-of-magnitude physical benchmarks alongside Upper Scorpius
+($\sim 10\,\mathrm{Myr}$) and the youngest schematic Pleiades isochrone
+($50\,\mathrm{Myr}$, Section~3.2) --- not as formal age fits to Gaia
+photometry. In addition, magnetic fields and starspot coverage in young
+M dwarfs can inflate stellar radii and shift colours redward, meaning
+systematic offsets between data and non-magnetic tracks cannot be attributed
+solely to age.
 
-The empirical field ridge uses the volume-limited MS median only for
-$\BpRp\ge 0.65$ (local turnoff). Blueward of that, the $d<100\,\mathrm{pc}$
-sample lacks upper-MS stars and the bin median falls onto the white-dwarf
-sequence --- so stars with $\BpRp<0.65$ are not scored as ``above MS.''
+To measure vertical height above the older field population cleanly, we define
+the empirical field ridge from the $d<100\,\mathrm{pc}$ volume sample
+(Section~2.3) \emph{only} for $\BpRp\ge 0.65\,\mathrm{mag}$ (the local
+main-sequence turnoff). Blueward of $\BpRp=0.65\,\mathrm{mag}$, the
+$100\,\mathrm{pc}$ sphere lacks upper-main-sequence stars and the raw bin
+median drops onto the white-dwarf sequence, so stars with $\BpRp<0.65$ are
+excluded from ``above-MS'' scoring.
 
 \samplecard
-  {Upper Scorpius cone on \texttt{gaia\_source}; field ridge from the
+  {Upper Scorpius cone on \texttt{gaiadr4.gaia\_source}; field ridge from the
    $d<100\,\mathrm{pc}$ sample (Section~2.3), truncated at $\BpRp\ge 0.65$}
-  {Cone parallax $5$--$10\,\mathrm{mas}$; membership
-   $5.5<\parallax<9$, $-30<\pmra<5$, and $-40<\pmdec<-10$}
-  {Members $N=3{,}010$; $\ge 1\,\mathrm{mag}$ above the ridge $N=1{,}304$}
-  {Heuristic membership; the $10\,\mathrm{Myr}$ age is an order of magnitude}
+  {TAP $\parallax$ 5--10\,mas; membership $5.5<\parallax<9.0$,
+   $-30<\pmra<5$, $-40<\pmdec<-10$; pre-MS excess $\Delta\MG\ge 1.0$ above
+   truncated ridge}
+  {$N=3{,}010$ members of $6{,}276$ cone stars; $N=1{,}304$
+   $\ge 1\,\mathrm{mag}$ above ridge}
+  {Kinematic window clips Sco-Cen subgroups / retains LOS depth
+   $\sim 120$--$170\,\mathrm{pc}$; $\sim 10\,\mathrm{Myr}$ is order-of-magnitude}
 \proxycard
-  {Didactic $\parallax$--PM window membership ($N=3{,}010$)}
-  {True association membership with a box that moves like a cut}
+  {Rectangular $(\parallax,\pmra,\pmdec)$ box + $\Delta\MG\ge 1.0$ above
+   turnoff-truncated ridge ($\BpRp\ge 0.65$); contrast 5D HDBSCAN}
+  {LOS depth ($\Delta\mu\approx\pm 0.35\,\mathrm{mag}$), patchy reddening,
+   unresolved binaries, and intrinsic age spread}
   {5D HDBSCAN: membership $N$ spans $0$--$2{,}232$ across
-   \texttt{min\_cluster\_size} (spread $2{,}232$)}
+   \texttt{min\_cluster\_size} (spread $2{,}232$; Budget~3)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:young-sco} shows the cone members and the stars at least
-$1\,\mathrm{mag}$ above the truncated field ridge. Of those $1{,}304$,
-$1{,}231$ are cool and faint ($\BpRp\in[1.5,4]$), $5$ are hot and bright
-($\BpRp<0.8$), and $68$ fall in the remaining colour bins --- the blue
-false-above-MS pileup against a white-dwarf baseline is gone. Using a single
-mean parallax for a $120$--$170\,\mathrm{pc}$-deep association inflates the
-vertical pre-MS width (mimicking an age spread), while differential
-extinction runs nearly parallel to parts of the low-mass pre-MS locus --- so
-age, reddening, and unresolved $q$ remain entangled. A $\sim 10\,\mathrm{Myr}$
-age still meets the solar-mass bend on that MESA grid; it is already past the
-$2\,\Msun$ bend. Colour and magnitude here are observational bins, not masses
-inferred from $G$, $\BpRp$, and $\parallax$. The $50\,\mathrm{Myr}$ isochrone
-is past the $36\,\mathrm{Myr}$ marker.
+Figure~\ref{fig:young-sco} shows the $3{,}010$ Upper Scorpius kinematic
+members alongside the $1{,}304$ stars sitting at least $1.0\,\mathrm{mag}$
+above the turnoff-truncated field ridge. Of those $1{,}304$ elevated stars,
+$1{,}231$ ($94.4\%$) occupy the cool, faint pre-main-sequence regime
+($\BpRp\in[1.5,4.0]$), only $5$ sit near the blue truncation edge
+($\BpRp<0.8$), and $68$ fall in intermediate colour bins --- confirming that
+truncating the local reference ridge at $\BpRp\ge 0.65$ eliminates the
+artificial blue pileup against white dwarfs. Physically, a
+$\sim 10\,\mathrm{Myr}$ age aligns with the solar-mass Hayashi-to-Henyey bend
+($6.0\,\mathrm{Myr}$) on the MESA benchmark grid while lying well past the
+$2\,\Msun$ bend ($0.95\,\mathrm{Myr}$), whereas the $50\,\mathrm{Myr}$
+Pleiades benchmark lies past the $36\,\mathrm{Myr}$ convective-retreat marker.
+At the same time, applying a mean cluster distance across a
+$120$--$170\,\mathrm{pc}$-deep association inflates the vertical width of the
+pre-MS band (mimicking an intrinsic age spread), while differential dust
+extinction runs nearly parallel to parts of the low-mass Hayashi locus ---
+keeping age, reddening, unresolved mass ratio $q$, and kinematic membership
+boundaries entangled in observational $(\BpRp,\,\MG)$ bins. Colour and
+magnitude here are observational bins, not masses inferred from $G$, $\BpRp$,
+and $\parallax$.
 
 Figure~\ref{fig:young-hdbscan} places the same didactic $\parallax$--PM window
 beside 5D HDBSCAN membership on $(\ell,b,\parallax,\pmra,\pmdec)$. At
@@ -105,19 +130,23 @@ counts as young.
   \label{fig:young-hdbscan}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item On the MESA r26.4.1 grid (order-of-magnitude benchmarks, not CMD
-    fits), the cool boundary bends at $6.0\,\mathrm{Myr}$ ($1\,\Msun$) and
-    $0.95\,\mathrm{Myr}$ ($2\,\Msun$); massive tracks have essentially no
-    Hayashi phase.
-  \item Of $1{,}304$ Upper Scorpius stars $\ge 1\,\mathrm{mag}$ above the
-    truncated field ridge, $1{,}231$ are cool/faint ($\BpRp\in[1.5,4]$) and
-    only $5$ are hot/bright ($\BpRp<0.8$).
-  \item A $\sim 10\,\mathrm{Myr}$ age still meets the solar-mass bend on that
-    grid and is already past the $2\,\Msun$ bend; LOS depth, patchy dust,
-    binarity, and magnetic inflation keep age reading entangled with
-    observational bins --- not masses from $G$, $\BpRp$, and $\parallax$.
+  \item On the MESA r26.4.1 benchmark grid (order-of-magnitude checks rather
+    than CMD fits), the cool convective boundary bends at $6.0\,\mathrm{Myr}$
+    ($1\,\Msun$) and $0.95\,\mathrm{Myr}$ ($2\,\Msun$), whereas massive tracks
+    ($\ge 5\,\Msun$) have essentially no Hayashi phase.
+  \item Truncating the $d<100\,\mathrm{pc}$ field ridge at $\BpRp\ge 0.65$
+    eliminates white-dwarf baseline contamination (Estimator/definition
+    variance --- Budget~3), yielding $1{,}304$ Upper Scorpius members
+    $\ge 1.0\,\mathrm{mag}$ above the main sequence --- $1{,}231$ cool/faint
+    ($\BpRp\in[1.5,4.0]$) and only $5$ hot/bright ($\BpRp<0.8$).
+  \item While Upper Scorpius's elevated red locus matches a
+    $\sim 10\,\mathrm{Myr}$ pre-MS population relative to the Pleiades,
+    line-of-sight depth ($120$--$170\,\mathrm{pc}$), patchy molecular dust,
+    unresolved binarity, magnetic spot inflation, and kinematic membership
+    boundaries $N(\theta)$ keep physical ages entangled with observational bins
+    (Sampling design --- Budget~2; Estimator/definition variance --- Budget~3).
   \item 5D HDBSCAN membership $N$ spans a spread of $2{,}232$ across
     \texttt{min\_cluster\_size} --- the count moves like a cut, not a unique
     association census.

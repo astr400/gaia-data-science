@@ -1,16 +1,16 @@
 \section{The local parent sample}
 
-\subsection{Concept}
+\paragraph{Concept}
 
 A CMD is only as honest as its sample. Magnitude limits and parallax S/N
 prefer bright, nearby stars (Malmquist / volume bias). Here the working draw
-across \texttt{gaia\_source} is a random equal-area HEALPix cluster sample
-\citep{Gorski2005}: inclusion probability is known, the filtered field is
-represented only under that design
-\citep[cf.][]{Everall2022}, and the result is not a complete luminosity
-function.
+across \texttt{gaia\_source} is a HEALPix level-8 cluster sample
+\citep{Gorski2005}: every qualifying star inside a fixed random set of
+equal-area sky tiles, with known inclusion probability. The filtered field is
+represented only under that design \citep[cf.][]{Everall2022}, and the result
+is not a complete luminosity function.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
@@ -18,13 +18,13 @@ function.
 Term / column & Meaning \\
 \midrule
 \texttt{gaia\_source} & HQ consolidated DR4 table (upstream selection) \\
-HEALPix level-8 & Equal-area sky pixels encoded in \texttt{source\_id} \\
+HEALPix level-8 & Equal-area sky tiles encoded in \texttt{source\_id} \\
 Footprint & Sky distribution of the retained pixel patches \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
 The field parent keeps every star that passes the quality cuts inside the
 first $n_{\mathrm{pix}}=1{,}400$ pixels of a fixed random permutation of all
@@ -42,18 +42,20 @@ population the sample represents.
   {S/N and magnitude limits favour nearby bright stars; residual footprint is
    discrete random pixels, not full-sky coverage}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:poc-sky} shows the parent footprint as scattered level-8
-patches --- the spatial signature of the cluster draw, not an accidental Dec
-strip. Section~1.4 shows the matching density CMD.
+Figure~\ref{fig:poc-sky} maps the retained level-8 patches on the sky,
+testing whether the parent footprint is the spatial signature of the cluster
+draw rather than an accidental Dec strip. Section~1.4 shows the matching
+density CMD.
 
-Delete-a-pixel jackknife on the observed level-8 clusters turns the design
-warning into a number: the plane fraction $|b|<10^{\circ}$ is
+Recomputing the Galactic-plane fraction $1{,}400$ times while omitting one sky
+tile per iteration (a \textbf{delete-a-pixel jackknife}) turns that design
+warning into a direct uncertainty: the plane fraction $|b|<10^{\circ}$ is
 $0.439\pm 0.020$, while the high-$\RUWE$ fraction ($\RUWE>1.4$) is only
 $0.0259\pm 0.0004$ (fraction of all parent rows, including null RUWE;
-Section~2.2 quotes $2.8\%$ among rows with published RUWE). Localised
-tracers feel the cluster design; a nearly isotropic quality flag does not.
+Section~2.2 quotes $2.8\%$ among rows with published RUWE). Localised tracers
+feel the cluster design; a nearly isotropic quality flag does not.
 
 \begin{figure}[H]
   \centering
@@ -63,14 +65,15 @@ tracers feel the cluster design; a nearly isotropic quality flag does not.
   \label{fig:poc-sky}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
   \item A HEALPix cluster draw plus stated quality cuts yields a usable field
     parent ($N=219{,}086$ after the local colour-error cut).
   \item Jackknife SE across the observed pixels: $|b|<10^{\circ}$ fraction
     $0.439\pm 0.020$ vs $\RUWE>1.4$ fraction $0.0259\pm 0.0004$ (all parent
     rows, including null RUWE) --- design variance bites localised tracers
-    harder than near-isotropic flags.
+    harder than near-isotropic flags
+    (Sampling design --- Budget~2).
   \item S/N and magnitude floors still favour nearby bright stars
     (Malmquist / volume bias).
 }

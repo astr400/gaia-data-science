@@ -1,16 +1,35 @@
-\section*{How to use this handbook}
+\section*{Introduction}
+\phantomsection
+\addcontentsline{toc}{part}{Introduction}
+\markboth{Introduction}{Introduction}
+
+\subsection*{How to use this handbook}
+\phantomsection
 \addcontentsline{toc}{section}{How to use this handbook}
 
-This handbook explores \textbf{astrophysics fundamentals} that Gaia
-\citep{Prusti2016} can test, and \textbf{proper data science} as applied to a
-large survey --- stated samples, selection, and honest uncertainty. The
-recurring theme is the gap between \emph{observational space}
-($\parallax$, $G$, BP, RP, epoch light curves, RVS fluxes) and
-\emph{latent physical space} ($d$, $M$, age, $A_V$, $[\mathrm{Fe/H}]$, $q$,
-$P$). Catalogue columns are measurements and pipeline products, not ground
-truth; Gaia's systematic quirks are the teaching vehicle.
+This handbook pairs fundamental stellar astrophysics with the statistical
+discipline required to test it in a large sky survey \citep{Prusti2016}:
+explicit sample definitions, transparent selection cuts, and calibrated
+uncertainty budgets. Across every chapter, the unifying theme is the gap
+between \textbf{observational space}---the quantities Gaia actually records,
+such as parallax ($\parallax$), broadband photometry ($G$, BP, RP), epoch
+light curves, and radial-velocity spectra (RVS)---and \textbf{latent physical
+space}, the intrinsic properties astronomers seek to infer, such as distance
+($d$), stellar mass ($M$), age, dust extinction ($A_V$), chemical metallicity
+($[\mathrm{Fe/H}]$), binary mass ratio ($q$), and orbital period ($P$).
+Because catalogue columns are noisy measurements or model-dependent pipeline
+estimates rather than ground truth, Gaia's systematic quirks serve directly as
+the primary teaching vehicle.
 
-The spine is the observational colour--magnitude diagram,
+The spine is the observational \textbf{colour--magnitude diagram (CMD)}, which
+plots \textbf{absolute magnitude} $\MG$ (intrinsic luminosity scaled to a
+standard $10\,\mathrm{pc}$ distance, with brighter stars upward) against
+optical colour $\BpRp$ (blue minus red passband flux, placing hotter stars to
+the left). Geometric \textbf{parallax} ($\parallax$, the apparent annual
+angular shift of a nearby star in milliarcseconds as Earth orbits the Sun)
+yields distance $d\approx 1000/\parallax_{\mathrm{mas}}$ and
+\textbf{distance modulus} $\distmod=5\log_{10}(d_{\mathrm{pc}})-5$, the
+logarithmic dimming offset between apparent and intrinsic brightness:
 \begin{equation*}
   \MG = \Gmag + 5\log_{10}(\parallax_{\mathrm{mas}}) - 10
   \qquad (\parallax > 0).
@@ -22,27 +41,35 @@ Each numbered section follows six beats:
   \item \textbf{Terms \& DR4 columns} --- symbols and exact catalogue fields.
   \item \textbf{Mathematics} --- the ideal relation and its validity regime.
   \item \textbf{Sample Card} --- parent table, cuts, $N$ retained out of the
-    full selection, how the rows were drawn, and known biases (Appendix~B
-    records provenance and representative ADQL templates).
+    full selection, how the rows were drawn, and known biases
+    (Section~\ref{sec:provenance} records provenance and representative ADQL
+    templates).
   \item \textbf{Gaia analysis} --- figure plus interpretation; where the data
     match the model and where they diverge, with residual uncertainty stated.
   \item \textbf{Key findings} --- short review of what that section established
     (match, diverge, and one hard number when available).
 \end{enumerate}
-When a section rests on a proxy cut or a capped join, a short
-\textbf{Proxy~/~Design card} follows the Sample Card: the stated rule, what
-it conflates, and a second view with one hard number on the same sample.
+The Sample Card is typeset as an unnumbered callout box between Mathematics
+and Gaia analysis (not a numbered subsection). When a section rests on a proxy
+cut or a capped join, a short \textbf{Proxy~/~Design card} follows the Sample
+Card: the stated rule, what it conflates, and a second view with one hard
+number on the same sample.
 
-\section*{DR4 architecture}
+\subsection*{DR4 architecture}
+\phantomsection
 \addcontentsline{toc}{section}{DR4 architecture}
 
-Querying \texttt{gaiadr4.gaia\_source} already imposes an upstream selection:
-that table is the high-quality consolidated subset ($\sim 2\times 10^{9}$
-sources with usable astrometry and photometry). The full processed catalogue
-lives in \texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
-($\sim 2.8\times 10^{9}$). Analyses here use \texttt{gaia\_source} subsamples.
+Gaia DR4 opened on 2~December~2026, covering 66 months of mission observations
+(25~July~2014 -- 20~January~2020). Querying \texttt{gaiadr4.gaia\_source}
+already imposes an upstream selection: that table is the high-quality
+consolidated subset ($2{,}000{,}033{,}276$ sources with usable astrometry and
+photometry). The full processed catalogue lives in
+\texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
+($2.79\times 10^{9}$ total processed sources). Analyses here use
+\texttt{gaia\_source} subsamples.
 
-\section*{How samples are drawn}
+\subsection*{How samples are drawn}
+\phantomsection
 \addcontentsline{toc}{section}{How samples are drawn}
 
 Every sample returns \emph{all} rows of a stated selection. No query relies on
@@ -50,9 +77,11 @@ an unordered \texttt{TOP}, which would return rows in archive
 (\texttt{source\_id} / HEALPix) order. Three modes appear on the Sample Cards:
 \begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
   \item \textbf{complete} --- the whole selection (small tables, cluster cones);
-  \item \textbf{HEALPix cluster} --- every selected star inside a fixed random
-    set of equal-area level-8 pixels (field parent: $1{,}400$ of $786{,}432$,
-    seed $20261205$). Each star has inclusion probability
+  \item \textbf{HEALPix cluster} --- a \textbf{HEALPix level-8 cluster
+    sample}, drawing every qualifying star inside a random subset of
+    equal-area sky tiles (each $\approx 0.05\,\mathrm{deg}^{2}$ at resolution
+    level~8) rather than independent random stars (field parent: $1{,}400$ of
+    $786{,}432$ pixels, seed $20261205$). Each star has inclusion probability
     $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}$; totals are estimated as $n/p$. The
     draw is spatially clustered --- design variance is higher for localised
     populations than for a pure catalogue permutation;
@@ -64,7 +93,8 @@ draw is the working field parent used throughout --- a design choice with
 stated $p$ and spatial clustering, not a claim of catalogue-SRS purity.
 Sample Cards quote retained $N$ and, when relevant, $\hat N=n/p$.
 
-\section*{Three uncertainty budgets}
+\subsection*{Three uncertainty budgets}
+\phantomsection
 \addcontentsline{toc}{section}{Three uncertainty budgets}
 
 Analysts routinely conflate three error budgets that this handbook keeps
@@ -74,15 +104,17 @@ separate:
     $\sigma_{\parallax}$, $\sigma_G$, and related formal uncertainties.
   \item \textbf{Spatial / sampling variance} --- the HEALPix level-8
     jackknife of Section~1.1 (design variance of the cluster draw).
-  \item \textbf{Definition / model epistemic variance} --- alternate
-    reasonable cuts or estimators on the same parent (three photometric
-    binary definitions; GSP-Phot vs GSP-Spec; stellar vs map $A_0$).
+  \item \textbf{Definition and model (epistemic) variance} --- the spread
+    produced when different reasonable cuts or pipeline models are applied to
+    the exact same stars (three photometric binary definitions; GSP-Phot vs
+    GSP-Spec; stellar vs map $A_0$).
 \end{enumerate}
 Key findings name which budget a diverge illustrates. When a cut removes
 $\gtrsim 20\%$ of a joined sample, the text reports who survived
 (attrition), not only the retained $N$.
 
-\section*{Notation and units}
+\subsection*{Notation and units}
+\phantomsection
 \addcontentsline{toc}{section}{Notation and units}
 
 \begin{center}
@@ -90,20 +122,22 @@ $\gtrsim 20\%$ of a joined sample, the text reports who survived
 \toprule
 Symbol & Code / column & Meaning \\
 \midrule
-$\parallax$ & \texttt{parallax} & Parallax (mas) \\
+$\parallax$ & \texttt{parallax} & Geometric parallax (mas); annual angular shift \\
 $\poe$ & \texttt{parallax\_over\_error} & Parallax S/N \\
 $\Gmag$, $\MG$ & \texttt{phot\_g\_mean\_mag} & Apparent / absolute $G$ \\
-$\BpRp$ & \texttt{bp\_rp} & Gaia colour (mag) \\
-$\distmod$ & --- & Distance modulus (not proper motion) \\
+$\BpRp$ & \texttt{bp\_rp} & Gaia colour (mag); hot left on CMDs \\
+$\distmod$ & --- & Distance modulus $5\log_{10}(d_{\mathrm{pc}})-5$ \\
 $\pmra$, $\pmdec$ & \texttt{pmra}, \texttt{pmdec} & Proper motion \\
-$\RUWE$ & \texttt{ruwe} & Astrometric excess-noise proxy \\
+$\RUWE$ & \texttt{ruwe} & Renormalised Unit Weight Error; single-star
+  trajectory GOF ($\sim 1$ well behaved; $>1.4$ wobble/blend) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-Five parts: (I)~sample hygiene and the clean CMD; (II)~populations and
-binaries; (III)~Galactic context and benchmarks; (IV)~parameters and chemistry;
-(V)~time-domain and variability. Each Key findings list stays within what that
-section's figures show.
+Seven parts: (1)~sample hygiene and the clean CMD; (2)~populations and
+binaries; (3)~Galactic context and benchmarks; (4)~parameters and chemistry;
+(5)~time-domain and variability; (6)~findings and outlook; (7)~appendices
+(glossary, query provenance, figure concordance, and references). Each Key
+findings list in Parts~1--5 stays within what that section's figures show.
 
 \newpage

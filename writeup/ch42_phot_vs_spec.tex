@@ -1,85 +1,94 @@
 \section{Photometric versus spectroscopic parameters}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-GSP-Phot (XP; \citealt{Andrae2023}) and GSP-Spec (RVS;
-\citealt{RecioBlanco2023}) both estimate $T_{\mathrm{eff}}$, $\log g$, and
-$[\mathrm{M/H}]$ under different data and priors. Inverse-parallax and
-GSP-Phot distances need not agree. Unflagged GSP-Spec solutions can carry
-large systematics --- \texttt{flags\_gspspec} separates clean from degraded
-Spec solutions; figures below use a clean-flag cut where Spec labels enter
-1:1 compares. That cut is not neutral quality control: dropping from
-$14{,}209$ joined Spec stars to $421$ clean ($\sim 97\%$ attrition) keeps
-bright, slow-rotating, metal-rich G/K giants and discards cool M stars
-(molecular blends), hot stars (broad Paschen lines), fast rotators, and
-metal-poor halo stars (weak Ca~II). The Phot--Spec planes below are
-\emph{flag-conditioned} chemistry and parameters, not a volume-limited
-Galactic census.
+Gaia DR4 estimates fundamental stellar atmosphere parameters --- effective
+surface temperature ($T_{\mathrm{eff}}$), logarithmic surface gravity
+($\log g$, separating compact high-gravity dwarfs near $4.5$ from low-gravity
+giants near $1$--$3$), and logarithmic heavy-element abundance
+(\textbf{metallicity} $[\mathrm{M/H}]$ in dex, where $0.0$ denotes solar
+composition and $-1.0$ denotes one-tenth solar) --- through two independent
+pipelines. \textbf{GSP-Phot} (\texttt{ap\_xp}; \citealt{Andrae2023}) fits
+low-resolution BP/RP prism spectrophotometry jointly with geometric parallax
+and broadband magnitudes, whereas \textbf{GSP-Spec} (\texttt{ap\_rvs};
+\citealt{RecioBlanco2023}) fits higher-resolution Radial Velocity Spectrometer
+(RVS) spectra without relying on parallax or photometry. Because the two
+pipelines ingest different spectral resolutions and impose different physical
+priors, geometric inverse-parallax distances ($d_{\varpi}$) and GSP-Phot
+distances ($d_{\mathrm{GSP\text{-}Phot}}$) need not agree, and one-to-one
+parameter comparisons between Phot and Spec exhibit systematic slope biases.
 
-\subsection{Terms \& DR4 columns}
+Unflagged GSP-Spec solutions can suffer from severe spectral-fitting
+artifacts, so \texttt{flags\_gspspec} is provided to separate clean solutions
+from degraded fits. Crucially, filtering on \texttt{flags\_gspspec} is
+\emph{not} neutral quality control: dropping from $14{,}209$ joined Spec stars
+to $421$ clean stars ($97.0\%$ attrition; only $3.0\%$ retained) represents
+strong \textbf{Missing Not At Random (MNAR) survival bias} --- whether a star
+passes the quality flag depends directly on unobserved stellar properties such
+as faintness, rapid rotation, or weak spectral lines. Strict spectroscopic
+flags preferentially preserve bright, slow-rotating, metal-rich G and K giants
+while discarding cool M stars (molecular bands), hot stars (broad Paschen
+lines), rapid rotators, and metal-poor halo stars (weak Ca~II). Consequently,
+the surviving Phot--Spec comparisons illustrate \emph{flag-conditioned} stellar
+parameters, not a volume-limited Galactic census.
+
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term / column & Meaning \\
 \midrule
-GSP-Phot & XP $T_{\mathrm{eff}}$, $\log g$, $[\mathrm{M/H}]$, distances \\
-GSP-Spec & RVS labels; \texttt{flags\_gspspec} quality string \\
-Kiel diagram & $\log g$ vs $T_{\mathrm{eff}}$ \\
+GSP-Phot (\texttt{ap\_xp}) & XP $T_{\mathrm{eff}}$, $\log g$, $[\mathrm{M/H}]$,
+  extinction, distance \\
+GSP-Spec (\texttt{ap\_rvs}) & RVS labels; \texttt{flags\_gspspec} quality string \\
+Kiel diagram & Distance-independent $\log g$ vs $T_{\mathrm{eff}}$ plane \\
+MNAR survival bias & Flag pass depends on intrinsic stellar properties \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Compare $d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ to
-\texttt{distance\_gspphot}, and Phot vs Spec $[\mathrm{M/H}]$ /
-$T_{\mathrm{eff}}$ on stars with both solutions. A clean Spec subset keeps
-rows whose leading \texttt{flags\_gspspec} quality bits are inactive or zero
-(``9'' = not applicable in unused slots); degraded flags remain visible as
-Kiel / abundance artifacts when the cut is omitted.
+We compare geometric inverse-parallax distance
+$d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ against \texttt{distance\_gspphot},
+and contrast Phot versus Spec $[\mathrm{M/H}]$ and $T_{\mathrm{eff}}$ across
+stars possessing both solutions. A clean spectroscopic subset retains rows
+whose leading \texttt{flags\_gspspec} quality bits are zero (or ``9'' where not
+applicable in unused slots); omitting this flag hygiene leaves degraded fits
+visible as unphysical pileups in the Kiel and abundance planes.
 
 \samplecard
   {GSP-Phot (\texttt{ap\_xp}) and GSP-Spec (\texttt{ap\_rvs}) joined to
-   \texttt{gaia\_source}}
-  {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use a
-   clean leading-\texttt{flags\_gspspec} cut}
-  {GSP-Phot HEALPix sample $N=100{,}000$; joined Spec $N=14{,}209$; clean
-   leading-flag cut $N=421$ ($\approx 3\%$ of joined Spec)}
-  {RVS is bright/cool; clean-flag survival is MNAR; unflagged Spec mixes bad
-   fits with true disagreement}
+   \texttt{gaiadr4.gaia\_source} under HEALPix field sampling}
+  {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use clean
+   leading \texttt{flags\_gspspec}}
+  {GSP-Phot $N=100{,}000$; joined Spec $N=14{,}209$; clean leading-flag
+   $N=421$ ($3.0\%$ survival; $13{,}788$ rejected --- $97.0\%$ attrition)}
+  {RVS favours bright/cool stars; clean-flag survival is MNAR; unflagged Spec
+   mixes degraded fits with genuine pipeline diverge}
+\proxycard
+  {Clean leading \texttt{flags\_gspspec} vs unflagged RVS and GSP-Phot XP}
+  {BP/RP prior degeneracies ($T_{\mathrm{eff}}$--$A_0$--$[\mathrm{M/H}]$) with
+   RVS line-depth detectability and flag survival}
+  {Clean overlap $N=421$: median $\Delta[\mathrm{M/H}]=+0.05\,\mathrm{dex}$
+   (MAD $0.28\,\mathrm{dex}$); systematic slope bias off 1:1 --- Budget~3}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:apxp-teff}--\ref{fig:apxp-dist}: Phot labels and geometric vs
-GSP-Phot distance scatter. Figures~\ref{fig:gspspec-cmd}--\ref{fig:gspspec-teff}:
-Spec CMD/Kiel and Phot--Spec 1:1 compares on the clean-flag subset --- tilts
-off 1:1 reflect pipelines and priors, not noise alone. Without the flag cut,
-Kiel diagrams show a horizontal pileup near $\log g=5$ and spurious
-high-$[\alpha/\mathrm{Fe}]$ at hot $T_{\mathrm{eff}}$; those are degraded
-fits, not new chemistry. On the joined clean Phot--Spec subsample ($N=421$),
-the median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
-offset is $+0.05\,\mathrm{dex}$ (median absolute difference
-$0.28\,\mathrm{dex}$). Table~\ref{tab:spec-attrition} and
-Figure~\ref{fig:gspspec-reject} show who the flag cut removes: rejected stars
-are slightly fainter (median $G=13.99$ vs $13.65$) and the clean survivors
-prefer a redder locus (median $\BpRp=1.34$ vs $1.16$) --- a population filter,
-not a uniform noise trim.
-
-\begin{center}
-\small
-\begin{tabular}{@{}lrrr@{}}
-\toprule
-Subset & $N$ & median $G$ & median $\BpRp$ \\
-\midrule
-Joined Spec & $14{,}209$ & --- & --- \\
-Clean flags & $421$ & $13.65$ & $1.34$ \\
-Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
-\bottomrule
-\end{tabular}
-\captionof{table}{GSP-Spec flag attrition on the joined Phot--Spec sample.}
-\label{tab:spec-attrition}
-\end{center}
+Figures~\ref{fig:apxp-teff} and~\ref{fig:apxp-mh} map GSP-Phot effective
+temperature and metallicity across the field CMD ($N=100{,}000$) and the
+distance-independent \textbf{Kiel diagram} ($\log g$ vs $T_{\mathrm{eff}}$,
+with $\log g$ decreasing upward and $T_{\mathrm{eff}}$ decreasing rightward),
+demonstrating how BP/RP spectrophotometry recovers the temperature progression
+along the main sequence and separates metal-poor subdwarfs along the blue edge
+of the main sequence. Figure~\ref{fig:apxp-dist} compares geometric
+inverse-parallax distance $d_{\varpi}=1000/\parallax_{\mathrm{mas}}$ against
+\texttt{distance\_gspphot} on logarithmic axes: the two estimators follow the
+1:1 identity line closely for nearby, high-S/N stars
+($\parallax/\sigma_{\parallax}\gtrsim 30$), but diverge systematically at lower
+parallax S/N and kiloparsec distances where stellar-evolution priors pull
+$d_{\mathrm{GSP\text{-}Phot}}$ away from noisy $1/\parallax$ estimates.
 
 \begin{figure}[H]
   \centering
@@ -101,6 +110,43 @@ Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
   \caption{$d_{\varpi}$ vs $d_{\mathrm{GSP}}$ (pc, log--log); dashed 1:1.}
   \label{fig:apxp-dist}
 \end{figure}
+
+Figures~\ref{fig:gspspec-cmd}--\ref{fig:gspspec-teff} turn to the clean-flag
+GSP-Spec subset ($N=421$), displaying the spectroscopic CMD, the
+$[\alpha/\mathrm{Fe}]$-coloured Kiel diagram, and one-to-one comparisons of
+$[\mathrm{M/H}]$ and $T_{\mathrm{eff}}$ against GSP-Phot. Rather than
+scattering symmetrically around the 1:1 identity line, both metallicity and
+temperature exhibit a \textbf{systematic slope bias} (deviation from unit
+slope), yielding a median offset
+$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05\,\mathrm{dex}$
+and a median absolute difference of $0.28\,\mathrm{dex}$. When the
+\texttt{flags\_gspspec} cut is omitted, the Kiel diagram develops an
+unphysical horizontal pileup near $\log g=5$ alongside spurious
+high-$[\alpha/\mathrm{Fe}]$ outliers at hot $T_{\mathrm{eff}}$.
+
+To make the $97.0\%$ flag attrition concrete, Table~\ref{tab:spec-attrition}
+and Figure~\ref{fig:gspspec-reject} compare the $421$ clean-flag survivors
+directly against the $13{,}788$ rejected GSP-Spec stars. Rejected stars are
+slightly fainter (median $G=13.99$ vs $13.65$) and the clean survivors prefer
+a redder locus (median $\BpRp=1.34$ vs $1.16$) --- confirming that
+\texttt{flags\_gspspec} acts as an astrophysical population filter (MNAR)
+rather than a uniform noise trim, carving out the bright giant branch while
+discarding almost the entire main sequence.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Subset & $N$ & median $G$ & median $\BpRp$ \\
+\midrule
+Joined Spec & $14{,}209$ & --- & --- \\
+Clean flags & $421$ & $13.65$ & $1.34$ \\
+Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
+\bottomrule
+\end{tabular}
+\captionof{table}{GSP-Spec flag attrition on the joined Phot--Spec sample.}
+\label{tab:spec-attrition}
+\end{center}
 
 \begin{figure}[H]
   \centering
@@ -132,14 +178,21 @@ Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
   \label{fig:gspspec-reject}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Phot and Spec labels organise CMDs and Kiel diagrams, but 1:1 compares
-    tilt off equality --- pipelines and priors, not noise alone.
-  \item Median $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$
-    is $+0.05\,\mathrm{dex}$ (median absolute difference $0.28\,\mathrm{dex}$)
-    on the clean-flag Spec subset ($N=421$).
-  \item The $14{,}209\to 421$ flag cut is MNAR survival bias; geometric vs
-    GSP-Phot distances scatter, and Spec disagreements are read only after
-    that conditioned sample is stated.
+  \item GSP-Phot and GSP-Spec organise the CMD and Kiel diagram consistently at
+    first order, but one-to-one comparisons show a systematic slope bias off
+    the 1:1 identity line (Estimator/definition variance --- Budget~3),
+    reflecting differing data modalities and pipeline priors rather than random
+    noise alone.
+  \item On the clean-flag Phot--Spec overlap ($N=421$), median
+    $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ is
+    $+0.05\,\mathrm{dex}$ with a median absolute difference of
+    $0.28\,\mathrm{dex}$.
+  \item Filtering \texttt{flags\_gspspec} reduces the joined RVS sample from
+    $14{,}209$ to $421$ stars ($97.0\%$ attrition; median $G$ shifts from
+    $13.99$ to $13.65\,\mathrm{mag}$ and median $\BpRp$ from $1.16$ to
+    $1.34\,\mathrm{mag}$), imposing strong MNAR survival bias (Sampling design
+    --- Budget~2) that restricts spectroscopic comparisons to a
+    flag-conditioned G/K giant sample.
 }

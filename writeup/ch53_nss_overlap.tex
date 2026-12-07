@@ -1,65 +1,113 @@
 \section{Eclipsing binaries, SB1, and astrometric overlap}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-NSS \texttt{solution\_type} marks different data paths (astrometric, eclipsing,
-spectroscopic; \citealt{Arenou2023}). Eclipsing candidates are a distinct
-catalogue path \citep{Mowlavi2023}. Families diverge in CMD locus, period
-distribution, and overlap with $\RUWE>1.4$. Single-star RUWE is most sensitive
-to orbital periods near Gaia's observational baseline ($\sim 1$--$5\,\mathrm{yr}$),
-drops for very short-period eclipsing binaries (negligible photocentre motion),
-and is structurally absent for \texttt{AstroSpectroSB1}, where a joint orbital
-solution replaces the single-star fit.
+Gaia DR4's Non-Single-Star (\texttt{nss\_two\_body\_orbit}) table publishes
+full orbital solutions across multiple observational pathways indexed by
+\texttt{solution\_type}: purely astrometric orbits (\texttt{Orbital},
+\texttt{OrbitalAlternative}), photometric eclipsing binaries
+(\texttt{EclipsingBinary}), single-lined radial-velocity spectroscopic
+binaries (\texttt{SB1}), and joint astrometric-spectroscopic solutions
+(\texttt{AstroSpectroSB1}; \citealt{Arenou2023,Mowlavi2023}). Each pathway
+probes a distinct regime of orbital period $P$, component luminosity, and CMD
+location, and each overlaps differently with the single-star astrometric
+excess-noise proxy $\RUWE>1.4$ introduced in Section~2.2. Physically,
+single-star $\RUWE$ peaks for orbital periods near Gaia's multi-year observing
+baseline ($\sim 1$--$5\,\mathrm{yr}$), drops toward $1.0$ for short-period
+eclipsing binaries (whose compact orbits produce minimal angular photocentre
+wobble), and is \textbf{structurally absent} for \texttt{AstroSpectroSB1}
+sources because the joint two-body astrometric fit replaces the single-star
+solution.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term / column & Meaning \\
 \midrule
-\texttt{nss\_two\_body\_orbit} & Published orbital solutions \\
+\texttt{nss\_two\_body\_orbit} & Published two-body orbital solutions \\
 \texttt{solution\_type} & Orbital / EB / SB1 / AstroSpectroSB1 / \ldots \\
+Structural missingness (MNAR) & Single-star \texttt{ruwe} absent by pipeline
+  design (\texttt{AstroSpectroSB1}) \\
+Abundance vs capped mix & Natural family rates vs equal-\texttt{target\_n}
+  draws \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Per-type RUWE overlap: fraction with $\RUWE>1.4$ among stars with published
-RUWE. Per-type census draws use HEALPix \texttt{target\_n}$\approx 2{,}500$;
-retained counts overshoot ($2{,}533$--$4{,}164$ here) because selected pixels
-are returned complete --- bars are not equal by construction.
+For each \texttt{solution\_type} family, we compute the fraction exceeding
+$\RUWE>1.4$ strictly among stars with published \texttt{ruwe} values.
+Per-type census draws impose HEALPix quotas of
+\texttt{target\_n}$\approx 2{,}500$ per family; retained counts overshoot
+($2{,}533$--$4{,}164$) because selected sky tiles are returned complete,
+meaning bar heights in fixed-target draws reflect sampling caps rather than
+natural binary demographics.
 
 \samplecard
-  {NSS orbits for field-parent \texttt{source\_id}s (batched IN-list TAP) plus
-   per-type census joins; high-RUWE field contrast (Section~2.2)}
+  {\texttt{gaiadr4.nss\_two\_body\_orbit} joined to \texttt{gaiadr4.gaia\_source}
+   via batched IN-list overlap with the Section~1.4 field parent plus
+   HEALPix-targeted per-type census; high-RUWE field contrast (Section~2.2)}
   {Baseline quality; $P>0$; HEALPix \texttt{target\_n}$\approx 2{,}500$ per type}
-  {Parent-overlap NSS $N=7{,}201$; census unique $N=15{,}492$; high-RUWE field
-   $N=5{,}675$}
-  {IN-list overlap $\neq$ all-sky NSS rate; targets $\neq$ relative abundances;
-   short $P$ $\Rightarrow$ small photocentre wobble; AstroSpectroSB1 lacks
-   single-star RUWE by pipeline design}
+  {Field-parent NSS overlap $N=7{,}201$; census unique $N=15{,}492$
+   (Orbital $2{,}771$; EB $4{,}164$; SB1 $2{,}876$; AstroSpectroSB1 $3{,}148$;
+   OrbitalAlternative $2{,}533$); high-RUWE field $N=5{,}675$}
+  {IN-list overlap $\neq$ all-sky NSS rate; targets $\neq$ abundances;
+   short $P$ $\Rightarrow$ small wobble; AstroSpectroSB1 lacks single-star
+   RUWE by design}
 \proxycard
-  {Equal-target HEALPix panels as the NSS family mix}
-  {Teaching caps with catalogue relative abundances}
+  {Single-star $\RUWE>1.4$ and equal-\texttt{target\_n} NSS draws vs published
+   multi-channel orbits and abundance-weighted mixes}
+  {Orbital period / detection-channel selection with photocentre wobble;
+   quotas with natural multiplicity rates}
   {Capped vs manifest $n_{\mathrm{total}}$ mix: total variation $0.61$
    (Orbital $\sim 79\%$ of abundance)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:nss-cmd}--\ref{fig:nss-period}: high-RUWE vs NSS on the CMD
-and period histogram. Figures~\ref{fig:nsscensus-cmd}--\ref{fig:nsscensus-ruwe}:
-type loci, periods, and RUWE overlap --- among stars with published RUWE,
-$\approx 94\%$ of Orbital solutions exceed $\RUWE>1.4$, versus
-$\approx 5\%$ of EclipsingBinary and $\approx 21\%$ of SB1. The empty
-\texttt{AstroSpectroSB1} RUWE bar is missingness by design (joint orbit
-replaces the single-star solution), not a measured $0\%$ high-RUWE rate.
+Figure~\ref{fig:nss-cmd} places high-RUWE field stars ($N=5{,}675$) side by
+side with resolved NSS two-body orbits overlapping the field parent
+($N=7{,}201$) on the CMD, showing that while both trace the binary region
+above the main sequence, resolved NSS orbits also recover systems on the main
+sequence and giant branch where single-star $\RUWE$ remains unperturbed.
+Figure~\ref{fig:nss-period} summarises the parent-overlap period histogram.
+Figures~\ref{fig:nsscensus-cmd}--\ref{fig:nsscensus-period} separate the NSS
+census ($N=15{,}492$) by \texttt{solution\_type} across the CMD and orbital
+period $P$. Short-period \texttt{EclipsingBinary} systems
+($P\sim 0.2$--$10\,\mathrm{d}$) sit along the main sequence; spectroscopic
+\texttt{SB1} and joint \texttt{AstroSpectroSB1} systems span intermediate
+periods ($P\sim 1$--$10^{3}\,\mathrm{d}$) across the subgiant and giant
+branches; and purely astrometric \texttt{Orbital} solutions peak near
+$P\sim 10^{3}\,\mathrm{d}$ ($\sim 1$--$5\,\mathrm{yr}$, matching Gaia's
+astrometric baseline). Figure~\ref{fig:nsscensus-period} plots density per
+$\log_{10}(P)$ so the long-period \texttt{Orbital} and
+\texttt{AstroSpectroSB1} loci remain visible alongside the narrow
+short-period eclipsing spike (a linear-in-$P$ density would flatten those
+curves against the axis). Contrasting equal-target draws against
+abundance-weighted family mixes emphasises that \texttt{target\_n} quotas
+equalise rare astrometric solutions with far more abundant eclipsing and
+spectroscopic systems.
+
+Figure~\ref{fig:nsscensus-ruwe} directly calibrates the Section~2.2
+$\RUWE>1.4$ proxy against published orbital solutions. Among stars with
+published RUWE values, $\approx 94\%$ of astrometric \texttt{Orbital}
+solutions ($n=16$ in the overlap) and $\approx 38\%$ of
+\texttt{OrbitalAlternative} solutions ($n=664$) exceed $\RUWE>1.4$, compared
+with $\approx 21\%$ of spectroscopic \texttt{SB1} binaries ($n=1{,}843$) and
+only $\approx 5\%$ of short-period \texttt{EclipsingBinary} systems
+($n=3{,}944$). Crucially, the empty \texttt{AstroSpectroSB1} bar represents
+\textbf{structural missingness by pipeline design}: because a joint
+astrometric-spectroscopic orbital fit replaces the single-star astrometric
+solution, \texttt{ruwe} is omitted rather than measured as zero. Treating null
+RUWE as zero or imputing a column median in tabular machine-learning models
+would fabricate unphysical astrometry.
 
 Figure~\ref{fig:nsscensus-abundance} compares the capped teaching mix to the
 manifest $n_{\mathrm{total}}$ abundance weights: total variation $0.61$, with
-Orbital rising from $\sim 18\%$ of the capped panel to $\sim 79\%$ of the
-estimated catalogue mix. Equal-target bars are for pedagogy, not relative
+\texttt{Orbital} rising from $\sim 18\%$ of the capped panel to $\sim 79\%$ of
+the estimated catalogue mix. Equal-target bars are for pedagogy, not relative
 abundances.
 
 \begin{figure}[H]
@@ -87,7 +135,8 @@ abundances.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{nsscensus_period.png}
-  \caption{Period distributions by \texttt{solution\_type}.}
+  \caption{Period distributions by \texttt{solution\_type} (density per
+    $\log_{10}(P/\mathrm{day})$).}
   \label{fig:nsscensus-period}
 \end{figure}
 
@@ -109,17 +158,25 @@ abundances.
   \label{fig:nsscensus-abundance}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item NSS \texttt{solution\_type} families diverge in CMD locus and period
-    distribution under HEALPix-targeted draws.
-  \item Among stars with published RUWE, $\approx 94\%$ of Orbital solutions
-    exceed $\RUWE>1.4$, versus $\approx 5\%$ of EclipsingBinary and
-    $\approx 21\%$ of SB1 --- RUWE peaks near Gaia's $\sim 1$--$5\,\mathrm{yr}$
-    baseline and drops for short-period EBs.
-  \item \texttt{AstroSpectroSB1} lacks published single-star RUWE by design;
-    missingness is structural (MNAR), not a low binary fraction.
-  \item Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance disagrees
-    at total variation $0.61$ --- equal-target panels are not relative
-    abundances.
+  \item Gaia DR4 \texttt{nss\_two\_body\_orbit} \texttt{solution\_type}
+    families occupy distinct regimes in the CMD and orbital-period plane under
+    HEALPix-targeted draws ($N=15{,}492$ unique census stars; $N=7{,}201$
+    field-parent overlap).
+  \item Calibrating the Section~2.2 $\RUWE>1.4$ proxy against published
+    two-body orbits confirms strong period-dependent sensitivity
+    (Estimator/definition variance --- Budget~3): among stars with published
+    RUWE, $\approx 94\%$ of \texttt{Orbital} solutions exceed $1.4$ versus
+    $\approx 38\%$ of \texttt{OrbitalAlternative}, $\approx 21\%$ of
+    \texttt{SB1}, and $\approx 5\%$ of short-period \texttt{EclipsingBinary}
+    systems.
+  \item Equal-\texttt{target\_n} subsamples do not represent natural binary
+    family abundances (Sampling design --- Budget~2), and
+    \texttt{AstroSpectroSB1} lacks published single-star RUWE by pipeline
+    architecture (structural MNAR --- Estimator/definition variance ---
+    Budget~3).
+  \item Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance
+    disagrees at total variation $0.61$ --- equal-target panels are not
+    relative abundances.
 }

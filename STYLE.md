@@ -28,15 +28,24 @@ Arc in every chapter: **concept → simple model → sample/cuts → Gaia demons
 - Foils and false-method panels are rare; prefer positive demonstration + honest diverge.
 - Concise prose and captions; one clear figure set per idea.
 
+**Dual audience / first-use jargon**
+
+- Define field-specific terms (astro or survey-stats) in an appositive or parenthetical on first spine appearance; shorthand thereafter.
+- Sample Cards and tables stay clipped (`N=219{,}086`, `MNAR`); surrounding prose uses full English syntax.
+- Key findings name which uncertainty budget a diverge illustrates: Budget~1 measurement, Budget~2 sampling design, Budget~3 estimator/definition (epistemic).
+- Gaia analysis opens with active sentences that say what the figures test — never colon-only `Figures X–Y: [noun phrase].`
+
 | Part | Theme | Sections |
 | --- | --- | --- |
-| I | Foundations & sample hygiene | 1.1 Parent sample; 1.2 Astrometric quality; 1.3 Photometric quality; 1.4 Clean local CMD |
-| II | Populations & binaries | 2.1 Sequences; 2.2 Binaries / RUWE; 2.3 Volume vs magnitude bias |
-| III | Galactic context & benchmarks | 3.1 Dust; 3.2 Open clusters; 3.3 White dwarfs; 3.4 Young stars |
-| IV | Stellar parameters & chemistry | 4.1 Extinction-corrected CMDs; 4.2 Phot vs Spec; 4.3 RVS chemistry; 4.4 Map vs stellar $A_0$ |
-| V | Time-domain & variability | 5.1 Variability classes; 5.2 Pulsators / P–L; 5.3 NSS overlap |
+| 1 | Foundations & sample hygiene | 1.1 Parent sample; 1.2 Astrometric quality; 1.3 Photometric quality; 1.4 Clean local CMD |
+| 2 | Populations & binaries | 2.1 Sequences; 2.2 Binaries / RUWE; 2.3 Volume vs magnitude bias |
+| 3 | Galactic context & benchmarks | 3.1 Dust; 3.2 Open clusters; 3.3 White dwarfs; 3.4 Young stars |
+| 4 | Stellar parameters & chemistry | 4.1 Extinction-corrected CMDs; 4.2 Phot vs Spec; 4.3 RVS chemistry; 4.4 Map vs stellar $A_0$ |
+| 5 | Time-domain & variability | 5.1 Variability classes; 5.2 Pulsators / P–L; 5.3 NSS overlap |
+| 6 | Findings and outlook | 6.1 Key analyses; 6.2 Conclusion; 6.3 Open avenues; 6.4 Boundaries |
+| 7 | Appendices | 7.1 Glossary; 7.2 Query provenance; 7.3 Figure concordance; References (unnumbered) |
 
-Front matter: `frontmatter.tex`. Closing: `conclusion.tex` (Key analyses, Conclusion, Open avenues) then `coda.tex` (boundaries). Appendices: glossary; Appendix~B repository/query provenance (module map + representative ADQL); Appendix~C figure→companion-module map. Handbook prose: no POC titles, no filesystem globs, no pasted citation-prompt lines; Sample Cards match regenerated figures.
+Front matter: title → `abstract.tex` (Abstract in TOC) → TOC → `frontmatter.tex` (Introduction). Parts~1--5 science (`1.1`–`5.3`); Part~6 Findings and outlook; Part~7 Appendices. Pedagogical beats are hang `\paragraph` headings (not TOC). Arabic part numerals. Handbook prose: no POC titles, no filesystem globs, no pasted citation-prompt lines; Sample Cards match regenerated figures.
 
 | Beat | Owns |
 | --- | --- |

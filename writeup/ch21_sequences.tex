@@ -1,52 +1,93 @@
 \section{Main sequence, giants, and evolutionary ridges}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Mass, age, and metallicity are latent. Stellar evolution maps them onto
-elongated CMD ridges (main sequence, giant branch, red clump, white dwarfs).
-A simple model is a modal ridge in $\MG$ at fixed colour; residual density
-highlights overdensities (including binaries above the single-star MS).
-Labels here are morphological, not spectral types or masses.
+A star's mass, age, and chemical composition are latent physical variables that
+cannot be read off a single photometric measurement. Stellar structure and
+evolution, however, map those hidden parameters onto narrow, elongated
+manifolds --- or \textbf{ridges} --- in the two-dimensional colour--magnitude
+plane: the hydrogen-burning main sequence, the subgiant and red giant
+branches, the core-helium-burning red clump, and the white-dwarf cooling
+sequence. In statistical terms, a simple baseline model treats the single-star
+field population as a one-dimensional modal curve
+$M_{G,\mathrm{ridge}}(\BpRp)$ tracking the peak stellar density at each
+colour. Subtracting that modal ridge exposes positive density residuals above
+the main sequence where unresolved binaries and crowded blends pile up.
+Throughout this section, sequence labels denote empirical geometric boxes on
+the CMD rather than spectroscopic classifications or physical stellar masses.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term & Meaning \\
 \midrule
-Ridge & Modal density track along a sequence \\
-Residual density & Data density minus the ridge model \\
+Modal ridge & Peak $\MG$ density track at fixed $\BpRp$ \\
+Residual density & CMD star count minus the single-star ridge model \\
+Morphological box & Geometric polygon in $(\BpRp,\,\MG)$; no spectra \\
+Equal-mass binary offset & $\Delta\MG\approx 0.75\,\mathrm{mag}$ for twins \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Work in $(\BpRp,\,\MG)$. Residuals of order $\sim$0.75\,mag above the MS match
-the equal-mass binary offset of Section~2.2.
+Working in $(\BpRp,\,\MG)$ coordinates, the vertical brightness residual
+relative to the single-star main-sequence ridge at fixed colour is
+\begin{equation*}
+  \Delta\MG = M_{G,\mathrm{ridge}}(\BpRp) - M_{G,\mathrm{obs}},
+\end{equation*}
+defined so that stars brighter than the single-star locus carry positive
+$\Delta\MG$. Combining two identical, unresolved main-sequence stars doubles
+the total flux ($F_{\mathrm{tot}}=2F_1$) without changing the composite colour,
+shifting the system upward by
+\begin{equation*}
+  \Delta\MG = 2.5\log_{10}(2) \approx 0.75\,\mathrm{mag},
+\end{equation*}
+which sets the characteristic upper envelope of the binary sequence explored
+further in Section~2.2.
 
 \samplecard
-  {Field density CMD parent (Section~1.4; $N=219{,}086$)}
-  {Baseline quality; CMD domain cuts drop $5{,}733$ rows $\to N=213{,}353$}
-  {Filtered parent; residual binary-proxy candidates $35{,}683$}
-  {Morphological boxes only; not spectroscopic types}
+  {Field density CMD parent (Section~1.4; HEALPix level-8 cluster,
+   $N=219{,}086$)}
+  {Baseline quality; CMD domain cuts drop $5{,}733$ ($2.6\%$) $\to N=213{,}353$}
+  {$N=213{,}353$; residual-excess candidates $35{,}683$; binary/blend box
+   $29{,}753$}
+  {Hard geometric boxes; morphological labels $\neq$ spectroscopic types}
+\proxycard
+  {Three photometric binary defs: geometric box; binned residual excess;
+   raw $\Delta\MG\ge 0.75$}
+  {Unresolved binaries with metallicity spread, turnoff age, scatter, blends}
+  {Same parent: $29{,}753$ / $35{,}683$ / $55{,}279$ candidates
+   (Estimator/definition variance --- Budget~3)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:clusters-known} names morphological sequences.
-Figure~\ref{fig:clusters-residual} shows residual density after subtracting
-the modal ridge --- overdensities where the single-star model leaves stars
-behind. Domain cuts on the parent remove $5{,}733$ rows before labelling;
-the residual binary-proxy count is photometric morphology, revisited against
-$\RUWE$ in Section~2.2. Across Sections~2.1--2.2 the same parent yields three
-photometric-binary counts under three definitions: $29{,}753$ stars in the
-morphological binary/blend \emph{box} (Figure~\ref{fig:clusters-known}),
-$35{,}683$ binned residual-excess candidates after subtracting the modal ridge
-(Figure~\ref{fig:clusters-residual}), and $55{,}279$ stars with raw vertical
-offset $\Delta\MG\ge 0.75$ above the interpolated median ridge
-(Section~2.2) --- box mask, residual map, and ridge offset are not the same
-cut.
+Figure~\ref{fig:clusters-known} partitions the domain-filtered field sample
+($N=213{,}353$) into morphological boxes overlaid with the interpolated
+main-sequence modal ridge, testing how cleanly empirical regions separate the
+main sequence ($100{,}135$ stars), red giant branch ($10{,}283$), red clump
+($4{,}872$), and white-dwarf locus ($174$) without requiring spectra (binary/blend
+box $29{,}753$; other $68{,}136$). Figure~\ref{fig:clusters-residual} then
+subtracts that modal ridge from the two-dimensional CMD density map, revealing
+a coherent band of positive residual density running parallel to and roughly
+$0.5$--$0.75\,\mathrm{mag}$ above the single-star main sequence where
+unresolved binaries accumulate ($35{,}683$ binned residual-excess candidates).
+
+Comparing operational definitions across Sections~2.1 and~2.2 exposes a
+foundational data-science lesson: even on a single fixed parent, reasonable
+definitions of ``photometric binary candidate'' do not return a single canonical
+count. A hard geometric box above the main sequence selects $29{,}753$ stars
+(Figure~\ref{fig:clusters-known}); integrating positive binned residuals after
+masking known giant and clump boxes yields $35{,}683$ candidates
+(Figure~\ref{fig:clusters-residual}); and applying a raw per-star vertical
+offset threshold of $\Delta\MG\ge 0.75\,\mathrm{mag}$ above the interpolated
+median ridge selects $55{,}279$ stars (Section~2.2). Because a box mask, a
+smoothed density residual, and a per-star threshold respond differently to
+photometric scatter and intrinsic metallicity spread, Section~2.2 tests these
+photometric proxies against an independent astrometric binary indicator
+($\RUWE$).
 
 \begin{figure}[H]
   \centering
@@ -62,11 +103,16 @@ cut.
   \label{fig:clusters-residual}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Morphological ridges (MS, giants, red clump, WD) organise the field CMD
-    without spectral types or masses.
-  \item Residual density after a modal ridge leaves $35{,}683$ candidates above
-    the single-star track on the filtered parent ($N=213{,}353$).
-  \item Labels remain boxes, not spectroscopic classifications.
+  \item Empirical modal ridges and morphological boxes organise the field CMD
+    ($N=213{,}353$ after domain cuts) into main-sequence, giant, red-clump, and
+    white-dwarf populations without spectroscopic labels.
+  \item Subtracting the single-star modal ridge leaves a distinct parallel
+    overdensity of $35{,}683$ binned residual-excess candidates above the main
+    sequence.
+  \item Three plausible photometric binary definitions on the same parent yield
+    $29{,}753$, $35{,}683$, and $55{,}279$ candidates --- definition / estimator
+    variance (Estimator/definition variance --- Budget~3) before any orbital
+    model is introduced.
 }

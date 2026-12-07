@@ -7,13 +7,9 @@
 \usepackage[english]{babel}
 
 % ---------- Font ----------
-% Prefer XCharter when installed; otherwise Latin Modern (full Greek math).
-% Bare `charter.sty` often leaves $\varpi$, $\alpha$, $\sigma$ blank in PDF.
-\IfFileExists{XCharter.sty}{%
-  \usepackage{XCharter}%
-}{%
-  \IfFileExists{lmodern.sty}{\usepackage{lmodern}}{\usepackage{charter}}%
-}
+% Latin Modern for full Greek/math glyphs ($\varpi$, $\neq$, $\cup$, \ldots).
+% Charter/XCharter builds have dropped those symbols in past PDF passes.
+\usepackage{lmodern}
 
 % ---------- Gaia macros + layout helpers ----------
 \usepackage{gaiads}
@@ -23,14 +19,19 @@
 
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
-% Arabic N.M / N.M.K section numbers (part counter is Arabic in \thesection)
-\renewcommand{\theHsection}{\arabic{part}.\arabic{section}}
-\renewcommand{\theHsubsection}{\arabic{part}.\arabic{section}.\arabic{subsection}}
+% Arabic parts; N.M sections; part-qualified hyperref anchors (safe across
+% \setcounter{section}{0} at each \part).
+\renewcommand{\thepart}{\arabic{part}}
 \renewcommand{\thesection}{\arabic{part}.\arabic{section}}
 \renewcommand{\thesubsection}{\thesection.\arabic{subsection}}
+\renewcommand{\theHsection}{\thepart.\arabic{section}}
+\renewcommand{\theHsubsection}{\thepart.\arabic{section}.\arabic{subsection}}
 \usepackage{titlesec}
 \titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
 \titleformat{\subsection}{\normalsize\bfseries}{\thesubsection}{0.5em}{}
+% Pedagogical beats: standalone hang headings (not run-in into tables/math).
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus 0.3ex minus 0.2ex}{0.4ex}
 
 \usepackage{enumitem}
 \usepackage{graphicx}
@@ -41,11 +42,13 @@
 \usepackage{listings}
 \usepackage{tocloft}
 \renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
-% Room for N.M / N.M.K (e.g. 5.3.4)
+% Room for N.M section numbers; intro children use section TOC level.
 \setlength{\cftsecnumwidth}{2.6em}
 \setlength{\cftsubsecnumwidth}{3.4em}
-\setlength{\cftsecindent}{0em}
-\setlength{\cftsubsecindent}{1.5em}
+\setlength{\cftsecindent}{1.5em}
+\setlength{\cftsubsecindent}{3.0em}
+% part + section in TOC (Abstract/Introduction as part; 1.1\ldots7.3 as section).
+\setcounter{tocdepth}{2}
 
 \graphicspath{{figures/}}
 \captionsetup{font=small,labelfont=bf}

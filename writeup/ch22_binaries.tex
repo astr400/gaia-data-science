@@ -1,14 +1,21 @@
 \section{Unresolved binaries}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Unresolved binaries brighten the CMD at fixed colour. An equal-mass pair is
-up to $2.5\log_{10}(2)\approx 0.75\,\mathrm{mag}$ brighter than a single
-star. Elevated $\RUWE$ flags excess noise versus a single-star astrometric
-model --- a binary/blend \textbf{proxy}, not a mass ratio. Part~V tests that
-proxy against published NSS orbits.
+When two gravitationally bound stars lie closer on the sky than Gaia's angular
+resolution ($\sim 0.1$--$0.2\,\mathrm{arcsec}$), the telescope records a single
+blended source whose light and motion encode the hidden companion.
+Photometrically, the combined system appears brighter than a single star of the
+same colour. Astrometrically, if the primary star orbits the system's centre of
+mass over Gaia's multi-year observing baseline, the resulting
+\textbf{photocentre wobble} perturbs the single-star sky trajectory and inflates
+$\RUWE$ above its single-star baseline near~$1.0$. Crucially, elevated $\RUWE$
+is a noisy goodness-of-fit proxy for unmodelled orbital motion or crowding ---
+not a direct measurement of the binary mass ratio $q=M_2/M_1$. Part~5
+(Section~5.3) tests this proxy directly against published two-body orbital
+solutions.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
@@ -16,25 +23,44 @@ proxy against published NSS orbits.
 Term / column & Meaning \\
 \midrule
 \texttt{ruwe} / $\RUWE$ & Excess noise vs single-star astrometry \\
-Mass ratio $q$ & Secondary-to-primary mass; not measured by RUWE \\
+Mass ratio $q$ & $M_2/M_1\le 1$; latent in single-star data \\
+Photocentre wobble & Light vs mass centre offset during orbit \\
+Soft binary excess & Continuous ridge-excess score vs local scatter \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-$\Delta\MG \approx 0.75\,\mathrm{mag}$ for equal-mass unresolved pairs. Split
-at $\RUWE = 1.4$ (the conventional threshold of \citealt{Lindegren2018}, not a
-$q$ cut). Elevated $\RUWE$ flags unresolved companions through photocentre
-wobble \citep{Belokurov2020,CastroGinard2024}. The photometric and
-astrometric proxies are not just differently sensitive --- they favour
-\emph{opposing} mass-ratio regimes. Equal-mass twins ($q\approx 1$) sit
-maximally above the main sequence ($\Delta\MG\approx 0.75$) yet produce
-near-zero photocentre--barycentre offset, so they are RUWE-blind.
-Intermediate-$q$ pairs ($0.3\lesssim q\lesssim 0.7$) maximise photocentre
-wobble while lifting the combined light by only $\sim 0.05$--$0.2\,\mathrm{mag}$.
-Short-period / wide systems further decouple the two signals --- so
-photometric ridge-excess and $\RUWE>1.4$ need not select the same stars.
+For a binary with component luminosities $L_1$ and $L_2$, the photometric
+brightening relative to the primary alone is
+\begin{equation*}
+  \Delta\MG = 2.5\log_{10}\!\left(1 + \frac{L_2}{L_1}\right),
+\end{equation*}
+which reaches its maximum of $2.5\log_{10}(2)\approx 0.75\,\mathrm{mag}$ for
+equal-mass twins ($q=1$, $L_2=L_1$). Following standard Gaia practice, we split
+single-star candidates from astrometric binary/blend candidates at
+$\RUWE=1.4$ \citep{Lindegren2018,Belokurov2020,CastroGinard2024}.
+
+Orbital mechanics predicts that photometric ridge excess and elevated $\RUWE$
+are not merely differently sensitive --- they select \emph{opposing} mass-ratio
+regimes:
+\begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
+  \item \textbf{Equal-mass twins ($q\approx 1$):} two identical stars produce
+    maximum photometric lift ($\Delta\MG\approx 0.75\,\mathrm{mag}$), yet their
+    centre of light coincides with their centre of mass, so they remain
+    RUWE-blind.
+  \item \textbf{Intermediate-$q$ pairs ($0.3\lesssim q\lesssim 0.7$):} a
+    luminous primary with a fainter companion maximises photocentre wobble
+    ($\RUWE>1.4$) while lifting combined brightness by only
+    $\sim 0.05$--$0.2\,\mathrm{mag}$.
+\end{itemize}
+Orbital period and viewing geometry further decouple the two observables: very
+short-period binaries produce negligible angular wobble, whereas wide pairs
+resolve separately. To compare a rigid threshold against a probabilistic view
+on the same sample, we also evaluate a continuous soft binary excess score
+above the main-sequence ridge alongside the hard $\RUWE>1.4$ and
+$\Delta\MG\ge 0.75\,\mathrm{mag}$ cuts.
 
 \samplecard
   {Field CMD parent (Section~1.4; $N=219{,}086$)}
@@ -42,31 +68,46 @@ photometric ridge-excess and $\RUWE>1.4$ need not select the same stars.
   {Low $\RUWE$ $198{,}865$; high $\RUWE$ $5{,}675$; null $\RUWE$ $14{,}546$}
   {RUWE contaminants and blends remain; nulls excluded from the split totals}
 \proxycard
-  {Hard membership: $\RUWE>1.4$ or ridge excess $\Delta\MG\ge 0.75$}
+  {Hard membership: $\RUWE>1.4$ or ridge excess $\Delta\MG\ge 0.75\,\mathrm{mag}$; soft GMM
+   on CMD residuals}
   {$q$, photocentre noise, and blends in one binary/blend flag}
-  {Soft GMM on CMD residuals disagrees on $17\%$ of stars
-   (hard $N=84{,}824$; soft $N=52{,}007$)}
+  {Hard $N=84{,}824$ vs soft $N=52{,}007$ disagree on $17\%$ of stars;
+   phot$\cap$RUWE overlap $1{,}528$ (Budget~3)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:ruwe-split}--\ref{fig:ruwe-overlay}: high-$\RUWE$ stars
-preferentially sit above the single-star main sequence. Of the parent,
-$14{,}546$ rows lack $\RUWE$; among the $204{,}540$ with published values,
-$5{,}675$ ($2.8\%$) exceed $1.4$. Contaminants remain; elevated RUWE is a
-proxy, not an orbital solution. Cross-tabulating independent photometric
-ridge-excess ($\Delta\MG\ge 0.75$ above the single-star ridge, without feeding
-$\RUWE$ into the photometric flag) against $\RUWE>1.4$ on the common parent
-links Sections~2.1--2.2. On $190{,}048$ stars with a defined ridge and
-published $\RUWE$, $55{,}279$ meet photometric ridge-excess
-($\Delta\MG\ge 0.75$) and $5{,}256$ meet $\RUWE>1.4$, but only $1{,}528$ meet
-both --- partial overlap, as unequal-$q$ and period geometry predict.
+Figure~\ref{fig:ruwe-split} splits the field CMD at $\RUWE=1.4$, contrasting
+well-behaved single-star fits ($\RUWE\le 1.4$, $N=198{,}865$) against
+high-excess-noise sources ($\RUWE>1.4$, $N=5{,}675$). Among the $204{,}540$
+parent stars with published $\RUWE$ values, $2.8\%$ exceed $1.4$ (while
+$14{,}546$ parent rows have null $\RUWE$ and are excluded from the split).
+Figure~\ref{fig:ruwe-overlay} overlays the high-$\RUWE$ population on the field
+density: stars systematically shift upward above the single-star main-sequence
+ridge, confirming that astrometric excess noise traces unresolved multiplicity.
 
-Figure~\ref{fig:ruwe-hard-soft} contrasts that hard $\RUWE\cup$ridge rule with
+Pairing the hard $\RUWE>1.4$ selection directly against the continuous soft
+binary excess score above the main sequence clarifies why neither proxy
+captures the full binary population alone. Cross-tabulating the independent
+photometric ridge-excess cut ($\Delta\MG\ge 0.75\,\mathrm{mag}$, defined
+strictly from photometry without feeding $\RUWE$ into the ridge fit) against
+$\RUWE>1.4$ across the $190{,}048$ common stars with a defined ridge and
+published $\RUWE$ yields $55{,}279$ photometric candidates and $5{,}256$
+astrometric candidates, but an intersection of only $1{,}528$ stars ($29\%$ of
+the high-$\RUWE$ group and $2.8\%$ of the photometric group). Rather than
+signalling a pipeline defect, that partial overlap directly reflects orbital
+mechanics: high $\RUWE$ preferentially isolates intermediate-$q$ systems with
+large photocentre wobble, whereas photometric excess and the soft binary score
+isolate near-equal-mass pairs ($q\approx 1$) that sit maximally above the main
+sequence while remaining astrometrically quiet.
+
+Figure~\ref{fig:ruwe-hard-soft} contrasts that hard $\RUWE\cup{}$ ridge rule with
 a soft two-component GMM on ridge residuals and colour. The soft membership
 ($P(\mathrm{bright})\ge 0.5$) selects $52{,}007$ stars against the hard
 $84{,}824$; the two labels disagree on $17\%$ of the common parent --- the same
 proxy can be stated as a cut or as a probability without selecting the same
-stars.
+stars. The soft score recovers the equal-mass twin ridge that $\RUWE$ misses,
+while Section~5.3 calibrates $\RUWE$ directly against published orbital
+solutions.
 
 \begin{figure}[H]
   \centering
@@ -85,19 +126,25 @@ stars.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{ruwe_hard_vs_soft.png}
-  \caption{Hard $\mathrm{RUWE}\cup$ridge excess versus soft GMM ridge
+  \caption{Hard $\mathrm{RUWE}\cup{}$ ridge excess versus soft GMM ridge
     membership on the field CMD.}
   \label{fig:ruwe-hard-soft}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item High-$\RUWE$ stars preferentially sit above the single-star main sequence.
-  \item Among stars with published $\RUWE$, $5{,}675$ of $204{,}540$ ($2.8\%$)
-    exceed $1.4$; $14{,}546$ parent rows have null $\RUWE$.
-  \item Elevated RUWE remains a binary/blend proxy, not an orbital solution;
-    photometric ridge-excess and $\RUWE>1.4$ share only $1{,}528$ stars ---
-    consistent with a $q$-space anti-correlation (twins vs intermediate $q$).
-  \item Hard $\RUWE\cup$ridge and soft GMM membership disagree on $17\%$ of
-    stars --- a cut and a probability are not interchangeable labels.
+  \item High-$\RUWE$ sources ($\RUWE>1.4$) preferentially populate the region
+    above the single-star main sequence, accounting for $5{,}675$ of the
+    $204{,}540$ parent stars with published $\RUWE$ ($2.8\%$, with $14{,}546$
+    rows lacking published $\RUWE$).
+  \item Cross-tabulating photometric ridge excess ($\Delta\MG\ge 0.75$,
+    $55{,}279$ stars) against $\RUWE>1.4$ ($5{,}256$ stars) across $190{,}048$
+    common stars yields an overlap of only $1{,}528$ stars
+    (Estimator/definition variance --- Budget~3), consistent with opposing
+    sensitivity across binary mass ratio $q$ (equal-mass twins vs
+    intermediate-$q$ wobble).
+  \item Hard $\RUWE\cup{}$ ridge and soft GMM membership disagree on $17\%$ of
+    stars --- a cut and a probability are not interchangeable labels; the soft
+    score recovers the twin ridge that $\RUWE$ misses (Section~5.3 calibrates
+    against published orbits).
 }

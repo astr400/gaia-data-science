@@ -1,16 +1,33 @@
-\section*{What this handbook does not claim}
-\addcontentsline{toc}{section}{What this handbook does not claim}
+\section{What this handbook does not claim}
 
-\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
-  \item No MESA track overlays on field CMDs; interior bend ages appear only as
-    order-of-magnitude benchmarks in Section~3.4.
-  \item No mass--luminosity law from $G$, $\BpRp$, and $\parallax$ alone.
-  \item No complete luminosity function: every sample has a stated selection.
-  \item Corrections and specialised labels replace proxies; they do not erase
-    model dependence. Phot/Spec, elemental/bulk, and map/stellar estimators
-    can still disagree on the same stars.
-  \item Selected subsamples, not full specialised catalogues; raw XP/RVS
-    spectra, epoch light curves, and external 3D dust maps are out of scope.
+\begin{itemize}[leftmargin=1.2em,itemsep=0.45em]
+  \item \textbf{No complete Galactic luminosity or mass functions:}
+    Neither the flux- and $S/N$-limited HEALPix field parent
+    ($N=219{,}086$) nor the $d<100\,\mathrm{pc}$ sphere ($N=21{,}964$)
+    represents an unweighted, volume-complete census of the Milky Way;
+    marginal $\MG$ histograms reflect survey geometry alongside intrinsic
+    stellar demographics.
+  \item \textbf{No formal isochrone age or metallicity fits:}
+    Theoretical evolutionary tracks in Part~3 serve as morphological and
+    timescale benchmarks under stated zero-extinction ($A_V=0$)
+    approximations, not posterior age estimates derived from full
+    forward-modelling of photometric errors, differential reddening, and
+    unresolved binarity.
+  \item \textbf{No unbiased all-sky chemical abundance distributions:}
+    Abundance trends in Part~4 describe flag-conditioned G and K giants
+    surviving \texttt{flags\_gspspec} quality cuts ($97.0\%$ attrition) and
+    cannot be extrapolated directly to cool M dwarfs, hot
+    upper-main-sequence stars, or rapid rotators.
+  \item \textbf{No one-to-one physical labels from single-star proxies:}
+    Elevated $\RUWE$, vertical brightness excess $\Delta\MG$, and boolean
+    \texttt{blended} flags are diagnostic proxies for unresolved multiplicity
+    or crowding rather than direct measurements of binary mass ratio $q$,
+    orbital period $P$, or companion separation.
+  \item \textbf{No natural class ratios from quota-capped draws:}
+    Equal-\texttt{target\_n} subsamples in Part~5 (\texttt{vari\_*}
+    variability families and \texttt{nss\_two\_body\_orbit} solution types)
+    equalize visual comparison counts across rare and abundant phenomena and
+    must not be read as intrinsic occurrence rates.
 \end{itemize}
 
 \vspace{0.5em}

@@ -2,11 +2,27 @@
 \setcounter{section}{0}
 
 \noindent
-Part~IV groups extinction corrections and astrophysical-parameter pipelines:
-catalogue $A_G$, GSP-Phot vs GSP-Spec (with quality flags), RVS chemistry, and
-map versus stellar extinction. Every estimator here maps observational fluxes
-and spectra onto latent parameters ($T_{\mathrm{eff}}$, $A_0$, $[\mathrm{Fe/H}]$,
-$[\alpha/\mathrm{Fe}]$) --- and the diverge between estimators is the
-teaching vehicle. Estimators can still disagree on the same stars. Map,
-stellar, and external dust columns are different physical objects.
+\textit{Physics question.} Where do photometric, spectroscopic, and map-based
+estimators agree on stellar temperature ($T_{\mathrm{eff}}$), metallicity
+($[\mathrm{M/H}]$), $\alpha$-enhancement ($[\alpha/\mathrm{Fe}]$), and dust
+extinction ($A_0$), and where do they diverge?\\[0.35em]
+\textit{Selection / design risk.} Which stellar populations survive Missing
+Not At Random (MNAR) spectroscopic quality flags ($14{,}209\to 421$ stars), and
+where does per-star extinction $A_{0,\star}$ exceed the total Galactic dust
+column?
+
+\medskip
+\noindent
+Part~4 moves from raw astrometry and broadband photometry to derived
+astrophysical parameters: per-star extinction corrections ($A_G$, $E(\BpRp)$;
+Section~4.1), photometric versus spectroscopic atmospheric labels (GSP-Phot vs
+GSP-Spec; Section~4.2), individual elemental abundances from Radial Velocity
+Spectrometer spectra (Section~4.3), and integrated dust maps versus foreground
+stellar extinction (Section~4.4). Every estimator in this part maps
+observational fluxes and spectra onto latent physical quantities
+($T_{\mathrm{eff}}$, $\log g$, $A_0$, $[\mathrm{M/H}]$, $[\alpha/\mathrm{Fe}]$)
+under specific pipeline priors. Rather than treating disagreement between
+pipelines on the exact same stars as nuisance noise, we use those estimator
+divergences to diagnose model coupling, spectral degeneracies, and
+flag-induced selection effects.
 \vspace{1em}

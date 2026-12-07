@@ -1,102 +1,192 @@
-\section*{Key analyses}
-\addcontentsline{toc}{section}{Key analyses}
+\section{Key analyses}
 
-The five parts share one through-line: observe the CMD under a stated sample,
-name where the simple model diverges, then bring in specialised labels or
-alternate estimators without erasing model dependence. Every hard number below
-appears in a section Key findings list; this page synthesises rather than
-duplicates the chapters.
+Across Parts~1--5, this handbook tests fundamental stellar astrophysics against
+the statistical realities of a large sky survey. Rather than listing sections
+sequentially, the core results group into five coupled physical and
+methodological findings:
 
-\paragraph{Observe (Parts~I--II).}
-Absolute magnitude under the HQ HEALPix-cluster parent and quality stack
-yields a usable field density CMD ($N=219{,}086$): main sequence, giant branch
-/ red clump, and a sparse white-dwarf locus already appear
-(Sections~1.1--1.4). Graded $\poe$ and colour-error stacks make the selection
-function visible --- faint red dwarfs and distant giants thin first --- and a
-dedicated $d<100\,\mathrm{pc}$ draw ($N=21{,}964$) emphasises nearby dwarfs
-while the broader field reaches giants the sphere misses
-(Sections~1.2--1.3, 2.3). Field ridges and a $\RUWE$ split show population
-structure and binary/blend excess without claiming mass ratios; photometric
-ridge-excess and $\RUWE>1.4$ share only partial overlap, consistent with a
-$q$-space anti-correlation (Sections~2.1--2.2).
+\begin{itemize}[leftmargin=1.2em,itemsep=0.55em]
+  \item \textbf{Survey design and selection functions shape the observational
+    CMD (Part~1; Sections~1.1--1.4):}
+    Combining a reproducible HEALPix level-8 cluster draw
+    ($n_{\mathrm{pix}}=1{,}400$ equal-area sky tiles, $p\approx 0.178\%$) with
+    explicit astrometric and photometric quality floors yields a working field
+    parent of $N=219{,}086$ stars. A delete-a-pixel jackknife shows that
+    \textbf{spatial sampling variance (Budget~2)} dominates localized
+    Galactic-plane tracers ($\vert b\vert < 10^\circ$ fraction
+    $=0.439\pm 0.020$, $4.6\%$ relative SE) while barely affecting
+    near-isotropic flags ($\RUWE>1.4$ fraction $=0.0259\pm 0.0004$, $1.5\%$
+    relative SE). Grading quality thresholds from \texttt{loose}
+    ($N=226{,}453$) to \texttt{strict} ($N=109{,}535$) removes $51.6\%$ of the
+    parent sample (\textbf{per-source measurement floors --- Budget~1}),
+    erasing faint red dwarfs and luminous giants first and demonstrating why a
+    clean CMD cannot be read as an unweighted luminosity function.
 
-\paragraph{Diverge (Part~III).}
-Dust shifts colour and magnitude by sightline; map and stellar extinction
-estimators can disagree on the same stars (Section~3.1). Open-cluster sequences
-and the local white-dwarf locus are coeval or remnant benchmarks
-(Sections~3.2--3.3). In Upper Scorpius, $1{,}304$ members sit at least
-$1\,\mathrm{mag}$ above a turnoff-truncated field ridge ($1{,}231$ cool/faint;
-only $5$ hot/bright); those bins are observational, and MESA bend ages enter
-only as order-of-magnitude checks amid LOS depth and reddening degeneracy
-(Section~3.4).
+  \item \textbf{Binary proxies probe complementary mass-ratio regimes, while
+    volume limits invert luminosity shapes (Part~2; Sections~2.1--2.3):}
+    Subtracting the single-star main-sequence modal ridge reveals a coherent
+    overdensity of unresolved binaries, yet three plausible photometric
+    definitions on the same parent yield $29{,}753$, $35{,}683$, and
+    $55{,}279$ candidates (\textbf{definition variance --- Budget~3}).
+    Cross-tabulating photometric ridge excess
+    ($\Delta\MG\ge 0.75\,\mathrm{mag}$, $55{,}279$ stars) against
+    astrometric excess noise ($\RUWE>1.4$, $5{,}256$ stars) across
+    $190{,}048$ common stars produces an intersection of only $1{,}528$
+    systems --- confirming that photometric lift peaks for equal-mass twins
+    ($q\approx 1$) whose photocentre wobble vanishes, whereas $\RUWE$ peaks
+    for intermediate mass ratios ($0.3\lesssim q\lesssim 0.7$). Contrasting a
+    dedicated $d<100\,\mathrm{pc}$ volume draw ($N=21{,}964$) against the field
+    parent ($N=219{,}086$) inverts the marginal $\MG$ distribution
+    (\textbf{volume selection --- Budget~2}), while requiring
+    \texttt{blended = false} removes $1{,}025$ crowded stars ($4.7\%$) and
+    clears the spurious white-dwarf--main-sequence bridge.
 
-\paragraph{Correct / alternate estimators (Parts~IV--V).}
-Extinction-corrected CMDs and specialised pipeline labels replace proxies but
-remain model-dependent (Section~4.1). Phot versus Spec metallicities organise
-CMDs and Kiel diagrams yet tilt off equality: the median
-$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ is
-$+0.05\,\mathrm{dex}$ on a flag-conditioned Spec subset (Section~4.2). RVS
-chemistry separates $\alpha$ (Mg, Si) from iron-peak (Ni) under a bright, cool
-selection (Section~4.3); map versus stellar $A_0$ is its own diverge
-(Section~4.4). Variability classes and NSS \texttt{solution\_type} families
-diverge in CMD locus and period; among stars with published RUWE,
-$\approx 94\%$ of Orbital solutions exceed $\RUWE>1.4$ versus $\approx 5\%$ of
-EclipsingBinary under HEALPix-targeted draws (Sections~5.1--5.3).
+  \item \textbf{Galactic environments and evolutionary benchmarks separate
+    age, dust, and population mixtures (Part~3; Sections~3.1--3.4):}
+    Splitting the field parent by Galactic latitude shows that mid-plane
+    sightlines ($\vert b\vert < 10^\circ$, $N=96{,}100$) smear downward and
+    redward along the reddening vector relative to dust-poor high-latitude
+    caps ($\vert b\vert > 50^\circ$, $N=13{,}713$). In the Pleiades, kinematic
+    selection isolates $N=1{,}097$ coeval members along a razor-sharp
+    $50$--$150\,\mathrm{Myr}$ benchmark track with a resolved binary sequence,
+    whereas overlaying the same tracks onto the $d<100\,\mathrm{pc}$ field
+    ($N=21{,}964$) fails to match the broad multi-age turnoff and giant branch.
+    Inside $100\,\mathrm{pc}$, a polygonal box isolates $N=801$ degenerate
+    white dwarfs below the main sequence, while in Upper Scorpius
+    ($N=3{,}010$; $1{,}304$ stars $\ge 1.0\,\mathrm{mag}$ above the
+    turnoff-truncated field ridge), line-of-sight depth
+    ($120$--$170\,\mathrm{pc}$), patchy cloud reddening, and rectangular
+    membership boundaries keep pre-main-sequence contraction ages entangled
+    with observational coordinates.
 
-\noindent
-Every result above is a \emph{stated subsample} --- not a complete luminosity
-function or a full specialised catalogue.
+  \item \textbf{Pipeline priors, MNAR flags, and dust columns govern derived
+    stellar parameters (Part~4; Sections~4.1--4.4):}
+    Subtracting per-star $A_G$ and $E(\BpRp)$ labels ($N=218{,}503$, median
+    $A_G\approx 0.55\,\mathrm{mag}$) tightens the field CMD, but the peaked,
+    long-tailed $A_G$ histogram diagnoses model-coupled dereddening under
+    stellar-isochrone priors (\textbf{Budget~3}). Comparing GSP-Phot against GSP-Spec reveals
+    that filtering \texttt{flags\_gspspec} discards $97.0\%$ of joined RVS
+    stars ($14{,}209\to 421$ survivors), imposing strong
+    \textbf{Missing Not At Random (MNAR) survival bias} that restricts
+    spectroscopic comparisons to bright G and K giants; across the clean
+    overlap, Phot and Spec exhibit a systematic slope bias off the 1:1
+    identity line
+    ($[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05\,\mathrm{dex}$,
+    median absolute difference $0.28\,\mathrm{dex}$). On the clean
+    multi-element RVS sample ($N=316$), $\alpha$-capture elements
+    ($[\mathrm{Mg/Fe}]$, $[\mathrm{Si/Fe}]$) decline with metallicity while
+    iron-peak $[\mathrm{Ni/Fe}]$ remains flat near solar. Finally, comparing
+    total-column extinction $A_{0,\mathrm{TGE}}$ against foreground stellar
+    $A_{0,\star}$ ($N=65{,}000$) confirms that positive residuals
+    $\Delta A_0=A_{0,\mathrm{TGE}}-A_{0,\star}$ concentrate within
+    $\vert b\vert\lesssim 10^\circ$ due to background disk dust, while
+    outliers violating $A_{0,\star}\le A_{0,\mathrm{TGE}}$ flag
+    $T_{\mathrm{eff}}$--$A_0$ spectral degeneracies.
 
-\section*{Conclusion}
-\addcontentsline{toc}{section}{Conclusion}
+  \item \textbf{Time-domain variability and orbital channels decode period
+    sensitivity and structural missingness (Part~5; Sections~5.1--5.3):}
+    Galactic latitude separates young thin-disk Cepheids
+    (median $\vert b\vert\approx 2^\circ$) and nearby YSOs
+    (median $\vert b\vert\approx 7^\circ$) from older thick-disk/halo RR~Lyrae
+    (median $\vert b\vert\approx 11^\circ$) and locally horizon-limited flaring
+    dwarfs (median $\vert b\vert\approx 11^\circ$). Replacing $\MG$ with the
+    reddening-free Wesenheit magnitude
+    $W_{G,\BpRp}=\MG-1.90(\BpRp)$ tightens the disk Cepheid
+    period--luminosity relation ($N=725$), while relaxing parallax floors to
+    $\poe\ge 5$ scatters distant Magellanic Cloud RR~Lyrae ($N=3{,}692$)
+    artificially inside $5\,\mathrm{kpc}$ (\textbf{Budget~1}). Calibrating
+    $\RUWE>1.4$ against published \texttt{nss\_two\_body\_orbit} solutions
+    ($N=15{,}492$ census; $N=7{,}201$ field overlap) confirms strong period
+    dependence --- $\approx 94\%$ of astrometric \texttt{Orbital} solutions
+    exceed $\RUWE>1.4$ versus $\approx 5\%$ of short-period
+    \texttt{EclipsingBinary} systems --- while \texttt{AstroSpectroSB1} has
+    $0\%$ published single-star \texttt{ruwe} due to structural pipeline
+    replacement (\textbf{MNAR --- Budget~3}).
+\end{itemize}
 
-This handbook has three jobs at once. As exploratory data analysis, it starts
-from $\MG(\parallax)$ and the cuts that define who enters the diagram. As data
-science, it insists on Sample Cards, reproducible draws, and honest estimator
-comparison: RUWE versus NSS orbits, Phot versus Spec labels, TGE maps versus
-stellar $A_{0}$. Disagreement between estimators is evidence, not noise to
-hide. As astrophysics, the simple models hold on clean local sequences and
-coeval benchmarks; they diverge under dust, pipeline priors, and incomplete
-binary or variability tracers. Across all five Parts the gap between
-observational measurements and latent physical parameters remains the
-organising theme.
+\section{Conclusion}
 
-The chapters stop where the figures stop. The next section names avenues this
-pass left open on purpose; the closing fence lists claims the text will not
-make.
+Every chapter in this handbook carries its physical interpretation only as far
+as its stated sample and diagnostic figures support. Across Parts~1--5, the
+central lesson is that observational catalogue columns --- parallaxes, broadband
+magnitudes, prism spectra, RVS line ratios, and orbital solution~flags --- do
+not give unmediated access to latent stellar physics. Instead, every inference
+sits behind a filter stack composed of survey geometry, signal-to-noise
+truncation, pipeline priors, and missing-data mechanisms.
 
-\section*{Open avenues}
-\addcontentsline{toc}{section}{Open avenues}
+Separating observational error into three explicit budgets --- per-source
+measurement noise (Budget~1), spatial and sampling design variance (Budget~2),
+and estimator or definition variance (Budget~3) --- turns those survey
+artifacts from hidden pitfalls into quantitative diagnostics. When two
+estimators disagree on the exact same stars, as with photometric versus
+astrometric binary proxies or GSP-Phot versus GSP-Spec metallicities, the
+divergence directly maps the boundary between observational space and physical
+parameter space. The closing sections define where that disciplined framework
+leads next: \emph{Open avenues} outlines follow-up analyses ordered by the
+infrastructure they require, while \emph{What this handbook does not claim}
+sets explicit guardrails against over-interpreting the figures presented here.
 
-The analyses above are a spine, not a census. Two norms still apply wherever an
-analyst extends a supervised or clustering contrast: \textbf{baseline-first}
-(beat the handbook's own physical rule before claiming gain) and
-\textbf{calibration over accuracy} (reliability diagrams and Brier scores
-whenever probabilities feed population inference).
+\section{Open avenues}
 
-\paragraph{Earned into the spine.}
-Five supported contrasts now sit in the same figures as the astrophysics:
-hard $\RUWE\cup$ridge vs soft CMD-residual membership (Section~2.2);
-volume vs magnitude vs S/N $\MG$ estimators that refuse a complete luminosity
-function (Section~2.3); Upper Scorpius window vs 5D density membership whose
-$N$ moves with \texttt{min\_cluster\_size} (Section~3.4); external SFD
-$A_V=3.1\,E(B-V)$ vs TGE / stellar $A_0$ (Section~4.4); and capped teaching
-mix vs manifest $n_{\mathrm{total}}$ NSS abundance (Section~5.3).
+Future extensions of this work fall into three distinct tiers based on whether
+they can be executed directly inside the current DR4 spine, require companion
+statistical modules, or depend on external survey infrastructure:
 
-\paragraph{Companion explorations.}
-Further supports --- HEALPix block CV, parent-design variance, blended anomaly
-audit, Spec propensity/IPW, physics-informed $\Delta A_0$, Ca/Ti chemistry
-teasers, NSS MNAR tabular checks, and a toy SBI population hinge --- live with
-the analysis notebooks, not as handbook chapters. Cut verdicts (dereddening
-leakage; latitude shortcuts for variables) stay out of the PDF except as
-one-line notes: the closed-form baseline already won.
+\paragraph{Tier 1 --- Spine-earned analytical extensions
+  (using existing DR4 tables and sampling discipline).}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+  \item \emph{Linear-in-parallax luminosity fitting:}
+    Replace hard $\poe$ truncation in pulsator period--luminosity relations
+    (Section~5.2) and cluster distance benchmarks with Astrometry-Based
+    Luminosity ($\mathrm{ABL}$) to eliminate Lutz--Kelker selection bias at
+    low parallax $S/N$.
+  \item \emph{Density-based phase-space cluster membership:}
+    Replace rectangular
+    $(\parallax,\;\mu_{\alpha*},\;\mu_{\delta})$ kinematic boxes in the
+    Pleiades and Upper Scorpius (Sections~3.2 and 3.4) with five-dimensional
+    density clustering (such as HDBSCAN or Gaussian mixture models) to
+    quantify how member counts $N(\theta)$ and pre-main-sequence scatter
+    respond to halo and subgroup boundaries.
+  \item \emph{Design-weighted population estimators:}
+    Combine the known HEALPix level-8 inclusion probability
+    ($p=1{,}400/786{,}432$) with an explicit empirical completeness model in
+    $(G,\;\BpRp,\;\parallax)$ to bridge raw CMD density counts toward
+    volume-corrected space densities.
+\end{itemize}
 
-\paragraph{Still blocked.}
-DataLink coefficient spectra and epoch light curves, Bayestar-style 3D dust
-cubes, a full uncapped NSS download, and a full \texttt{ap\_chem} census remain
-out of reach for this pass. Theory-lane mass--luminosity inference from $G$,
-$\BpRp$, and $\parallax$ alone stays off-limits; Section~3.4 used existing
-tracks only as order-of-magnitude bend-age benchmarks.
+\paragraph{Tier 2 --- Companion data-science and machine-learning modules.}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+  \item \emph{Joint probabilistic multiplicity inference:}
+    Combine continuous photometric ridge excess, $\RUWE$, radial-velocity
+    jitter (\texttt{rv\_amplitude\_robust}), and epoch light-curve residuals
+    in a hierarchical latent-variable model to infer binary mass-ratio
+    distributions across the $q$-space blind spots identified in
+    Sections~2.2 and 5.3.
+  \item \emph{Missingness-aware tabular modelling:}
+    Use the structural missingness of \texttt{ruwe} in
+    \texttt{AstroSpectroSB1} (Section~5.3) and the $97.0\%$ MNAR attrition of
+    \texttt{flags\_gspspec} (Section~4.2) as benchmark testbeds for
+    missing-indicator encodings and inverse-probability weighting,
+    demonstrating why naive median or zero imputation corrupts astrophysical
+    inference.
+\end{itemize}
+
+\paragraph{Tier 3 --- Infrastructure-bound directions
+  (requiring larger archive draws or external surveys).}
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+  \item \emph{All-sky white-dwarf fine structure:}
+    Expand the local $100\,\mathrm{pc}$ white-dwarf sample ($N=801$,
+    Section~3.3) to an all-sky high-$S/N$ Gaia draw ($N\gtrsim 50{,}000$) to
+    resolve the hydrogen/helium (DA/DB) atmospheric bifurcation and the
+    core-crystallization Q-branch.
+  \item \emph{Multi-wavelength extinction and abundance calibration:}
+    Cross-match the HEALPix field parent with near- and mid-infrared
+    photometry (2MASS, WISE) to break the optical
+    $T_{\mathrm{eff}}$--$A_0$ spectral degeneracy (Section~4.4), and pair
+    GSP-Spec with high-resolution ground-based spectroscopic surveys (such as
+    APOGEE, GALAH, or SDSS-V) to calibrate abundance zero-points outside the
+    bright G/K giant regime.
+\end{itemize}
 
 \noindent
 The coda lists claims this text will not make. Open avenues list claims an

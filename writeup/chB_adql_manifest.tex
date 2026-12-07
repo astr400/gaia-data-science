@@ -1,9 +1,20 @@
 \section{Repository and query provenance}
+\label{sec:provenance}
 
-Each Sample Card states parent table, cuts, and $N$. Companion analysis
-modules hold the fetch records and assembled samples used to draw the
-handbook figures. The templates below are the representative ADQL shapes
-(parameterised); they are not a dump of every cached batch string.
+Each Sample Card states parent table, cuts, and retained $N$. Companion analysis
+modules hold the fetch records and assembled samples used to draw the handbook
+figures. The templates below are the representative ADQL shapes
+(parameterised).
+
+\subsection*{Archive metadata}
+
+Queries run against the ESA Gaia Archive TAP service
+(\url{https://gea.esac.esa.int/archive/}). Gaia DR4 opened on 2~December~2026,
+covering 66 months of mission observations (25~July~2014 -- 20~January~2020).
+The working field parent is a HEALPix level-8 cluster draw with random seed
+\texttt{20261205} ($1{,}400$ of $786{,}432$ pixels). Fetch orchestration lives
+in \texttt{gaia\_common.sample}, \texttt{gaia\_common.query\_cache}, and
+\texttt{gaia\_common.tap}; Sample Cards remain the published $N$ of record.
 
 \subsection*{Companion modules}
 
@@ -32,63 +43,98 @@ Section & Module & Role \\
 
 \subsection*{Representative ADQL templates}
 
-\paragraph{Parent HEALPix cluster draw.}
-Every star inside a fixed random set of level-8 pixels (field parent:
-$1{,}400$ of $786{,}432$, seed $20261205$), with baseline quality floors.
-Pixel ranges are encoded as contiguous \texttt{source\_id} intervals
-(\texttt{source\_id} encodes HEALPix level~12).
+\paragraph{1. HEALPix level-8 cluster draw (field parent).}
+Gaia \texttt{source\_id} encodes nested HEALPix. The level-12 stride is
+$2^{35}=34\,359\,738\,368$; a level-8 pixel spans
+$\texttt{SOURCE\_IDS\_PER\_PIXEL}=2^{35}\times 4^{4}=8\,796\,093\,022\,208$
+contiguous ids. Equivalently,
+$\mathrm{level\text{-}8} =
+\lfloor \mathtt{source\_id} / 8796093022208 \rfloor$.
+Bare $\lfloor \mathtt{source\_id} / 34359738368 \rfloor$ is the
+\emph{level-12} index and must not be used as a level-8 filter. Production
+fetches use contiguous \texttt{BETWEEN} ranges over a fixed random pixel
+prefix (seed \texttt{20261205}):
 \begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
-SELECT source_id, ra, dec, l, b, parallax, parallax_error,
+SELECT source_id, ra, dec,
+       l,   -- Galactic longitude (column name is letter ell)
+       b, parallax, parallax_error,
        parallax_over_error, pmra, pmdec, phot_g_mean_mag,
        bp_rp, ruwe, blended
        -- plus phot_bp/rp fluxes, ag, ebpminrp, random_index as needed
 FROM gaiadr4.gaia_source
-WHERE (source_id BETWEEN ... OR source_id BETWEEN ... /* pixel batch */)
+WHERE (
+    source_id BETWEEN :pix0_lo AND :pix0_hi
+    OR source_id BETWEEN :pix1_lo AND :pix1_hi
+    -- ... batched contiguous ranges for selected level-8 pixels
+  )
   AND parallax_over_error >= 10
   AND parallax > 0
   AND phot_bp_mean_flux_over_error > 10
   AND phot_rp_mean_flux_over_error > 10
 \end{lstlisting}
+Local colour-error cuts ($\sigma_{\BpRp}\le 0.05$) are applied after download;
+retained field parent $N=219{,}086$.
 
-\paragraph{Cone-complete geometric cut.}
-Used for associations and open clusters (complete fetch inside the cone).
+\paragraph{2. Local $d < 100\,\mathrm{pc}$ sphere with \texttt{blended} hygiene.}
 \begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
-SELECT source_id, ra, dec, parallax, pmra, pmdec, bp_rp
+SELECT source_id, ra, dec, parallax, parallax_over_error,
+       phot_g_mean_mag, bp_rp, ruwe, blended
+FROM gaiadr4.gaia_source
+WHERE parallax > 10          -- d < 100 pc
+  AND parallax_over_error >= 10
+  AND parallax > 0
+  AND phot_bp_mean_flux_over_error > 10
+  AND phot_rp_mean_flux_over_error > 10
+  -- AND blended = false     -- optional hygiene panel
+  -- plus HEALPix pixel batch when the sphere is still large
+\end{lstlisting}
+
+\paragraph{3. Kinematic cone searches (Pleiades / Upper Scorpius).}
+Complete geometric fetch inside a cone, then apply parallax and proper-motion
+membership windows locally:
+\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+SELECT source_id, ra, dec, parallax, pmra, pmdec, bp_rp,
+       phot_g_mean_mag, parallax_over_error
 FROM gaiadr4.gaia_source
 WHERE 1 = CONTAINS(POINT('ICRS', ra, dec),
                    CIRCLE('ICRS', :ra0, :dec0, :radius_deg))
   AND parallax BETWEEN :plx_lo AND :plx_hi
   AND parallax_over_error >= :poe_min
+-- membership windows (examples):
+-- Pleiades:  5.5 < parallax < 9.5;  10 < pmra < 30;  -55 < pmdec < -35
+-- Upper Sco: 5.5 < parallax < 9.0; -30 < pmra < 5;  -40 < pmdec < -10
 \end{lstlisting}
 
-\paragraph{Joined RVS chemistry.}
+\paragraph{4. Multi-table joins
+  (\texttt{ap\_xp}, \texttt{ap\_rvs}, \texttt{ap\_chem},
+   \texttt{nss\_two\_body\_orbit}, \texttt{vari\_*}).}
 \begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+-- Phot / Spec / chemistry (flags_gspspec hygiene is local or WHERE-clause)
 SELECT g.source_id, g.bp_rp, g.parallax, g.b,
+       x.teff_gspphot, x.mh_gspphot,
        r.teff_gspspec, r.logg_gspspec, r.mh_gspspec,
        r.alphafe_gspspec, r.flags_gspspec,
        c.mgfe_gspspec, c.sife_gspspec, c.nife_gspspec
 FROM gaiadr4.gaia_source AS g
-JOIN gaiadr4.ap_rvs AS r USING (source_id)
+JOIN gaiadr4.ap_xp   AS x USING (source_id)
+JOIN gaiadr4.ap_rvs  AS r USING (source_id)
 JOIN gaiadr4.ap_chem AS c USING (source_id)
 WHERE g.parallax_over_error >= 10
-  AND /* HEALPix pixel batch or TOP-free complete subset */
-\end{lstlisting}
+  AND /* HEALPix pixel batch; never bare TOP */
 
-\paragraph{Variability class tables.}
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
-SELECT g.source_id, g.bp_rp, g.parallax, g.parallax_over_error, g.b,
-       v.pf AS period_day
+-- Variability class (likewise vari_rrlyrae, vari_yso, ...)
+SELECT g.source_id, g.bp_rp, g.parallax, g.b, v.pf AS period_day
 FROM gaiadr4.vari_cepheid AS v
 JOIN gaiadr4.gaia_source AS g USING (source_id)
 WHERE g.parallax > 0.2 AND g.parallax_over_error >= 5 AND v.pf > 0
--- likewise vari_rrlyrae, vari_yso, vari_eclipsing_binary, ...
-\end{lstlisting}
 
-\paragraph{NSS two-body orbits.}
-\begin{lstlisting}[language={},basicstyle=\ttfamily\scriptsize,breaklines=true]
+-- NSS two-body orbits
 SELECT g.source_id, g.bp_rp, g.ruwe, g.parallax,
        n.period, n.solution_type
 FROM gaiadr4.nss_two_body_orbit AS n
 JOIN gaiadr4.gaia_source AS g USING (source_id)
 WHERE g.parallax_over_error >= 10
 \end{lstlisting}
+Cleaning on leading \texttt{flags\_gspspec} is a strong MNAR filter
+($97.0\%$ attrition on the joined Spec sample in Section~4.2); report who
+survives whenever that cut is applied.

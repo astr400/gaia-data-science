@@ -1,15 +1,15 @@
 \section{Photometric quality}
 
-\subsection{Concept}
+\paragraph{Concept}
 
 Quality cuts are a selection function. Tightening colour-error ceilings or
 parallax S/N thins faint main-sequence stars, cool dwarfs, and distant giants
-first. Blended BP/RP photometry (crowded fields) is a separate contaminant. In DR4
-\texttt{gaia\_source}, the HQ table exposes a \texttt{blended} flag (the classic
-\texttt{phot\_bp\_rp\_excess\_factor} / $C^*$ column is not published on this
-table). Colour-error floors alone do not remove all neighbours.
+first. Blended BP/RP photometry (crowded fields) is a separate contaminant. In
+DR4 \texttt{gaia\_source}, the HQ table exposes a \texttt{blended} flag (the
+classic \texttt{phot\_bp\_rp\_excess\_factor} / $C^*$ column is not published on
+this table). Colour-error floors alone do not remove all neighbours.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
@@ -23,7 +23,7 @@ Cut stack & Same parent, graded photometric/astrometric cuts \\
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
 On one parent field sample,
 \begin{align*}
@@ -44,12 +44,13 @@ the flag removes.
   {Loose $226{,}453$; baseline $219{,}086$; strict $109{,}535$}
   {Strict stacks remove faint/red/giant ends; unresolved blends remain}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:selection-stacks} keeps the same parent under three cut
-stacks. Ridges persist, but faint red dwarfs and distant giants thin first
-under the strict stack. That thinning is the selection function made visible
---- not a reweighted complete luminosity function.
+Figure~\ref{fig:selection-stacks} holds the parent fixed and varies only the
+photometric and parallax-S/N floors, testing how the selection function reshapes
+the CMD. Ridges persist under all three stacks, but faint red dwarfs and
+distant giants thin first under the strict cuts --- the diagram shows who
+survives the floors, not a reweighted complete luminosity function.
 
 \begin{figure}[H]
   \centering
@@ -59,10 +60,11 @@ under the strict stack. That thinning is the selection function made visible
   \label{fig:selection-stacks}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
   \item Graded colour-error and $\poe$ stacks on one parent make the selection
-    function visible: faint red dwarfs and distant giants thin first.
+    function visible: faint red dwarfs and distant giants thin first
+    (Estimator/definition variance --- Budget~3).
   \item Strict cuts shrink $N$ from $226{,}453$ (loose) to $109{,}535$;
     ridges persist but ends are truncated.
   \item DR4 \texttt{blended} is introduced here as a hygiene flag; Section~2.3

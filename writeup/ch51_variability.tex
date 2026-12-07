@@ -1,59 +1,93 @@
 \section{Variability classes and Galactic distribution}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Different variability classes \citep{Eyer2018,Eyer2023,Rimoldini2023} occupy
-different evolutionary and binary regimes. Placing several \texttt{vari\_*}
-families on one absolute-magnitude CMD shows those loci. Galactic latitude $|b|$
-further separates populations. Cepheids and YSOs trace the thin gas /
-Population~I disk; RR~Lyrae reach higher latitudes as a thicker older
-disk and halo tracer; nearby flaring M~dwarfs look more isotropic because
-their detection horizons sit inside a single disk scale height.
+Stars vary in brightness for fundamentally different physical reasons ---
+radial pulsation in evolved instability-strip stars, eclipses in close
+binaries, accretion and rotational modulation in pre-main-sequence stars, or
+magnetic flares on cool dwarfs --- placing distinct variability families
+\citep{Eyer2018,Eyer2023,Rimoldini2023} in different evolutionary regimes on
+the CMD. Galactic latitude $|b|$ adds a second, structural axis that separates
+stellar populations by age and disk scale height. Massive, short-lived
+\textbf{Cepheids} and newly formed \textbf{young stellar objects (YSOs)}
+trace the thin, gas-rich Population~I Galactic disk near $b\approx 0^{\circ}$;
+ancient, metal-poor \textbf{RR Lyrae} extend to high Galactic latitudes as
+tracers of the older thick disk and stellar halo; and intrinsically faint
+\textbf{flaring M dwarfs} appear nearly isotropic across the sky because their
+shallow detection horizon sits entirely inside a single disk scale height.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term / table & Meaning \\
 \midrule
-\texttt{vari\_*} & Classified variable-star tables \\
+\texttt{vari\_*} & Classified variable tables (\texttt{vari\_cepheid}, \ldots) \\
 Eclipsing binary & $P=1/\mathrm{frequency}$ (day); $P/2$ aliases possible \\
-Thin disk / Pop~I & Gas-rich young tracers (Cepheids, YSOs) \\
+Thin disk / Pop~I & Young gas-rich tracers (Cepheids, YSOs) near $b\approx 0$ \\
+Thick disk / halo & Older, high-$|b|$ populations (RR~Lyrae) \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-$\MG$ as in Part~I. Class counts here are HEALPix-targeted subsamples, not
-relative abundances in the full catalogues --- retained $N$ can overshoot the
-\texttt{target\_n} when selected pixels are rich. For eclipsing binaries,
-period aliases at $P$ and $P/2$ are a data-science diverge: the published
-period and a half-period interpretation can place the same object on
-different period--luminosity tracks.
+Absolute magnitude $\MG$ is computed from geometric parallax as in Part~1.
+Because variability classes span orders of magnitude in true all-sky
+abundance, the class samples here are \textbf{HEALPix-targeted subsamples}
+capped at a nominal \texttt{target\_n} per family rather than natural relative
+abundances in the full catalogue; retained counts $N$ can exceed
+\texttt{target\_n} when selected sky pixels are densely populated. For
+eclipsing binaries, light-curve frequency recovery introduces a classic
+data-science divergence: symmetric primary and secondary eclipses can cause
+automated periodograms to lock onto half the true orbital period ($P/2$),
+shifting the same system onto a different period--luminosity track.
 
 \samplecard
-  {Classified variables (\texttt{vari\_*}) joined to \texttt{gaia\_source};
-   field CMD parent as backdrop}
-  {Baseline quality on joined sources; HEALPix \texttt{target\_n} per class}
+  {Classified variables (\texttt{vari\_*}) joined to \texttt{gaiadr4.gaia\_source};
+   Section~1.4 field CMD parent as backdrop}
+  {Baseline quality on joined sources; nominal HEALPix \texttt{target\_n} per
+   class}
   {Cepheid $N=725$ (complete under cuts); RR~Lyrae $3{,}692$;
    EclipsingBinary $6{,}132$; YSO $3{,}274$; Flaring $3{,}030$}
-  {Targets are not abundances; HEALPix draws can overshoot \texttt{target\_n}
-   (EB); YSO $|b|$ is a nearby thin-disk tracer, not a Gould Belt spike}
+  {Quota caps $\neq$ natural abundances; HEALPix draws can overshoot
+   \texttt{target\_n} (EB); YSO $|b|$ is a nearby thin-disk tracer}
+\proxycard
+  {Fixed-\texttt{target\_n} HEALPix class subsamples; automated \texttt{vari\_*}
+   classifications ($P$ vs $P/2$)}
+  {True Galactic population ratios with quota caps; orbital $P$ with
+   half-period harmonics}
+  {Quota sizes $725$--$6{,}132$ (Budget~2); $P/2$ aliases split EB P--L
+   (Budget~3)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:varicensus-cmd}--\ref{fig:varicensus-pl}: class loci on the
-CMD, Galactic latitude $|b|$ by family, and period--luminosity sketches.
-Cepheids hug the plane (median $|b|\approx 2^{\circ}$). RR~Lyrae reach higher
-latitudes (median $|b|\approx 11^{\circ}$) as a thick-disk/halo tracer. YSOs
-peak near median $|b|\approx 7^{\circ}$ --- comparable to eclipsing binaries,
-below RR~Lyrae --- as a nearby thin-disk / gas tracer rather than a volume
-census of the mid-plane. Flaring stars sit near median $|b|\approx 11^{\circ}$:
-local detection horizons make them look nearly isotropic within one scale
-height. On the period--luminosity panel, eclipsing-binary aliases at $P$ vs
-$P/2$ blur class separations under the fixed-$N$ draws.
+Figures~\ref{fig:varicensus-cmd}--\ref{fig:varicensus-pl} compare the five
+variability families across the observational CMD, Galactic latitude $|b|$,
+and the period--luminosity plane. In Figure~\ref{fig:varicensus-cmd}, each
+class occupies its expected evolutionary home: luminous supergiant Cepheids
+sit high above the turnoff, horizontal-branch RR~Lyrae form a tight bridge
+across $\MG\approx 0.5\,\mathrm{mag}$, eclipsing binaries trace the main
+sequence, pre-main-sequence YSOs sit elevated above the cool main-sequence
+ridge, and flaring dwarfs populate the lower main sequence.
+
+Figure~\ref{fig:varicensus-b} contrasts normalised Galactic latitude $|b|$
+distributions across the same families, translating stellar population age
+into spatial geometry. Young, massive Cepheids hug the Galactic mid-plane
+(median $|b|\approx 2^{\circ}$), whereas older, metal-poor RR~Lyrae extend to
+much higher latitudes (median $|b|\approx 11^{\circ}$), tracing the thick disk
+and stellar halo. Young stellar objects peak near median $|b|\approx 7^{\circ}$
+--- matching eclipsing binaries (median $|b|\approx 7^{\circ}$) and sitting well
+below RR~Lyrae --- because Gaia's parallax-filtered YSO sample traces nearby
+star-forming regions in the thin disk rather than a volume census of the
+distant mid-plane. Flaring M dwarfs also exhibit a broad latitude spread
+(median $|b|\approx 11^{\circ}$) because their faint intrinsic luminosity
+limits detection to nearby stars inside a single disk scale height, making
+their sky distribution appear nearly isotropic. Finally,
+Figure~\ref{fig:varicensus-pl} sketches $\MG$ against period $P$ for
+Cepheids, RR~Lyrae, and eclipsing binaries, where $P$ versus $P/2$ period
+aliases broaden and split the eclipsing-binary distribution.
 
 \begin{figure}[H]
   \centering
@@ -76,13 +110,18 @@ $P/2$ blur class separations under the fixed-$N$ draws.
   \label{fig:varicensus-pl}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Variability classes occupy distinct CMD and period--luminosity loci
-    under HEALPix-targeted draws.
-  \item Cepheids hug the plane (median $|b|\approx 2^{\circ}$); YSOs peak near
-    $|b|\approx 7^{\circ}$ as a thin-disk tracer; RR~Lyrae reach
-    $|b|\approx 11^{\circ}$ as a thicker older population.
-  \item Eclipsing-binary $P$ vs $P/2$ aliases are a stated diverge on the
-    period--luminosity sketch.
+  \item Variability families separate cleanly into distinct evolutionary loci
+    on the CMD and period--luminosity plane under HEALPix-targeted draws.
+  \item Galactic latitude $|b|$ separates stellar populations by age and scale
+    height: Cepheids hug the thin mid-plane (median $|b|\approx 2^{\circ}$) and
+    YSOs trace nearby thin-disk star formation (median $|b|\approx 7^{\circ}$),
+    whereas RR~Lyrae reach higher latitudes (median $|b|\approx 11^{\circ}$) as
+    a thick-disk/halo tracer, and local flaring dwarfs appear nearly isotropic
+    (median $|b|\approx 11^{\circ}$) within one disk scale height.
+  \item Quota-capped \texttt{target\_n} subsamples do not represent natural
+    all-sky class abundances (Sampling design --- Budget~2), while
+    eclipsing-binary $P$ versus $P/2$ aliases split systems across the
+    period--luminosity plane (Estimator/definition variance --- Budget~3).
 }

@@ -1,14 +1,14 @@
 \section{Astrometric quality}
 
-\subsection{Concept}
+\paragraph{Concept}
 
 Luminosity is distance-independent brightness. Combining apparent $G$ with
 geometric parallax yields $\MG$. Noisy or non-positive parallaxes make $\MG$
 untrustworthy --- the first divergence before population science. Elevated
-$\RUWE$ and (when used) parallax zero-point offsets further bound the ideal
-inverse-parallax model.
+$\RUWE$ (Renormalised Unit Weight Error) and, when used, parallax zero-point
+offsets further bound the ideal inverse-parallax model.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}llp{0.40\linewidth}@{}}
@@ -23,7 +23,7 @@ Distance modulus & $\distmod$ & $5\log_{10}(d_{\mathrm{pc}})-5$ \\
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
 With $\parallax$ in mas and $\parallax > 0$,
 \begin{equation}
@@ -39,7 +39,7 @@ scale bar
 \end{equation}
 about $0.22\,\mathrm{mag}$ at $\poe=10$ and $0.43\,\mathrm{mag}$ at $\poe=5$.
 Inverse-parallax distances become unreliable once the fractional parallax
-error is large \citep{BailerJones2015}. Relaxing to $\poe\sim 5$ (Part~V
+error is large \citep{BailerJones2015}. Relaxing to $\poe\sim 5$ (Part~5
 pulsators) admits Lutz--Kelker asymmetry \citep{LutzKelker1973} and
 $\sim$10--20\,$\mu\mathrm{as}$ zero-point systematics
 \citep{Lindegren2021}; those regimes need an explicit caveat.
@@ -55,7 +55,9 @@ alternative is Astrometry-Based Luminosity
 \end{equation}
 which keeps the working quantity proportional to $\parallax$ rather than
 cutting hard on $\poe$ for population statistics. $\RUWE$ is normalised so a
-well-behaved single star scatters around 1 \citep{Lindegren2018}.
+well-behaved single star scatters around~$1$ \citep{Lindegren2018};
+elevated values ($\RUWE>1.4$) flag unmodelled photocenter wobble from an
+unresolved companion or blend.
 
 \samplecard
   {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
@@ -63,28 +65,29 @@ well-behaved single star scatters around 1 \citep{Lindegren2018}.
   {Same parent after astrometric floors ($N=219{,}086$ after colour-error cut)}
   {Inverse-parallax bias grows as $\poe$ falls; zero-point not corrected here}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-All later absolute-magnitude figures use
-equation~\eqref{eq:mg-parallax} under the baseline $\poe\ge 10$ floor. That cut is the first selection function on the CMD: stars
-with noisy parallaxes never enter $\MG$ space, so faint or distant objects are
-preferentially removed before any photometric stack. Section~1.3 then grades
-colour-error and $\poe$ together on the same parent
-(Figure~\ref{fig:selection-stacks}): raising $\poe$ from 10 to 20 in the strict
-stack thins the faint main sequence and distant giants alongside the colour
-cut --- the diagram shows who survives inverse-parallax, not a reweighted sky.
-Section~2.2 splits the survivors on $\RUWE$ without treating that proxy as a
-mass ratio. Part~V pulsators deliberately relax to $\poe\ge 5$; the distance
-modulus there carries the Lutz--Kelker and zero-point caveats of the
-Mathematics above.
+All later absolute-magnitude figures use equation~\eqref{eq:mg-parallax}
+under the baseline $\poe\ge 10$ floor. That cut is the first selection
+function on the CMD: stars with noisy parallaxes never enter $\MG$ space, so
+faint or distant objects are preferentially removed before any photometric
+stack. Section~1.3 then grades colour-error and $\poe$ together on the same
+parent (Figure~\ref{fig:selection-stacks}): raising $\poe$ from 10 to 20 in
+the strict stack thins the faint main sequence and distant giants alongside
+the colour cut --- the diagram shows who survives inverse-parallax, not a
+reweighted sky. Section~2.2 splits the survivors on $\RUWE$ without treating
+that proxy as a mass ratio. Part~5 pulsators deliberately relax to
+$\poe\ge 5$; the distance modulus there carries the Lutz--Kelker and
+zero-point caveats of the Mathematics above.
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
   \item Absolute magnitude is $\MG=\Gmag+5\log_{10}(\parallax_{\mathrm{mas}})-10$
     for $\parallax>0$; every later CMD uses that definition.
   \item Baseline $\poe\ge 10$ keeps inverse-parallax usable in the local volume
-    and already shapes who appears on the density CMD.
-  \item Relaxing toward $\poe\sim 5$ (Part~V) admits Lutz--Kelker and
+    and already shapes who appears on the density CMD
+    (Measurement error --- Budget~1).
+  \item Relaxing toward $\poe\sim 5$ (Part~5) admits Lutz--Kelker and
     zero-point systematics; ABL (equation~\eqref{eq:abl}) is the
     linear-in-$\parallax$ alternative when avoiding hard $\poe$ cuts;
     $\RUWE$ remains a later proxy, not a mass-ratio cut.

@@ -1,62 +1,99 @@
 \section{Map versus stellar extinction}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Total Galactic Extinction (TGE) maps give an integrated-to-infinity dust
-column $A_{0,\mathrm{TGE}}$ on HEALPix cells \citep{Delchambre2023}. GSP-Phot
-stellar extinction $A_{0,\star}$ estimates the \emph{foreground} column to
-each star. Comparing them is an estimator disagreement --- and a physical
-inequality test --- near the plane, not an RVS chemistry result.
+Comparing dust extinction across surveys requires distinguishing three
+physically different quantities that are often loosely called $A_0$:
+\begin{enumerate}[leftmargin=1.2em,itemsep=0.25em]
+  \item \textbf{Per-star foreground extinction} ($A_{0,\star}$) from GSP-Phot,
+    which estimates monochromatic dust extinction at $541.4\,\mathrm{nm}$
+    integrated along the line of sight \emph{only from the observer to the
+    star's distance}.
+  \item \textbf{Gaia Total Galactic Extinction} ($A_{0,\mathrm{TGE}}$;
+    \citealt{Delchambre2023}), a sky map tabulated on HEALPix level-9 cells
+    that integrates the total dust column \emph{to infinity} through the
+    entire Galactic disk using distant stellar tracers.
+  \item \textbf{External 2D dust emission maps} such as
+    Schlegel--Finkbeiner--Davis ($A_{0,\mathrm{SFD}}$; Schlegel et al., 1998;
+    Schlafly \& Finkbeiner, 2011), which infer total column density
+    \emph{to infinity} independently from far-infrared thermal dust emission
+    rather than optical stellar spectra.
+\end{enumerate}
+Because a star embedded inside the Galactic disk sits in front of part of the
+dust layer, comparing $A_{0,\star}$ against $A_{0,\mathrm{TGE}}$ (and external
+2D total-column maps) tests both Galactic dust geometry and a fundamental
+physical inequality: modulo sub-pixel dust clumpiness inside a HEALPix cell,
+foreground stellar extinction cannot exceed the total line-of-sight column.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term / table & Meaning \\
 \midrule
-TGE map & Total-column $A_0$ on HEALPix-9 \\
-$A_{0,\star}$ & GSP-Phot stellar extinction \\
+TGE map $A_{0,\mathrm{TGE}}$ & Total-column $A_0$ on HEALPix-9 (mag) \\
+Stellar $A_{0,\star}$ & GSP-Phot foreground extinction to the star \\
+External SFD $A_{0,\mathrm{SFD}}$ & IR emission total-column comparator \\
 $\Delta A_0$ & $A_{0,\mathrm{TGE}} - A_{0,\star}$ \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Define $\Delta A_0 = A_{0,\mathrm{TGE}} - A_{0,\star}$. Modulo sub-pixel dust
-clumpiness inside a HEALPix cell, the stellar foreground column should satisfy
-$A_{0,\star}\lesssim A_{0,\mathrm{TGE}}$. Regions where $A_{0,\star}$
-systematically exceeds the map column expose the $T_{\mathrm{eff}}$--$A_0$
-degeneracy in low-resolution BP/RP spectra (cool dwarfs mistaken for reddened
-hotter stars, or giants misassigned as nearby dwarfs). Map $A_0$ can also
-include dust \emph{behind} the star.
+Define the column-minus-foreground extinction residual as
+\begin{equation*}
+  \Delta A_0 = A_{0,\mathrm{TGE}} - A_{0,\star}.
+\end{equation*}
+Because $A_{0,\mathrm{TGE}}$ integrates dust behind the star as well as in
+front of it, physical consistency requires $\Delta A_0\ge 0$ --- that is,
+\begin{equation*}
+  A_{0,\star} \le A_{0,\mathrm{TGE}},
+\end{equation*}
+modulo sub-pixel angular variations in dust density inside a HEALPix level-9
+cell. Sightlines where $A_{0,\star}$ systematically exceeds
+$A_{0,\mathrm{TGE}}$ ($\Delta A_0<0$) directly expose the
+$T_{\mathrm{eff}}$--$A_0$ degeneracy in low-resolution BP/RP spectrophotometry,
+where intrinsically cool red dwarfs are misclassified as heavily reddened
+hotter stars, or distant giants are misassigned as nearby dwarfs.
 
 \samplecard
-  {TGE map $A_0$ joined to GSP-Phot $A_{0,\star}$ on \texttt{gaia\_source}}
-  {Published stellar and map extinctions; field HEALPix draw}
+  {TGE map $A_{0,\mathrm{TGE}}$ joined to GSP-Phot $A_{0,\star}$ on
+   \texttt{gaiadr4.gaia\_source} under HEALPix field sampling}
+  {Baseline quality + published stellar and map extinctions}
   {$N=65{,}000$}
-  {Sub-pixel clumpiness; $T_{\mathrm{eff}}$--$A_0$ degeneracy; map includes
+  {Sub-pixel clumpiness; $T_{\mathrm{eff}}$--$A_0$ degeneracy; TGE includes
    dust behind the star}
 \proxycard
-  {Gaia $A_0$ (TGE map or stellar) as ``the'' extinction}
-  {Map total column, stellar foreground, and external $A_V$ as one object}
+  {Foreground stellar $A_{0,\star}$ vs total TGE / external SFD columns}
+  {Dust behind the star with optical spectral parameter degeneracies}
   {SFD $A_V=3.1\,E(B-V)$ vs TGE corr $0.90$, vs stellar corr $0.58$}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:tge-sky}--\ref{fig:tge-resid}: TGE and stellar $A_0$ on the
-sky, the 1:1 compare, and $\Delta A_0$ vs latitude. Positive $\Delta A_0$
-(map above stellar) concentrates toward the plane as expected for a
-total-column estimator. Stars above the 1:1 line ($A_{0,\star}>A_{0,\mathrm{TGE}}$)
-are the diagnostic reverse --- candidates for BP/RP parameter degeneracy
-rather than extra dust.
+Figure~\ref{fig:tge-sky} maps $A_{0,\mathrm{TGE}}$ and $A_{0,\star}$ side by
+side in Galactic coordinates ($N=65{,}000$), showing that both estimators
+trace the dust-rich Galactic mid-plane while the total-column TGE map reaches
+systematically higher peak extinctions along low-latitude sightlines.
+Figure~\ref{fig:tge-compare} plots $A_{0,\star}$ directly against
+$A_{0,\mathrm{TGE}}$ coloured by Galactic latitude $|b|$: the bulk of stars
+lie on or below the 1:1 identity line ($A_{0,\star}\le A_{0,\mathrm{TGE}}$),
+confirming that nearby stars sample only a fraction of the total Galactic dust
+column, whereas the sparse cloud of points rising above the 1:1 line
+($A_{0,\star}>A_{0,\mathrm{TGE}}$) isolates diagnostic candidates for BP/RP
+$T_{\mathrm{eff}}$--$A_0$ degeneracy. Figure~\ref{fig:tge-resid} plots the
+residual $\Delta A_0=A_{0,\mathrm{TGE}}-A_{0,\star}$ against Galactic latitude
+$b$, illustrating how large positive residuals ($\Delta A_0$ up to
+$\sim 8$--$9\,\mathrm{mag}$) concentrate tightly within $|b|\lesssim 10^{\circ}$
+where lines of sight traverse tens of kiloparsecs of background disk dust
+behind the observed stars.
 
-Figure~\ref{fig:tge-sfd} adds an external 2D column: Schlegel--Finkbeiner--Davis
-$A_V=3.1\,E(B-V)$ against Gaia TGE and stellar $A_0$, with mean residual vs
-$|b|$. SFD tracks the map (corr $0.90$) far better than the stellar
-foreground (corr $0.58$) --- three physical objects, not interchangeable
-extinctions.
+Figure~\ref{fig:tge-sfd} adds an external 2D column:
+Schlegel--Finkbeiner--Davis $A_V=3.1\,E(B-V)$ against Gaia TGE and stellar
+$A_0$, with mean residual vs $|b|$. SFD tracks the map (corr $0.90$) far better
+than the stellar foreground (corr $0.58$) --- three physical objects, not
+interchangeable extinctions.
 
 \begin{figure}[H]
   \centering
@@ -88,15 +125,21 @@ extinctions.
   \label{fig:tge-sfd}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item TGE map $A_0$ and stellar $A_{0,\star}$ disagree systematically;
-    positive $\Delta A_0$ concentrates toward the plane.
-  \item Expect $A_{0,\star}\lesssim A_{0,\mathrm{TGE}}$ modulo sub-pixel
-    clumpiness; systematic excesses flag $T_{\mathrm{eff}}$--$A_0$ BP/RP
-    degeneracy.
-  \item Map $A_0$ is a total-column estimator --- it can include dust behind
-    the star.
+  \item Total Galactic Extinction ($A_{0,\mathrm{TGE}}$) and per-star GSP-Phot
+    extinction ($A_{0,\star}$) measure distinct physical columns ($N=65{,}000$):
+    large positive residuals $\Delta A_0=A_{0,\mathrm{TGE}}-A_{0,\star}$
+    concentrate near the Galactic plane ($|b|\lesssim 10^{\circ}$) because
+    total-column maps include dust lying behind the star.
+  \item Physical consistency requires $A_{0,\star}\le A_{0,\mathrm{TGE}}$
+    modulo sub-pixel clumpiness; stars sitting systematically above the 1:1
+    line ($A_{0,\star}>A_{0,\mathrm{TGE}}$) diagnose $T_{\mathrm{eff}}$--$A_0$
+    spectral degeneracy (Estimator/definition variance --- Budget~3) rather
+    than excess dust.
+  \item Distinguishing foreground stellar $A_{0,\star}$ from integrated TGE
+    and external 2D infrared dust maps prevents conflating behind-star dust
+    with intrinsic stellar reddening.
   \item External SFD $A_V=3.1\,E(B-V)$ correlates $0.90$ with TGE but only
     $0.58$ with stellar $A_{0,\star}$ --- map, stellar, and external columns
     are different physical objects.

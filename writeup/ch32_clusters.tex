@@ -1,48 +1,81 @@
 \section{Open clusters and isochrones}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-A coeval, nearly single-composition cluster is one age and composition on the
-CMD. An isochrone --- the locus of fixed age and composition --- is the simple
-model. Overlays illustrate morphology; they are not $\chi^2$ age fits
-\citep[cf.][]{Alfonso2023}. The mixed field should diverge from any single
-isochrone.
+Stars born together inside an open cluster share a common formation time,
+initial chemical composition, and distance, offering a natural laboratory for
+testing stellar evolution. In theory, a \textbf{coeval, single-composition
+population} traces a single continuous curve on the CMD --- an
+\textbf{isochrone} --- parameterized by initial stellar mass from luminous
+upper-main-sequence stars down to faint red dwarfs. Here, solar-metallicity
+evolutionary tracks act as morphological benchmarks rather than formal
+$\chi^{2}$ age fits \citep[cf.][]{Alfonso2023}. Overlaying those exact same
+tracks onto the mixed solar-neighbourhood field tests the converse hypothesis:
+a composite population spanning billions of years and multiple metallicities
+should diverge systematically from any single isochrone.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term & Meaning \\
 \midrule
-Isochrone & Fixed age and composition in the CMD \\
+Isochrone & Fixed age and composition locus on the CMD \\
+Coeval population & Stars formed together (e.g.\ an open cluster) \\
 Membership window & Heuristic cuts in $(\parallax,\pmra,\pmdec)$ \\
+Equal-mass binary ridge & Parallel sequence $\approx 0.75\,\mathrm{mag}$ above MS \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Pleiades cone: $2^{\circ}$ around $(\mathrm{RA},\mathrm{Dec})=(56.75^{\circ},
-24.12^{\circ})$ with TAP $\parallax$ 4--12\,mas; membership
-$5.5<\parallax<9.5$, $10<\pmra<30$, and $-55<\pmdec<-35$. Overlays:
-solar-[Fe/H] Gaia-band tracks at 50, 100, 150\,Myr with $A_V=0$
-(didactic; Pleiades $A_V\approx 0.12\,\mathrm{mag}$).
+We query a complete geometric cone of radius $2^{\circ}$ centred on the Pleiades
+at $(\mathrm{RA},\mathrm{Dec})=(56.75^{\circ},24.12^{\circ})$ with a TAP
+parallax pre-filter of $4<\parallax<12\,\mathrm{mas}$, then select candidate
+cluster members inside a kinematic and distance box:
+\begin{equation*}
+  5.5 < \parallax < 9.5\,\mathrm{mas},\quad
+  10 < \pmra < 30\,\mathrm{mas\,yr}^{-1},\quad
+  -55 < \pmdec < -35\,\mathrm{mas\,yr}^{-1}.
+\end{equation*}
+We overlay didactic solar-metallicity ($[\mathrm{Fe/H}]=0$) Gaia-band
+isochrones at $50$, $100$, and $150\,\mathrm{Myr}$ assuming zero extinction
+($A_V=0$, whereas the Pleiades experiences modest foreground reddening of
+$A_V\approx 0.12\,\mathrm{mag}$).
 
 \samplecard
-  {Pleiades cone search + heuristic membership; volume field contrast
-   (Section~2.3)}
-  {Cone $2^{\circ}$ @ $(56.75^{\circ},24.12^{\circ})$; TAP $\parallax$ 4--12\,mas;
-   membership $5.5<\parallax<9.5$, $10<\pmra<30$, $-55<\pmdec<-35$;
-   $A_V=0$ isochrone overlays}
-  {Members $\approx 1{,}097$ from cone $2{,}267$; volume field $N=21{,}964$}
-  {Heuristic membership; overlays $\neq$ fitted ages}
+  {Pleiades $2^{\circ}$ cone on \texttt{gaiadr4.gaia\_source}; volume field
+   contrast (Section~2.3; $N=21{,}964$)}
+  {TAP $\parallax$ 4--12\,mas; membership $5.5<\parallax<9.5$,
+   $10<\pmra<30$, $-55<\pmdec<-35$; $A_V=0$ isochrone overlays}
+  {$N=1{,}097$ members of $2{,}267$ cone stars ($48.4\%$); volume field
+   $N=21{,}964$}
+  {Rectangular $(\parallax,\pmra,\pmdec)$ box clips tidal tails / admits
+   interlopers; $A_V=0$ overlays are visual benchmarks, not fitted ages}
+\proxycard
+  {Hard rectangular box in $(\parallax,\pmra,\pmdec)$ vs density-based 5D
+   phase-space clustering}
+  {Core kinematics with tidal coronae, LOS depth $\Delta\parallax$, and
+   unresolved binarity}
+  {Shifting box boundaries changes membership $N(\theta)$
+   (Estimator/definition variance --- Budget~3)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figure~\ref{fig:pleiades}: tracks meet the cluster sequence, including a
-parallel equal-mass binary sequence. Figure~\ref{fig:field-iso}: the same
-tracks on a volume-limited field --- a mix of ages, not one fit.
+Figure~\ref{fig:pleiades} overlays the $50$, $100$, and $150\,\mathrm{Myr}$
+solar-metallicity isochrones onto the $1{,}097$ kinematic Pleiades members.
+Because the cluster is nearly coeval and lies at a well-constrained distance
+($\sim 135\,\mathrm{pc}$), the members collapse onto a razor-sharp sequence
+that tracks the model locus from the upper-main-sequence turnoff down to
+low-mass M dwarfs, accompanied by a clean parallel track of equal-mass
+unresolved binaries shifted $\sim 0.75\,\mathrm{mag}$ upward.
+Figure~\ref{fig:field-iso} places those exact same three isochrones onto the
+$d<100\,\mathrm{pc}$ field sample ($N=21{,}964$). In the mixed solar
+neighbourhood, stars spread broadly across the subgiant turnoff, giant branch,
+and metallicity-widened main sequence --- demonstrating visually why no single
+age or composition describes a composite field population.
 
 \begin{figure}[H]
   \centering
@@ -59,11 +92,17 @@ tracks on a volume-limited field --- a mix of ages, not one fit.
   \label{fig:field-iso}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item Heuristic Pleiades membership ($\approx 1{,}097$ stars) aligns with
-    didactic solar-[Fe/H] overlays at 50--150\,Myr, including a binary sequence.
-  \item The same tracks fail on a mixed-age volume field --- overlays guide
-    morphology reading, not fitted ages.
-  \item Membership windows and $A_V=0$ tracks remain stated approximations.
+  \item Kinematic selection inside a $2^{\circ}$ Pleiades cone retains
+    $N=1{,}097$ members (of $2{,}267$ cone stars) that trace a tight coeval
+    sequence aligned with didactic $50$--$150\,\mathrm{Myr}$ solar-metallicity
+    tracks, complete with a resolved parallel binary sequence.
+  \item Overlaying the same tracks onto the $d<100\,\mathrm{pc}$ field sample
+    ($N=21{,}964$) fails to capture the broad turnoff and giant branch,
+    confirming that the local field is a multi-age, multi-metallicity composite
+    (Estimator/definition variance --- Budget~3).
+  \item Rectangular $(\parallax,\pmra,\pmdec)$ membership windows and $A_V=0$
+    tracks remain stated approximations whose boundaries govern retained
+    membership count $N(\theta)$ (Estimator/definition variance --- Budget~3).
 }

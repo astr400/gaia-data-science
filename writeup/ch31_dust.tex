@@ -1,44 +1,69 @@
 \section{Dust, extinction, and reddening}
 
-\subsection{Concept}
+\paragraph{Concept}
 
-Dust reddens and dims stars. The simple model is selective extinction,
-$A_V = R_V\,E(B-V)$, with analogous shifts in Gaia bands. Broad Gaia
-passbands imply colour- and extinction-dependent $R_G$ ratios, so the
-$A_V$ form is a conceptual anchor. Before per-star corrections, compare
-sightlines: the Galactic plane should look redder and more scattered than
-the poles \citep{Chen2019}.
+Interstellar dust grains absorb and scatter starlight, simultaneously dimming
+apparent brightness (\textbf{extinction}, $A_\lambda$) and shifting observed
+colours redward (\textbf{reddening}, or colour excess $E(\BpRp)$, because dust
+scatters blue photons more strongly than red ones). A standard textbook model
+relates visual extinction to colour excess through a constant
+selective-extinction ratio $A_V = R_V\,E(B-V)$, with analogous linear scalings
+in Gaia's passbands. Because Gaia's $G$ and BP filters span wide optical
+wavelength ranges, however, the effective extinction ratio
+$R_G = A_G / E(\BpRp)$ varies with stellar effective temperature and total dust
+column, making the linear $A_V$ law a conceptual anchor rather than an exact
+per-star formula. Before applying per-star pipeline corrections in
+Section~4.1, comparing geometric sightlines tests the dust model directly:
+lines of sight piercing the dust-rich Galactic mid-plane should appear
+systematically redder and more dispersed than sightlines looking out toward
+the dust-poor Galactic poles \citep{Chen2019}.
 
-\subsection{Terms \& DR4 columns}
+\paragraph{Terms \& DR4 columns}
 
 \begin{center}
 \begin{tabular}{@{}lp{0.55\linewidth}@{}}
 \toprule
 Term & Meaning \\
 \midrule
-Extinction / reddening & Dimming $A_\lambda$; colour excess \\
-Sightline & Line of sight fixed by $(l,b)$ \\
+Extinction $A_\lambda$ & Dust dimming of apparent brightness (mag) \\
+Reddening $E(\BpRp)$ & Wavelength-selective colour excess (mag) \\
+Sightline $(l,b)$ & Line of sight by Galactic longitude / latitude \\
+Reddening vector & $(\Delta(\BpRp),\,\Delta\MG)$ dust displacement on the CMD \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\subsection{Mathematics}
+\paragraph{Mathematics}
 
-Geometric splits $|b|<10^\circ$ (plane) vs $|b|>50^\circ$ (high latitude), same
-baseline quality family. No star-by-star $A_G$ here (that is Section~4.1).
+We partition the baseline field parent (Section~1.4) by Galactic latitude into
+a low-latitude mid-plane slab ($|b|<10^{\circ}$) and high-latitude polar caps
+($|b|>50^{\circ}$) under identical quality cuts, without subtracting per-star
+$A_G$ estimates.
 
 \samplecard
   {Field CMD parent (Section~1.4) split by Galactic latitude $|b|$}
-  {Baseline quality; no per-star $A_G$ correction}
-  {Plane ($|b|<10^\circ$) $N=96{,}100$; high latitude ($|b|>50^\circ$) $N=13{,}713$}
-  {Sightline mix of distances; blends more common in the plane; plane fraction
-   carries HEALPix design variance (Section~1.1)}
+  {Baseline quality; geometric $|b|<10^{\circ}$ vs $|b|>50^{\circ}$; no per-star
+   $A_G$}
+  {Plane $|b|<10^{\circ}$ $N=96{,}100$ ($43.9\%$); high latitude $|b|>50^{\circ}$
+   $N=13{,}713$ ($6.3\%$)}
+  {Sightline mix of distances/ages; blends denser near the plane; plane
+   fraction carries HEALPix design variance (Section~1.1)}
 
-\subsection{Gaia analysis}
+\paragraph{Gaia analysis}
 
-Figures~\ref{fig:extinction-cmd}--\ref{fig:extinction-colour}: the plane CMD
-is redder and more scattered; the colour histogram shifts red. Section~4.1
-applies catalogue $A_G$ as the correction.
+Figures~\ref{fig:extinction-cmd} and~\ref{fig:extinction-colour} contrast the
+mid-plane and high-latitude populations before any per-star dust correction.
+In Figure~\ref{fig:extinction-cmd}, the high-latitude CMD ($|b|>50^{\circ}$,
+$N=13{,}713$) collapses onto narrow, tightly defined main-sequence and giant
+ridges because sightlines looking out of the Galactic disk traverse minimal
+interstellar dust. By contrast, the mid-plane CMD ($|b|<10^{\circ}$,
+$N=96{,}100$) smears downward and rightward along the reddening vector,
+broadening the main sequence and stretching the core-helium-burning red clump
+into an elongated diagonal streak. Figure~\ref{fig:extinction-colour}
+confirms this displacement quantitatively: the normalised $\BpRp$ colour
+histogram shifts systematically redward in the plane relative to the
+high-latitude caps. Section~4.1 evaluates how well catalogue $A_G$ and
+$E(\BpRp)$ labels recover the underlying unreddened sequences.
 
 \begin{figure}[H]
   \centering
@@ -54,12 +79,18 @@ applies catalogue $A_G$ as the correction.
   \label{fig:extinction-colour}
 \end{figure}
 
-\subsection{Key findings}
+\paragraph{Key findings}
 \keyfindings{
-  \item At fixed quality cuts, the plane ($|b|<10^\circ$) CMD is redder and more
-    scattered than high latitude ($|b|>50^\circ$).
-  \item Colour histograms shift red toward the plane ($N=96{,}100$ vs
-    $13{,}713$).
-  \item Sightline geometry shows dust before per-star $A_G$ corrections
-    (Section~4.1).
+  \item At fixed astrometric and photometric quality floors, the Galactic
+    mid-plane CMD ($|b|<10^{\circ}$, $N=96{,}100$) is markedly redder and more
+    dispersed than the high-latitude CMD ($|b|>50^{\circ}$, $N=13{,}713$),
+    demonstrating differential sightline extinction before per-star corrections
+    (Estimator/definition variance --- Budget~3).
+  \item Normalised $\BpRp$ colour distributions shift redward toward the
+    Galactic equator, while the red clump stretches diagonally along the
+    reddening vector.
+  \item Because the mid-plane fraction carries tile-to-tile clustering
+    uncertainty ($0.439\pm 0.020$, Sampling design --- Budget~2), sightline
+    counts reflect the HEALPix sampling footprint alongside Galactic disk
+    structure.
 }
