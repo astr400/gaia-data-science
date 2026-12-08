@@ -1,5 +1,4 @@
-#!/usr/bin/env python3
-"""Build Phase-9 NSS solution-type census (one capped selection per major solution_type)."""
+"""Build Phase-9 NSS solution-type census on the shared field-parent sky footprint."""
 
 from __future__ import annotations
 
@@ -16,13 +15,18 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_selection, write_simple_manifest
+from gaia_common.query_cache import (
+    ONE_PERCENT_SKY_FRACTION,
+    fetch_selection,
+    write_simple_manifest,
+)
 from gaia_common.sample import load_sample
 
 
 ANALYSIS_ID = "16-01-nss-solution-census"
+PARENT_ID = "01-poc-hr-diagram"
 
-# Major families, each capped near TARGET_PER_TYPE — not a full NSS download.
+# Major families on the shared 1% sky fraction (not per-type target_n quotas).
 # OrbitalPoorlyConstrained aborts on public TAP with period cuts — omit.
 SOLUTION_TYPES = (
     "Orbital",
@@ -40,26 +44,30 @@ TYPE_COLORS = {
     "OrbitalAlternative": "C4",
 }
 
+SKY_FRACTION = ONE_PERCENT_SKY_FRACTION
 
-TARGET_PER_TYPE = 2500
-
-_SELECT = (
-    "s.source_id, s.ra, s.dec, s.l, s.b,\n"
-    "  s.parallax, s.parallax_over_error,\n"
-    "  s.phot_g_mean_mag, s.bp_rp, s.ruwe,\n"
-    "  n.solution_type, n.period, n.eccentricity, n.significance"
+_NSS_SELECT = (
+    "n.source_id, n.solution_type, n.period, n.eccentricity, n.significance"
+)
+_PARENT_COLS = (
+    "source_id",
+    "ra",
+    "dec",
+    "l",
+    "b",
+    "parallax",
+    "parallax_over_error",
+    "phot_g_mean_mag",
+    "bp_rp",
+    "ruwe",
 )
 
 
-def _from_where_for(solution_type: str) -> str:
+def _from_where_nss_only(solution_type: str) -> str:
+    """HEALPix on NSS alone (no gaia_source join — avoids TAP ABORTs)."""
     return f"""
 FROM gaiadr4.nss_two_body_orbit AS n
-JOIN gaiadr4.gaia_source AS s USING (source_id)
 WHERE n.solution_type = '{solution_type}'
-  AND s.parallax_over_error >= 10
-  AND s.parallax > 0
-  AND s.bp_rp IS NOT NULL
-  AND s.phot_g_mean_mag IS NOT NULL
   AND n.period > 0
 """.strip()
 
@@ -113,7 +121,7 @@ def export_figures(frame: pd.DataFrame, fig_dir) -> list[str]:
     ax.set_xticks(range(len(counts)))
     ax.set_xticklabels(list(counts.index), rotation=30, ha="right", fontsize=8)
     ax.set_ylabel("Stars retained")
-    ax.set_title(f"NSS solution_type counts (capped near N={TARGET_PER_TYPE})")
+    ax.set_title("NSS solution_type counts (shared parent sky footprint)")
     for i, v in enumerate(counts.values):
         ax.text(i, v + max(counts.values) * 0.02, f"{int(v):,}", ha="center", fontsize=7)
     fig.tight_layout()
@@ -121,59 +129,6 @@ def export_figures(frame: pd.DataFrame, fig_dir) -> list[str]:
     fig.savefig(out2, dpi=160)
     plt.close(fig)
     figures.append(out2.name)
-
-    # Period histograms by type — density per log10(P) so long-P families stay visible.
-    fig, ax = plt.subplots(figsize=(8.5, 5.5))
-    bins = np.logspace(-1, 4, 40)
-    log_widths = np.diff(np.log10(bins))
-    for stype, color in TYPE_COLORS.items():
-        sub = frame.loc[
-            (frame["solution_type"] == stype)
-            & frame["period"].notna()
-            & (frame["period"] > 0)
-        ]
-        if len(sub) < 20:
-            continue
-        hist_counts, _ = np.histogram(sub["period"].to_numpy(dtype=float), bins=bins)
-        dens = hist_counts / (hist_counts.sum() * log_widths)
-        ax.stairs(dens, bins, color=color, lw=1.6, label=stype, alpha=0.9)
-    ax.set_xscale("log")
-    ax.set_xlabel("Orbital period (day)")
-    ax.set_ylabel(r"Density per $\log_{10}(P/\mathrm{day})$")
-    ax.set_title("Period distributions by NSS solution_type")
-    ax.legend(loc="upper right", fontsize=7)
-    fig.tight_layout()
-    out3 = fig_dir / "nss_period_by_type.png"
-    fig.savefig(out3, dpi=160)
-    plt.close(fig)
-    figures.append(out3.name)
-
-    # RUWE diverge: fraction with RUWE>1.4 by solution type.
-    fig, ax = plt.subplots(figsize=(9.0, 4.8))
-    fracs = []
-    for stype in TYPE_COLORS:
-        sub = frame.loc[frame["solution_type"] == stype]
-        if sub.empty or "ruwe" not in sub.columns:
-            fracs.append(0.0)
-            continue
-        fracs.append(float((sub["ruwe"] > 1.4).mean()))
-    ax.bar(
-        range(len(TYPE_COLORS)),
-        fracs,
-        color=[TYPE_COLORS[k] for k in TYPE_COLORS],
-        alpha=0.85,
-    )
-    ax.set_xticks(range(len(TYPE_COLORS)))
-    ax.set_xticklabels(list(TYPE_COLORS), rotation=30, ha="right", fontsize=8)
-    ax.set_ylabel(r"Fraction with RUWE $> 1.4$")
-    ax.set_ylim(0, 1.05)
-    ax.set_title("NSS solutions vs RUWE proxy (diverge)")
-    ax.axhline(0.5, color="k", ls="--", lw=0.8, alpha=0.5)
-    fig.tight_layout()
-    out4 = fig_dir / "nss_ruwe_fraction_by_type.png"
-    fig.savefig(out4, dpi=160)
-    plt.close(fig)
-    figures.append(out4.name)
 
     (fig_dir / "export_meta.json").write_text(
         json.dumps(
@@ -195,35 +150,60 @@ def main() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
+    parent_paths = analysis_paths(PARENT_ID)
+    parent = load_sample(parent_paths.sample_parquet_path)
+    missing = [c for c in _PARENT_COLS if c not in parent.columns]
+    if missing:
+        raise RuntimeError(f"Parent sample missing columns: {missing}")
+    parent_by_id = parent[_PARENT_COLS].drop_duplicates("source_id")
+    print(f"  parent {PARENT_ID}: {len(parent_by_id):,} source_ids", flush=True)
+
     parts: list[pd.DataFrame] = []
     query_meta: list[dict] = []
     for stype in SOLUTION_TYPES:
         safe = stype.lower().replace(" ", "_")
         try:
+            # Shared level-8 sky fraction on NSS alone; photometry from parent merge.
             fetched = fetch_selection(
-                _SELECT,
-                _from_where_for(stype),
+                _NSS_SELECT,
+                _from_where_nss_only(stype),
                 name=f"nss_{safe}",
                 cache_dir=paths.cache_dir,
-                target_n=TARGET_PER_TYPE,
+                sky_fraction=SKY_FRACTION,
+                source_id_column="n.source_id",
+                try_count=False,
+                max_pixels_per_query=50,
             )
         except Exception as exc:  # noqa: BLE001
             print(f"  SKIP {stype}: {exc}", flush=True)
             continue
-        parts.append(fetched.frame)
-        query_meta.append(fetched.meta(f"nss_{safe}") | {"solution_type": stype})
-        print(f"  {stype}: {len(fetched.frame)} ({fetched.sampling_mode}, total {fetched.n_total})", flush=True)
+        nss = fetched.frame
+        if nss.empty:
+            print(f"  {stype}: 0 NSS rows in sky footprint", flush=True)
+            query_meta.append(fetched.meta(f"nss_{safe}") | {"solution_type": stype})
+            continue
+        merged = nss.merge(parent_by_id, on="source_id", how="inner")
+        parts.append(merged)
+        meta = fetched.meta(f"nss_{safe}") | {
+            "solution_type": stype,
+            "n_rows_nss_sky": int(len(nss)),
+            "n_rows_parent_overlap": int(len(merged)),
+            "sampling_mode": "derived",
+        }
+        query_meta.append(meta)
+        print(
+            f"  {stype}: NSS sky={len(nss):,} ∩ parent={len(merged):,} "
+            f"(level-{fetched.healpix_level} K={fetched.n_pixels})",
+            flush=True,
+        )
     if not parts:
         raise RuntimeError("No NSS solution-type joins succeeded")
 
     frame = pd.concat(parts, ignore_index=True)
-    # Keep first solution_type per source for unique CMD overlay; retain all for counts/hist.
     frame_unique = frame.drop_duplicates("source_id", keep="first")
     frame_unique = add_absolute_g_mag(frame_unique)
     frame = add_absolute_g_mag(frame)
-    # Prefer unique for CMD export sample parquet (cleaner); store full in quests.
     frame_unique.to_parquet(paths.sample_parquet_path, index=False)
-    # Also cache full multi-type frame for period/RUWE panels.
     full_path = paths.cache_dir / "nss_all_types.parquet"
     frame.to_parquet(full_path, index=False)
 
@@ -233,8 +213,9 @@ def main() -> None:
         frame=frame_unique,
         queries=query_meta,
         notes=(
-            "NSS census by solution_type (complete or HEALPix pixel sample per type); "
-            "CMD/period/RUWE diverge; "
+            f"NSS census: shared {SKY_FRACTION:.0%} level-8 sky draw on "
+            "nss_two_body_orbit, then inner-merge to field parent photometry "
+            "(class mix = one sky fraction; avoids nss⋈gaia_source TAP joins); "
             f"full stacked frame also at {full_path.name}."
         ),
         table="gaiadr4.nss_two_body_orbit⋈gaia_source",
@@ -249,7 +230,8 @@ def main() -> None:
             md_cell(
                 """# NSS solution-type census
 
-Major `nss_two_body_orbit.solution_type` families joined to `gaia_source`.
+Major `nss_two_body_orbit.solution_type` families on the shared field-parent
+sky footprint, with photometry merged locally from the parent.
 Types **diverge** in CMD locus, period distribution, and overlap with the
 RUWE$>1.4$ proxy.
 
@@ -278,8 +260,8 @@ display(frame['solution_type'].value_counts().to_frame('N'))
             ),
             md_cell(
                 "# Notes\n\n"
-                "- Per `solution_type`: complete if small, else every row in a uniform "
-                "random HEALPix pixel sample — not a full NSS download.\\n"
+                "- Per `solution_type`: HEALPix sky cluster on NSS alone, then "
+                "inner-merge to the shared field parent (avoids heavy TAP joins).\\n"
                 "- RUWE is a proxy; orbital solutions are the correction path — they are not identical.\\n"
                 "- DataLink epoch products remain deferred while the archive endpoint is down."
             ),

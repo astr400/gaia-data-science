@@ -20,7 +20,7 @@ from gaia_common.query_cache import fetch_selection, write_simple_manifest
 
 ANALYSIS_ID = "13-01-ap-chem-abundances"
 
-TARGET_N = 5000
+SKY_FRACTION = 0.01
 
 SELECT = """
 s.source_id, s.ra, s.dec, s.l, s.b,
@@ -174,11 +174,9 @@ def main() -> None:
         FROM_WHERE,
         name="ap_chem_rvs_join",
         cache_dir=paths.cache_dir,
-        target_n=TARGET_N,
+        sky_fraction=SKY_FRACTION,
         try_count=False,
-        n_total=10_000_000,
         max_pixels_per_query=50,
-        rows_per_query=8000,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -188,8 +186,9 @@ def main() -> None:
         frame=frame,
         queries=[fetched.meta("ap_chem_rvs_join")],
         notes=(
-            "ap_chem abundances ⋈ ap_rvs ⋈ gaia_source; random HEALPix pixel sample with Mg required; "
-            "Mg vs [α/Fe] and Ca vs Mg diverge beats."
+            "ap_chem abundances ⋈ ap_rvs ⋈ gaia_source; Mg required; "
+            f"shared {fetched.sample_fraction:.2%} level-{fetched.healpix_level} "
+            f"sky cluster (K={fetched.n_pixels}); Mg vs [α/Fe] and Ca vs Mg diverge beats."
         ),
         table="gaiadr4.ap_chem⋈ap_rvs⋈gaia_source",
     )

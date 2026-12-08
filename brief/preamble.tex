@@ -1,0 +1,36 @@
+% ---------- Document Class ----------
+\documentclass[11pt,letterpaper]{article}
+
+% ---------- Encoding & language ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[english]{babel}
+
+% ---------- Font ----------
+% Latin Modern for full Greek/math glyphs ($\varpi$, $\neq$, $\cup$, \ldots).
+\usepackage{lmodern}
+
+% ---------- Gaia macros + layout helpers ----------
+\usepackage{gaiads}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}
+\titleformat{\section}{\large\bfseries}{\thesection}{0.5em}{}
+\titleformat{\paragraph}[hang]{\normalfont\normalsize\bfseries}{}{0pt}{}
+\titlespacing*{\paragraph}{0pt}{1.1ex plus 0.3ex minus 0.2ex}{0.4ex}
+
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+
+% Reuse handbook-gathered figures; brief does not maintain a second gather tree.
+\graphicspath{{../writeup/figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}

@@ -11,6 +11,7 @@ from gaia_common.sample import (
     DEFAULT_N_PIXELS,
     DEFAULT_PARALLAX_OVER_ERROR_MIN,
     DEFAULT_PIXELS_PER_QUERY,
+    ONE_PERCENT_N_PIXELS,
     SampleConfig,
     build_count_adql,
     build_sample_adql,
@@ -37,7 +38,11 @@ def main(argv: list[str] | None = None) -> int:
         "--n-pixels",
         type=int,
         default=DEFAULT_N_PIXELS,
-        help="Number of random HEALPix level-8 pixels (sample fraction = n / 786432)",
+        help=(
+            f"Number of random HEALPix level-8 pixels (default {DEFAULT_N_PIXELS}; "
+            f"1% sky = {ONE_PERCENT_N_PIXELS}; fraction = n / 786432). "
+            "Published handbook figures stay on the default until regenerated."
+        ),
     )
     parser.add_argument(
         "--pixels-per-query",

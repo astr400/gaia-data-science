@@ -58,6 +58,9 @@ N_PIXELS = 12 * 4**HEALPIX_LEVEL  # 786,432 pixels of ≈0.052 deg²
 SOURCE_IDS_PER_PIXEL = 2**35 * 4 ** (12 - HEALPIX_LEVEL)
 PIXEL_SEED = 20261205
 DEFAULT_N_PIXELS = 1_400
+# Shared 1% sky footprint (same permutation prefix as DEFAULT_N_PIXELS).
+# Handbook figures stay on DEFAULT_N_PIXELS until a follow-on regenerates them.
+ONE_PERCENT_N_PIXELS = round(0.01 * N_PIXELS)  # 7,864
 DEFAULT_PIXELS_PER_QUERY = 100
 DEFAULT_WORKERS = 4
 DEFAULT_PARALLAX_OVER_ERROR_MIN = 10.0

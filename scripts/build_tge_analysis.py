@@ -22,7 +22,7 @@ ANALYSIS_ID = "14-01-tge-vs-stellar-extinction"
 
 # Two-step fetch: star⋈ap_xp first (archive aborts heavy 3-way joins), then
 # map_opt rows for the HEALPix-9 ids implied by source_id (level-12 = // 2^35).
-TARGET_N = 5000
+SKY_FRACTION = 0.01
 
 STARS_SELECT = """
 s.source_id, s.ra, s.dec, s.l, s.b,
@@ -187,11 +187,9 @@ def main() -> None:
         STARS_FROM_WHERE,
         name="stars_apxp_ag",
         cache_dir=paths.cache_dir,
-        target_n=TARGET_N,
+        sky_fraction=SKY_FRACTION,
         try_count=False,
-        n_total=10_000_000,
         max_pixels_per_query=50,
-        rows_per_query=8000,
     )
     stars = fetched.frame.copy()
     stars["healpix_tge"] = _healpix9(stars["source_id"].to_numpy())
@@ -214,7 +212,9 @@ def main() -> None:
             },
         ],
         notes=(
-            "Two-step: gaia_source⋈ap_xp, then map_opt HEALPix-9 chunks joined locally; "
+            "Two-step: gaia_source⋈ap_xp "
+            f"(shared {fetched.sample_fraction:.2%} level-{fetched.healpix_level} "
+            f"K={fetched.n_pixels}), then map_opt HEALPix-9 chunks joined locally; "
             "stellar A0 vs total-column TGE diverge."
         ),
         table="gaiadr4.gaia_source⋈ap_xp + total_galactic_extinction_map_opt",

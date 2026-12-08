@@ -1,8 +1,9 @@
 ---
 name: gaia-data-science-style
 description: >-
-  Applies gaia-data-science house style: numbered analyses vs single writeup PDF.
-  Use when scaffolding analyses, notebooks, plan.md, or editing writeup/.
+  Applies gaia-data-science house style: numbered analyses, handbook PDF, and
+  findings brief. Use when scaffolding analyses, notebooks, plan.md, or editing
+  writeup/ or brief/.
 ---
 
 # Gaia data-science style
@@ -13,6 +14,7 @@ description: >-
 
 - `analyses/<NN>-…/` — notebooks, scripts, `img/` (no LaTeX PDF).
 - `writeup/` — Gaia Data Analysis Handbook (`uv run build-writeup` → `writeup/main.pdf`).
+- `brief/` — findings TLDR (`uv run build-brief` → `brief/main.pdf`; reuses `writeup/figures/`).
 
 ## Handbook map (five parts)
 

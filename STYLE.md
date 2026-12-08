@@ -4,7 +4,7 @@ House style for Gaia DR4 **analyses** and the single **Gaia Data Analysis Handbo
 
 Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeup are separate trees**: notebooks explore under `analyses/`; one handbook PDF lives under repo-root [`writeup/`](writeup/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
 
-Cross-cutting Markdown: [`reports/`](reports/). Canonical PDF: [`writeup/main.pdf`](writeup/main.pdf).
+Cross-cutting Markdown: [`reports/`](reports/). Canonical handbook: [`writeup/main.pdf`](writeup/main.pdf). Findings brief: [`brief/main.pdf`](brief/main.pdf).
 
 ## Separation
 
@@ -12,6 +12,7 @@ Cross-cutting Markdown: [`reports/`](reports/). Canonical PDF: [`writeup/main.pd
 | --- | --- | --- |
 | `analyses/<id>/` | `plan.md`, notebooks, scripts, `img/` figures, cache under `GAIA_DS_CACHE_ROOT` | LaTeX / `main.pdf` |
 | `writeup/` | Gaia Data Analysis Handbook (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
+| `brief/` | Findings TLDR PDF (`main.tex` → `main.pdf`); five themes + hero figures | Chapter pedagogy; Sample Cards; TAP |
 
 ## Pedagogy (dual mission)
 
@@ -77,7 +78,7 @@ analyses/<analysis-id>/
 └── img/              # figures consumed by writeup/scripts/01_gather_figures.py
 ```
 
-## Writeup (single PDF)
+## Writeup (canonical handbook PDF)
 
 ```text
 writeup/
@@ -93,10 +94,22 @@ writeup/
 └── rubric/
 ```
 
+## Brief (companion findings PDF)
+
+```text
+brief/
+├── main.tex      # five themes + budgets + non-claims
+└── preamble.tex  # gaiads; graphicspath → writeup/figures/
+```
+
+Hard numbers and claims must match handbook Key findings / Sample Cards. No second figure gather — reuse `writeup/figures/` after `build-writeup`.
+
 ```bash
 uv run build-writeup
 uv run build-writeup --clean
 uv run build-writeup --skip-exporters
+uv run build-brief
+uv run build-brief --clean
 ```
 
 ## Notebook
@@ -116,4 +129,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.
+DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); findings-brief pointer: [`reports/findings-brief.md`](reports/findings-brief.md); the review guide is the dense claim checklist.

@@ -1,6 +1,6 @@
 # gaia-data-science
 
-Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeup/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
+Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeup/main.pdf`), a short **findings brief** (`brief/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
 
 ## Setup
 
@@ -9,7 +9,7 @@ uv sync
 uv run python -m ipykernel install --sys-prefix --name gaia-data-science
 ```
 
-Requires Python ≥ 3.12 and network access to the [Gaia ESA Archive](https://gea.esac.esa.int/archive/). The writeup PDF needs TeX Live (`pdflatex`; optional `latexmk`).
+Requires Python ≥ 3.12 and network access to the [Gaia ESA Archive](https://gea.esac.esa.int/archive/). Handbook and brief PDFs need TeX Live (`pdflatex`; optional `latexmk`).
 
 ## Cache layout
 
@@ -32,22 +32,28 @@ In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<i
 uv run fetch-gaia-sample --status
 uv run fetch-gaia-sample --max-new-chunks 5
 uv run fetch-gaia-sample --assemble-only
+# Shared 1% sky footprint (7,864 level-8 pixels; resumes past the cached 1,400-pixel prefix).
+# Handbook Sample Cards stay on the default 1,400-pixel parent until regenerated.
+uv run fetch-gaia-sample --n-pixels 7864
 ```
 
-## Analyses vs writeup
+## Analyses vs writeup vs brief
 
 | Tree | Role |
 | --- | --- |
 | [`analyses/`](analyses/) | Numbered concept demos (notebooks + `img/`) |
 | [`writeup/`](writeup/) | Gaia Data Analysis Handbook → [`writeup/main.pdf`](writeup/main.pdf) |
+| [`brief/`](brief/) | Findings TLDR → [`brief/main.pdf`](brief/main.pdf) |
 
 ```bash
 uv run jupyter lab analyses/01-poc-hr-diagram/notebooks/01-poc-hr-diagram.ipynb
 uv run build-writeup
 uv run build-writeup --clean
+uv run build-brief
+uv run build-brief --clean
 ```
 
-House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
+`build-brief` reuses figures already gathered under `writeup/figures/` (run `build-writeup` first). House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
 
 ## Analyses
 
@@ -82,12 +88,14 @@ House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
 
 Roadmap: [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeup/main.pdf`](writeup/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  
+Findings brief: [`brief/main.pdf`](brief/main.pdf) — pointer [`reports/findings-brief.md`](reports/findings-brief.md).  
 Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md).
 
 ## Reports
 
 - [`reports/gaia-dr4-release.md`](reports/gaia-dr4-release.md) — DR4 release briefing (size, processing, selection, known issues)
 - [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md) — thin pointer to `writeup/main.pdf`
+- [`reports/findings-brief.md`](reports/findings-brief.md) — thin pointer to `brief/main.pdf`
 - [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — writeup review synthesis / claim checklist
 - [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md) — concept roadmap
 - [`reports/gaia-dr4-gaia-source-fields.md`](reports/gaia-dr4-gaia-source-fields.md) — field guide

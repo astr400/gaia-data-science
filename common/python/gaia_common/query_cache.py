@@ -12,7 +12,13 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from gaia_common.sample import N_PIXELS, PIXEL_SEED, sha256_file
+from gaia_common.sample import (
+    HEALPIX_LEVEL,
+    N_PIXELS,
+    PIXEL_SEED,
+    pixel_order,
+    sha256_file,
+)
 from gaia_common.tap import run_adql
 
 
@@ -54,6 +60,7 @@ def fetch_adql_cached(
     name: str,
     verbose: bool = True,
     prefer_sync: bool = False,
+    retries: int = 4,
 ) -> pd.DataFrame:
     """Run ADQL once; cache under ``cache_dir/quests/`` keyed by name+query hash."""
     quests = cache_dir / "quests"
@@ -67,7 +74,9 @@ def fetch_adql_cached(
 
     if verbose:
         print(f"[quest] {name} → TAP …", flush=True)
-    frame = _frame_for_parquet(run_adql(query, verbose=verbose, prefer_sync=prefer_sync))
+    frame = _frame_for_parquet(
+        run_adql(query, verbose=verbose, prefer_sync=prefer_sync, retries=retries)
+    )
     tmp = quests / f"{stem}.parquet.tmp"
     frame.to_parquet(tmp, index=False)
     tmp.replace(parquet_path)
@@ -89,13 +98,18 @@ def fetch_adql_cached(
 SAMPLING_MODES = ("complete", "healpix_cluster", "cone_complete", "derived")
 
 # Prefer level 8 for join draws under archive load (L8×50 finishes in ~11 s
-# with margin; L7×80 can COMPLETE but HTTP polls often drop). Fall back
-# coarser if K exceeds the ADQL clause budget.
+# with margin; L7×80 can COMPLETE but HTTP polls often drop).
 SAMPLE_LEVELS = (8, 7, 6, 5, 4)
-MAX_SAMPLE_PIXELS = 600
+# Probe COUNT budget (not the science-sample pixel list size).
+MAX_PROBE_PIXELS = 600
+# Max total selected pixels for target_n auto-draws. Large enough for a 1%
+# level-8 list (7,864); per-request size stays DEFAULT_MAX_PIXELS_PER_QUERY.
+MAX_SAMPLE_PIXELS = 8_000
 # Cap pixels per request for multi-table joins (see skill ladder notes).
 DEFAULT_MAX_PIXELS_PER_QUERY = 50
 PROBE_LEVEL = 5
+# Shared handbook sky fraction (matches sample.ONE_PERCENT_N_PIXELS / N_PIXELS).
+ONE_PERCENT_SKY_FRACTION = 0.01
 
 
 def n_pixels_at(level: int) -> int:
@@ -103,6 +117,9 @@ def n_pixels_at(level: int) -> int:
 
 
 def pixel_order_at(level: int, seed: int = PIXEL_SEED) -> np.ndarray:
+    """Permutation at ``level``. Level 8 matches :func:`sample.pixel_order`."""
+    if level == HEALPIX_LEVEL:
+        return pixel_order(seed)
     return np.random.default_rng(seed + level).permutation(n_pixels_at(level))
 
 
@@ -155,20 +172,187 @@ def _count_cached(from_where: str, *, cache_dir: Path, name: str, verbose: bool)
     return int(frame["n"].iloc[0])
 
 
+def _fetch_source_id_range(
+    select: str,
+    from_where: str,
+    *,
+    column: str,
+    lo: int,
+    hi: int,
+    name: str,
+    cache_dir: Path,
+    verbose: bool,
+    min_width: int,
+) -> pd.DataFrame:
+    """Fetch one ``source_id`` BETWEEN range; on UWS ABORT, split the range."""
+    adql = f"SELECT\n  {select}\n{from_where}\n  AND {column} BETWEEN {lo} AND {hi}"
+    try:
+        return fetch_adql_cached(
+            adql, cache_dir=cache_dir, name=name, verbose=verbose, retries=2
+        )
+    except Exception as exc:  # noqa: BLE001
+        span = hi - lo + 1
+        if not _is_uws_abort(exc) or span <= min_width:
+            raise
+        mid = lo + span // 2
+        if verbose:
+            print(
+                f"  UWS ABORT on {column} [{lo}, {hi}] ({name}); "
+                f"splitting at {mid}",
+                flush=True,
+            )
+        left = _fetch_source_id_range(
+            select,
+            from_where,
+            column=column,
+            lo=lo,
+            hi=mid - 1,
+            name=f"{name}_a",
+            cache_dir=cache_dir,
+            verbose=verbose,
+            min_width=min_width,
+        )
+        right = _fetch_source_id_range(
+            select,
+            from_where,
+            column=column,
+            lo=mid,
+            hi=hi,
+            name=f"{name}_b",
+            cache_dir=cache_dir,
+            verbose=verbose,
+            min_width=min_width,
+        )
+        return pd.concat([left, right], ignore_index=True)
+
+
 def _fetch_slices(
     select: str, from_where: str, *, column: str, n_expected: int, rows_per_query: int,
     name: str, cache_dir: Path, verbose: bool,
 ) -> pd.DataFrame:
     """Every row of the selection, in contiguous all-sky ``source_id`` slices."""
+    # Prefer finer slices for dense selections (volume sphere); abort-halve if needed.
     n_slices = max(1, -(-n_expected // rows_per_query))
     width = 2**35 * 4**4  # level-8 pixel
+    min_width = width  # do not split below one level-8 pixel
     edges = [round(i * N_PIXELS / n_slices) for i in range(n_slices + 1)]
     parts = []
     for i in range(n_slices):
         lo, hi = edges[i] * width, edges[i + 1] * width - 1
-        adql = f"SELECT\n  {select}\n{from_where}\n  AND {column} BETWEEN {lo} AND {hi}"
-        parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_s{i:03d}", verbose=verbose))
+        parts.append(
+            _fetch_source_id_range(
+                select,
+                from_where,
+                column=column,
+                lo=lo,
+                hi=hi,
+                name=f"{name}_s{i:03d}",
+                cache_dir=cache_dir,
+                verbose=verbose,
+                min_width=min_width,
+            )
+        )
     return pd.concat(parts, ignore_index=True)
+
+
+def _is_uws_abort(exc: BaseException) -> bool:
+    return "ABORTED" in str(exc).upper()
+
+
+def _fetch_healpix_batch(
+    full_adql: str,
+    *,
+    level: int,
+    pixels: np.ndarray,
+    column: str,
+    name: str,
+    cache_dir: Path,
+    verbose: bool,
+) -> pd.DataFrame:
+    """Fetch one pixel batch; on UWS ABORT, halve pixels and retry sub-batches."""
+    pixels = np.asarray(pixels, dtype=np.int64)
+    if len(pixels) == 0:
+        return pd.DataFrame()
+    clause = pixel_clause_at(level, pixels, column)
+    adql = f"{full_adql}\n  AND {clause}"
+    try:
+        # Few same-size retries: ABORT should shrink, not hammer the same clause.
+        return fetch_adql_cached(
+            adql, cache_dir=cache_dir, name=name, verbose=verbose, retries=2
+        )
+    except Exception as exc:  # noqa: BLE001
+        if not _is_uws_abort(exc) or len(pixels) <= 1:
+            raise
+        mid = max(1, len(pixels) // 2)
+        if verbose:
+            print(
+                f"  UWS ABORT on {len(pixels)} pixels ({name}); "
+                f"halving → {mid} + {len(pixels) - mid}",
+                flush=True,
+            )
+        left = _fetch_healpix_batch(
+            full_adql,
+            level=level,
+            pixels=pixels[:mid],
+            column=column,
+            name=f"{name}_h0",
+            cache_dir=cache_dir,
+            verbose=verbose,
+        )
+        right = _fetch_healpix_batch(
+            full_adql,
+            level=level,
+            pixels=pixels[mid:],
+            column=column,
+            name=f"{name}_h1",
+            cache_dir=cache_dir,
+            verbose=verbose,
+        )
+        return pd.concat([left, right], ignore_index=True)
+
+
+def _fetch_healpix_cluster(
+    select: str,
+    from_where: str,
+    *,
+    name: str,
+    cache_dir: Path,
+    level: int,
+    k: int,
+    source_id_column: str,
+    max_pixels_per_query: int,
+    n_total: int | None,
+    n_total_is_estimate: bool,
+    verbose: bool,
+) -> SelectionFetch:
+    full_adql = f"SELECT\n  {select}\n{from_where}"
+    pixels = pixel_order_at(level)[:k]
+    per_batch = max(1, min(max_pixels_per_query, k))
+    parts: list[pd.DataFrame] = []
+    for i in range(0, k, per_batch):
+        batch = pixels[i : i + per_batch]
+        batch_name = f"{name}_L{level}_b{i // per_batch:03d}"
+        parts.append(
+            _fetch_healpix_batch(
+                full_adql,
+                level=level,
+                pixels=batch,
+                column=source_id_column,
+                name=batch_name,
+                cache_dir=cache_dir,
+                verbose=verbose,
+            )
+        )
+    frame = pd.concat(parts, ignore_index=True) if parts else pd.DataFrame()
+    result = SelectionFetch(
+        frame, full_adql, "healpix_cluster", n_total, n_total_is_estimate, level, k
+    )
+    if n_total is None or n_total_is_estimate:
+        frac = result.sample_fraction
+        if frac > 0:
+            result.n_total = int(round(len(frame) / frac))
+            result.n_total_is_estimate = True
+    return result
 
 
 def fetch_selection(
@@ -177,7 +361,9 @@ def fetch_selection(
     *,
     name: str,
     cache_dir: Path,
-    target_n: int,
+    target_n: int | None = None,
+    sky_fraction: float | None = None,
+    sample_level: int = HEALPIX_LEVEL,
     source_id_column: str = "s.source_id",
     n_total: int | None = None,
     try_count: bool = True,
@@ -189,26 +375,73 @@ def fetch_selection(
 
     ``select`` is the column list (no ``SELECT``/``TOP``); ``from_where`` starts at
     ``FROM`` and must contain a ``WHERE``. Rows are never truncated by ``TOP``.
-    A cluster sample takes the first K pixels of a fixed random permutation at
-    one HEALPix level, so every star has inclusion probability p = K / N_pix and
-    the selection total is estimated as n / p.
 
-    ``max_pixels_per_query`` defaults to 80 (sweet spot for ``ap_rvs`` ⋈ ``ap_xp``
-    joins on public TAP). Raise only after a ladder probe; lower if ABORTs return.
+    Pass ``sky_fraction`` (e.g. ``0.01``) for a fixed sky cluster sample at
+    ``sample_level`` (default 8) using the same level-8 permutation as the field
+    parent. Pass ``target_n`` for complete-or-auto-fraction draws. One of the two
+    is required.
+
+    ``max_pixels_per_query`` defaults to 50 (sweet spot for ``ap_rvs`` ⋈ ``ap_xp``
+    joins on public TAP). Raise only after a ladder probe; on UWS ABORT the
+    batch is halved automatically.
     """
+    if sky_fraction is None and target_n is None:
+        raise ValueError("fetch_selection requires target_n or sky_fraction")
+    if sky_fraction is not None and not (0.0 < sky_fraction <= 1.0):
+        raise ValueError(f"sky_fraction must be in (0, 1], got {sky_fraction}")
+
     if n_total is None and try_count:
         n_total = _count_cached(from_where, cache_dir=cache_dir, name=name, verbose=verbose)
     estimate = n_total is None
     full_adql = f"SELECT\n  {select}\n{from_where}"
     slices = dict(column=source_id_column, rows_per_query=rows_per_query, name=name, cache_dir=cache_dir, verbose=verbose)
 
+    if sky_fraction is not None:
+        if estimate and try_count:
+            # Optional: leave n_total None and estimate from n/p after fetch.
+            pass
+        elif estimate:
+            n_total = None
+        level = int(sample_level)
+        k = max(1, round(sky_fraction * n_pixels_at(level)))
+        if k > MAX_SAMPLE_PIXELS:
+            raise ValueError(
+                f"sky_fraction={sky_fraction} at level {level} needs K={k} pixels; "
+                f"MAX_SAMPLE_PIXELS={MAX_SAMPLE_PIXELS}. Raise the cap or lower the fraction."
+            )
+        if verbose:
+            print(
+                f"  {name}: sky_fraction={sky_fraction} → level-{level} K={k} "
+                f"(≤{max_pixels_per_query} px/query)",
+                flush=True,
+            )
+        return _fetch_healpix_cluster(
+            select,
+            from_where,
+            name=name,
+            cache_dir=cache_dir,
+            level=level,
+            k=k,
+            source_id_column=source_id_column,
+            max_pixels_per_query=max_pixels_per_query,
+            n_total=n_total,
+            n_total_is_estimate=estimate,
+            verbose=verbose,
+        )
+
+    assert target_n is not None
+
     if estimate:
         order = pixel_order_at(PROBE_LEVEL)
         k = 24
-        count = None
         while True:
             probe = pixel_clause_at(PROBE_LEVEL, order[:k], source_id_column)
-            count = _count_cached(f"{from_where}\n  AND {probe}", cache_dir=cache_dir, name=f"{name}_p{k}", verbose=verbose)
+            count = _count_cached(
+                f"{from_where}\n  AND {probe}",
+                cache_dir=cache_dir,
+                name=f"{name}_p{k}",
+                verbose=verbose,
+            )
             if count is None:
                 # Archive aborts / 503s: fall back to a conservative total so
                 # the HEALPix draw can still proceed (p = target_n / n_total).
@@ -219,7 +452,7 @@ def fetch_selection(
                         flush=True,
                     )
                 break
-            if count >= 50 or 4 * k > MAX_SAMPLE_PIXELS:
+            if count >= 50 or 4 * k > MAX_PROBE_PIXELS:
                 n_total = int(round(count * n_pixels_at(PROBE_LEVEL) / k))
                 if verbose:
                     print(
@@ -235,24 +468,34 @@ def fetch_selection(
         return SelectionFetch(frame, full_adql, "complete", len(frame), False)
 
     fraction = target_n / n_total
+    level = SAMPLE_LEVELS[-1]
+    k = 1
     for level in SAMPLE_LEVELS:
         k = max(1, round(fraction * n_pixels_at(level)))
         if k <= MAX_SAMPLE_PIXELS:
             break
-    pixels = pixel_order_at(level)[:k]
-    # Public TAP aborts heavy multi-table joins above ~60 s; keep pixel
-    # batches small (joins of ap_rvs/ap_xp/ap_chem need ~10–25 L7 pixels).
-    per_batch = max(1, min(max_pixels_per_query, int(rows_per_query * k / target_n)))
-    parts = []
-    for i in range(0, k, per_batch):
-        clause = pixel_clause_at(level, pixels[i : i + per_batch], source_id_column)
-        adql = f"{full_adql}\n  AND {clause}"
-        parts.append(fetch_adql_cached(adql, cache_dir=cache_dir, name=f"{name}_L{level}_b{i // per_batch:03d}", verbose=verbose))
-    frame = pd.concat(parts, ignore_index=True)
-    result = SelectionFetch(frame, full_adql, "healpix_cluster", n_total, estimate, level, k)
-    if estimate:
-        result.n_total = int(round(len(frame) / result.sample_fraction))
-    return result
+    else:
+        # Still over budget at coarsest level — clamp K, keep that level.
+        k = MAX_SAMPLE_PIXELS
+    if verbose:
+        print(
+            f"  {name}: target_n={target_n:,} / n_total≈{n_total:,} → "
+            f"level-{level} K={k}",
+            flush=True,
+        )
+    return _fetch_healpix_cluster(
+        select,
+        from_where,
+        name=name,
+        cache_dir=cache_dir,
+        level=level,
+        k=k,
+        source_id_column=source_id_column,
+        max_pixels_per_query=max_pixels_per_query,
+        n_total=n_total,
+        n_total_is_estimate=estimate,
+        verbose=verbose,
+    )
 
 
 def write_simple_manifest(

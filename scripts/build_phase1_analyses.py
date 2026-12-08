@@ -215,8 +215,8 @@ def build_volume_limited() -> None:
     poc_sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
     n_poc_vol = int((poc_sample["parallax"] > 10).sum())
 
-    # Every star with parallax > 10 mas inside a random HEALPix pixel sample
-    # (COUNT(*) of the full selection is recorded as n_total).
+    # Complete 100 pc sphere (parallax > 10 mas), not a sky-fraction subsample.
+    # target_n above counted n_total (~3.2e5) forces the complete slice path.
     fetched = fetch_selection(
         COLS,
         """
@@ -230,8 +230,10 @@ WHERE parallax > 10
 """.strip(),
         name="vol_plx10",
         cache_dir=paths.cache_dir,
-        target_n=25_000,
+        target_n=400_000,
         source_id_column="source_id",
+        # Finer all-sky slices; abort-halve splits dense Galactic-plane ranges.
+        rows_per_query=4_000,
     )
     queries = [fetched.meta("vol_plx10")]
     raw = fetched.frame.drop_duplicates(subset=["source_id"]).reset_index(drop=True)
@@ -245,9 +247,10 @@ WHERE parallax > 10
         queries=queries,
         notes=(
             f"Volume-limited: parallax > 10 mas (d < 100 pc). "
-            f"POC cache alone had only {n_poc_vol} such stars; dedicated fetch of every "
-            f"such star in a random HEALPix pixel sample ({fetched.sample_fraction:.1%} of the "
-            f"{fetched.n_total:,}-star selection)."
+            f"POC cache alone had only {n_poc_vol} such stars; dedicated "
+            f"{fetched.sampling_mode} fetch of the full "
+            f"{fetched.n_total:,}-star selection "
+            f"(retained {len(sample):,} after local colour cut)."
         ),
     )
 

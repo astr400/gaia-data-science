@@ -10,7 +10,11 @@ from __future__ import annotations
 
 from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.paths import analysis_paths, cache_root
-from gaia_common.query_cache import fetch_selection, write_simple_manifest
+from gaia_common.query_cache import (
+    ONE_PERCENT_SKY_FRACTION,
+    fetch_selection,
+    write_simple_manifest,
+)
 from gaia_common.sample import load_sample
 
 _BASE_COLS = (
@@ -74,9 +78,8 @@ WHERE s.parallax_over_error >= 5
 """.strip(),
         name="ap_xp_join",
         cache_dir=paths.cache_dir,
-        target_n=5_000,
+        sky_fraction=ONE_PERCENT_SKY_FRACTION,
         try_count=False,
-        n_total=20_000_000,
         max_pixels_per_query=50,
     )
     frame = add_absolute_g_mag(fetched.frame)
@@ -86,7 +89,11 @@ WHERE s.parallax_over_error >= 5
         output_parquet=paths.sample_parquet_path,
         frame=frame,
         queries=[fetched.meta("ap_xp_join")],
-        notes="ap_xp GSP-Phot labels + distance joined to gaia_source; random HEALPix pixel sample.",
+        notes=(
+            "ap_xp GSP-Phot labels + distance joined to gaia_source; "
+            f"shared {fetched.sample_fraction:.2%} level-{fetched.healpix_level} "
+            f"sky cluster (K={fetched.n_pixels})."
+        ),
         table="gaiadr4.ap_xp⋈gaia_source",
     )
     print(f"  n={len(frame)} total≈{fetched.n_total}", flush=True)

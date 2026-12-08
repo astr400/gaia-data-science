@@ -16,7 +16,7 @@ from gaia_common.cmd import add_absolute_g_mag
 from gaia_common.notebook_io import code_cell, md_cell, write_notebook
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
-from gaia_common.query_cache import fetch_selection, write_simple_manifest
+from gaia_common.query_cache import ONE_PERCENT_SKY_FRACTION, fetch_selection, write_simple_manifest
 from gaia_common.sample import load_sample
 
 
@@ -36,26 +36,30 @@ _COLS = (
     "  s.parallax, s.parallax_over_error, s.phot_g_mean_mag, s.bp_rp"
 )
 
-# family -> (select, from_where, target_n). Small selections come back complete;
-# larger ones as every row inside random HEALPix pixels sized to target_n.
-QUERIES: dict[str, tuple[str, str, int]] = {
+# family -> (select, from_where, target_n | None, sky_fraction | None).
+# Cepheid / RR Lyrae stay complete; EB / YSO share the 1% sky footprint;
+# Flaring keeps a modest target_n HEALPix draw (not in the 1% product list).
+QUERIES: dict[str, tuple[str, str, int | None, float | None]] = {
     "Cepheid": (
         f"{_COLS},\n  c.pf AS period_day",
         f"FROM gaiadr4.vari_cepheid AS c\n{_JOIN}\n  AND c.pf IS NOT NULL",
         2000,
+        None,
     ),
     "RRLyrae": (
         f"{_COLS},\n  r.pf AS period_day",
         f"FROM gaiadr4.vari_rrlyrae AS r\n{_JOIN}\n  AND r.pf IS NOT NULL",
         4000,
+        None,
     ),
     "EclipsingBinary": (
         f"{_COLS},\n  1.0 / e.frequency AS period_day",
         f"FROM gaiadr4.vari_eclipsing_binary AS e\n{_JOIN}\n  AND e.frequency > 0",
-        4000,
+        None,
+        ONE_PERCENT_SKY_FRACTION,
     ),
-    "YSO": (_COLS, f"FROM gaiadr4.vari_yso AS y\n{_JOIN}", 3000),
-    "Flaring": (_COLS, f"FROM gaiadr4.vari_flaring_star AS f\n{_JOIN}", 3000),
+    "YSO": (_COLS, f"FROM gaiadr4.vari_yso AS y\n{_JOIN}", None, ONE_PERCENT_SKY_FRACTION),
+    "Flaring": (_COLS, f"FROM gaiadr4.vari_flaring_star AS f\n{_JOIN}", 3000, None),
 }
 
 FAMILY_COLORS = {
@@ -181,10 +185,16 @@ def main() -> None:
 
     parts: list[pd.DataFrame] = []
     query_meta: list[dict] = []
-    for fam, (select, from_where, target_n) in QUERIES.items():
+    for fam, (select, from_where, target_n, sky_fraction) in QUERIES.items():
         name = f"vari_{fam.lower()}"
         fetched = fetch_selection(
-            select, from_where, name=name, cache_dir=paths.cache_dir, target_n=target_n
+            select,
+            from_where,
+            name=name,
+            cache_dir=paths.cache_dir,
+            target_n=target_n,
+            sky_fraction=sky_fraction,
+            max_pixels_per_query=50,
         )
         part = fetched.frame.copy()
         part["var_family"] = fam
@@ -203,8 +213,9 @@ def main() -> None:
         frame=frame,
         queries=query_meta,
         notes=(
-            "Variability census: Cepheid and RR Lyrae selections complete; EB, YSO, "
-            "flaring as every row in random HEALPix pixels (see per-query n_total)."
+            "Variability census: Cepheid and RR Lyrae complete; EB and YSO share the "
+            f"{ONE_PERCENT_SKY_FRACTION:.0%} level-8 sky footprint with the field parent; "
+            "flaring keeps a modest target_n HEALPix draw."
         ),
         table="gaiadr4.vari_*⋈gaia_source",
     )
@@ -251,6 +262,7 @@ display(frame['var_family'].value_counts().to_frame('N'))
                 "random HEALPix pixel samples, so class counts are not relative abundances.\n"
                 "- DataLink epoch photometry (light curves) remains deferred while the "
                 "archive DataLink endpoint is unavailable.\n"
+                "- EB/YSO class mix is one shared sky fraction; Cepheid/RR Lyrae remain complete.\\n"
                 "- Selection ($\\\\varpi/\\\\sigma_\\\\varpi\\\\ge 5$) biases nearby / better-measured variables."
             ),
             md_cell("# Credits\n\nESA Gaia + DPAC."),

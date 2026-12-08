@@ -1,0 +1,216 @@
+\input{preamble.tex}
+
+\begin{document}
+
+\analysistitle{Gaia Data Analysis Handbook --- Findings Brief}{Key results and figures from Gaia DR4 colour--magnitude analyses}{Brent Allen Thorne\\
+\texttt{bathorne@berkeley.edu}\\[0.35em]
+{\small Companion skim to the full handbook; Gaia data remain under ESA/DPAC credits.}}
+
+\section*{Abstract}
+
+This brief skims the demonstrated results of the Gaia Data Analysis Handbook
+\citep{Prusti2016}: five coupled findings on how survey design, binary
+proxies, Galactic environment, pipeline estimators, and time-domain products
+shape the observational colour--magnitude diagram (CMD). Each theme pairs a
+short lead with Key findings bullets and one handbook figure. Hard numbers
+match the handbook Sample Cards; no claim here goes beyond those figures.
+Full chapter arcs (Concept $\to$ Sample Card $\to$ Gaia analysis) live in the
+companion handbook PDF.
+
+\section{Survey design shapes the CMD}
+
+A reproducible HEALPix level-8 cluster draw
+($n_{\mathrm{pix}}=1{,}400$, $p\approx 0.178\%$) plus stated astrometric and
+photometric floors yields the working field parent. Figure~\ref{fig:brief-cmd}
+shows the density CMD that later chapters overlay rather than redefine.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{poc_cmd_density.png}
+  \caption{Field density CMD: $\MG$ (mag; bright up) vs $\BpRp$ (mag; blue
+    left). Colour: $\log_{10} N$ per hex.}
+  \label{fig:brief-cmd}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item Working field parent $N=219{,}086$ under the stated HEALPix design and
+    quality stack.
+  \item Spatial sampling variance (Budget~2) dominates localised plane tracers
+    ($\vert b\vert < 10^\circ$ fraction $=0.439\pm 0.020$) while near-isotropic
+    flags stay tight ($\RUWE>1.4$ fraction $=0.0259\pm 0.0004$).
+  \item Grading cuts from \texttt{loose} ($N=226{,}453$) to \texttt{strict}
+    ($N=109{,}535$) removes $51.6\%$ of the parent (Budget~1) and erases faint
+    dwarfs and luminous giants first --- a clean CMD is not an unweighted
+    luminosity function.
+}
+
+\section{Binary proxies and volume bias}
+
+Photometric ridge excess and $\RUWE$ probe complementary mass-ratio regimes.
+Figure~\ref{fig:brief-ruwe} places high-$\RUWE$ stars on the field density CMD;
+volume limits invert the marginal $\MG$ shape relative to the flux-limited
+parent.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{ruwe_overlay.png}
+  \caption{High-$\RUWE$ stars overlaid on the field density CMD.}
+  \label{fig:brief-ruwe}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item Three photometric ridge definitions on the same parent yield
+    $29{,}753$, $35{,}683$, and $55{,}279$ candidates (definition variance ---
+    Budget~3).
+  \item Ridge excess ($\Delta\MG\ge 0.75\,\mathrm{mag}$) $\cap$ $\RUWE>1.4$
+    across $190{,}048$ common stars is only $1{,}528$ systems: photometric lift
+    peaks near equal-mass twins; $\RUWE$ peaks at intermediate $q$.
+  \item A $d<100\,\mathrm{pc}$ draw ($N=21{,}964$) inverts the field
+    $\MG$ distribution (volume selection --- Budget~2); requiring
+    \texttt{blended = false} clears the spurious white-dwarf--main-sequence
+    bridge.
+}
+
+\section{Environments and evolutionary benchmarks}
+
+Galactic latitude, coeval clusters, and local degenerates separate dust, age,
+and population mixtures. Figure~\ref{fig:brief-dust} contrasts mid-plane and
+high-latitude CMDs at fixed quality floors.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{extinction_plane_vs_pole.png}
+  \caption{Plane ($\vert b\vert < 10^\circ$) vs high-latitude
+    ($\vert b\vert > 50^\circ$) CMDs.}
+  \label{fig:brief-dust}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item Mid-plane sightlines ($N=96{,}100$) smear downward and redward along
+    the reddening vector relative to dust-poor caps ($N=13{,}713$).
+  \item Kinematic Pleiades members ($N=1{,}097$) follow a sharp
+    $50$--$150\,\mathrm{Myr}$ track with a resolved binary sequence; the same
+    tracks fail on the multi-age $d<100\,\mathrm{pc}$ field.
+  \item Inside $100\,\mathrm{pc}$, a polygonal box isolates $N=801$ white
+    dwarfs; Upper Scorpius keeps pre-main-sequence ages entangled with depth
+    and patchy reddening.
+}
+
+\section{Pipeline priors, MNAR flags, and dust definitions}
+
+Derived parameters carry estimator assumptions. Figure~\ref{fig:brief-mh}
+compares GSP-Phot and GSP-Spec metallicities on the clean-flag overlap.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.68\linewidth]{gspspec_mh_compare.png}
+  \caption{GSP-Phot vs GSP-Spec $[\mathrm{M/H}]$ (clean
+    \texttt{flags\_gspspec}); dashed 1:1.}
+  \label{fig:brief-mh}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item Filtering \texttt{flags\_gspspec} discards $97.0\%$ of joined RVS
+    stars ($14{,}209\to 421$), imposing MNAR survival bias toward bright G/K
+    giants.
+  \item On the clean overlap, median
+    $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05\,\mathrm{dex}$
+    (median absolute difference $0.28\,\mathrm{dex}$) with a slope bias off
+    identity (Budget~3).
+  \item Positive $\Delta A_0=A_{0,\mathrm{TGE}}-A_{0,\star}$ concentrates at
+    $\vert b\vert\lesssim 10^\circ$; outliers violating
+    $A_{0,\star}\le A_{0,\mathrm{TGE}}$ flag $T_{\mathrm{eff}}$--$A_0$
+    degeneracies.
+}
+
+\section{Variability and NSS missingness}
+
+Time-domain and orbital channels expose period sensitivity and structural
+missingness. Figure~\ref{fig:brief-nss} shows the $\RUWE>1.4$ fraction by NSS
+\texttt{solution\_type}, including types with no published single-star RUWE.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{nsscensus_ruwe.png}
+  \caption{Fraction with $\RUWE>1.4$ by \texttt{solution\_type}. A zero-height
+    bar with a ``no published RUWE'' mark means the joint-orbit pipeline omits
+    single-star RUWE for that type (e.g.\ \texttt{AstroSpectroSB1}), not a
+    measured fraction of zero.}
+  \label{fig:brief-nss}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item Galactic latitude separates thin-disk Cepheids and YSOs from
+    thick-disk/halo RR~Lyrae and nearby flaring dwarfs.
+  \item Wesenheit $W_{G,\BpRp}=\MG-1.90(\BpRp)$ tightens the disk Cepheid
+    period--luminosity relation ($N=725$); low-$\poe$ RR~Lyrae scatter
+    artificially nearby (Budget~1).
+  \item Against \texttt{nss\_two\_body\_orbit}, $\approx 94\%$ of astrometric
+    \texttt{Orbital} solutions exceed $\RUWE>1.4$ versus $\approx 5\%$ of
+    short-period \texttt{EclipsingBinary}; \texttt{AstroSpectroSB1} has $0\%$
+    published single-star \texttt{ruwe} (MNAR --- Budget~3).
+}
+
+\section{Three uncertainty budgets}
+
+Catalogue columns --- parallaxes, magnitudes, prism and RVS products, orbital
+flags --- do not give unmediated access to latent stellar physics. Separating
+error into three budgets turns survey artifacts into diagnostics:
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+  \item \textbf{Budget~1 --- per-source measurement:} noise floors,
+    $\poe$ truncation, and quality cuts that erase faint or noisy stars.
+  \item \textbf{Budget~2 --- sampling / design:} HEALPix inclusion, volume
+    limits, and sky-localised tracers whose jackknife variance exceeds
+    near-isotropic flags.
+  \item \textbf{Budget~3 --- estimator / definition:} disagreeing proxies on
+    the same stars (ridge vs $\RUWE$; Phot vs Spec; map vs stellar $A_0$) and
+    MNAR flag attrition.
+\end{itemize}
+
+\section{What this brief does not claim}
+
+\begin{itemize}[leftmargin=1.2em,itemsep=0.35em]
+  \item No complete Galactic luminosity or mass functions from the field parent
+    or $d<100\,\mathrm{pc}$ sphere.
+  \item No formal isochrone age or metallicity posteriors.
+  \item No unbiased all-sky abundance distributions from flag-conditioned
+    G/K giants.
+  \item No one-to-one physical labels ($q$, $P$, separation) from $\RUWE$,
+    ridge excess, or \texttt{blended} alone.
+  \item No intrinsic occurrence rates from equal-$N$ / quota-capped variability
+    or NSS teaching mixes.
+\end{itemize}
+
+\vspace{0.6em}
+\noindent
+Full Sample Cards, mathematics, and open avenues live in the companion Gaia
+Data Analysis Handbook.
+
+\bigskip
+\renewcommand{\refname}{References}
+\begin{thebibliography}{9}
+\bibitem[{Gaia Collaboration, Prusti} et~al.(2016)]{Prusti2016}
+Gaia Collaboration, Prusti, T., de~Bruijne, J.~H.~J., et~al. 2016, A\&A, 595,
+  A1.
+\newblock The Gaia mission.
+\end{thebibliography}
+
+\bigskip
+\hrule
+\medskip
+\noindent\textit{This work has made use of data from the European Space Agency (ESA)
+mission Gaia (\url{https://www.cosmos.esa.int/gaia}), processed by the Gaia
+Data Processing and Analysis Consortium (DPAC,
+\url{https://www.cosmos.esa.int/web/gaia/dpac/consortium}). Funding for the DPAC
+has been provided by national institutions, in particular the institutions
+participating in the Gaia Multilateral Agreement. Gaia data are served by the
+ESA Gaia Archive (\url{https://gea.esac.esa.int/archive/}). See also
+\citet{Prusti2016}.}
+
+\end{document}

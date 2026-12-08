@@ -21,7 +21,7 @@ from gaia_common.query_cache import fetch_selection, write_simple_manifest
 ANALYSIS_ID = "17-01-ap-chem-multi-element"
 
 # Require Mg + Si + Ni so α vs iron-peak compare is defined on the same stars.
-TARGET_N = 6000
+SKY_FRACTION = 0.01
 
 SELECT = """
 s.source_id, s.ra, s.dec, s.l, s.b,
@@ -211,11 +211,9 @@ def main() -> None:
         FROM_WHERE,
         name="ap_chem_multi_element",
         cache_dir=paths.cache_dir,
-        target_n=TARGET_N,
+        sky_fraction=SKY_FRACTION,
         try_count=False,
-        n_total=10_000_000,
         max_pixels_per_query=50,
-        rows_per_query=8000,
     )
     frame = add_absolute_g_mag(fetched.frame)
     frame.to_parquet(paths.sample_parquet_path, index=False)
@@ -226,6 +224,8 @@ def main() -> None:
         queries=[fetched.meta("ap_chem_multi_element")],
         notes=(
             "ap_chem ⋈ ap_rvs ⋈ gaia_source; Mg+Si+Ni required; "
+            f"shared {fetched.sample_fraction:.2%} level-{fetched.healpix_level} "
+            f"sky cluster (K={fetched.n_pixels}); "
             "α (Si vs Mg) track vs iron-peak (Ni vs Mg) diverge."
         ),
         table="gaiadr4.ap_chem⋈ap_rvs⋈gaia_source",

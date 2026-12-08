@@ -31,3 +31,13 @@ writeup/*.fdb_latexmk
 writeup/*.synctex.gz
 writeup/missfont.log
 
+# LaTeX findings-brief auxiliaries (keep brief/main.pdf)
+brief/*.aux
+brief/*.log
+brief/*.out
+brief/*.toc
+brief/*.fls
+brief/*.fdb_latexmk
+brief/*.synctex.gz
+brief/missfont.log
+

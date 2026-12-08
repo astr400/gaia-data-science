@@ -8,6 +8,7 @@ from pathlib import Path
 
 ANALYSES_DIRNAME = "analyses"
 WRITEUP_DIRNAME = "writeup"
+BRIEF_DIRNAME = "brief"
 DEFAULT_CACHE_ROOT = Path.home() / ".cache" / "gaia-data-science"
 CACHE_ROOT_ENV = "GAIA_DS_CACHE_ROOT"
 
@@ -19,7 +20,8 @@ class AnalysisPaths:
     Bulk samples live under ``cache_dir`` (external ``ml_cache``). The in-repo
     ``data_dir`` stays thin (``.gitkeep`` only). Exploration notebooks live in
     ``notebooks_dir``. Figures for the handbook go under ``img_dir``; the
-    single LaTeX product lives at repo-root ``writeup/`` (see ``course_writeup_dir``).
+    handbook LaTeX product lives at repo-root ``writeup/`` (see
+    ``course_writeup_dir``); the companion findings brief is ``brief/``.
     """
 
     repo_root: Path
@@ -62,6 +64,12 @@ def course_writeup_dir(root: Path | None = None) -> Path:
     """Gaia Data Analysis Handbook writeup directory (repo-root ``writeup/``)."""
     base = root if root is not None else repo_root()
     return base / WRITEUP_DIRNAME
+
+
+def course_brief_dir(root: Path | None = None) -> Path:
+    """Findings-brief TeX directory (repo-root ``brief/``)."""
+    base = root if root is not None else repo_root()
+    return base / BRIEF_DIRNAME
 
 
 def course_figures_dir(root: Path | None = None) -> Path:

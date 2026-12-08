@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import argparse
 import os
-import shutil
 import subprocess
 import sys
 from pathlib import Path
 
 from gaia_common.paths import course_writeup_dir, repo_root
+from gaia_common.tex_build import compile_latex
 
 # Figure exporters under analyses/*/scripts/ that feed the handbook.
 _EXPORTER_GLOB = "[0-9][0-9]_*.py"
@@ -62,64 +62,9 @@ def run_figure_exporters() -> None:
 def build_writeup(*, clean: bool = False, skip_exporters: bool = False) -> Path:
     root = repo_root()
     writeup = course_writeup_dir(root)
-    main_tex = writeup / "main.tex"
-    if not main_tex.is_file():
-        raise FileNotFoundError(f"No writeup/main.tex at {main_tex}")
-
-    env = os.environ.copy()
-    env["TEXINPUTS"] = f"{root / 'common' / 'tex'}:{env.get('TEXINPUTS', '')}"
-
-    if clean:
-        for pattern in (
-            "*.aux",
-            "*.log",
-            "*.out",
-            "*.toc",
-            "*.fls",
-            "*.fdb_latexmk",
-            "*.synctex.gz",
-        ):
-            for leftover in writeup.glob(pattern):
-                leftover.unlink()
-
     if not skip_exporters:
         run_figure_exporters()
-
-    latexmk = shutil.which("latexmk")
-    if latexmk:
-        _run(
-            [
-                latexmk,
-                "-pdf",
-                "-interaction=nonstopmode",
-                "-halt-on-error",
-                "main.tex",
-            ],
-            cwd=writeup,
-            env=env,
-        )
-    else:
-        pdflatex = shutil.which("pdflatex")
-        if not pdflatex:
-            raise FileNotFoundError(
-                "Neither latexmk nor pdflatex is on PATH. "
-                "Install TeX Live (e.g. sudo apt install texlive-latex-extra "
-                "texlive-fonts-extra latexmk)."
-            )
-        cmd = [
-            pdflatex,
-            "-interaction=nonstopmode",
-            "-halt-on-error",
-            "main.tex",
-        ]
-        _run(cmd, cwd=writeup, env=env)
-        _run(cmd, cwd=writeup, env=env)
-
-    pdf = writeup / "main.pdf"
-    if not pdf.is_file():
-        raise RuntimeError(f"Expected PDF was not produced: {pdf}")
-    print(f"Wrote {pdf}")
-    return pdf
+    return compile_latex(writeup, clean=clean, root=root)
 
 
 def main(argv: list[str] | None = None) -> int:

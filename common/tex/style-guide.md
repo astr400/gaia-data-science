@@ -1,6 +1,6 @@
 # Writeup style guide (LaTeX)
 
-Single product: repo-root [`writeup/`](../../writeup/) → `main.pdf`. Use with [`gaiads.sty`](gaiads.sty).
+Canonical handbook: repo-root [`writeup/`](../../writeup/) → `main.pdf`. Companion findings brief: [`brief/`](../../brief/) → `main.pdf`. Both use [`gaiads.sty`](gaiads.sty).
 
 House map: [`STYLE.md`](../../STYLE.md). Analyses do **not** ship their own PDFs.
 
@@ -11,7 +11,7 @@ Dual mission: **astrophysics fundamentals** and **proper data science**. Concise
 - Concept → simple model → sample/cuts → Gaia demonstrates → Gaia diverges.
 - Support or cut: no weak claims the figures cannot show — state that in authorial voice, not as a pasted style-prompt sentence.
 - Foils / false-method panels are rare.
-- No sibling-repo names; no TAP/ops jargon; no filesystem paths or filename globs in handbook prose (Sample Cards may name tables/cuts; appendices may name companion module ids).
+- No sibling-repo names; no TAP/ops jargon; no filesystem paths or filename globs in handbook/brief prose (Sample Cards may name tables/cuts; appendices may name companion module ids).
 - No developmental labels (`POC`) in published figure titles.
 - Captions: feature + axes/units (and density scale). Avoid repeated disclaimers.
 - Colophon: full ESA/DPAC credit block, never an unfulfilled “follow citation guidelines” prompt line.
@@ -41,6 +41,19 @@ Each science chapter: one `\section` with hang `\paragraph` beats **Concept**, *
 
 Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 
+## Companion findings brief
+
+```text
+brief/
+├── main.tex
+└── preamble.tex   % graphicspath → ../writeup/figures/
+```
+
+- Skim of the five Part~6.1 theme findings; one hero figure each; budgets + non-claims.
+- Same voice and notation as the handbook; **no new claims** and no Sample Card / Concept–Math beats.
+- Hard numbers must match handbook Key findings and gathered figures.
+- Does not maintain a second gather tree — compile after handbook figures exist.
+
 ## Narrative
 
 - Title → `abstract.tex` (Abstract in TOC at part level) → TOC → `frontmatter.tex` (Introduction + five section-level TOC children).
@@ -59,6 +72,7 @@ Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 
 - Exporters → `analyses/<id>/img/`; gather → `writeup/figures/`.
 - One clear figure set per idea; density CMDs for large $N$; bright $M_G$ up.
+- Brief reuses selected files from `writeup/figures/` via `\graphicspath`.
 
 ## Build
 
@@ -66,4 +80,6 @@ Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 uv run build-writeup
 uv run build-writeup --clean
 uv run build-writeup --skip-exporters
+uv run build-brief
+uv run build-brief --clean
 ```
