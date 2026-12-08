@@ -86,6 +86,7 @@ Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.m
 
 ## Reports
 
+- [`reports/gaia-dr4-release.md`](reports/gaia-dr4-release.md) — DR4 release briefing (size, processing, selection, known issues)
 - [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md) — thin pointer to `writeup/main.pdf`
 - [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — writeup review synthesis / claim checklist
 - [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md) — concept roadmap

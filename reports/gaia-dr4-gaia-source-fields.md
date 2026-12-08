@@ -1,6 +1,6 @@
 # Gaia DR4 `gaia_source` field guide
 
-Companion to the [01-poc-hr-diagram](../analyses/01-poc-hr-diagram/) analysis. Sources: [DR4 content overview](https://www.cosmos.esa.int/web/gaia/dr4), [datamodel](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/), and an empirical profile of this project’s cached sample.
+Companion to the [01-poc-hr-diagram](../analyses/01-poc-hr-diagram/) analysis. Survey context — instruments, processing, selection, and known defects — is in the [Gaia DR4 release briefing](gaia-dr4-release.md). Sources: [DR4 content overview](https://www.cosmos.esa.int/web/gaia/dr4), [datamodel](https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/), and an empirical profile of this project’s cached sample.
 
 **Cache path:** bulk Parquet and per-request chunks for this sample live under
 `~/.cache/gaia-data-science/01-poc-hr-diagram/` by default

@@ -34,7 +34,7 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, a
 | Build | [`gaia_common/build_writeup.py`](common/python/gaia_common/build_writeup.py) | Single PDF at `writeup/main.pdf` | Style voice |
 | Paths | [`gaia_common/paths.py`](common/python/gaia_common/paths.py) | `analysis_paths`, `course_writeup_dir` | Sampling science |
 | Handbook | [`writeup/`](writeup/) | `main.pdf` + seven Arabic parts (`N.M`; 6 = findings; 7 = appendices) | TAP / notebooks |
-| Reports | [`reports/`](reports/) | Roadmap, field guide, writeup review guide, Valency lit audits, thin PDF pointer | Full chapter prose |
+| Reports | [`reports/`](reports/) | DR4 release briefing, roadmap, field guide, writeup review guide, Valency lit audits, thin PDF pointer | Full chapter prose |
 
 ### Skills
 

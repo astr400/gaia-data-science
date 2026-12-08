@@ -116,4 +116,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-Field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.
+DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); the review guide is the dense claim checklist.
