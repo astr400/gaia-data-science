@@ -1,0 +1,95 @@
+\section{Local moving groups and kinematic clumps}
+
+\paragraph{Concept}
+
+Stars that share a recent dynamical history can appear as \textbf{moving
+groups}: overdensities in proper-motion space that may or may not coincide with
+a compact sky patch. Inside the local $100\,\mathrm{pc}$ sphere, a Hyades-like
+window in $(\parallax,\pmra,\pmdec)$ recovers a coherent kinematic clump whose
+CMD should look more sequence-like than a random draw of equal size --- a
+common-origin hypothesis tested without claiming a full orbit library.
+
+\paragraph{Terms \& DR4 columns}
+
+\begin{center}
+\begin{tabular}{@{}lp{0.55\linewidth}@{}}
+\toprule
+Term / column & Meaning \\
+\midrule
+Moving group / clump & Shared $(\pmra,\pmdec,\parallax)$ overdensity \\
+Hyades-like window & Heuristic box around Hyades kinematics \\
+\texttt{pmra}, \texttt{pmdec} & Proper motion (mas\,yr$^{-1}$) \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Mathematics}
+
+On the complete $\parallax>10\,\mathrm{mas}$ sphere we adopt a Hyades-like
+kinematic window
+\begin{equation*}
+  15 < \parallax < 30\,\mathrm{mas},\quad
+  80 < \pmra < 140\,\mathrm{mas\,yr}^{-1},\quad
+  -60 < \pmdec < 0\,\mathrm{mas\,yr}^{-1},
+\end{equation*}
+and compare it to 3D HDBSCAN on $(\pmra,\pmdec,\parallax)$ inside a broader
+proper-motion neighbourhood of the same locus.
+
+\samplecard
+  {Complete $d<100\,\mathrm{pc}$ volume sample (Section~2.3; $N=273{,}042$)}
+  {Baseline quality + $\parallax>10\,\mathrm{mas}$; Hyades-like PM/parallax
+   window; HDBSCAN foil in a broadened PM neighbourhood}
+  {Window $N=2{,}558$; HDBSCAN clump $N=7{,}976$ (overlap $285$)}
+  {Kinematic windows admit field contaminants with Hyades-like motion; not a
+   full membership catalogue}
+
+\paragraph{Gaia analysis}
+
+Figure~\ref{fig:kinematics-pm} shows the local proper-motion plane with the
+Hyades-like window highlighted. Figure~\ref{fig:kinematics-clump} places that
+window on the sky and CMD. Figure~\ref{fig:kinematics-hdbscan-pm} and
+Figure~\ref{fig:kinematics-hdbscan-sky} compare the window to the largest
+HDBSCAN cluster in the broadened neighbourhood: substantial overlap
+($N=285$) and a tighter mid-main-sequence colour scatter than a random equal-$N$
+draw support a coherent kinematic population (Estimator/definition variance ---
+Budget~3), while the large on-sky footprint warns that ``Hyades-like'' motion
+is not identical to the compact Hyades open cluster.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{kinematics_pm_plane.png}
+  \caption{Local volume proper-motion plane with Hyades-like window.}
+  \label{fig:kinematics-pm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{kinematics_clump_sky_cmd.png}
+  \caption{Hyades-like window on the sky and CMD.}
+  \label{fig:kinematics-clump}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{kinematics_window_vs_hdbscan.png}
+  \caption{Window vs HDBSCAN clump on the PM plane.}
+  \label{fig:kinematics-hdbscan-pm}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{kinematics_hdbscan_sky_cmd.png}
+  \caption{HDBSCAN clump sky and CMD relative to the Hyades-like window.}
+  \label{fig:kinematics-hdbscan-sky}
+\end{figure}
+
+\paragraph{Key findings}
+\keyfindings{
+  \item A Hyades-like $(\parallax,\pmra,\pmdec)$ window on the
+    $d<100\,\mathrm{pc}$ sphere selects $N=2{,}558$ stars with a clearer CMD
+    sequence than a random equal-$N$ draw (Estimator/definition variance ---
+    Budget~3).
+  \item Density clustering in a broadened PM neighbourhood recovers overlapping
+    members ($N=285$) without equating the kinematic window to the compact
+    Hyades open cluster on the sky (Sampling design --- Budget~2).
+}

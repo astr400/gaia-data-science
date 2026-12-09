@@ -93,12 +93,28 @@ parallax measurements that occasionally scatter above
 $\parallax>0.2\,\mathrm{mas}$ under our relaxed $\poe\ge 5$ cut, placing them
 artificially inside $5\,\mathrm{kpc}$.
 
+Figure~\ref{fig:pulsators-abl} compares ordinary least-squares
+$\MG=a+b\log_{10}P$ under the teaching $\poe\ge 5$ cut to an
+astrometry-based luminosity (ABL) fit that works linearly in $\parallax$ at
+fixed period. On this already-truncated sample the star count does not grow,
+yet the RR~Lyrae slope shifts from $\approx -2.0$ to $\approx -3.0$ --- an
+estimator diverge that motivates ABL when Lutz--Kelker bias matters
+(Estimator/definition variance --- Budget~3; Measurement error --- Budget~1).
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.98\linewidth]{pulsators_cmd_pl.png}
   \caption{Cepheids and RR~Lyrae on the field CMD; $M_G$ and absolute Wesenheit
     $W_{G,\BpRp}=\MG-1.90(\BpRp)$ vs period $P$.}
   \label{fig:pulsators}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{pulsators_hard_vs_abl.png}
+  \caption{Hard-cut $M_G$ P--L versus ABL (linear-in-$\parallax$) fits for
+    Cepheids and RR~Lyrae.}
+  \label{fig:pulsators-abl}
 \end{figure}
 
 \paragraph{Key findings}
@@ -115,4 +131,8 @@ artificially inside $5\,\mathrm{kpc}$.
     $\parallax>0.2\,\mathrm{mas}$ admits Lutz--Kelker and zero-point
     systematics (Measurement error --- Budget~1), scattering distant Magellanic
     Cloud RR~Lyrae into an artificial faint plume inside $5\,\mathrm{kpc}$.
+  \item ABL versus hard $M_G$ OLS shifts the RR~Lyrae P--L slope
+    ($\approx -2.0\to -3.0$) on the same truncated teaching sample --- an
+    estimator diverge without claiming a calibrated distance-ladder zero point
+    (Estimator/definition variance --- Budget~3).
 }

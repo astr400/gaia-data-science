@@ -50,7 +50,7 @@ further in Section~2.2.
 
 \samplecard
   {Field density CMD parent (Section~1.4; HEALPix level-8 cluster,
-   $N=219{,}086$)}
+   $N=1{,}220{,}183$)}
   {Baseline quality; CMD domain cuts drop $5{,}733$ ($2.6\%$) $\to N=213{,}353$}
   {$N=213{,}353$; residual-excess candidates $35{,}683$; binary/blend box
    $29{,}753$}
@@ -89,6 +89,15 @@ photometric scatter and intrinsic metallicity spread, Section~2.2 tests these
 photometric proxies against an independent astrometric binary indicator
 ($\RUWE$).
 
+Figure~\ref{fig:sequences-ridges-1pct} redraws the modal main-sequence and
+giant/red-clump ridges on the full $1\%$ field parent
+($N=1{,}220{,}183$). Figure~\ref{fig:sequences-ridge-jackknife} then
+jackknifes the main-sequence ridge $\MG$ across HEALPix blocks for that $1\%$
+draw versus the published $1{,}400$-pixel ($\approx 0.178\%$) prefix of the same
+pixel order: mean block rms falls by a factor $\approx 5$ on the denser parent
+(Sampling design --- Budget~2), so ridge location itself is a design-sensitive
+estimator, not a fixed Galactic constant.
+
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\linewidth]{clusters_known_sequences.png}
@@ -103,6 +112,21 @@ photometric proxies against an independent astrometric binary indicator
   \label{fig:clusters-residual}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{sequences_ridges_1pct.png}
+  \caption{Field CMD with MS and giant/RC ridges on the $1\%$ parent.}
+  \label{fig:sequences-ridges-1pct}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{sequences_ridge_jackknife.png}
+  \caption{HEALPix-block jackknife rms of the MS ridge: $1\%$ vs $1{,}400$-pixel
+    prefix.}
+  \label{fig:sequences-ridge-jackknife}
+\end{figure}
+
 \paragraph{Key findings}
 \keyfindings{
   \item Empirical modal ridges and morphological boxes organise the field CMD
@@ -112,7 +136,10 @@ photometric proxies against an independent astrometric binary indicator
     overdensity of $35{,}683$ binned residual-excess candidates above the main
     sequence.
   \item Three plausible photometric binary definitions on the same parent yield
-    $29{,}753$, $35{,}683$, and $55{,}279$ candidates --- definition / estimator
+    $442{,}174$ ridge-excess candidates --- definition / estimator
     variance (Estimator/definition variance --- Budget~3) before any orbital
     model is introduced.
+  \item Main-sequence ridge $\MG$ is design-sensitive: HEALPix-block jackknife
+    rms on the $1\%$ parent is $\approx 5\times$ smaller than on the
+    $1{,}400$-pixel prefix (Sampling design --- Budget~2).
 }

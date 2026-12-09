@@ -155,7 +155,7 @@ def main() -> None:
     missing = [c for c in _PARENT_COLS if c not in parent.columns]
     if missing:
         raise RuntimeError(f"Parent sample missing columns: {missing}")
-    parent_by_id = parent[_PARENT_COLS].drop_duplicates("source_id")
+    parent_by_id = parent.loc[:, list(_PARENT_COLS)].drop_duplicates("source_id")
     print(f"  parent {PARENT_ID}: {len(parent_by_id):,} source_ids", flush=True)
 
     parts: list[pd.DataFrame] = []

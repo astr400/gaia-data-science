@@ -37,6 +37,17 @@ _FIGURE_ANALYSES = (
     "17-01-ap-chem-multi-element",
 )
 
+# Promoted exploration modules: run scripts/explore_figures.py before gather.
+_EXPLORE_FIGURE_ANALYSES = (
+    "20-01-field-evolutionary-ridges",
+    "20-03-wd-cooling-structure",
+    "20-05-unseen-compact-companions",
+    "21-02-abl-pulsator-pl",
+    "21-03-5d-membership-bridge",
+    "21-04-moving-groups-readiness",
+    "21-05-design-weighted-densities",
+)
+
 
 def _run(cmd: list[str], cwd: Path, env: dict[str, str]) -> None:
     print("+", " ".join(cmd), f"(cwd={cwd})")
@@ -52,6 +63,11 @@ def run_figure_exporters() -> None:
         if not scripts_dir.is_dir():
             continue
         for script in sorted(scripts_dir.glob(_EXPORTER_GLOB)):
+            _run([sys.executable, str(script)], cwd=root, env=env)
+
+    for analysis_id in _EXPLORE_FIGURE_ANALYSES:
+        script = root / "analyses" / analysis_id / "scripts" / "explore_figures.py"
+        if script.is_file():
             _run([sys.executable, str(script)], cwd=root, env=env)
 
     gather = root / "writeup" / "scripts" / "01_gather_figures.py"

@@ -73,7 +73,7 @@ Where $M_G$ is absolute $G$ magnitude, $G$ is apparent $G$ magnitude, and $\varp
 **Sampling Bias and Representation**
 
 - Magnitude limits and parallax signal-to-noise thresholds preferentially select bright, nearby stars (Malmquist and volume bias).
-- The working field parent is a HEALPix level-8 cluster draw ($1{,}400$ of $786{,}432$ pixels, seed `20261205`): inclusion probability $p\approx 0.178\%$ is uniform per star, with higher design variance for localised populations. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at these sizes.
+- The working field parent is a HEALPix level-8 cluster draw ($7{,}864$ of $786{,}432$ pixels, $1\%$ sky, seed `20261205`): inclusion probability $p\approx 1.00\%$ is uniform per star, with higher design variance for localised populations. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at these sizes. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
 - Residual sky-footprint structure is discrete random pixels under that design, not uniform full-sky coverage.
 
 **Baseline Field Cuts**

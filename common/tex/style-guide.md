@@ -29,7 +29,7 @@ writeup/
 ├── part1_open.tex … part7_open.tex
 ├── ch11_….tex … ch14_….tex   % Part 1 → 1.1–1.4
 ├── ch21_….tex … ch23_….tex   % Part 2 → 2.1–2.3
-├── ch31_….tex … ch34_….tex   % Part 3 → 3.1–3.4
+├── ch31_….tex … ch35_….tex   % Part 3 → 3.1–3.5
 ├── ch41_….tex … ch44_….tex   % Part 4 → 4.1–4.4
 ├── ch51_….tex … ch53_….tex   % Part 5 → 5.1–5.3
 ├── conclusion.tex / coda.tex % Part 6 → 6.1–6.4

@@ -36,20 +36,21 @@ Skills: [gaia-dr4-access](../.cursor/skills/gaia-dr4-access/SKILL.md), [gaia-rep
 | | Astrometric quality | `ch12_astrometric_quality` | `01-poc-hr-diagram`, `02-02-cmd-selection-bias` |
 | | Photometric quality | `ch13_photometric_quality` | `01-poc-hr-diagram`, `02-02-cmd-selection-bias` |
 | | Clean local CMD | `ch14_clean_cmd` | `01-poc-hr-diagram`, `03-volume-limited-cmd` |
-| **II** Populations & binaries | Sequences / ridges | `ch21_sequences` | `04-cmd-population-clusters` |
+| **II** Populations & binaries | Sequences / ridges | `ch21_sequences` | `04-cmd-population-clusters`, `20-01` |
 | | Binaries / RUWE | `ch22_binaries` | `05-ruwe-binary-cmd` |
-| | Volume vs magnitude bias | `ch23_volume_bias` | `03-volume-limited-cmd`, `02-02-cmd-selection-bias` |
+| | Volume vs magnitude bias | `ch23_volume_bias` | `03-volume-limited-cmd`, `02-02-cmd-selection-bias`, `21-05` |
 | **III** Galactic context & benchmarks | Dust / extinction | `ch31_dust` | `06-extinction-sightlines`, `14-01-tge-vs-stellar-extinction` |
-| | Open clusters / isochrones | `ch32_clusters` | `07-open-cluster-cmd` |
-| | White dwarfs | `ch33_white_dwarfs` | `08-01-local-wd-sequence` |
+| | Open clusters / isochrones | `ch32_clusters` | `07-open-cluster-cmd`, `21-03` |
+| | White dwarfs | `ch33_white_dwarfs` | `08-01-local-wd-sequence`, `20-03` |
 | | Young stars / cool boundary | `ch34_young` | `08-03-young-association-cmd` (bend ages: `18-04` exploration) |
+| | Moving groups | `ch35_moving_groups` | `08-02-moving-groups-kinematics`, `21-04` |
 | **IV** Stellar parameters & chemistry | Extinction-corrected CMDs | `ch41_extcorr` | `10-01-extinction-corrected-cmd` |
 | | Phot vs Spec | `ch42_phot_vs_spec` | `11-01-ap-xp-teaser`, `12-01-ap-rvs-gspspec` |
 | | RVS chemistry | `ch43_rvs_chemistry` | `13-01-ap-chem-abundances`, `17-01-ap-chem-multi-element` |
 | | Map vs stellar $A_0$ | `ch44_map_vs_stellar` | `14-01-tge-vs-stellar-extinction` |
 | **V** Time-domain & variability | Variability classes | `ch51_variability` | `15-01-variability-census` |
-| | Pulsators / P–L | `ch52_pulsators` | `09-01-pulsators-cmd` |
-| | NSS overlap | `ch53_nss_overlap` | `09-02-nss-orbits-cmd`, `16-01-nss-solution-census` |
+| | Pulsators / P–L | `ch52_pulsators` | `09-01-pulsators-cmd`, `21-02` |
+| | NSS overlap | `ch53_nss_overlap` | `09-02-nss-orbits-cmd`, `16-01-nss-solution-census`, `20-05` |
 
 ## Concept map
 
@@ -112,7 +113,7 @@ Each theme lists driving questions, Gaia levers, course vocabulary pointers, a p
 | Theme | Course language | Gaia lever | Notes |
 | --- | --- | --- | --- |
 | Remnants edge | Week 16 white dwarfs | Local WD sequence density | complete: `08-01-local-wd-sequence` → `ch33_white_dwarfs` |
-| Kinematics / moving groups | Week 3 common origin | Coherent $(\mu,\varpi)$ clumps | complete: `08-02-moving-groups-kinematics` (exploration-adjacent; not a dedicated section) |
+| Kinematics / moving groups | Week 3 common origin | Coherent $(\mu,\varpi)$ clumps | complete: `08-02` + `21-04` → `ch35_moving_groups` (3.5) |
 | Young / PMS locus | Weeks 11–12 Hayashi / Henyey | Association members above the ZAMS | complete: `08-03-young-association-cmd` → `ch34_young` |
 | Pulsators | Week 10 $\kappa$-strip, P–L | Variability products + parallax | complete: `09-01-pulsators-cmd` → `ch52_pulsators` |
 | High-mass outliers | Weeks 15–16 | Luminous / rare CMD outliers | complete: `09-03-high-mass-outliers` (retired from handbook) |
@@ -239,9 +240,40 @@ Baseline-first and calibration-over-accuracy norms apply to every module.
 | F | `19-15-datalink-xp-rvs-epoch` | XP/RVS / epoch DataLink | complete (DataLink 503; TAP `xp_summary` fallback) |
 | F | `19-16-external-3d-dust` | External dust (SFD) | complete (support: SFD–TGE corr 0.90, vs star 0.58) |
 
+#### Course-bridge tracker (`20-*`; exploration only)
+
+Late-term astro-study Weeks 12–16 → handbook Parts 2–5. Theme map:
+[late-course-theme-map.md](late-course-theme-map.md). Same support/cut norms as
+`19-*`; no gather into `writeup/` until a later promotion decision.
+
+| Analysis id | Week | Handbook theme | Status |
+| --- | --- | --- | --- |
+| `20-01-field-evolutionary-ridges` | 13 | 2.1 sequences / ridges | complete → **promoted** (ch21) |
+| `20-02-pms-hayashi-henyey` | 12 | 3.4 young / PMS | complete (support; exploration only) |
+| `20-03-wd-cooling-structure` | 16 | 3.3 white dwarfs | complete → **promoted** (ch33) |
+| `20-04-luminous-envelope` | 15 | 5.1 / retired high-mass | complete (support; not promoted) |
+| `20-05-unseen-compact-companions` | 16 | 2.2 / 5.3 NSS companions | complete → **promoted** (ch53) |
+
+#### Spine-gap tracker (`21-*`; exploration only)
+
+Post-`20-*` handbook gaps (Pop I/II, ABL, 5D bridge, moving groups, design
+weights, remnant xmatch, Bayestar 3D). Theme map:
+[spine-gap-theme-map.md](spine-gap-theme-map.md). No gather into `writeup/`
+until a later promotion decision.
+
+| Analysis id | Gap | Status |
+| --- | --- | --- |
+| `21-01-pop-i-ii-chemo-kinematics` | Pop I/II Spec+kinematics | complete (cut; not promoted) |
+| `21-02-abl-pulsator-pl` | ABL pulsator P–L | complete → **promoted** (ch52) |
+| `21-03-5d-membership-bridge` | 5D membership handbook bridge | complete → **promoted** (ch32/ch34) |
+| `21-04-moving-groups-readiness` | Moving-groups Part III readiness | complete → **promoted** (ch35) |
+| `21-05-design-weighted-densities` | Design-weighted densities ($p=0.01$) | complete → **promoted** (ch23) |
+| `21-06-remnant-catalogue-xmatch` | External remnant `source_id` join | complete (support clean null; exploration only) |
+| `21-07-bayestar3d-dust` | Bayestar 3D dust | complete (cut; blocked) |
+
 ### Later / still deferred
 
-Full XP / RVS **coefficient** spectra and epoch light curves via DataLink (endpoint still 503; `19-15` uses TAP `xp_summary` until DataLink recovers), full twenty-element `ap_chem` census, full multi-million-row NSS download, Bayestar-style **3D** dust cubes (`19-16` delivered 2D SFD).
+Full XP / RVS **coefficient** spectra and epoch light curves via DataLink (endpoint still 503; `19-15` uses TAP `xp_summary` until DataLink recovers), full twenty-element `ap_chem` census, full multi-million-row NSS download, Bayestar-style **3D** dust cubes (`19-16` delivered 2D SFD; `21-07` probes Bayestar).
 
 ## Out of scope
 

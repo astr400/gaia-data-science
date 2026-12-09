@@ -43,26 +43,24 @@ the white-dwarf sequence using a polygonal colour--magnitude box:
 
 \samplecard
   {Local $d<100\,\mathrm{pc}$ volume HEALPix cluster sample (Section~2.3;
-   $N=21{,}964$)}
+   $N=273{,}042$)}
   {Baseline quality + $\parallax>10\,\mathrm{mas}$ + polygonal photometric WD
    box}
-  {$N=801$ WD candidates ($3.6\%$ of the $100\,\mathrm{pc}$ volume sample)}
+  {$N=10{,}877$ WD candidates ($3.6\%$ of the $100\,\mathrm{pc}$ volume sample)}
   {Photometric box only; ultra-cool WDs ($\MG>15$) drop out; DA/DB and
    Q-branch need larger / spectroscopic samples}
 
 \paragraph{Gaia analysis}
 
-Figure~\ref{fig:wd-highlight} highlights the $801$ photometric white-dwarf
+Figure~\ref{fig:wd-highlight} highlights the $10{,}877$ photometric white-dwarf
 candidates on the $100\,\mathrm{pc}$ volume CMD, showing how cleanly the
 polygonal box separates degenerate remnants from both the lower main sequence
 and the sparse crowding bridge at redder colours. Figure~\ref{fig:wd-zoom}
-zooms directly onto those $801$ stars, revealing a well-defined cooling track
-stretching from hot, luminous young white dwarfs ($\BpRp\approx -0.3$,
-$\MG\approx 10.5$) down to cool, faint remnants ($\BpRp\approx 1.0$,
-$\MG\approx 15.0$). At $N=801$, Poisson bin counts remain too sparse to
-separate the closely spaced DA/DB atmosphere tracks or the crystallisation
-Q-branch cleanly, illustrating the sample-size threshold required for
-fine-structure remnant astrophysics.
+zooms onto the same box. Figure~\ref{fig:wd-cooling-density} densifies that
+zoom: a median cooling track with interquartile envelope yields a mean IQR
+width $\approx 0.46\,\mathrm{mag}$ along colour --- resolvable track structure
+at $N=10{,}877$, still without claiming DA/DB bifurcation or a crystallisation
+Q-branch (those require larger or spectroscopically typed samples).
 
 \begin{figure}[H]
   \centering
@@ -78,15 +76,24 @@ fine-structure remnant astrophysics.
   \label{fig:wd-zoom}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.78\linewidth]{wd_cooling_density.png}
+  \caption{WD cooling-track density with median and IQR envelope
+    ($N=10{,}877$).}
+  \label{fig:wd-cooling-density}
+\end{figure}
+
 \paragraph{Key findings}
 \keyfindings{
   \item A polygonal photometric box on the $d<100\,\mathrm{pc}$ volume draw
-    isolates $N=801$ white dwarfs along a clean remnant cooling sequence.
+    isolates $N=10{,}877$ white dwarfs along a clean remnant cooling sequence.
   \item Geometric parallax distances place the degenerate cooling track
     unambiguously below the main sequence without requiring spectroscopic
-    labels.
+    labels; colour-binned IQR width $\approx 0.46\,\mathrm{mag}$ shows
+    resolvable track structure at this $N$.
   \item Resolving fine structure such as the DA/DB atmospheric bifurcation or
     the crystallisation Q-branch requires larger all-sky or spectroscopically
-    typed samples beyond this $N=801$ draw (Sampling design --- Budget~2;
+    typed samples beyond this $N=10{,}877$ draw (Sampling design --- Budget~2;
     sample-size / Poisson resolution limit).
 }

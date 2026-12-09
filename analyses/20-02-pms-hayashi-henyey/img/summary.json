@@ -1,0 +1,13 @@
+{
+  "avenue": "W12 / Part 3.4 PMS Hayashi\u2013Henyey",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 1.892
+  },
+  "n": 3010,
+  "n_pms": 1302,
+  "median_delta_mg_pms": 2.3759589682211937,
+  "median_delta_mg_field": 0.7768529161792843,
+  "solar_hayashi_bend_myr": 6.0334282800635135,
+  "verdict": "support"
+}

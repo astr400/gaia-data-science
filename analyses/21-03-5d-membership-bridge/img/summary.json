@@ -1,0 +1,94 @@
+{
+  "avenue": "5D membership handbook bridge",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 2.638
+  },
+  "n": 4107,
+  "fields": {
+    "pleiades": {
+      "n_window": 1097,
+      "n_spread": 1101,
+      "sweep": [
+        {
+          "min_cluster_size": 20,
+          "n_member": 1091,
+          "n_overlap_window": 1085,
+          "precision_vs_window": 0.9945004582951421,
+          "recall_vs_window": 0.9890610756608933
+        },
+        {
+          "min_cluster_size": 40,
+          "n_member": 1087,
+          "n_overlap_window": 1079,
+          "precision_vs_window": 0.9926402943882244,
+          "recall_vs_window": 0.98359161349134
+        },
+        {
+          "min_cluster_size": 80,
+          "n_member": 1081,
+          "n_overlap_window": 1072,
+          "precision_vs_window": 0.9916743755781684,
+          "recall_vs_window": 0.9772105742935278
+        },
+        {
+          "min_cluster_size": 120,
+          "n_member": 1101,
+          "n_overlap_window": 1085,
+          "precision_vs_window": 0.9854677565849228,
+          "recall_vs_window": 0.9890610756608933
+        },
+        {
+          "min_cluster_size": 200,
+          "n_member": 0,
+          "n_overlap_window": 0,
+          "precision_vs_window": 0.0,
+          "recall_vs_window": 0.0
+        }
+      ]
+    },
+    "upper_sco": {
+      "n_window": 3010,
+      "n_spread": 2232,
+      "sweep": [
+        {
+          "min_cluster_size": 20,
+          "n_member": 2232,
+          "n_overlap_window": 2232,
+          "precision_vs_window": 1.0,
+          "recall_vs_window": 0.7415282392026578
+        },
+        {
+          "min_cluster_size": 40,
+          "n_member": 403,
+          "n_overlap_window": 403,
+          "precision_vs_window": 1.0,
+          "recall_vs_window": 0.13388704318936878
+        },
+        {
+          "min_cluster_size": 80,
+          "n_member": 403,
+          "n_overlap_window": 403,
+          "precision_vs_window": 1.0,
+          "recall_vs_window": 0.13388704318936878
+        },
+        {
+          "min_cluster_size": 120,
+          "n_member": 808,
+          "n_overlap_window": 808,
+          "precision_vs_window": 1.0,
+          "recall_vs_window": 0.26843853820598007
+        },
+        {
+          "min_cluster_size": 200,
+          "n_member": 0,
+          "n_overlap_window": 0,
+          "precision_vs_window": 0.0,
+          "recall_vs_window": 0.0
+        }
+      ]
+    }
+  },
+  "max_n_spread": 2232,
+  "verdict": "support"
+}

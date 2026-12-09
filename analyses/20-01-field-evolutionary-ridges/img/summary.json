@@ -1,0 +1,34 @@
+{
+  "avenue": "W13 / Part 2.1 field ridges",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 2.461
+  },
+  "n": 1220183,
+  "n_prefix": 219086,
+  "peak_width_mg_1pct": 2.468808752648191,
+  "peak_width_mg_prefix": 2.3581290007630855,
+  "width_ratio_1pct_over_prefix": 1.0469354101702195,
+  "jackknife_1pct": {
+    "n_folds_used": 5,
+    "rms_by_colour": {
+      "0.8": 0.06324555320336736,
+      "1.2": 0.0,
+      "1.6": 0.0,
+      "2.0": 0.0
+    },
+    "mean_rms": 0.01581138830084184
+  },
+  "jackknife_prefix": {
+    "n_folds_used": 5,
+    "rms_by_colour": {
+      "0.8": 0.11661903789690581,
+      "1.2": 0.09333333333333343,
+      "1.6": 0.06666666666666644,
+      "2.0": 0.039999999999999855
+    },
+    "mean_rms": 0.07915475947422639
+  },
+  "rms_ratio_1pct_over_prefix": 0.19975284374390895,
+  "verdict": "support"
+}

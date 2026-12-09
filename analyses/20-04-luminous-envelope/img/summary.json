@@ -1,0 +1,18 @@
+{
+  "avenue": "W15 / luminous envelope vs retired high-mass",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 1.482
+  },
+  "n": 1220183,
+  "n_luminous": 17548,
+  "frac_plane_luminous": 0.5988146797355824,
+  "frac_plane_parent": 0.4536876845522352,
+  "plane_concentration_ratio": 1.3198830387617413,
+  "frac_ruwe_gt_1p4": 0.01618418053339412,
+  "frac_nss": 0.067301116936403,
+  "nss_enrichment": 2.1070915445772975,
+  "frac_variability": 0.0016526099840437657,
+  "n_var_luminous": 638,
+  "verdict": "support"
+}

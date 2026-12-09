@@ -1,0 +1,16 @@
+{
+  "avenue": "Design-weighted densities",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 113.728
+  },
+  "n": 1220183,
+  "n_volume": 273042,
+  "p_include": 0.009999593098958334,
+  "n_pixels": 7864,
+  "tv_distance": 0.044546786001846396,
+  "peak_mg_raw": 4.769230769230769,
+  "peak_mg_weighted": 4.358974358974359,
+  "note": "Not a true Galactic LF; HEALPix design weight + didactic completeness proxy.",
+  "verdict": "support"
+}

@@ -1,0 +1,15 @@
+{
+  "avenue": "W16 / Part 3.3 WD cooling structure",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 1.535
+  },
+  "n": 273042,
+  "n_wd": 10877,
+  "pedagogy_n": 801,
+  "mean_iqr_width_mg": 0.4628661705588822,
+  "pile_up": false,
+  "xp_note": "xp join N=115",
+  "teff_iqr": 359.83569999999963,
+  "verdict": "support"
+}

@@ -40,41 +40,38 @@ Abundance vs capped mix & Natural family rates vs equal-\texttt{target\_n}
 
 For each \texttt{solution\_type} family, we compute the fraction exceeding
 $\RUWE>1.4$ strictly among stars with published \texttt{ruwe} values.
-Per-type census draws impose HEALPix quotas of
-\texttt{target\_n}$\approx 2{,}500$ per family; retained counts overshoot
-($2{,}533$--$4{,}164$) because selected sky tiles are returned complete,
-meaning bar heights in fixed-target draws reflect sampling caps rather than
-natural binary demographics.
+Per-type census rows are drawn on the shared $1\%$ HEALPix sky footprint of
+the field parent (NSS table alone, then local photometry merge), so bar
+heights reflect one sky fraction rather than equal \texttt{target\_n} quotas.
 
 \samplecard
-  {\texttt{gaiadr4.nss\_two\_body\_orbit} joined to \texttt{gaiadr4.gaia\_source}
-   via batched IN-list overlap with the Section~1.4 field parent plus
-   HEALPix-targeted per-type census; high-RUWE field contrast (Section~2.2)}
-  {Baseline quality; $P>0$; HEALPix \texttt{target\_n}$\approx 2{,}500$ per type}
-  {Field-parent NSS overlap $N=7{,}201$; census unique $N=15{,}492$
-   (Orbital $2{,}771$; EB $4{,}164$; SB1 $2{,}876$; AstroSpectroSB1 $3{,}148$;
-   OrbitalAlternative $2{,}533$); high-RUWE field $N=5{,}675$}
-  {IN-list overlap $\neq$ all-sky NSS rate; targets $\neq$ abundances;
-   short $P$ $\Rightarrow$ small wobble; AstroSpectroSB1 lacks single-star
-   RUWE by design}
+  {\texttt{gaiadr4.nss\_two\_body\_orbit} on the shared $1\%$ sky footprint,
+   merged to the Section~1.4 field parent; high-RUWE field contrast
+   (Section~2.2)}
+  {Baseline quality on parent; $P>0$; shared level-8 $K=7{,}864$ sky fraction}
+  {Census unique $N=38{,}973$ (stacked $41{,}048$: Orbital $32{,}649$; EB
+   $1{,}748$; SB1 $3{,}096$; AstroSpectroSB1 $2{,}414$; OrbitalAlternative
+   $1{,}141$); high-RUWE field $N=32{,}319$}
+  {Sky-fraction mix $\neq$ all-sky NSS rate; short $P$ $\Rightarrow$ small
+   wobble; AstroSpectroSB1 lacks single-star RUWE by design}
 \proxycard
-  {Single-star $\RUWE>1.4$ and equal-\texttt{target\_n} NSS draws vs published
-   multi-channel orbits and abundance-weighted mixes}
+  {Single-star $\RUWE>1.4$ and shared-sky NSS draws vs published multi-channel
+   orbits and abundance-weighted mixes}
   {Orbital period / detection-channel selection with photocentre wobble;
-   quotas with natural multiplicity rates}
-  {Capped vs manifest $n_{\mathrm{total}}$ mix: total variation $0.61$
-   (Orbital $\sim 79\%$ of abundance)}
+   sky fraction with natural multiplicity rates}
+  {Capped vs manifest $n_{\mathrm{total}}$ mix: total variation $0.18$
+   (Orbital $\sim 80\%$ of capped mix)}
 
 \paragraph{Gaia analysis}
 
-Figure~\ref{fig:nss-cmd} places high-RUWE field stars ($N=5{,}675$) side by
+Figure~\ref{fig:nss-cmd} places high-RUWE field stars ($N=32{,}319$) side by
 side with resolved NSS two-body orbits overlapping the field parent
-($N=7{,}201$) on the CMD, showing that while both trace the binary region
+($N=38{,}973$) on the CMD, showing that while both trace the binary region
 above the main sequence, resolved NSS orbits also recover systems on the main
 sequence and giant branch where single-star $\RUWE$ remains unperturbed.
 Figure~\ref{fig:nss-period} summarises the parent-overlap period histogram.
 Figures~\ref{fig:nsscensus-cmd}--\ref{fig:nsscensus-period} separate the NSS
-census ($N=15{,}492$) by \texttt{solution\_type} across the CMD and orbital
+census ($N=38{,}973$) by \texttt{solution\_type} across the CMD and orbital
 period $P$. Short-period \texttt{EclipsingBinary} systems
 ($P\sim 0.2$--$10\,\mathrm{d}$) sit along the main sequence; spectroscopic
 \texttt{SB1} and joint \texttt{AstroSpectroSB1} systems span intermediate
@@ -85,30 +82,39 @@ astrometric baseline). Figure~\ref{fig:nsscensus-period} plots density per
 $\log_{10}(P)$ so the long-period \texttt{Orbital} and
 \texttt{AstroSpectroSB1} loci remain visible alongside the narrow
 short-period eclipsing spike (a linear-in-$P$ density would flatten those
-curves against the axis). Contrasting equal-target draws against
-abundance-weighted family mixes emphasises that \texttt{target\_n} quotas
-equalise rare astrometric solutions with far more abundant eclipsing and
-spectroscopic systems.
+curves against the axis). Contrasting the shared-sky mix against abundance-weighted family mixes
+emphasises that a single sky fraction still does not equal the full-catalogue
+multiplicity mix (eclipsing systems are under-represented relative to their
+all-sky rate once parent quality cuts apply).
 
 Figure~\ref{fig:nsscensus-ruwe} directly calibrates the Section~2.2
 $\RUWE>1.4$ proxy against published orbital solutions. Among stars with
-published RUWE values, $\approx 94\%$ of astrometric \texttt{Orbital}
-solutions ($n=16$ in the overlap) and $\approx 38\%$ of
-\texttt{OrbitalAlternative} solutions ($n=664$) exceed $\RUWE>1.4$, compared
-with $\approx 21\%$ of spectroscopic \texttt{SB1} binaries ($n=1{,}843$) and
-only $\approx 5\%$ of short-period \texttt{EclipsingBinary} systems
-($n=3{,}944$). Crucially, the empty \texttt{AstroSpectroSB1} bar represents
+published RUWE values, $\approx 86\%$ of astrometric \texttt{Orbital}
+solutions and $\approx 40\%$ of \texttt{OrbitalAlternative} solutions exceed
+$\RUWE>1.4$, compared with $\approx 22\%$ of spectroscopic \texttt{SB1}
+binaries and only $\approx 4\%$ of short-period \texttt{EclipsingBinary}
+systems. Crucially, the empty \texttt{AstroSpectroSB1} bar represents
 \textbf{structural missingness by pipeline design}: because a joint
 astrometric-spectroscopic orbital fit replaces the single-star astrometric
 solution, \texttt{ruwe} is omitted rather than measured as zero. Treating null
 RUWE as zero or imputing a column median in tabular machine-learning models
 would fabricate unphysical astrometry.
 
-Figure~\ref{fig:nsscensus-abundance} compares the capped teaching mix to the
-manifest $n_{\mathrm{total}}$ abundance weights: total variation $0.61$, with
-\texttt{Orbital} rising from $\sim 18\%$ of the capped panel to $\sim 79\%$ of
-the estimated catalogue mix. Equal-target bars are for pedagogy, not relative
-abundances.
+Figure~\ref{fig:nsscensus-abundance} compares the shared-sky teaching mix to
+the manifest $n_{\mathrm{total}}$ abundance weights: total variation $0.18$,
+with \texttt{Orbital} still $\sim 80\%$ of the capped panel versus
+$\sim 64\%$ of the estimated catalogue mix. Shared-sky bars are for pedagogy
+on one footprint, not all-sky relative abundances.
+
+Figures~\ref{fig:nss-companions}--\ref{fig:nss-candidate-counts} isolate an
+\emph{unseen-companion candidate} class on the same $1\%$ footprint:
+\texttt{Orbital} solutions with $\RUWE>1.4$, plus \texttt{SB1} /
+\texttt{AstroSpectroSB1} with published period and significance
+$\ge 5$, excluding photometric white-dwarf primaries ($N=5{,}758$ candidates).
+This extends the RUWE$\times$NSS diverge without assigning black-hole or
+neutron-star labels, dynamical masses, or X-ray counterparts
+(Estimator/definition variance --- Budget~3). Null RUWE on
+\texttt{AstroSpectroSB1} remains structural MNAR, not ``no wobble.''
 
 \begin{figure}[H]
   \centering
@@ -127,8 +133,8 @@ abundances.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{nsscensus_cmd.png}
-  \caption{Field CMD with NSS \texttt{solution\_type} HEALPix-targeted
-    subsamples.}
+  \caption{Field CMD with NSS \texttt{solution\_type} on the shared $1\%$
+    sky footprint.}
   \label{fig:nsscensus-cmd}
 \end{figure}
 
@@ -153,30 +159,48 @@ abundances.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\linewidth]{nsscensus_abundance.png}
-  \caption{Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance mix
-    by \texttt{solution\_type}.}
+  \caption{Shared-sky teaching mix vs manifest $n_{\mathrm{total}}$ abundance
+    mix by \texttt{solution\_type}.}
   \label{fig:nsscensus-abundance}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{nss_companion_candidates.png}
+  \caption{Unseen-companion candidates on the field CMD (no compact-object
+    labels).}
+  \label{fig:nss-companions}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.72\linewidth]{nss_candidate_counts.png}
+  \caption{Candidate counts by \texttt{solution\_type}
+    (sig$\ge 5$, non-WD primary).}
+  \label{fig:nss-candidate-counts}
 \end{figure}
 
 \paragraph{Key findings}
 \keyfindings{
   \item Gaia DR4 \texttt{nss\_two\_body\_orbit} \texttt{solution\_type}
     families occupy distinct regimes in the CMD and orbital-period plane under
-    HEALPix-targeted draws ($N=15{,}492$ unique census stars; $N=7{,}201$
+    HEALPix-targeted draws ($N=38{,}973$ unique census stars; $N=38{,}973$
     field-parent overlap).
   \item Calibrating the Section~2.2 $\RUWE>1.4$ proxy against published
     two-body orbits confirms strong period-dependent sensitivity
     (Estimator/definition variance --- Budget~3): among stars with published
-    RUWE, $\approx 94\%$ of \texttt{Orbital} solutions exceed $1.4$ versus
-    $\approx 38\%$ of \texttt{OrbitalAlternative}, $\approx 21\%$ of
-    \texttt{SB1}, and $\approx 5\%$ of short-period \texttt{EclipsingBinary}
+    RUWE, $\approx 86\%$ of \texttt{Orbital} solutions exceed $1.4$ versus
+    $\approx 40\%$ of \texttt{OrbitalAlternative}, $\approx 22\%$ of
+    \texttt{SB1}, and $\approx 4\%$ of short-period \texttt{EclipsingBinary}
     systems.
-  \item Equal-\texttt{target\_n} subsamples do not represent natural binary
-    family abundances (Sampling design --- Budget~2), and
-    \texttt{AstroSpectroSB1} lacks published single-star RUWE by pipeline
-    architecture (structural MNAR --- Estimator/definition variance ---
-    Budget~3).
-  \item Capped teaching mix vs manifest $n_{\mathrm{total}}$ abundance
-    disagrees at total variation $0.61$ --- equal-target panels are not
-    relative abundances.
+  \item A shared sky fraction still does not match natural binary family
+    abundances (Sampling design --- Budget~2), and \texttt{AstroSpectroSB1}
+    lacks published single-star RUWE by pipeline architecture (structural
+    MNAR --- Estimator/definition variance --- Budget~3).
+  \item Shared-sky teaching mix vs manifest $n_{\mathrm{total}}$ abundance
+    disagrees at total variation $0.18$ --- one-footprint panels are not
+    all-sky relative abundances.
+  \item An unseen-companion candidate cut yields $N=5{,}758$ systems
+    (Orbital$+$SB1$+$AstroSpectroSB1) without black-hole or neutron-star
+    labels (Estimator/definition variance --- Budget~3).
 }

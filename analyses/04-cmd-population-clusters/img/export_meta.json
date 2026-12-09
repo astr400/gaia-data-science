@@ -1,56 +1,56 @@
 {
-  "n_parent": 219086,
-  "n_filtered": 213353,
+  "n_parent": 1220183,
+  "n_filtered": 1187637,
   "method": "ridge+HDBSCAN+residual; k-means foil",
   "known_counts": {
-    "main sequence": 100135,
-    "other": 68136,
-    "binary/blend proxy": 29753,
-    "RGB / giants": 10283,
-    "red clump": 4872,
-    "WD": 174
+    "main sequence": 566092,
+    "other": 372246,
+    "binary/blend proxy": 162105,
+    "RGB / giants": 58010,
+    "red clump": 28266,
+    "WD": 918
   },
   "hdbscan": {
     "n_clusters": 2,
-    "n_noise": 9794,
+    "n_noise": 9326,
     "n_fit": 40000
   },
-  "binary_sequence_candidates": 35683,
+  "binary_sequence_candidates": 194808,
   "residual_peaks": [
     {
-      "bp_rp": 0.9833333333333334,
-      "absolute_g_mag": 4.333333333333333,
-      "count": 414
+      "bp_rp": 0.95,
+      "absolute_g_mag": 4.066666666666666,
+      "count": 2099
     },
     {
-      "bp_rp": 1.1833333333333333,
-      "absolute_g_mag": 5.4,
-      "count": 312
+      "bp_rp": 0.8833333333333333,
+      "absolute_g_mag": 5.0,
+      "count": 1440
     },
     {
-      "bp_rp": 0.8500000000000001,
-      "absolute_g_mag": 4.866666666666666,
-      "count": 225
+      "bp_rp": 2.25,
+      "absolute_g_mag": 9.533333333333333,
+      "count": 360
     },
     {
-      "bp_rp": 1.4166666666666667,
-      "absolute_g_mag": 6.066666666666666,
-      "count": 178
+      "bp_rp": 1.9166666666666665,
+      "absolute_g_mag": 7.4,
+      "count": 340
     },
     {
-      "bp_rp": 1.6166666666666667,
-      "absolute_g_mag": 6.6,
-      "count": 112
+      "bp_rp": 2.45,
+      "absolute_g_mag": 9.0,
+      "count": 338
     }
   ],
   "kmeans_foil": {
     "best_k": 4,
-    "silhouette": 0.39556560093384496,
+    "silhouette": 0.39893337254075745,
     "cluster_names": {
-      "3": "main sequence",
-      "2": "lower MS",
-      "1": "binary/blend proxy",
-      "0": "nearby / high-poe"
+      "0": "main sequence",
+      "1": "lower MS",
+      "2": "binary/blend proxy",
+      "3": "nearby / high-poe"
     }
   },
   "figures": [

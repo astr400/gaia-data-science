@@ -12,9 +12,10 @@ Queries run against the ESA Gaia Archive TAP service
 (\url{https://gea.esac.esa.int/archive/}). Gaia DR4 opened on 2~December~2026,
 covering 66 months of mission observations (25~July~2014 -- 20~January~2020).
 The working field parent is a HEALPix level-8 cluster draw with random seed
-\texttt{20261205} ($1{,}400$ of $786{,}432$ pixels). Fetch orchestration lives
-in \texttt{gaia\_common.sample}, \texttt{gaia\_common.query\_cache}, and
-\texttt{gaia\_common.tap}; Sample Cards remain the published $N$ of record.
+\texttt{20261205} ($7{,}864$ of $786{,}432$ pixels; $1\%$ sky). Fetch
+orchestration lives in \texttt{gaia\_common.sample},
+\texttt{gaia\_common.query\_cache}, and \texttt{gaia\_common.tap}; Sample Cards
+remain the published $N$ of record.
 
 \subsection*{Companion modules}
 
@@ -25,18 +26,20 @@ Section & Module & Role \\
 \midrule
 1.1--1.4 & \texttt{01-poc-hr-diagram} & Field HEALPix parent \\
 1.3 & \texttt{02-02-cmd-selection-bias} & Cut stacks \\
-2.1 & \texttt{04-cmd-population-clusters} & Ridges \\
+2.1 & \texttt{04-cmd-population-clusters}, \texttt{20-01} & Ridges / jackknife \\
 2.2 & \texttt{05-ruwe-binary-cmd} & RUWE split \\
-2.3 & \texttt{03-volume-limited-cmd} & Volume vs field \\
+2.3 & \texttt{03-volume-limited-cmd}, \texttt{21-05} & Volume vs field / weights \\
 3.1 & \texttt{06-extinction-sightlines} & Plane vs pole \\
-3.2 & \texttt{07-open-cluster-cmd} & Pleiades cone \\
-3.3 & \texttt{08-01-local-wd-sequence} & WD box \\
-3.4 & \texttt{08-03-young-association-cmd} & Upper Scorpius cone \\
+3.2 & \texttt{07-open-cluster-cmd}, \texttt{21-03} & Pleiades / 5D $N(\theta)$ \\
+3.3 & \texttt{08-01-local-wd-sequence}, \texttt{20-03} & WD box / cooling density \\
+3.4 & \texttt{08-03-young-association-cmd}, \texttt{21-03} & Upper Scorpius / 5D \\
+3.5 & \texttt{08-02}, \texttt{21-04} & Moving groups \\
 4.1 & \texttt{10-01-extinction-corrected-cmd} & $A_G$ CMD \\
 4.2 & \texttt{11-01-ap-xp-teaser}, \texttt{12-01-ap-rvs-gspspec} & Phot / Spec \\
 4.3 & \texttt{13-01}, \texttt{17-01} & RVS chemistry \\
 4.4 & \texttt{14-01-tge-vs-stellar-extinction} & Map vs stellar $A_0$ \\
-5.1--5.3 & \texttt{15-01}, \texttt{09-01}, \texttt{09-02}, \texttt{16-01} & Variability / NSS \\
+5.1--5.3 & \texttt{15-01}, \texttt{09-01}, \texttt{09-02}, \texttt{16-01},
+  \texttt{21-02}, \texttt{20-05} & Variability / NSS / ABL / companions \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -73,7 +76,7 @@ WHERE (
   AND phot_rp_mean_flux_over_error > 10
 \end{lstlisting}
 Local colour-error cuts ($\sigma_{\BpRp}\le 0.05$) are applied after download;
-retained field parent $N=219{,}086$.
+retained field parent $N=1{,}220{,}183$.
 
 \paragraph{2. Local $d < 100\,\mathrm{pc}$ sphere with \texttt{blended} hygiene.}
 \begin{lstlisting}[style=gaiaadql]
@@ -141,5 +144,5 @@ JOIN gaiadr4.gaia_source AS g
 WHERE g.parallax_over_error >= 10
 \end{lstlisting}
 Cleaning on leading \texttt{flags\_gspspec} is a strong MNAR filter
-($97.0\%$ attrition on the joined Spec sample in Section~4.2); report who
+($97.1\%$ attrition on the joined Spec sample in Section~4.2); report who
 survives whenever that cut is applied.

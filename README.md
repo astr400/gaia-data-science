@@ -32,9 +32,9 @@ In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<i
 uv run fetch-gaia-sample --status
 uv run fetch-gaia-sample --max-new-chunks 5
 uv run fetch-gaia-sample --assemble-only
-# Shared 1% sky footprint (7,864 level-8 pixels; resumes past the cached 1,400-pixel prefix).
-# Handbook Sample Cards stay on the default 1,400-pixel parent until regenerated.
-uv run fetch-gaia-sample --n-pixels 7864
+# Canonical handbook parent is 1% sky (7,864 level-8 pixels; default).
+uv run fetch-gaia-sample
+uv run fetch-gaia-sample --assemble-only
 ```
 
 ## Analyses vs writeup vs brief
@@ -85,8 +85,10 @@ uv run build-brief --clean
 | [`18-02-abundance-mixture`](analyses/18-02-abundance-mixture/) | exploration | $[\mathrm{Mg/Fe}]$ cut vs mixture; not in the handbook |
 | [`18-03-variability-separator`](analyses/18-03-variability-separator/) | exploration | Logistic vs network on `vari_*`; not in the handbook |
 | [`18-04-mesa-envelopes`](analyses/18-04-mesa-envelopes/) | exploration | Hayashi / Henyey on existing MESA tracks; not in the handbook |
+| [`20-01`…`20-05`](reports/late-course-theme-map.md) | exploration | Course-bridge Weeks 12–16 (`support`; not in handbook yet) |
+| [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
 
-Roadmap: [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
+Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeup/main.pdf`](writeup/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  
 Findings brief: [`brief/main.pdf`](brief/main.pdf) — pointer [`reports/findings-brief.md`](reports/findings-brief.md).  
 Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md).
@@ -98,6 +100,8 @@ Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.m
 - [`reports/findings-brief.md`](reports/findings-brief.md) — thin pointer to `brief/main.pdf`
 - [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — writeup review synthesis / claim checklist
 - [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md) — concept roadmap
+- [`reports/late-course-theme-map.md`](reports/late-course-theme-map.md) — Weeks 12–16 → `20-*` verdicts
+- [`reports/spine-gap-theme-map.md`](reports/spine-gap-theme-map.md) — spine gaps → `21-*` verdicts
 - [`reports/gaia-dr4-gaia-source-fields.md`](reports/gaia-dr4-gaia-source-fields.md) — field guide
 
 ## Credits

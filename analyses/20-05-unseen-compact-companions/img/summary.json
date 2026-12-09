@@ -1,0 +1,48 @@
+{
+  "avenue": "W16 / Parts 2.2\u20135.3 unseen compact companions",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 1.266
+  },
+  "n": 41048,
+  "n_pool": 38144,
+  "n_candidates": 5758,
+  "candidate_counts": {
+    "Orbital": 262,
+    "SB1": 3082,
+    "AstroSpectroSB1": 2414
+  },
+  "baseline_ruwe_by_type": {
+    "AstroSpectroSB1": {
+      "n": 2414,
+      "frac_ruwe_finite": 0.0,
+      "frac_ruwe_gt_1p4": 0.0
+    },
+    "EclipsingBinary": {
+      "n": 1748,
+      "frac_ruwe_finite": 0.9473684210526315,
+      "frac_ruwe_gt_1p4": 0.036613272311212815
+    },
+    "Orbital": {
+      "n": 32649,
+      "frac_ruwe_finite": 0.009372415694201967,
+      "frac_ruwe_gt_1p4": 0.008024748078042206
+    },
+    "OrbitalAlternative": {
+      "n": 1141,
+      "frac_ruwe_finite": 0.2506573181419807,
+      "frac_ruwe_gt_1p4": 0.09903593339176162
+    },
+    "SB1": {
+      "n": 3096,
+      "frac_ruwe_finite": 0.6379198966408268,
+      "frac_ruwe_gt_1p4": 0.13824289405684753
+    }
+  },
+  "astro_spectro_sb1_finite_ruwe_frac": 0.0,
+  "median_period_candidates_day": 229.05456627745292,
+  "median_period_pool_day": 934.3853478700235,
+  "orbital_hi_ruwe_frac_of_all_orbital": 0.008024748078042206,
+  "mass_function_note": "Teaching join lacks K / a0; priority=significance*log10(P) is a soft rank only. No BH/NS labels.",
+  "verdict": "support"
+}

@@ -81,7 +81,7 @@ Requires $\varpi > 0$. Implemented in `gaia_common.cmd.absolute_g_magnitude`.
 ## Sampling guidance
 
 1. Never use bare truncating `TOP` (archive HEALPix / `source_id` order).
-2. Field parent and large joins: **HEALPix level-8 cluster** — first $K$ pixels of a fixed random permutation (default $K=1400$ of $786432$, seed `20261205`); fetch every selected star inside those pixels. Inclusion probability $p=K/N_{\mathrm{pix}}$. See [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md).
+2. Field parent and large joins: **HEALPix level-8 cluster** — first $K$ pixels of a fixed random permutation (default $K=7864$ of $786432$ = $1\%$ sky, seed `20261205`); fetch every selected star inside those pixels. Inclusion probability $p=K/N_{\mathrm{pix}}$. See [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md).
 3. Small selections: `complete`. Associations / clusters: `cone_complete`. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at parent scale.
 4. Always plot the footprint. Cluster samples are spatially patchy by design.
 5. Quality cuts (`parallax_over_error`, flux S/N, colour error) define a **filtered** population (nearby / high-S/N heavy).
@@ -90,7 +90,7 @@ Known issues: [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-i
 
 ## Empirical profile (this repo’s sample)
 
-HEALPix cluster field parent (2026-12 writeup numbers): **219,086** filtered rows after the local colour-error cut ($227{,}122$ server-side). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeup/ch11_*.tex`.
+HEALPix cluster field parent (2026-12 writeup numbers): **1,220,183** filtered rows after the local colour-error cut ($1{,}264{,}789$ server-side; $K=7864$, $1\%$ sky). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeup/ch11_*.tex`. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
 
 **Footprint note:** scattered level-8 patches under the cluster draw, not a Dec strip from archive `TOP` order.
 

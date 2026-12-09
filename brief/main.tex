@@ -20,7 +20,7 @@ companion handbook PDF.
 \section{Survey design shapes the CMD}
 
 A reproducible HEALPix level-8 cluster draw
-($n_{\mathrm{pix}}=1{,}400$, $p\approx 0.178\%$) plus stated astrometric and
+($n_{\mathrm{pix}}=7{,}864$, $p\approx 1.00\%$) plus stated astrometric and
 photometric floors yields the working field parent. Figure~\ref{fig:brief-cmd}
 shows the density CMD that later chapters overlay rather than redefine.
 
@@ -34,13 +34,13 @@ shows the density CMD that later chapters overlay rather than redefine.
 
 \paragraph{Key findings}
 \keyfindings{
-  \item Working field parent $N=219{,}086$ under the stated HEALPix design and
+  \item Working field parent $N=1{,}220{,}183$ under the stated HEALPix design and
     quality stack.
   \item Spatial sampling variance (Budget~2) dominates localised plane tracers
-    ($\vert b\vert < 10^\circ$ fraction $=0.439\pm 0.020$) while near-isotropic
-    flags stay tight ($\RUWE>1.4$ fraction $=0.0259\pm 0.0004$).
-  \item Grading cuts from \texttt{loose} ($N=226{,}453$) to \texttt{strict}
-    ($N=109{,}535$) removes $51.6\%$ of the parent (Budget~1) and erases faint
+    ($\vert b\vert < 10^\circ$ fraction $=0.454\pm 0.009$) while near-isotropic
+    flags stay tight ($\RUWE>1.4$ fraction $=0.0265\pm 0.0002$).
+  \item Grading cuts from \texttt{loose} ($N=1{,}261{,}049$) to \texttt{strict}
+    ($N=609{,}149$) removes $51.7\%$ of the loose stack (Budget~1) and erases faint
     dwarfs and luminous giants first --- a clean CMD is not an unweighted
     luminosity function.
 }
@@ -61,13 +61,13 @@ parent.
 
 \paragraph{Key findings}
 \keyfindings{
-  \item Three photometric ridge definitions on the same parent yield
-    $29{,}753$, $35{,}683$, and $55{,}279$ candidates (definition variance ---
+  \item Photometric ridge excess ($\Delta\MG\ge 0.75\,\mathrm{mag}$) yields
+    $N=442{,}174$ candidates on the $1\%$ parent (definition variance ---
     Budget~3).
-  \item Ridge excess ($\Delta\MG\ge 0.75\,\mathrm{mag}$) $\cap$ $\RUWE>1.4$
-    across $190{,}048$ common stars is only $1{,}528$ systems: photometric lift
-    peaks near equal-mass twins; $\RUWE$ peaks at intermediate $q$.
-  \item A $d<100\,\mathrm{pc}$ draw ($N=21{,}964$) inverts the field
+  \item Ridge excess $\cap$ $\RUWE>1.4$ across $1{,}130{,}541$ common stars is
+    only $13{,}619$ systems: photometric lift peaks near equal-mass twins;
+    $\RUWE$ peaks at intermediate $q$.
+  \item A $d<100\,\mathrm{pc}$ draw ($N=273{,}042$) inverts the field
     $\MG$ distribution (volume selection --- Budget~2); requiring
     \texttt{blended = false} clears the spurious white-dwarf--main-sequence
     bridge.
@@ -89,12 +89,12 @@ high-latitude CMDs at fixed quality floors.
 
 \paragraph{Key findings}
 \keyfindings{
-  \item Mid-plane sightlines ($N=96{,}100$) smear downward and redward along
-    the reddening vector relative to dust-poor caps ($N=13{,}713$).
+  \item Mid-plane sightlines ($N=553{,}582$) smear downward and redward along
+    the reddening vector relative to dust-poor caps ($N=72{,}032$).
   \item Kinematic Pleiades members ($N=1{,}097$) follow a sharp
     $50$--$150\,\mathrm{Myr}$ track with a resolved binary sequence; the same
     tracks fail on the multi-age $d<100\,\mathrm{pc}$ field.
-  \item Inside $100\,\mathrm{pc}$, a polygonal box isolates $N=801$ white
+  \item Inside $100\,\mathrm{pc}$, a polygonal box isolates $N=10{,}877$ white
     dwarfs; Upper Scorpius keeps pre-main-sequence ages entangled with depth
     and patchy reddening.
 }
@@ -114,12 +114,12 @@ compares GSP-Phot and GSP-Spec metallicities on the clean-flag overlap.
 
 \paragraph{Key findings}
 \keyfindings{
-  \item Filtering \texttt{flags\_gspspec} discards $97.0\%$ of joined RVS
-    stars ($14{,}209\to 421$), imposing MNAR survival bias toward bright G/K
+  \item Filtering \texttt{flags\_gspspec} discards $97.1\%$ of joined RVS
+    stars ($280{,}175\to 8{,}096$), imposing MNAR survival bias toward bright G/K
     giants.
   \item On the clean overlap, median
-    $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05\,\mathrm{dex}$
-    (median absolute difference $0.28\,\mathrm{dex}$) with a slope bias off
+    $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.006\,\mathrm{dex}$
+    (median absolute difference $0.30\,\mathrm{dex}$) with a slope bias off
     identity (Budget~3).
   \item Positive $\Delta A_0=A_{0,\mathrm{TGE}}-A_{0,\star}$ concentrates at
     $\vert b\vert\lesssim 10^\circ$; outliers violating

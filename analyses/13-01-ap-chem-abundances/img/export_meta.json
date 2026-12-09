@@ -4,7 +4,7 @@
     "mgfe_vs_alphafe.png",
     "cafe_vs_mgfe.png"
   ],
-  "n": 437,
-  "flag_cut": "unflagged_chem_selection",
-  "n_raw": 437
+  "n": 685,
+  "flag_cut": "leading13_maxdigit<=1",
+  "n_raw": 8969
 }

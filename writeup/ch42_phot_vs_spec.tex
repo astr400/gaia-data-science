@@ -22,7 +22,7 @@ Unflagged GSP-Spec solutions can suffer from severe spectral-fitting
 artifacts, so \texttt{flags\_gspspec} is provided to separate clean solutions
 from degraded fits. Crucially, filtering on \texttt{flags\_gspspec} is
 \emph{not} neutral quality control: dropping from $14{,}209$ joined Spec stars
-to $421$ clean stars ($97.0\%$ attrition; only $3.0\%$ retained) represents
+to $8{,}096$ clean stars ($97.1\%$ attrition; only $2.9\%$ retained) represents
 strong \textbf{Missing Not At Random (MNAR) survival bias} --- whether a star
 passes the quality flag depends directly on unobserved stellar properties such
 as faintness, rapid rotation, or weak spectral lines. Strict spectroscopic
@@ -63,21 +63,21 @@ visible as unphysical pileups in the Kiel and abundance planes.
    \texttt{gaiadr4.gaia\_source} under HEALPix field sampling}
   {Baseline quality; published Phot/Spec labels; Spec 1:1 panels use clean
    leading \texttt{flags\_gspspec}}
-  {GSP-Phot $N=100{,}000$; joined Spec $N=14{,}209$; clean leading-flag
-   $N=421$ ($3.0\%$ survival; $13{,}788$ rejected --- $97.0\%$ attrition)}
+  {GSP-Phot $N=2{,}343{,}516$; joined Spec $N=280{,}175$; clean leading-flag
+   $N=8{,}096$ ($2.9\%$ survival; $272{,}079$ rejected --- $97.1\%$ attrition)}
   {RVS favours bright/cool stars; clean-flag survival is MNAR; unflagged Spec
    mixes degraded fits with genuine pipeline diverge}
 \proxycard
   {Clean leading \texttt{flags\_gspspec} vs unflagged RVS and GSP-Phot XP}
   {BP/RP prior degeneracies ($T_{\mathrm{eff}}$--$A_0$--$[\mathrm{M/H}]$) with
    RVS line-depth detectability and flag survival}
-  {Clean overlap $N=421$: median $\Delta[\mathrm{M/H}]=+0.05\,\mathrm{dex}$
-   (MAD $0.28\,\mathrm{dex}$); systematic slope bias off 1:1 --- Budget~3}
+  {Clean overlap $N=8{,}096$: median $\Delta[\mathrm{M/H}]=+0.006\,\mathrm{dex}$
+   (MAD $0.30\,\mathrm{dex}$); systematic slope bias off 1:1 --- Budget~3}
 
 \paragraph{Gaia analysis}
 
 Figures~\ref{fig:apxp-teff} and~\ref{fig:apxp-mh} map GSP-Phot effective
-temperature and metallicity across the field CMD ($N=100{,}000$) and the
+temperature and metallicity across the field CMD ($N=2{,}343{,}516$) and the
 distance-independent \textbf{Kiel diagram} ($\log g$ vs $T_{\mathrm{eff}}$,
 with $\log g$ decreasing upward and $T_{\mathrm{eff}}$ decreasing rightward),
 demonstrating how BP/RP spectrophotometry recovers the temperature progression
@@ -112,23 +112,23 @@ $d_{\mathrm{GSP\text{-}Phot}}$ away from noisy $1/\parallax$ estimates.
 \end{figure}
 
 Figures~\ref{fig:gspspec-cmd}--\ref{fig:gspspec-teff} turn to the clean-flag
-GSP-Spec subset ($N=421$), displaying the spectroscopic CMD, the
+GSP-Spec subset ($N=8{,}096$), displaying the spectroscopic CMD, the
 $[\alpha/\mathrm{Fe}]$-coloured Kiel diagram, and one-to-one comparisons of
 $[\mathrm{M/H}]$ and $T_{\mathrm{eff}}$ against GSP-Phot. Rather than
 scattering symmetrically around the 1:1 identity line, both metallicity and
 temperature exhibit a \textbf{systematic slope bias} (deviation from unit
 slope), yielding a median offset
-$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.05\,\mathrm{dex}$
+$[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}=+0.006\,\mathrm{dex}$
 and a median absolute difference of $0.28\,\mathrm{dex}$. When the
 \texttt{flags\_gspspec} cut is omitted, the Kiel diagram develops an
 unphysical horizontal pileup near $\log g=5$ alongside spurious
 high-$[\alpha/\mathrm{Fe}]$ outliers at hot $T_{\mathrm{eff}}$.
 
-To make the $97.0\%$ flag attrition concrete, Table~\ref{tab:spec-attrition}
-and Figure~\ref{fig:gspspec-reject} compare the $421$ clean-flag survivors
+To make the $97.1\%$ flag attrition concrete, Table~\ref{tab:spec-attrition}
+and Figure~\ref{fig:gspspec-reject} compare the $8{,}096$ clean-flag survivors
 directly against the $13{,}788$ rejected GSP-Spec stars. Rejected stars are
-slightly fainter (median $G=13.99$ vs $13.65$) and the clean survivors prefer
-a redder locus (median $\BpRp=1.34$ vs $1.16$) --- confirming that
+slightly fainter (median $G=13.97$ vs $13.60$) and the clean survivors prefer
+a redder locus (median $\BpRp=1.37$ vs $1.16$) --- confirming that
 \texttt{flags\_gspspec} acts as an astrophysical population filter (MNAR)
 rather than a uniform noise trim, carving out the bright giant branch while
 discarding almost the entire main sequence.
@@ -140,7 +140,7 @@ discarding almost the entire main sequence.
 Subset & $N$ & median $G$ & median BP$-$RP \\
 \midrule
 Joined Spec & $14{,}209$ & --- & --- \\
-Clean flags & $421$ & $13.65$ & $1.34$ \\
+Clean flags & $8{,}096$ & $13.60$ & $1.37$ \\
 Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
 \bottomrule
 \end{tabular}
@@ -173,7 +173,7 @@ Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{gspspec_clean_vs_reject.png}
-  \caption{Break-it diagnostic: clean ($N=421$) vs rejected Spec stars on the
+  \caption{Break-it diagnostic: clean ($N=8{,}096$) vs rejected Spec stars on the
     CMD --- the flag cut is a population filter, not just noise removal.}
   \label{fig:gspspec-reject}
 \end{figure}
@@ -185,14 +185,14 @@ Rejected & $13{,}788$ & $13.99$ & $1.16$ \\
     the 1:1 identity line (Estimator/definition variance --- Budget~3),
     reflecting differing data modalities and pipeline priors rather than random
     noise alone.
-  \item On the clean-flag Phot--Spec overlap ($N=421$), median
+  \item On the clean-flag Phot--Spec overlap ($N=8{,}096$), median
     $[\mathrm{M/H}]_{\mathrm{Phot}}-[\mathrm{M/H}]_{\mathrm{Spec}}$ is
-    $+0.05\,\mathrm{dex}$ with a median absolute difference of
+    $+0.006\,\mathrm{dex}$ with a median absolute difference of
     $0.28\,\mathrm{dex}$.
   \item Filtering \texttt{flags\_gspspec} reduces the joined RVS sample from
-    $14{,}209$ to $421$ stars ($97.0\%$ attrition; median $G$ shifts from
-    $13.99$ to $13.65\,\mathrm{mag}$ and median $\BpRp$ from $1.16$ to
-    $1.34\,\mathrm{mag}$), imposing strong MNAR survival bias (Sampling design
+    $280{,}175$ to $8{,}096$ stars ($97.1\%$ attrition; median $G$ shifts from
+    $13.97$ to $13.60\,\mathrm{mag}$ and median $\BpRp$ from $1.16$ to
+    $1.37\,\mathrm{mag}$), imposing strong MNAR survival bias (Sampling design
     --- Budget~2) that restricts spectroscopic comparisons to a
     flag-conditioned G/K giant sample.
 }

@@ -1,0 +1,37 @@
+{
+  "avenue": "ABL pulsator P\u2013L",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 0.659
+  },
+  "n": 4417,
+  "poe_hard": 5.0,
+  "poe_soft": 2.0,
+  "by_family": {
+    "Cepheid": {
+      "n_hard": 725,
+      "n_abl": 725,
+      "hard_intercept": 0.4859060424596032,
+      "hard_slope": -1.5080845549788067,
+      "hard_rms": 2.580027196558074,
+      "abl_intercept": 9.462780483916438,
+      "abl_slope": -1.6492156977358974,
+      "abl_rms_poe5": 9.227255112776627,
+      "abl_rms_all": 9.227255112776627,
+      "n_gain": 0
+    },
+    "RRLyrae": {
+      "n_hard": 3692,
+      "n_abl": 3692,
+      "hard_intercept": 1.8072575862163691,
+      "hard_slope": -2.0084023583672925,
+      "hard_rms": 2.5784969223564085,
+      "abl_intercept": 10.15486439332716,
+      "abl_slope": -3.048930101569623,
+      "abl_rms_poe5": 8.99652478116336,
+      "abl_rms_all": 8.99652478116336,
+      "n_gain": 0
+    }
+  },
+  "verdict": "support"
+}

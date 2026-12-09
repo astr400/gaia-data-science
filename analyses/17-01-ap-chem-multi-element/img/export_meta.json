@@ -5,7 +5,7 @@
     "nife_vs_mgfe.png",
     "cmd_si_ni.png"
   ],
-  "n": 316,
-  "flag_cut": "unflagged_chem_selection",
-  "n_raw": 316
+  "n": 272,
+  "flag_cut": "leading13_maxdigit<=1",
+  "n_raw": 5386
 }

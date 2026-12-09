@@ -1,5 +1,5 @@
 {
-  "n_rows": 219086,
+  "n_rows": 1220183,
   "figures": [
     "cmd_density.png",
     "cmd_threshold_eda.png",
@@ -8,26 +8,26 @@
   "threshold_panels": [
     {
       "title": "Baseline (field parent)",
-      "n": 219086
+      "n": 1220183
     },
     {
       "title": "Strict $\\varpi/\\sigma_\\varpi\\geq 20$",
-      "n": 116847
+      "n": 649944
     },
     {
       "title": "High RUWE ($>1.4$) \u2014 binary/blend proxy",
-      "n": 5675
+      "n": 32319
     },
     {
       "title": "Local volume ($\\varpi > 5\\,\\mathrm{mas}$)",
-      "n": 2580
+      "n": 14643
     }
   ],
   "design_variance_jackknife": {
-    "n_pixels_observed": 1400,
-    "frac_abs_b_lt_10": 0.43864053385428553,
-    "se_frac_abs_b_lt_10": 0.020215201572201264,
-    "frac_ruwe_gt_1_4": 0.02590307002729522,
-    "se_frac_ruwe_gt_1_4": 0.0003938173978673381
+    "n_pixels_observed": 7864,
+    "frac_abs_b_lt_10": 0.4536876845522352,
+    "se_frac_abs_b_lt_10": 0.008580500884224724,
+    "frac_ruwe_gt_1_4": 0.02648701055497413,
+    "se_frac_ruwe_gt_1_4": 0.00021109329222906626
   }
 }

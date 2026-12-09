@@ -24,19 +24,25 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
 \endlastfoot
 \ref{fig:poc-sky} & 1.1 &
   \texttt{gaia\_source}; HEALPix L8 cluster &
-  $219{,}086$ & 2 \\
+  $1{,}220{,}183$ & 2 \\
 \ref{fig:selection-stacks} & 1.3 &
   Same parent; graded $\poe$/colour stacks &
-  $226{,}453$ / $219{,}086$ / $109{,}535$ & 1 \\
+  $1{,}261{,}049$ / $1{,}220{,}183$ / $609{,}149$ & 1 \\
 \ref{fig:poc-cmd} & 1.4 &
   Field density CMD parent &
-  $219{,}086$ & 1 \\
+  $1{,}220{,}183$ & 1 \\
 \ref{fig:clusters-known} & 2.1 &
   Field parent; morphological labels &
   $213{,}353$ & 3 \\
 \ref{fig:clusters-residual} & 2.1 &
   Residual after modal ridge &
   excess $35{,}683$ & 3 \\
+\ref{fig:sequences-ridges-1pct} & 2.1 &
+  $1\%$ parent ridges &
+  $1{,}220{,}183$ & 2 \\
+\ref{fig:sequences-ridge-jackknife} & 2.1 &
+  Ridge block rms: $1\%$ vs prefix &
+  rms ratio $\approx 0.20$ & 2 \\
 \ref{fig:ruwe-split} & 2.2 &
   Field parent; $\RUWE$ split &
   high $5{,}675$ & 3 \\
@@ -48,13 +54,16 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   hard $84{,}824$; soft $52{,}007$ & 3 \\
 \ref{fig:volume-vs-poc} & 2.3 &
   $\parallax>10\,\mathrm{mas}$ vs field &
-  $21{,}964$ / $219{,}086$ & 2 \\
+  $273{,}042$ / $1{,}220{,}183$ & 2 \\
 \ref{fig:volume-blended} & 2.3 &
   Volume; \texttt{blended} hygiene &
   $20{,}939$ clean & 2 \\
 \ref{fig:volume-mg-lf} & 2.3 &
   Stated $\MG$ estimators (TV) &
   volume / mag / S/N & 3 \\
+\ref{fig:volume-lf-weighted} & 2.3 &
+  Raw vs design-weighted $\MG$ &
+  $p=0.01$ & 2 \\
 \ref{fig:extinction-cmd} & 3.1 &
   Field parent; $|b|$ split &
   $96{,}100$ / $13{,}713$ & 2 \\
@@ -66,19 +75,40 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   members $1{,}097$ & 2 \\
 \ref{fig:field-iso} & 3.2 &
   Same tracks on $d<100\,\mathrm{pc}$ field &
-  $21{,}964$ & 3 \\
+  $273{,}042$ & 3 \\
+\ref{fig:clusters-n-mcs} & 3.2 &
+  HDBSCAN $N$ vs \texttt{min\_cluster\_size} &
+  spreads $1{,}101$ / $2{,}232$ & 3 \\
+\ref{fig:clusters-window-hdbscan} & 3.2 &
+  Window vs 5D HDBSCAN CMDs &
+  Pleiades + Upper Sco & 3 \\
 \ref{fig:wd-highlight} & 3.3 &
   Volume parent; photometric WD box &
-  WD $801$ & 2 \\
+  WD $10{,}877$ & 2 \\
 \ref{fig:wd-zoom} & 3.3 &
   Local WD sequence zoom &
-  $801$ & 2 \\
+  $10{,}877$ & 2 \\
+\ref{fig:wd-cooling-density} & 3.3 &
+  WD cooling density + IQR &
+  IQR $\approx 0.46\,\mathrm{mag}$ & 2 \\
 \ref{fig:young-sco} & 3.4 &
   Upper Sco cone + PM/$\parallax$ window &
   members $3{,}010$; excess $1{,}304$ & 2 \\
 \ref{fig:young-hdbscan} & 3.4 &
   Didactic window vs 5D HDBSCAN &
   $N(\theta)$ up to $2{,}232$ & 3 \\
+\ref{fig:kinematics-pm} & 3.5 &
+  Local PM plane; Hyades-like window &
+  window $2{,}558$ & 2 \\
+\ref{fig:kinematics-clump} & 3.5 &
+  Window sky + CMD &
+  $2{,}558$ & 2 \\
+\ref{fig:kinematics-hdbscan-pm} & 3.5 &
+  Window vs HDBSCAN on PM plane &
+  overlap $285$ & 3 \\
+\ref{fig:kinematics-hdbscan-sky} & 3.5 &
+  HDBSCAN sky + CMD &
+  clump $7{,}976$ & 3 \\
 \ref{fig:extcorr-cmd} & 4.1 &
   Field parent + published $A_G$ &
   $218{,}503$ & 3 \\
@@ -96,7 +126,7 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   Phot subset & 3 \\
 \ref{fig:gspspec-cmd} & 4.2 &
   \texttt{ap\_rvs} clean-flag CMD/Kiel &
-  Spec $421$ & 3 \\
+  Spec $8{,}096$ & 3 \\
 \ref{fig:gspspec-mh} & 4.2 &
   Phot vs Spec $[\mathrm{M/H}]$ (clean) &
   $421$ & 3 \\
@@ -105,10 +135,10 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   $421$ & 3 \\
 \ref{fig:gspspec-reject} & 4.2 &
   Clean vs rejected Spec on CMD &
-  $421$ / $13{,}788$ & 2 \\
+  $8{,}096$ / $272{,}079$ & 2 \\
 \ref{fig:apchem-cmd} & 4.3 &
   \texttt{ap\_chem} join \texttt{ap\_rvs} &
-  Mg $437$ & 2 \\
+  Mg $685$ & 2 \\
 \ref{fig:apchem-alpha} & 4.3 &
   $[\mathrm{Mg/Fe}]$ vs $[\alpha/\mathrm{Fe}]$ &
   Mg subset & 3 \\
@@ -117,7 +147,7 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   Mg subset & 3 \\
 \ref{fig:chemelem-planes} & 4.3 &
   Mg, Si, Ni vs $[\mathrm{M/H}]$ &
-  multi-el $316$ & 2 \\
+  multi-el $272$ & 2 \\
 \ref{fig:chemelem-si} & 4.3 &
   $[\mathrm{Si/Fe}]$ vs $[\mathrm{Mg/Fe}]$ &
   $316$ & 3 \\
@@ -149,6 +179,9 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   \texttt{vari\_cepheid}/\texttt{rrlyrae};
   $\poe\ge 5$ &
   $725$ / $3{,}692$ & 1 \\
+\ref{fig:pulsators-abl} & 5.2 &
+  Hard $M_G$ vs ABL P--L &
+  $725$ / $3{,}692$ & 3 \\
 \ref{fig:nss-cmd} & 5.3 &
   Field NSS overlap vs high-$\RUWE$ &
   NSS $7{,}201$ & 3 \\
@@ -166,7 +199,13 @@ Fig & Sec & Parent / mode & Retained $N$ & Budg \\
   published-RUWE subset & 3 \\
 \ref{fig:nsscensus-abundance} & 5.3 &
   Capped vs $n_{\mathrm{total}}$ mix &
-  TV $=0.61$ & 2 \\
+  TV $=0.18$ & 2 \\
+\ref{fig:nss-companions} & 5.3 &
+  Unseen-companion candidates CMD &
+  $5{,}758$ & 3 \\
+\ref{fig:nss-candidate-counts} & 5.3 &
+  Candidate counts by type &
+  $5{,}758$ & 3 \\
 \end{longtable}
 \endgroup
 

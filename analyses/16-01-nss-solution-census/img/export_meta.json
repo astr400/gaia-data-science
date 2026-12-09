@@ -6,41 +6,41 @@
     "nss_ruwe_fraction_by_type.png",
     "nss_capped_vs_abundance.png"
   ],
-  "n": 15492,
+  "n": 41048,
   "counts": {
-    "Orbital": 2771,
-    "EclipsingBinary": 4164,
-    "SB1": 2876,
-    "AstroSpectroSB1": 3148,
-    "OrbitalAlternative": 2533
+    "Orbital": 32649,
+    "EclipsingBinary": 1748,
+    "SB1": 3096,
+    "AstroSpectroSB1": 2414,
+    "OrbitalAlternative": 1141
   },
   "ruwe_gt_1p4_frac": {
-    "Orbital": 0.938,
-    "EclipsingBinary": 0.046,
-    "SB1": 0.214,
+    "Orbital": 0.856,
+    "EclipsingBinary": 0.039,
+    "SB1": 0.217,
     "AstroSpectroSB1": 0.0,
-    "OrbitalAlternative": 0.377
+    "OrbitalAlternative": 0.395
   },
   "capped_frac": {
-    "Orbital": 0.1789,
-    "EclipsingBinary": 0.2688,
-    "SB1": 0.1856,
-    "AstroSpectroSB1": 0.2032,
-    "OrbitalAlternative": 0.1635
+    "Orbital": 0.7954,
+    "EclipsingBinary": 0.0426,
+    "SB1": 0.0754,
+    "AstroSpectroSB1": 0.0588,
+    "OrbitalAlternative": 0.0278
   },
   "abundance_frac": {
-    "Orbital": 0.7851,
-    "EclipsingBinary": 0.0496,
-    "SB1": 0.0752,
-    "AstroSpectroSB1": 0.0609,
-    "OrbitalAlternative": 0.0291
+    "Orbital": 0.6434,
+    "EclipsingBinary": 0.2198,
+    "SB1": 0.0663,
+    "AstroSpectroSB1": 0.0461,
+    "OrbitalAlternative": 0.0243
   },
-  "tv_capped_vs_abundance": 0.6062,
+  "tv_capped_vs_abundance": 0.1772,
   "n_total_by_type": {
-    "Orbital": 3321956,
-    "EclipsingBinary": 209702,
-    "SB1": 318381,
-    "AstroSpectroSB1": 257884,
-    "OrbitalAlternative": 123341
+    "Orbital": 3380538,
+    "EclipsingBinary": 1154947,
+    "SB1": 348314,
+    "AstroSpectroSB1": 242210,
+    "OrbitalAlternative": 127805
   }
 }

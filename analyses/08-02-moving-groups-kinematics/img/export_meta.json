@@ -4,9 +4,9 @@
     "clump_sky_cmd.png"
   ],
   "clump_name": "Hyades-like window",
-  "n_parent": 21964,
-  "n_clump": 162,
-  "pmra_median": 98.6767534020131,
-  "pmdec_median": -33.966823642839614,
-  "parallax_median": 19.112480976939814
+  "n_parent": 273042,
+  "n_clump": 2558,
+  "pmra_median": 103.41859778922678,
+  "pmdec_median": -29.856731708535882,
+  "parallax_median": 19.29091985824531
 }

@@ -39,19 +39,19 @@ a $100\,\mathrm{pc}$ spherical volume cut corresponds to
   \parallax > 10\,\mathrm{mas},
 \end{equation*}
 paired with the baseline astrometric and photometric quality stack. Because
-only $455$ stars in the $1{,}400$-pixel field parent of Section~1.1 lie within
+only $2{,}605$ stars in the $7{,}864$-pixel field parent of Section~1.1 lie within
 $100\,\mathrm{pc}$, slicing the field parent directly would leave the local
 sphere too sparsely populated to resolve faint sequences. Instead, we pair the
-Section~1.4 field parent ($N=219{,}086$) with a dedicated HEALPix cluster draw
-of $\parallax>10\,\mathrm{mas}$ stars ($N=21{,}964$), illustrating how survey
+Section~1.4 field parent ($N=1{,}220{,}183$) with a dedicated \textbf{complete}
+$\parallax>10\,\mathrm{mas}$ sphere ($N=273{,}042$), illustrating how survey
 sampling design governs statistical precision across distance regimes.
 
 \samplecard
-  {Dedicated $\parallax>10\,\mathrm{mas}$ HEALPix cluster sample vs field parent}
+  {Dedicated complete $\parallax>10\,\mathrm{mas}$ sphere vs field parent}
   {Baseline quality + $\parallax>10\,\mathrm{mas}$ on the volume draw;
    \texttt{blended = false} hygiene panel}
-  {Volume $N=21{,}964$ (of which $1{,}025$ blended; $20{,}939$ pass
-   \texttt{blended = false}); field parent $N=219{,}086$}
+  {Volume $N=273{,}042$ (of which $7{,}888$ blended; $265{,}154$ pass
+   \texttt{blended = false}); field parent $N=1{,}220{,}183$}
   {Volume misses distant giants; field misses faint nearby dwarfs; parent
    subset alone under-samples the local sphere}
 \proxycard
@@ -64,8 +64,8 @@ sampling design governs statistical precision across distance regimes.
 \paragraph{Gaia analysis}
 
 Figure~\ref{fig:volume-vs-poc} places the dedicated $100\,\mathrm{pc}$ volume
-sample ($N=21{,}964$) side by side with the broader field parent
-($N=219{,}086$) on identical axes. Inside $100\,\mathrm{pc}$, low-mass M dwarfs
+sample ($N=273{,}042$) side by side with the broader field parent
+($N=1{,}220{,}183$) on identical axes. Inside $100\,\mathrm{pc}$, low-mass M dwarfs
 ($\MG\approx 9$--$13\,\mathrm{mag}$) and the white-dwarf cooling sequence
 ($\MG\approx 10$--$15\,\mathrm{mag}$) dominate the diagram, while luminous
 giants and red-clump stars above $\MG\approx 2\,\mathrm{mag}$ virtually
@@ -83,6 +83,15 @@ histograms in $\MG$ for the volume draw, a magnitude-matched field cut
 $N=45{,}154$). Volume vs magnitude disagree at total variation $0.85$ --- three
 stated estimators, not three complete luminosity functions
 (Sampling design --- Budget~2; Estimator/definition variance --- Budget~3).
+
+Figure~\ref{fig:volume-lf-weighted} applies a didactic design weight
+$w=1/p$ with HEALPix inclusion probability
+$p=7{,}864/786{,}432=0.01$ on the field parent, multiplied by a coarse
+completeness proxy transferred from the volume sphere in
+$(G,\BpRp,\parallax)$ bins. The weighted $\MG$ shape shifts relative to raw
+counts (peak $\MG$ moves from $\approx 4.8$ to $\approx 4.4$), illustrating how
+design corrections reshape histograms --- still without claiming an unweighted
+Galactic luminosity function (Sampling design --- Budget~2).
 
 Even inside $100\,\mathrm{pc}$, the unfiltered volume panel in
 Figure~\ref{fig:volume-vs-poc} exhibits a diffuse scatter of stars bridging the
@@ -122,17 +131,28 @@ that every object between the two sequences is an artifact.
   \label{fig:volume-mg-lf}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{volume_lf_raw_vs_weighted.png}
+  \caption{Raw vs design-weighted $\MG$ histograms on the $1\%$ field parent
+    ($p=0.01$; didactic completeness proxy --- not a Galactic LF).}
+  \label{fig:volume-lf-weighted}
+\end{figure}
+
 \paragraph{Key findings}
 \keyfindings{
   \item A dedicated $d<100\,\mathrm{pc}$ HEALPix cluster draw
-    ($\parallax>10\,\mathrm{mas}$, $N=21{,}964$) resolves faint M dwarfs and
-    white dwarfs that drop out of the broader field parent ($N=219{,}086$),
+    ($\parallax>10\,\mathrm{mas}$, $N=273{,}042$) resolves faint M dwarfs and
+    white dwarfs that drop out of the broader field parent ($N=1{,}220{,}183$),
     whereas the field sample reaches giants and the red clump that the
     $100\,\mathrm{pc}$ sphere lacks (Sampling design --- Budget~2).
   \item Comparing marginal $\MG$ shapes across the two designs --- and volume
     vs magnitude histograms at total variation $0.85$ --- demonstrates why
     neither raw distribution can be read directly as a complete Galactic
     luminosity function.
+  \item Design weights $w=1/p$ with $p=0.01$ (plus a coarse completeness
+    proxy) shift the field $\MG$ peak ($\approx 4.8\to 4.4$) without licensing
+    an unweighted Galactic LF claim (Sampling design --- Budget~2).
   \item Even inside $100\,\mathrm{pc}$, requiring \texttt{blended = false}
     removes $1{,}025$ crowded sources ($4.7\%$, leaving $N=20{,}939$) and
     clears the spurious WD--MS bridge (Estimator/definition variance ---

@@ -1,0 +1,18 @@
+{
+  "avenue": "Moving groups handbook readiness",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 5.273
+  },
+  "n": 273042,
+  "n_window": 2558,
+  "n_hdbscan": 7976,
+  "n_overlap": 285,
+  "angular_diameter_window_deg": 66.86781579840574,
+  "angular_diameter_hdbscan_deg": 72.37660742377466,
+  "angular_diameter_random_deg": 87.0210578322282,
+  "ms_scatter_window": 3.2928385639913933,
+  "ms_scatter_hdbscan": 3.2120875824969044,
+  "ms_scatter_random": 4.46020475733552,
+  "verdict": "support"
+}

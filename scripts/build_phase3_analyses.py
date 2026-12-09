@@ -244,20 +244,37 @@ def build_nss_orbits() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    # Heavy nss⋈gaia_source joins ABORT on public TAP; pull NSS rows for the
-    # cached field-parent source_ids instead (small IN-list queries).
+    # Reuse the shared 1% NSS census (16-01) already merged to the field parent.
+    # Do not re-run parent-scale IN-list TAP over ~1.2M source_ids.
     poc = add_absolute_g_mag(load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path))
-    nss_raw, nss_metas = _nss_for_parent_source_ids(poc, cache_dir=paths.cache_dir)
-    nss = add_absolute_g_mag(nss_raw)
+    census_paths = analysis_paths("16-01-nss-solution-census")
+    full_path = census_paths.cache_dir / "nss_all_types.parquet"
+    sample_path = census_paths.sample_parquet_path
+    src = full_path if full_path.is_file() else sample_path
+    if not src.is_file():
+        raise FileNotFoundError(
+            f"Missing {src}; run scripts/build_nss_census.py before 09-02"
+        )
+    nss = add_absolute_g_mag(load_sample(src)).drop_duplicates("source_id", keep="first")
     nss.to_parquet(paths.sample_parquet_path, index=False)
+    nss_metas = [
+        {
+            "name": "nss_from_16_01_census",
+            "source": "16-01-nss-solution-census",
+            "sampling_mode": "derived",
+            "n_rows": int(len(nss)),
+            "n_parent": int(len(poc)),
+            "adql": f"derived from {src.name} ∩ field parent",
+        }
+    ]
     write_simple_manifest(
         manifest_path=paths.manifest_path,
         output_parquet=paths.sample_parquet_path,
         frame=nss,
         queries=nss_metas,
         notes=(
-            "NSS orbits for field-parent source_ids via batched IN-list TAP "
-            f"(parent N={len(poc):,}); photometry from local parent join."
+            "NSS orbits for field-parent source_ids derived from "
+            f"16-01-nss-solution-census ({src.name}; parent N={len(poc):,})."
         ),
         table="gaiadr4.nss_two_body_orbit ⋉ parent gaia_source",
     )

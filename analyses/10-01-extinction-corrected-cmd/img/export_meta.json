@@ -3,7 +3,7 @@
     "cmd_obs_vs_corrected.png",
     "extinction_params_hist.png"
   ],
-  "n": 218503,
-  "ag_median": 0.545,
-  "ag_p90": 1.638
+  "n": 1216615,
+  "ag_median": 0.546,
+  "ag_p90": 1.579
 }

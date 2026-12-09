@@ -5,9 +5,9 @@
     "cmd_hard_vs_soft_binary.png"
   ],
   "threshold": 1.4,
-  "n_low": 198865,
-  "n_high": 5675,
-  "n_hard_proxy": 84824,
-  "n_soft_proxy": 52007,
-  "hard_soft_disagree_frac": 0.1671
+  "n_low": 1105702,
+  "n_high": 32319,
+  "n_hard_proxy": 460618,
+  "n_soft_proxy": 291023,
+  "hard_soft_disagree_frac": 0.1564
 }

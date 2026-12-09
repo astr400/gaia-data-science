@@ -1,0 +1,19 @@
+{
+  "avenue": "Remnant catalogue xmatch",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 1.341
+  },
+  "n": 6,
+  "n_parent_hits": 0,
+  "n_nss_hits": 0,
+  "n_volume_hits": 0,
+  "n_wd_hits": 0,
+  "n_nss_candidates": 38145,
+  "n_nss_candidate_catalogue_hits": 0,
+  "n_overlap_any": 0,
+  "clean_null": true,
+  "catalogue_file": "data/remnant_source_ids.csv",
+  "claim_fence": "No BH/NS labels from NSS/photometry alone; xmatch only.",
+  "verdict": "support"
+}

@@ -1,0 +1,22 @@
+{
+  "avenue": "Pop I/II chemo-kinematics",
+  "device": "cpu",
+  "elapsed_s": {
+    "total": 2.234
+  },
+  "n": 279763,
+  "n_giants": 188376,
+  "n_metal_poor": 57110,
+  "n_metal_rich": 131266,
+  "n_halo": 32281,
+  "n_disk": 131266,
+  "mh_split": -0.5,
+  "mh_halo": -1.0,
+  "median_vtan_poor": 50.67544578586014,
+  "median_vtan_rich": 51.45736343468029,
+  "iqr_vtan_halo": 63.65856614522173,
+  "iqr_vtan_disk": 61.678170867757515,
+  "median_abs_b_halo": 6.51709973988784,
+  "median_abs_b_disk": 8.52854676915014,
+  "verdict": "cut"
+}

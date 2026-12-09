@@ -27,18 +27,18 @@ Footprint & Sky distribution of the retained pixel patches \\
 \paragraph{Mathematics}
 
 The field parent keeps every star that passes the quality cuts inside the
-first $n_{\mathrm{pix}}=1{,}400$ pixels of a fixed random permutation of all
+first $n_{\mathrm{pix}}=7{,}864$ pixels of a fixed random permutation of all
 $N_{\mathrm{pix}}=786{,}432$ level-8 pixels (seed $20261205$). Inclusion
-probability $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}\approx 0.178\%$ is uniform per
+probability $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}\approx 1.00\%$ is uniform per
 star; the sample is still spatially clustered, so localised populations carry
 extra design variance. Quality filters then define the \emph{filtered}
 population the sample represents.
 
 \samplecard
   {HQ consolidated \texttt{gaiadr4.gaia\_source}; HEALPix level-8 cluster
-   sample ($1{,}400$ pixels, seed $20261205$)}
+   sample ($7{,}864$ pixels, $1\%$ sky, seed $20261205$)}
   {$\poe\ge 10$, $\parallax>0$, BP/RP flux S/N $>10$; local $\sigBpRp\le 0.05$}
-  {$N=219{,}086$ after local colour-error cut ($227{,}122$ server-side)}
+  {$N=1{,}220{,}183$ after local colour-error cut ($1{,}264{,}789$ server-side)}
   {S/N and magnitude limits favour nearby bright stars; residual footprint is
    discrete random pixels, not full-sky coverage}
 
@@ -49,11 +49,11 @@ testing whether the parent footprint is the spatial signature of the cluster
 draw rather than an accidental Dec strip. Section~1.4 shows the matching
 density CMD.
 
-Recomputing the Galactic-plane fraction $1{,}400$ times while omitting one sky
+Recomputing the Galactic-plane fraction $7{,}864$ times while omitting one sky
 tile per iteration (a \textbf{delete-a-pixel jackknife}) turns that design
 warning into a direct uncertainty: the plane fraction $|b|<10^{\circ}$ is
-$0.439\pm 0.020$, while the high-$\RUWE$ fraction ($\RUWE>1.4$) is only
-$0.0259\pm 0.0004$ (fraction of all parent rows, including null RUWE;
+$0.454\pm 0.009$, while the high-$\RUWE$ fraction ($\RUWE>1.4$) is only
+$0.0265\pm 0.0002$ (fraction of all parent rows, including null RUWE;
 Section~2.2 quotes $2.8\%$ among rows with published RUWE). Localised tracers
 feel the cluster design; a nearly isotropic quality flag does not.
 
@@ -68,9 +68,9 @@ feel the cluster design; a nearly isotropic quality flag does not.
 \paragraph{Key findings}
 \keyfindings{
   \item A HEALPix cluster draw plus stated quality cuts yields a usable field
-    parent ($N=219{,}086$ after the local colour-error cut).
+    parent ($N=1{,}220{,}183$ after the local colour-error cut).
   \item Jackknife SE across the observed pixels: $|b|<10^{\circ}$ fraction
-    $0.439\pm 0.020$ vs $\RUWE>1.4$ fraction $0.0259\pm 0.0004$ (all parent
+    $0.454\pm 0.009$ vs $\RUWE>1.4$ fraction $0.0265\pm 0.0002$ (all parent
     rows, including null RUWE) --- design variance bites localised tracers
     harder than near-isotropic flags
     (Sampling design --- Budget~2).

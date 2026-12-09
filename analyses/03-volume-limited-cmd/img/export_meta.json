@@ -4,13 +4,13 @@
     "cmd_volume_blended.png",
     "mg_lf_estimators.png"
   ],
-  "n_volume": 21964,
-  "n_poc": 219086,
-  "n_blended": 1025,
-  "n_unblended": 20939,
+  "n_volume": 273042,
+  "n_poc": 1220183,
+  "n_blended": 7888,
+  "n_unblended": 265154,
   "parallax_floor_mas": 10.0,
-  "g_lim": 13.75,
-  "n_magnitude": 21249,
-  "n_sn": 45154,
-  "tv_volume_vs_magnitude": 0.8519
+  "g_lim": 14.0,
+  "n_magnitude": 145648,
+  "n_sn": 252730,
+  "tv_volume_vs_magnitude": 0.8456
 }

@@ -47,11 +47,11 @@ $A_V\approx 0.12\,\mathrm{mag}$).
 
 \samplecard
   {Pleiades $2^{\circ}$ cone on \texttt{gaiadr4.gaia\_source}; volume field
-   contrast (Section~2.3; $N=21{,}964$)}
+   contrast (Section~2.3; $N=273{,}042$)}
   {TAP $\parallax$ 4--12\,mas; membership $5.5<\parallax<9.5$,
    $10<\pmra<30$, $-55<\pmdec<-35$; $A_V=0$ isochrone overlays}
   {$N=1{,}097$ members of $2{,}267$ cone stars ($48.4\%$); volume field
-   $N=21{,}964$}
+   $N=273{,}042$}
   {Rectangular $(\parallax,\pmra,\pmdec)$ box clips tidal tails / admits
    interlopers; $A_V=0$ overlays are visual benchmarks, not fitted ages}
 \proxycard
@@ -72,10 +72,18 @@ that tracks the model locus from the upper-main-sequence turnoff down to
 low-mass M dwarfs, accompanied by a clean parallel track of equal-mass
 unresolved binaries shifted $\sim 0.75\,\mathrm{mag}$ upward.
 Figure~\ref{fig:field-iso} places those exact same three isochrones onto the
-$d<100\,\mathrm{pc}$ field sample ($N=21{,}964$). In the mixed solar
+$d<100\,\mathrm{pc}$ field sample ($N=273{,}042$). In the mixed solar
 neighbourhood, stars spread broadly across the subgiant turnoff, giant branch,
 and metallicity-widened main sequence --- demonstrating visually why no single
 age or composition describes a composite field population.
+
+Figure~\ref{fig:clusters-n-mcs} and Figure~\ref{fig:clusters-window-hdbscan}
+replace the rectangular window with 5D HDBSCAN on
+$(\ell,b,\parallax,\pmra,\pmdec)$ for the Pleiades and Upper Scorpius cones.
+Sweeping \texttt{min\_cluster\_size} from $20$ to $200$ moves membership $N$ by
+$1{,}101$ (Pleiades) and $2{,}232$ (Upper Sco) --- a hyperparameter that
+behaves like a hard cut (Estimator/definition variance --- Budget~3), matching
+the Part~3 opener risk statement.
 
 \begin{figure}[H]
   \centering
@@ -92,6 +100,22 @@ age or composition describes a composite field population.
   \label{fig:field-iso}
 \end{figure}
 
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{clusters_n_vs_mcs.png}
+  \caption{Membership $N$ vs HDBSCAN \texttt{min\_cluster\_size} for Pleiades
+    and Upper Scorpius (window $N$ dashed).}
+  \label{fig:clusters-n-mcs}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{clusters_window_vs_hdbscan.png}
+  \caption{CMD: didactic kinematic window vs 5D HDBSCAN
+    (\texttt{min\_cluster\_size}$=40$) on each cone.}
+  \label{fig:clusters-window-hdbscan}
+\end{figure}
+
 \paragraph{Key findings}
 \keyfindings{
   \item Kinematic selection inside a $2^{\circ}$ Pleiades cone retains
@@ -99,10 +123,14 @@ age or composition describes a composite field population.
     sequence aligned with didactic $50$--$150\,\mathrm{Myr}$ solar-metallicity
     tracks, complete with a resolved parallel binary sequence.
   \item Overlaying the same tracks onto the $d<100\,\mathrm{pc}$ field sample
-    ($N=21{,}964$) fails to capture the broad turnoff and giant branch,
+    ($N=273{,}042$) fails to capture the broad turnoff and giant branch,
     confirming that the local field is a multi-age, multi-metallicity composite
     (Estimator/definition variance --- Budget~3).
   \item Rectangular $(\parallax,\pmra,\pmdec)$ membership windows and $A_V=0$
     tracks remain stated approximations whose boundaries govern retained
     membership count $N(\theta)$ (Estimator/definition variance --- Budget~3).
+  \item 5D HDBSCAN membership $N$ spreads by $1{,}101$ (Pleiades) and
+    $2{,}232$ (Upper Sco) across \texttt{min\_cluster\_size}$\in\{20,\ldots,200\}$
+    --- density clustering moves $N$ like a hard cut (Estimator/definition
+    variance --- Budget~3).
 }

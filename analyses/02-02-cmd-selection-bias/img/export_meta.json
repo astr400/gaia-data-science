@@ -2,10 +2,10 @@
   "figures": [
     "cmd_cut_stacks.png"
   ],
-  "n_raw": 227122,
+  "n_raw": 1264789,
   "n_stacks": {
-    "loose": 226453,
-    "baseline": 219086,
-    "strict": 109535
+    "loose": 1261049,
+    "baseline": 1220183,
+    "strict": 609149
   }
 }

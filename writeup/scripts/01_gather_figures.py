@@ -60,6 +60,18 @@ FIGURES: tuple[tuple[str, str, str], ...] = (
     ("17-01-ap-chem-multi-element", "sife_vs_mgfe.png", "chemelem_si_vs_mg.png"),
     ("17-01-ap-chem-multi-element", "nife_vs_mgfe.png", "chemelem_ni_vs_mg.png"),
     ("17-01-ap-chem-multi-element", "cmd_si_ni.png", "chemelem_cmd_si_ni.png"),
+    # Promoted 20-* / 21-* exploration panels
+    ("20-01-field-evolutionary-ridges", "ridge_block_jackknife.png", "sequences_ridge_jackknife.png"),
+    ("20-01-field-evolutionary-ridges", "cmd_ridges_1pct.png", "sequences_ridges_1pct.png"),
+    ("20-03-wd-cooling-structure", "cmd_wd_cooling_density.png", "wd_cooling_density.png"),
+    ("20-05-unseen-compact-companions", "cmd_companion_candidates.png", "nss_companion_candidates.png"),
+    ("20-05-unseen-compact-companions", "candidate_type_counts.png", "nss_candidate_counts.png"),
+    ("21-02-abl-pulsator-pl", "pl_hard_vs_abl.png", "pulsators_hard_vs_abl.png"),
+    ("21-03-5d-membership-bridge", "n_vs_min_cluster_size.png", "clusters_n_vs_mcs.png"),
+    ("21-03-5d-membership-bridge", "cmd_window_vs_hdbscan.png", "clusters_window_vs_hdbscan.png"),
+    ("21-04-moving-groups-readiness", "pm_window_vs_hdbscan.png", "kinematics_window_vs_hdbscan.png"),
+    ("21-04-moving-groups-readiness", "clump_sky_cmd.png", "kinematics_hdbscan_sky_cmd.png"),
+    ("21-05-design-weighted-densities", "lf_raw_vs_weighted.png", "volume_lf_raw_vs_weighted.png"),
 )
 
 

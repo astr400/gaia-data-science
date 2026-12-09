@@ -50,7 +50,18 @@
     "chemelem_planes.png",
     "chemelem_si_vs_mg.png",
     "chemelem_ni_vs_mg.png",
-    "chemelem_cmd_si_ni.png"
+    "chemelem_cmd_si_ni.png",
+    "sequences_ridge_jackknife.png",
+    "sequences_ridges_1pct.png",
+    "wd_cooling_density.png",
+    "nss_companion_candidates.png",
+    "nss_candidate_counts.png",
+    "pulsators_hard_vs_abl.png",
+    "clusters_n_vs_mcs.png",
+    "clusters_window_vs_hdbscan.png",
+    "kinematics_window_vs_hdbscan.png",
+    "kinematics_hdbscan_sky_cmd.png",
+    "volume_lf_raw_vs_weighted.png"
   ],
   "missing": []
 }

@@ -22,7 +22,7 @@ stated HEALPix pixel set), with no `TOP`.
 | `sampling_mode` | When | How |
 | --- | --- | --- |
 | `complete` | `COUNT(*)` of the selection ≤ target | Fetch every row |
-| `healpix_cluster` | Field parent and large joins | First $K$ pixels of a fixed random permutation of equal-area HEALPix pixels; every selected star inside those pixels. Published handbook parent: level 8, $K=1400$ of $786432$, seed `20261205`. Shared science footprint: $K=7864$ ($1\%$ sky), same seed/prefix |
+| `healpix_cluster` | Field parent and large joins | First $K$ pixels of a fixed random permutation of equal-area HEALPix pixels; every selected star inside those pixels. Canonical handbook parent: level 8, $K=7864$ of $786432$ ($1\%$ sky), seed `20261205`. Pre-migration prefix: $K=1400$ ($\approx 0.178\%$), same seed |
 | `cone_complete` | Cluster / association cones | Whole cone, no truncating cap |
 | `strip` | Sparse geometric cuts that time out | Dec or $(l,b)$ strips; disclose in the Sample Card |
 
@@ -39,22 +39,19 @@ total*.
 
 **Shared footprint:** level-8 draws use `sample.pixel_order(PIXEL_SEED)` (not
 `seed + level`). Joins with `sky_fraction=0.01` take the same first 7,864 pixels
-as `fetch-gaia-sample --n-pixels 7864`.
+as `fetch-gaia-sample` (default).
 
-## 1% sky collection
+## Canonical 1% parent
 
 ```bash
-# Field parent (reuses cached chunks 0–13 from the 1,400-pixel prefix)
-uv run fetch-gaia-sample --n-pixels 7864
-
-# Joins / EB / YSO: build scripts pass sky_fraction=0.01 (≤50 px/query)
-# 100 pc sphere: 03-volume-limited-cmd uses complete (parallax > 10), not 1% sky
-# NSS: HEALPix on nss_two_body_orbit alone, then local merge to parent
+uv run fetch-gaia-sample                 # default K=7864
+uv run fetch-gaia-sample --assemble-only # rebuild Parquet from cached chunks
 ```
 
-CLI default remains $K=1400$. Handbook figures and Sample Cards stay on that
-published parent until a follow-on explicitly regenerates them. Do not chase 5%
-sky on heavy joins — one 5% join already blows a ~6 h TAP budget.
+`DEFAULT_N_PIXELS = ONE_PERCENT_N_PIXELS` (7,864). The old 1,400-pixel draw is
+`PUBLISHED_PREFIX_N_PIXELS` — recoverable as a prefix of the 1% sample for
+comparisons ([`reports/sample-footprint-comparison.md`](../../../reports/sample-footprint-comparison.md)).
+Do not chase 5% sky on heavy joins.
 
 `MAX_SAMPLE_PIXELS` (8,000) caps the **total** selected pixel list so a 1%
 level-8 draw stays at level 8. Per-request size is separate
@@ -94,18 +91,16 @@ while polling (retry the same job URL — `gaia_common.tap` reconnects).
    never bare truncating `TOP`.
 2. For joins (`ap_rvs`, `ap_xp`, `ap_chem`): keep `max_pixels_per_query≤50`
    unless a fresh ladder on that ADQL shows larger batches finish in ≲30 s.
-3. If UWS phase is `ABORTED`, rely on automatic halving (or cut manually) — do
-   not only bump retries. If the error is `RemoteDisconnected` / connection
-   abort, rely on tap reconnect (same job); only then shrink batches.
+3. If UWS phase is `ABORTED`, rely on automatic halving — do not only bump
+   retries. If the error is `RemoteDisconnected` / connection abort, rely on
+   tap reconnect (same job); only then shrink batches.
 4. Skip full-selection `COUNT(*)` on heavy joins (`try_count=False`).
 5. Cache every batch under `quests/` / `chunks/`; resume is free on rerun.
-6. Field parent: `fetch-gaia-sample --n-pixels 7864` for the shared 1% footprint
-   (default CLI stays 1,400 for the published handbook parent).
+6. Field parent default is level-8 / 7864 pixels.
 7. If a multi-table join keeps ABORTing even at ≤50 pixels (e.g.
    `nss_two_body_orbit` ⋈ `gaia_source`), **do not keep retrying the join**.
    HEALPix-sample the small table alone on the shared pixels, then merge
-   photometry locally from the cached field parent (or `IN (...)` batches of
-   ~500–800 when the parent id list is small).
+   photometry locally from the cached field parent.
 
 ## Cache
 
@@ -122,7 +117,8 @@ Bulk under `{GAIA_DS_CACHE_ROOT}/<analysis-id>/` (default
 
 ## API and CLI
 
-- Python: `SampleConfig`, `fetch_sample`, `load_sample`, `ONE_PERCENT_N_PIXELS` in `gaia_common.sample`.
+- Python: `SampleConfig`, `fetch_sample`, `load_sample`, `ONE_PERCENT_N_PIXELS`,
+  `PUBLISHED_PREFIX_N_PIXELS` in `gaia_common.sample`.
 - Joined / capped selections: `gaia_common.query_cache.fetch_selection` (`sky_fraction` or `target_n`).
 - Low-level one-shots: `gaia_common.query_cache.fetch_adql_cached` (no truncating `TOP`).
 - TAP transport: [gaia-dr4-access](../gaia-dr4-access/SKILL.md).
@@ -131,12 +127,11 @@ Bulk under `{GAIA_DS_CACHE_ROOT}/<analysis-id>/` (default
 uv run fetch-gaia-sample --status
 uv run fetch-gaia-sample --print-adql
 uv run fetch-gaia-sample --max-new-chunks 5
-uv run fetch-gaia-sample --n-pixels 7864   # 1% sky; resumes past cached prefix
 uv run fetch-gaia-sample --assemble-only
 ```
 
-Defaults: $1{,}400$ level-8 pixels ($\approx 0.178\%$ of sky). Parent SELECT
-includes DR4 `blended` (classic `phot_bp_rp_excess_factor` is not on
+Defaults: $7{,}864$ level-8 pixels ($1.00\%$ of sky). Parent SELECT includes
+DR4 `blended` (classic `phot_bp_rp_excess_factor` is not on
 `gaiadr4.gaia_source`).
 
 ## Quality cuts
@@ -148,5 +143,6 @@ notebooks — they define the **filtered** population the sample represents.
 
 $\varpi>10\,\mathrm{mas}$ (`03-volume-limited-cmd`) is a **complete** volume
 sphere (not 1% sky). $|b|$ sightlines (`06-extinction-sightlines`) use
-`fetch_selection` (complete or HEALPix cluster). Fall back to `strip` only if
-needed, and say so in the Sample Card. Manifest every fetch.
+`fetch_selection` (complete or HEALPix cluster) or a split of the field parent.
+Fall back to `strip` only if needed, and say so in the Sample Card. Manifest
+every fetch.
