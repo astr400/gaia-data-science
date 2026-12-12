@@ -47,15 +47,17 @@ the flag removes.
 \paragraph{Gaia analysis}
 
 Figure~\ref{fig:selection-stacks} holds the parent fixed and varies only the
-photometric and parallax-S/N floors, testing how the selection function reshapes
-the CMD. Ridges persist under all three stacks, but faint red dwarfs and
-distant giants thin first under the strict cuts --- the diagram shows who
-survives the floors, not a reweighted complete luminosity function.
+photometric and parallax-S/N floors (loose$\to$baseline$\to$strict), testing how
+the selection function reshapes the CMD. Ridges persist under all three stacks,
+but faint red dwarfs and distant giants thin first under the strict cuts ---
+the diagram shows who survives the floors, not a reweighted complete luminosity
+function.
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{selection_cut_stacks.png}
-  \caption{Quality-cut stacks on one parent sample: $M_G$ (mag; bright up) vs
+  \caption{Quality-cut stacks on one parent sample (loose, baseline, strict:
+    colour-error plus $\poe$ floors). Axes: $M_G$ (mag; bright up) vs
     $\mathrm{BP}-\mathrm{RP}$ (mag); colour $\log_{10} N$ per hex.}
   \label{fig:selection-stacks}
 \end{figure}
@@ -64,9 +66,10 @@ survives the floors, not a reweighted complete luminosity function.
 \keyfindings{
   \item Graded colour-error and $\poe$ stacks on one parent make the selection
     function visible: faint red dwarfs and distant giants thin first
-    (Estimator/definition variance --- Budget~3).
-  \item Strict cuts shrink $N$ from $1{,}261{,}049$ (loose) to $609{,}149$;
-    ridges persist but ends are truncated.
+    (per-source measurement floors --- Budget~1).
+  \item Strict cuts shrink $N$ from $1{,}261{,}049$ (loose) to $609{,}149$
+    ($51.7\%$ of the loose stack removed); ridges persist but ends are
+    truncated.
   \item DR4 \texttt{blended} is introduced here as a hygiene flag; Section~2.3
     applies it on the $d<100\,\mathrm{pc}$ CMD.
 }

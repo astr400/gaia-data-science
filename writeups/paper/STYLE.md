@@ -17,7 +17,7 @@ Gaia macros (`\parallax`, `\MG`, `\BpRp`) are fine here because the science is G
 
 ## Thesis (v1)
 
-**Survey design as science:** a reproducible HEALPix level-8 DR4 parent plus three uncertainty budgets (measurement / sampling design / estimator–definition), centered on jackknife design variance, graded CMD thinning, and volume vs magnitude-limit \(M_G\) total variation on stated estimators. Methods honesty, not discovery claims.
+**Survey design as science:** a reproducible HEALPix level-8 DR4 parent plus three uncertainty budgets (measurement / sampling design / estimator–definition), centered on jackknife design variance, graded CMD thinning, and volume vs \(G{<}14\) magnitude-limit \(M_G\) total variation on stated estimators (not complete LFs). Methods honesty, not discovery claims.
 
 ## Claim↔figure alignment
 

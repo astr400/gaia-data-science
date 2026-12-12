@@ -55,11 +55,12 @@ sampling design governs statistical precision across distance regimes.
   {Volume misses distant giants; field misses faint nearby dwarfs; parent
    subset alone under-samples the local sphere}
 \proxycard
-  {Stated $\MG$ estimator: volume ($\parallax>10$), magnitude ($G<13.75$),
+  {Stated $\MG$ estimator: volume ($\parallax>10$), magnitude ($G<14$),
    or S/N ($\parallax/\sigma_{\parallax}\ge 50$)}
   {Completeness with a selection function that is not a luminosity function}
   {Volume vs magnitude $\MG$ histograms: total variation $0.85$
-   (refuse ``complete LF'')}
+   (refuse ``complete LF''; partners as labelled on
+   Figure~\ref{fig:volume-mg-lf})}
 
 \paragraph{Gaia analysis}
 
@@ -78,11 +79,13 @@ volume-completeness weights would mistake survey geometry for stellar
 demographics.
 
 Figure~\ref{fig:volume-mg-lf} makes that refusal quantitative: fraction
-histograms in $\MG$ for the volume draw, a magnitude-matched field cut
-($G<13.75$, $N=21{,}249$), and an S/N cut ($\parallax/\sigma_{\parallax}\ge 50$,
-$N=45{,}154$). Volume vs magnitude disagree at total variation $0.85$ --- three
-stated estimators, not three complete luminosity functions
-(Sampling design --- Budget~2; Estimator/definition variance --- Budget~3).
+histograms in $\MG$ for the volume draw ($N=273{,}042$), a magnitude-limited
+field cut ($G<14$, $N=145{,}648$), and an S/N cut
+($\parallax/\sigma_{\parallax}\ge 50$, $N=252{,}730$). Volume vs magnitude
+disagree at total variation $0.85$ --- three stated estimators, not three
+complete luminosity functions, and not a comparison of volume against the
+entire uncut field parent (Sampling design --- Budget~2;
+Estimator/definition variance --- Budget~3).
 
 Figure~\ref{fig:volume-lf-weighted} applies a didactic design weight
 $w=1/p$ with HEALPix inclusion probability
@@ -99,8 +102,8 @@ gap between the white-dwarf sequence and the lower main sequence
 ($\BpRp\approx 1.3$--$2.5$, $\MG\approx 14$--$16\,\mathrm{mag}$) --- the
 \textbf{WD--MS bridge}. Figure~\ref{fig:volume-blended} tests DR4's
 \texttt{blended} flag on that exact volume sample: requiring
-$\texttt{blended}=\mathrm{false}$ removes $1{,}025$ crowded sources
-($4.7\%$, leaving $N=20{,}939$) and strips away the dense bridge of faint
+$\texttt{blended}=\mathrm{false}$ removes $7{,}888$ crowded sources
+($2.9\%$, leaving $N=265{,}154$) and strips away the dense bridge of faint
 white dwarfs whose integrated BP/RP prism spectra were pulled redward by
 background neighbours. One physical caveat remains essential: genuine
 unresolved \textbf{white-dwarf + M-dwarf binaries} (compact post-common-envelope
@@ -119,15 +122,18 @@ that every object between the two sequences is an artifact.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{volume_blended.png}
-  \caption{Local volume CMD before and after $\texttt{blended}=\mathrm{false}$.}
+  \caption{Local volume CMD before and after $\texttt{blended}=\mathrm{false}$
+    (removes $N=7{,}888$ crowded sources from $273{,}042$; not a complete LF).}
   \label{fig:volume-blended}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\linewidth]{volume_mg_lf_estimators.png}
-  \caption{Stated $\MG$ estimators: volume, magnitude, and S/N cuts --- not
-    complete luminosity functions.}
+  \caption{Stated $\MG$ estimators: volume ($\parallax>10$), magnitude
+    ($G<14$), and S/N ($\parallax/\sigma_{\parallax}\ge 50$) --- not complete
+    luminosity functions. Text quotes $\mathrm{TV}=0.85$ between volume and
+    magnitude histograms only.}
   \label{fig:volume-mg-lf}
 \end{figure}
 
@@ -147,14 +153,15 @@ that every object between the two sequences is an artifact.
     whereas the field sample reaches giants and the red clump that the
     $100\,\mathrm{pc}$ sphere lacks (Sampling design --- Budget~2).
   \item Comparing marginal $\MG$ shapes across the two designs --- and volume
-    vs magnitude histograms at total variation $0.85$ --- demonstrates why
-    neither raw distribution can be read directly as a complete Galactic
-    luminosity function.
+    vs magnitude ($G<14$) histograms at total variation $0.85$ on the stated
+    estimators in Figure~\ref{fig:volume-mg-lf} --- demonstrates why neither
+    raw distribution can be read directly as a complete Galactic luminosity
+    function.
   \item Design weights $w=1/p$ with $p=0.01$ (plus a coarse completeness
     proxy) shift the field $\MG$ peak ($\approx 4.8\to 4.4$) without licensing
     an unweighted Galactic LF claim (Sampling design --- Budget~2).
   \item Even inside $100\,\mathrm{pc}$, requiring \texttt{blended = false}
-    removes $1{,}025$ crowded sources ($4.7\%$, leaving $N=20{,}939$) and
+    removes $7{,}888$ crowded sources ($2.9\%$, leaving $N=265{,}154$) and
     clears the spurious WD--MS bridge (Estimator/definition variance ---
     Budget~3), while leaving room for genuine compact WD+M-dwarf binaries in
     that locus.

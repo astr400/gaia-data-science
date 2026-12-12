@@ -61,7 +61,8 @@ feel the cluster design; a nearly isotropic quality flag does not.
   \centering
   \includegraphics[width=0.72\linewidth]{poc_sky_footprint.png}
   \caption{Sky footprint of the parent sample: RA, Dec (deg) hex density;
-    Galactic $(\ell,b)$ inset.}
+    Galactic $(\ell,b)$ inset. Delete-a-pixel jackknife standard errors quoted
+    in the text are computed on this parent, not read off the hex density.}
   \label{fig:poc-sky}
 \end{figure}
 
@@ -69,10 +70,10 @@ feel the cluster design; a nearly isotropic quality flag does not.
 \keyfindings{
   \item A HEALPix cluster draw plus stated quality cuts yields a usable field
     parent ($N=1{,}220{,}183$ after the local colour-error cut).
-  \item Jackknife SE across the observed pixels: $|b|<10^{\circ}$ fraction
-    $0.454\pm 0.009$ vs $\RUWE>1.4$ fraction $0.0265\pm 0.0002$ (all parent
-    rows, including null RUWE) --- design variance bites localised tracers
-    harder than near-isotropic flags
+  \item Delete-a-pixel jackknife SE on that parent (text, not the sky map):
+    $|b|<10^{\circ}$ fraction $0.454\pm 0.009$ vs $\RUWE>1.4$ fraction
+    $0.0265\pm 0.0002$ (all parent rows, including null RUWE) --- design
+    variance bites localised tracers harder than near-isotropic flags
     (Sampling design --- Budget~2).
   \item S/N and magnitude floors still favour nearby bright stars
     (Malmquist / volume bias).

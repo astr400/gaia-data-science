@@ -99,12 +99,14 @@
     ($N=273{,}042$ before optional blend hygiene) inverts the marginal $\MG$
     distribution relative to flux- or magnitude-limited constructions
     (sampling / volume design; Figure~\ref{fig:volume-cmd}).
-  \item Stated $\MG$ luminosity-function estimators --- volume, a $G$
-    magnitude limit, and a parallax S/N floor --- are \emph{not} complete
-    luminosity functions. Total variation between the volume and
-    magnitude-limit histograms is $\mathrm{TV}\approx 0.85$
+  \item Stated $\MG$ luminosity-function estimators --- volume
+    ($N=273{,}042$), magnitude ($G<14$, $N=145{,}648$), and parallax S/N
+    ($\parallax/\sigma_{\parallax}\ge 50$, $N=252{,}730$) --- are \emph{not}
+    complete luminosity functions. Total variation between the volume and
+    $G<14$ histograms is $\mathrm{TV}\approx 0.85$
     (Figure~\ref{fig:volume-lf}).
-  \item Requiring \texttt{blended = false} clears a spurious
+  \item Requiring \texttt{blended = false} removes $7{,}888$ crowded sources
+    ($2.9\%$, leaving $N=265{,}154$) and clears a spurious
     white-dwarf--main-sequence bridge in the local volume (definition /
     hygiene variance); full WD science is deferred.
 \end{enumerate}
@@ -112,11 +114,12 @@
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\linewidth]{volume_mg_lf.png}
-  \caption{Stated $\MG$ luminosity-function estimators (volume
-    $\varpi>10\,\mathrm{mas}$, magnitude limit, and parallax S/N floor) ---
-    not complete luminosity functions. Axes: $\MG$ (mag) and fraction per bin
-    as labelled. Text quotes $\mathrm{TV}\approx 0.85$ between the volume and
-    magnitude-limit histograms.}
+  \caption{Stated $\MG$ luminosity-function estimators: volume
+    ($\varpi>10\,\mathrm{mas}$, $N=273{,}042$), magnitude ($G<14$,
+    $N=145{,}648$), and S/N ($\parallax/\sigma_{\parallax}\ge 50$,
+    $N=252{,}730$) --- not complete luminosity functions. Axes: $\MG$ (mag)
+    and fraction per bin as labelled. Text quotes $\mathrm{TV}\approx 0.85$
+    between the volume and $G<14$ histograms only.}
   \label{fig:volume-lf}
 \end{figure}
 
@@ -126,6 +129,6 @@
   \caption{Volume-limited CMD contrasted with the flux-limited field parent
     (same colour--magnitude axes). Conditions: $d<100\,\mathrm{pc}$ geometric
     cut on the HEALPix-targeted local sample ($N=273{,}042$ before blend
-    hygiene).}
+    hygiene; $N=265{,}154$ after \texttt{blended = false}).}
   \label{fig:volume-cmd}
 \end{figure}
