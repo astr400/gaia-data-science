@@ -19,7 +19,7 @@ Astrophysics-informed CMD **sequence discovery**: known ridges (MS, RC, RGB, WD,
 ## Deliverables
 
 - Notebook: ridges → HDBSCAN → residuals → foil.
-- Exporter → `writeup/figures/`; LaTeX writeup on latent parameters and ridge geometry.
+- Exporter → `writeups/handbook/figures/`; LaTeX writeup on latent parameters and ridge geometry.
 
 ## Non-goals
 

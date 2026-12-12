@@ -90,7 +90,7 @@ Known issues: [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-i
 
 ## Empirical profile (this repo’s sample)
 
-HEALPix cluster field parent (2026-12 writeup numbers): **1,220,183** filtered rows after the local colour-error cut ($1{,}264{,}789$ server-side; $K=7864$, $1\%$ sky). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeup/ch11_*.tex`. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
+HEALPix cluster field parent (2026-12 writeup numbers): **1,220,183** filtered rows after the local colour-error cut ($1{,}264{,}789$ server-side; $K=7864$, $1\%$ sky). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeups/handbook/ch11_*.tex`. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
 
 **Footprint note:** scattered level-8 patches under the cluster draw, not a Dec strip from archive `TOP` order.
 

@@ -25,5 +25,7 @@ build-backend = "hatchling.build"
 
 [project.scripts]
 fetch-gaia-sample = "gaia_common.fetch_sample:main"
+build-handbook = "gaia_common.build_writeup:main"
 build-writeup = "gaia_common.build_writeup:main"
 build-brief = "gaia_common.build_brief:main"
+build-paper = "gaia_common.build_paper:main"

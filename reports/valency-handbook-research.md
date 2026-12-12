@@ -23,7 +23,7 @@ Full-spine Key findings vs literature (historic confirm vs candidate novelty, he
 4. **Binaries** — Belokurov/Penoyre RUWE; Castro-Ginard detectability; Arenou multiplicity; Mowlavi eclipsing binaries.
 5. **Pixel / survey design** — Górski HEALPix; handbook cluster parent is a TAP design choice, not SRS purity.
 
-## Open avenues map ([`conclusion.tex`](../writeup/conclusion.tex))
+## Open avenues map ([`conclusion.tex`](../writeups/handbook/conclusion.tex))
 
 | Avenue | Literature status |
 | --- | --- |

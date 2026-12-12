@@ -1,11 +1,11 @@
 # Gaia Data Analysis Handbook — HR / CMD pointer
 
-**Canonical output:** [`writeup/main.pdf`](../writeup/main.pdf)
+**Canonical output:** [`writeups/handbook/main.pdf`](../writeups/handbook/main.pdf)
 
-**Findings TLDR:** [`brief/main.pdf`](../brief/main.pdf) — pointer [`findings-brief.md`](findings-brief.md).
+**Findings TLDR:** [`writeups/brief/main.pdf`](../writeups/brief/main.pdf) — pointer [`findings-brief.md`](findings-brief.md).
 
 ```bash
-uv run build-writeup
+uv run build-handbook
 uv run build-brief
 ```
 

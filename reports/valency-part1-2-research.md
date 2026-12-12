@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Sources: arXiv (primary); Valency `list_sources` also reports PubMed, bioRxiv, medRxiv, PsyArXiv, ChemRxiv, SocArXiv, EarthArXiv, Hub. Access: CLI OAuth token bridge (`scripts/valency_mcp_bridge.py`) while Agents Window `user-valency` OAuth was stuck. Protocol: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md).
 
-Claims audited against live `writeup/ch11`–`ch14`, `ch21`–`ch23` (HEALPix parent $N=219{,}086$; volume $N=21{,}964$).
+Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (HEALPix parent $N=219{,}086$; volume $N=21{,}964$).
 
 ## 1.1 Parent sample (`ch11_parent_sample`)
 

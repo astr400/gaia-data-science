@@ -1,6 +1,6 @@
 # Writeup style guide (LaTeX)
 
-Canonical handbook: repo-root [`writeup/`](../../writeup/) → `main.pdf`. Companion findings brief: [`brief/`](../../brief/) → `main.pdf`. Both use [`gaiads.sty`](gaiads.sty).
+Canonical handbook: [`writeups/handbook/`](../../writeups/handbook/) → `main.pdf`. Companion findings brief: [`writeups/brief/`](../../writeups/brief/) → `main.pdf`. Both use [`gaiads.sty`](gaiads.sty). Research paper: [`writeups/paper/`](../../writeups/paper/) (separate voice; see that tree’s `STYLE.md`).
 
 House map: [`STYLE.md`](../../STYLE.md). Analyses do **not** ship their own PDFs.
 
@@ -23,7 +23,7 @@ Dual mission: **astrophysics fundamentals** and **proper data science**. Concise
 Seven Arabic parts (`N.M` sections): Parts~1--5 science spine; Part~6 Findings and outlook; Part~7 Appendices.
 
 ```text
-writeup/
+writeups/handbook/
 ├── main.tex
 ├── preamble.tex
 ├── part1_open.tex … part7_open.tex
@@ -44,9 +44,9 @@ Distance modulus is `\distmod` ($\mu$); proper motion always `\pmra`, `\pmdec`.
 ## Companion findings brief
 
 ```text
-brief/
+writeups/brief/
 ├── main.tex
-└── preamble.tex   % graphicspath → ../writeup/figures/
+└── preamble.tex   % graphicspath → ../handbook/figures/
 ```
 
 - Skim of the five Part~6.1 theme findings; one hero figure each; budgets + non-claims.
@@ -70,16 +70,30 @@ brief/
 
 ## Figures
 
-- Exporters → `analyses/<id>/img/`; gather → `writeup/figures/`.
+- Exporters → `analyses/<id>/img/`; gather → `writeups/handbook/figures/`.
 - One clear figure set per idea; density CMDs for large $N$; bright $M_G$ up.
-- Brief reuses selected files from `writeup/figures/` via `\graphicspath`.
+- Brief reuses selected files from `writeups/handbook/figures/` via `\graphicspath`.
+
+## Claim↔figure alignment
+
+Check before hard numbers or “vs” claims ship (handbook, brief, and the research paper’s [`STYLE.md`](../../writeups/paper/STYLE.md)):
+
+1. **One experiment per claim–figure pair** — do not cite jackknife SEs as if they were measured on an equal-$N$ design foil (or the reverse).
+2. **Axis honesty** — fraction vs raw count; engineered vs free measurement; say what a zero bar means.
+3. **Sample identity** — first mention of a hard $N$ names the parent, draw, or cut that produced it.
+4. **Estimator partners** — TV / “vs” claims name both sides exactly as labelled on the plot.
+5. **Promise ledger** — every Intro “Here we …” / foil appears in Results (or Key findings) or is cut.
+6. **Brief** — no new claims beyond handbook Key findings; the hero figure must be the one that supports those bullets.
+7. **Handbook** — Sample Card $N$ and Key findings match gathered figures in the same build.
 
 ## Build
 
 ```bash
-uv run build-writeup
-uv run build-writeup --clean
-uv run build-writeup --skip-exporters
+uv run build-handbook
+uv run build-handbook --clean
+uv run build-handbook --skip-exporters
 uv run build-brief
 uv run build-brief --clean
 ```
+
+`build-writeup` is a deprecated alias for `build-handbook`.

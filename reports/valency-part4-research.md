@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Access: CLI bridge. Protocol: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md). Master: [valency-handbook-research.md](valency-handbook-research.md).
 
-Claims from live `writeup/ch41`–`ch43`. Heavy **DR3 proxy** tagging expected.
+Claims from live `writeups/handbook/ch41`–`ch43`. Heavy **DR3 proxy** tagging expected.
 
 ## 4.1 Extinction-corrected CMDs (`ch41_extcorr`)
 

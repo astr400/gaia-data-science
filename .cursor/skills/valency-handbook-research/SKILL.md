@@ -13,7 +13,7 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 
 ## Claim source of truth
 
-1. Extract claims from the matching `writeup/chPS_*.tex` (Concept, Sample Card, Key findings).
+1. Extract claims from the matching `writeups/handbook/chPS_*.tex` (Concept, Sample Card, Key findings).
 2. Treat [`reports/writeup-review-guide.md`](../../../reports/writeup-review-guide.md) as secondary until refreshed — it may lag HEALPix / $N$ updates.
 3. Do not invent TAP mechanics from papers; defer fetches to Gaia skills.
 
@@ -26,7 +26,7 @@ Literature only. Sampling / TAP: [gaia-representative-sample](../gaia-representa
 5. Cap ~5–8 keepers per section. Tag each **supports claim**, **nuance/diverge**, or **out of scope**.
 6. Mark DR3 pipeline papers as **DR3 proxy** until a DR4 successor is cited.
 7. Write briefs under `reports/` (not long abstracts into TeX).
-8. Optional cite adds: Valency `export_papers_bibtex` → hand-convert to `\bibitem` in [`writeup/references.tex`](../../../writeup/references.tex). Flag **add now** only when a live claim is uncited.
+8. Optional cite adds: Valency `export_papers_bibtex` → hand-convert to `\bibitem` in [`writeups/handbook/references.tex`](../../../writeups/handbook/references.tex). Flag **add now** only when a live claim is uncited.
 
 ## Result-validation protocol
 

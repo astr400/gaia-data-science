@@ -1,4 +1,4 @@
-"""Compile the Gaia findings brief (``brief/main.tex``) to PDF."""
+"""Compile the Gaia findings brief (``writeups/brief/main.tex``) to PDF."""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from pathlib import Path
 from gaia_common.paths import course_brief_dir, course_figures_dir, repo_root
 from gaia_common.tex_build import compile_latex
 
-# Hero figures required from writeup/figures/ (gathered by build-writeup).
+# Hero figures required from handbook/figures/ (gathered by build-handbook).
 _HERO_FIGURES = (
     "poc_cmd_density.png",
     "ruwe_overlay.png",
@@ -27,7 +27,7 @@ def _require_hero_figures(root: Path) -> None:
         listed = ", ".join(missing)
         raise FileNotFoundError(
             f"Missing handbook figures under {figures}: {listed}. "
-            "Run `uv run build-writeup` (or at least the figure gather step) first."
+            "Run `uv run build-handbook` (or at least the figure gather step) first."
         )
 
 
@@ -40,7 +40,7 @@ def build_brief(*, clean: bool = False) -> Path:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build the Gaia findings brief PDF at brief/main.pdf"
+        description="Build the Gaia findings brief PDF at writeups/brief/main.pdf"
     )
     parser.add_argument(
         "--clean",

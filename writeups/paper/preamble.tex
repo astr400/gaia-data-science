@@ -1,0 +1,34 @@
+% ---------- Document Class ----------
+\documentclass[11pt,letterpaper]{article}
+
+% ---------- Encoding ----------
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+
+% ---------- Font / layout (how-to-write mechanics) ----------
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{setspace}
+\setstretch{1.12}
+
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{booktabs}
+\usepackage{enumitem}
+
+\graphicspath{{figures/}}
+\captionsetup{font=small,labelfont=bf}
+
+% Thin Gaia notation (no handbook pedagogy macros).
+\DeclareRobustCommand{\parallax}{\varpi}
+\newcommand{\MG}{M_{G}}
+\newcommand{\BpRp}{{\mathrm{BP}-\mathrm{RP}}}
+\newcommand{\RUWE}{\mathrm{RUWE}}
+\newcommand{\poe}{\parallax/\sigma_{\parallax}}
+
+\setlength{\parskip}{0.55em}
+\setlength{\parindent}{0pt}

@@ -13,7 +13,7 @@ Interactive colour–magnitude explorer: sliders over **selection / quality** pa
 
 1. Notebook `notebooks/02-01-interactive-cmd.ipynb` with `ipywidgets` + live density CMD.
 2. Short LaTeX writeup documenting the slider physics / selection meaning.
-3. Static export figure under `writeup/figures/` (default slider state).
+3. Static export figure under `writeups/handbook/figures/` (default slider state).
 
 ## Sliders
 

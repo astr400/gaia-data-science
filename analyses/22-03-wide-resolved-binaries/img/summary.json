@@ -1,0 +1,20 @@
+{
+  "analysis_id": "22-03-wide-resolved-binaries",
+  "verdict": "support",
+  "n_volume": 273042,
+  "n_cpm_pairs": 5445,
+  "sep_min_as": 1.0,
+  "sep_max_as": 60.0,
+  "dplx_max_mas": 0.5,
+  "dpm_max_mas_yr": 2.0,
+  "frac_ruwe_gt_1p4_volume": 0.14592993019388958,
+  "frac_ruwe_gt_1p4_cpm_primary": 0.05821854912764004,
+  "n_nss_volume_candidates": 160,
+  "frac_ruwe_gt_1p4_nss_cand": 0.8,
+  "elapsed_s": 1.16,
+  "figures": [
+    "cpm_separation_hist.png",
+    "channel_ruwe_rates.png",
+    "cmd_cpm_primaries.png"
+  ]
+}

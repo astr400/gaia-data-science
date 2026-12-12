@@ -1,0 +1,21 @@
+{
+  "analysis_id": "22-05-eb-nss-ruwe-matrix",
+  "verdict": "support",
+  "n_eb": 6037,
+  "n_eb_ruwe_gt_1p4": 164,
+  "frac_eb_ruwe_gt_1p4": 0.027165810833195296,
+  "n_eb_nss": 1878,
+  "frac_eb_nss": 0.3110816630776876,
+  "n_nss_candidates": 38159,
+  "n_nss_cand_and_eb": 223,
+  "n_nss_cand_not_eb": 36842,
+  "frac_nss_cand_ruwe_gt_1p4": 0.3024989039894783,
+  "frac_parent_ruwe_gt_1p4": 0.02648701055497413,
+  "rate_gap_eb_ruwe_minus_eb_nss": -0.2839158522444923,
+  "elapsed_s": 1.43,
+  "figures": [
+    "overlap_counts.png",
+    "channel_rates.png",
+    "cmd_eb_nss.png"
+  ]
+}

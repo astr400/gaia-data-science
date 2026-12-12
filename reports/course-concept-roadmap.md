@@ -18,7 +18,7 @@ supplies physics language; analyses here demonstrate both on DR4 samples.
 
 ## Entry point
 
-**Gaia Data Analysis Handbook (single PDF):** `uv run build-writeup` → [`writeup/main.pdf`](../writeup/main.pdf). Markdown pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Review synthesis: [`writeup-review-guide.md`](writeup-review-guide.md). Analyses own notebooks only — not per-concept PDFs.
+**Gaia Data Analysis Handbook (single PDF):** `uv run build-handbook` → [`writeups/handbook/main.pdf`](../writeups/handbook/main.pdf). Markdown pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Review synthesis: [`writeup-review-guide.md`](writeup-review-guide.md). Analyses own notebooks only — not per-concept PDFs.
 
 The handbook is **five parts** with Arabic `N.M` sections, framed by a short preface and coda ([STYLE.md](../STYLE.md)). Absolute magnitude (parallax $\varpi$ in mas):
 
@@ -54,7 +54,7 @@ Skills: [gaia-dr4-access](../.cursor/skills/gaia-dr4-access/SKILL.md), [gaia-rep
 
 ## Concept map
 
-Each theme lists driving questions, Gaia levers, course vocabulary pointers, a proposed `analyses/<id>/` target, and prerequisites. Scaffold with `plan.md` → `notebooks/` → `img/` figures; the handbook is the single [`writeup/`](../writeup/) PDF.
+Each theme lists driving questions, Gaia levers, course vocabulary pointers, a proposed `analyses/<id>/` target, and prerequisites. Scaffold with `plan.md` → `notebooks/` → `img/` figures; the handbook is the single [`writeups/handbook/`](../writeups/handbook/) PDF.
 
 ### Part I — Building the observational HR diagram
 
@@ -126,7 +126,7 @@ error**. Phases build that arc — Phase~1 observes the CMD and names selection
 divergence; Phase~2 isolates populations where the field diverges; Phase~3–4
 apply specialised DR4 products as corrections or alternate estimators (NSS vs
 RUWE; $A_G$; GSP-Phot labels and distance vs $1000/\varpi$). See
-[`STYLE.md`](../STYLE.md) and `writeup/frontmatter.tex`.
+[`STYLE.md`](../STYLE.md) and `writeups/handbook/frontmatter.tex`.
 
 ### Phase 1 — complete
 
@@ -244,7 +244,7 @@ Baseline-first and calibration-over-accuracy norms apply to every module.
 
 Late-term astro-study Weeks 12–16 → handbook Parts 2–5. Theme map:
 [late-course-theme-map.md](late-course-theme-map.md). Same support/cut norms as
-`19-*`; no gather into `writeup/` until a later promotion decision.
+`19-*`; no gather into `writeups/handbook/` until a later promotion decision.
 
 | Analysis id | Week | Handbook theme | Status |
 | --- | --- | --- | --- |
@@ -258,7 +258,7 @@ Late-term astro-study Weeks 12–16 → handbook Parts 2–5. Theme map:
 
 Post-`20-*` handbook gaps (Pop I/II, ABL, 5D bridge, moving groups, design
 weights, remnant xmatch, Bayestar 3D). Theme map:
-[spine-gap-theme-map.md](spine-gap-theme-map.md). No gather into `writeup/`
+[spine-gap-theme-map.md](spine-gap-theme-map.md). No gather into `writeups/handbook/`
 until a later promotion decision.
 
 | Analysis id | Gap | Status |
@@ -270,6 +270,21 @@ until a later promotion decision.
 | `21-05-design-weighted-densities` | Design-weighted densities ($p=0.01$) | complete → **promoted** (ch23) |
 | `21-06-remnant-catalogue-xmatch` | External remnant `source_id` join | complete (support clean null; exploration only) |
 | `21-07-bayestar3d-dust` | Bayestar 3D dust | complete (cut; blocked) |
+
+#### Sibling-course tracker (`22-*`; exploration only)
+
+Textbook exemplars and Week 3 binary-taxonomy cells from freshly pulled
+astro-psets / astro-study. Theme map:
+[sibling-course-theme-map.md](sibling-course-theme-map.md). No gather into
+`writeups/handbook/` until a later promotion decision.
+
+| Analysis id | Sibling pointer | Status |
+| --- | --- | --- |
+| `22-01-named-star-space-motion` | PS02 midterm Tau Ceti | complete (**support**) |
+| `22-02-40eri-wd-mass-radius` | PS05 40 Eri B | complete (**support**) |
+| `22-03-wide-resolved-binaries` | Week 3 visual / CPM | complete (**support**) |
+| `22-04-thick-disk-host-locus` | PS04 TOI-561 | complete (**support**) |
+| `22-05-eb-nss-ruwe-matrix` | Week 3 EB/NSS/RUWE matrix | complete (**support**) |
 
 ### Later / still deferred
 

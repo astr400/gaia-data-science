@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Access: CLI bridge (`scripts/valency_mcp_bridge.py`). Protocol: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md). Master index: [valency-handbook-research.md](valency-handbook-research.md).
 
-Claims from live `writeup/ch31`–`ch34`.
+Claims from live `writeups/handbook/ch31`–`ch34`.
 
 ## 3.1 Dust (`ch31_dust`)
 

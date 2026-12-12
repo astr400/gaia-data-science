@@ -1,0 +1,22 @@
+{
+  "analysis_id": "22-04-thick-disk-host-locus",
+  "verdict": "support",
+  "recovered": true,
+  "source_id": 3850421005290172416,
+  "has_mh_gspspec": true,
+  "mh_gspspec": -0.26318926,
+  "v_tan_kms": 50.13490318157743,
+  "median_mh_giants": -0.117509735,
+  "median_vtan_giants": 51.25545205736429,
+  "mh_percentile": 40.93143500233575,
+  "vtan_percentile": 48.985539559179514,
+  "low_mh_vs_median": true,
+  "high_vtan_vs_median": false,
+  "n_spec_giants": 188376,
+  "elapsed_s": 1.7,
+  "figures": [
+    "cmd_toi561_on_giants.png",
+    "mh_vs_vtan_toi561.png",
+    "toi561_percentiles.png"
+  ]
+}

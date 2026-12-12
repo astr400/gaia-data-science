@@ -4,7 +4,7 @@
 
 First public release.
 
-- Gaia Data Analysis Handbook (`writeup/main.pdf`): five parts, Arabic `N.M` sections, MIT license.
+- Gaia Data Analysis Handbook (`writeups/handbook/main.pdf`): five parts, Arabic `N.M` sections, MIT license.
 - Complete analyses `01`–`17` driving the handbook figures.
 - Exploration analyses `18-01`–`18-04` kept in-tree, labeled not-in-handbook.
 - Portable default cache root `~/.cache/gaia-data-science` (`GAIA_DS_CACHE_ROOT` override).

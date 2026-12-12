@@ -1,0 +1,27 @@
+\section{Introduction}
+\label{sec:intro}
+
+Wide-field astrometric surveys have made the observational colour--magnitude
+diagram (CMD) a standard diagnostic of Galactic stellar populations
+\citep{Babusiaux2018,Prusti2016}.
+The hard constraint is that every plotted locus is a product of
+\textit{selection}: sky sampling, measurement floors, volume limits, and
+pipeline definitions that are easy to understate when figures look clean.
+
+Selection-function and completeness work on Gaia already maps how the
+catalogue is incomplete as a function of magnitude, colour, and sky
+\citep{Everall2022}.
+What remains under-emphasised in teaching-scale CMD practice is a compact,
+reproducible accounting of \textit{which} uncertainty dominates a given
+summary statistic on a stated parent: measurement noise, spatial design, or
+the choice of estimator/definition.
+
+Here we report results on a HEALPix level-8 cluster draw of Gaia DR4
+\texttt{gaia\_source} \citep{Gorski2005} with fixed quality floors, using
+delete-a-pixel jackknives, graded cut stacks, equal-$N$ parent-design
+resamples, and volume versus magnitude-limit luminosity-function comparisons.
+We organise discrepancies under three uncertainty budgets---measurement,
+sampling design, and estimator/definition---so that CMD morphology claims
+carry an explicit variance attribution.
+Binary-proxy and MNAR studies on the same parent are deferred to companion
+work.

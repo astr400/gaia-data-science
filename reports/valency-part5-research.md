@@ -2,7 +2,7 @@
 
 Date: 2026-12-06. Access: CLI bridge. Protocol: [valency-handbook-research](../.cursor/skills/valency-handbook-research/SKILL.md). Master: [valency-handbook-research.md](valency-handbook-research.md).
 
-Claims from live `writeup/ch51`–`ch53`.
+Claims from live `writeups/handbook/ch51`–`ch53`.
 
 ## 5.1 Variability classes (`ch51_variability`)
 

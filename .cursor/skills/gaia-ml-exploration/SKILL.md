@@ -9,10 +9,10 @@ description: >-
 # Gaia ML exploration
 
 **Follow** [`STYLE.md`](../../../STYLE.md) and Open-avenue norms in
-[`writeup/conclusion.tex`](../../../writeup/conclusion.tex). Tracker:
+[`writeups/handbook/conclusion.tex`](../../../writeups/handbook/conclusion.tex). Tracker:
 [`reports/course-concept-roadmap.md`](../../../reports/course-concept-roadmap.md).
 
-Exploration modules **do not** feed `writeup/` gather / `_FIGURE_ANALYSES`
+Exploration modules **do not** feed `writeups/handbook/` gather / `_FIGURE_ANALYSES`
 unless a later human decision promotes a result.
 
 ## Norms

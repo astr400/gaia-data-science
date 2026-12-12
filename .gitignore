@@ -21,23 +21,33 @@ analyses/**/data/*.csv
 !analyses/**/data/.gitkeep
 # Bulk caches live under GAIA_DS_CACHE_ROOT (external); never commit them
 
-# LaTeX writeup auxiliaries (keep writeup/main.pdf)
-writeup/*.aux
-writeup/*.log
-writeup/*.out
-writeup/*.toc
-writeup/*.fls
-writeup/*.fdb_latexmk
-writeup/*.synctex.gz
-writeup/missfont.log
+# LaTeX writeups auxiliaries (keep */main.pdf)
+writeups/handbook/*.aux
+writeups/handbook/*.log
+writeups/handbook/*.out
+writeups/handbook/*.toc
+writeups/handbook/*.fls
+writeups/handbook/*.fdb_latexmk
+writeups/handbook/*.synctex.gz
+writeups/handbook/missfont.log
 
-# LaTeX findings-brief auxiliaries (keep brief/main.pdf)
-brief/*.aux
-brief/*.log
-brief/*.out
-brief/*.toc
-brief/*.fls
-brief/*.fdb_latexmk
-brief/*.synctex.gz
-brief/missfont.log
+writeups/brief/*.aux
+writeups/brief/*.log
+writeups/brief/*.out
+writeups/brief/*.toc
+writeups/brief/*.fls
+writeups/brief/*.fdb_latexmk
+writeups/brief/*.synctex.gz
+writeups/brief/missfont.log
+
+writeups/paper/*.aux
+writeups/paper/*.log
+writeups/paper/*.out
+writeups/paper/*.toc
+writeups/paper/*.fls
+writeups/paper/*.fdb_latexmk
+writeups/paper/*.synctex.gz
+writeups/paper/missfont.log
+writeups/paper/*.bbl
+writeups/paper/*.blg
 

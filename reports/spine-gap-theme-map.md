@@ -2,7 +2,7 @@
 
 Second-wave explorations for handbook gaps identified after the `20-*`
 late-course pass. Modules reuse existing caches, return `support` / `cut`, and
-stay out of `writeup/` until a later promotion decision. Tracker:
+stay out of `writeups/handbook/` until a later promotion decision. Tracker:
 [`course-concept-roadmap.md`](course-concept-roadmap.md).
 
 ## Gaps → modules

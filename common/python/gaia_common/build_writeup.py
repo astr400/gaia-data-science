@@ -1,4 +1,4 @@
-"""Compile the Gaia Data Analysis Handbook (``writeup/main.tex``) to PDF."""
+"""Compile the Gaia Data Analysis Handbook (``writeups/handbook/main.tex``) to PDF."""
 
 from __future__ import annotations
 
@@ -8,12 +8,12 @@ import subprocess
 import sys
 from pathlib import Path
 
-from gaia_common.paths import course_writeup_dir, repo_root
+from gaia_common.paths import course_handbook_dir, repo_root
 from gaia_common.tex_build import compile_latex
 
 # Figure exporters under analyses/*/scripts/ that feed the handbook.
 _EXPORTER_GLOB = "[0-9][0-9]_*.py"
-# Analyses whose exporters regenerate figures gathered into writeup/figures/.
+# Analyses whose exporters regenerate figures gathered into handbook/figures/.
 _FIGURE_ANALYSES = (
     "01-poc-hr-diagram",
     "02-02-cmd-selection-bias",
@@ -55,7 +55,7 @@ def _run(cmd: list[str], cwd: Path, env: dict[str, str]) -> None:
 
 
 def run_figure_exporters() -> None:
-    """Run analysis figure exporters, then gather into ``writeup/figures/``."""
+    """Run analysis figure exporters, then gather into ``writeups/handbook/figures/``."""
     root = repo_root()
     env = os.environ.copy()
     for analysis_id in _FIGURE_ANALYSES:
@@ -70,22 +70,25 @@ def run_figure_exporters() -> None:
         if script.is_file():
             _run([sys.executable, str(script)], cwd=root, env=env)
 
-    gather = root / "writeup" / "scripts" / "01_gather_figures.py"
+    gather = course_handbook_dir(root) / "scripts" / "01_gather_figures.py"
     if gather.is_file():
         _run([sys.executable, str(gather)], cwd=root, env=env)
 
 
 def build_writeup(*, clean: bool = False, skip_exporters: bool = False) -> Path:
+    """Build the handbook PDF (``build-handbook`` / deprecated ``build-writeup``)."""
     root = repo_root()
-    writeup = course_writeup_dir(root)
+    handbook = course_handbook_dir(root)
     if not skip_exporters:
         run_figure_exporters()
-    return compile_latex(writeup, clean=clean, root=root)
+    return compile_latex(handbook, clean=clean, root=root)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
-        description="Build the Gaia Data Analysis Handbook PDF at writeup/main.pdf"
+        description=(
+            "Build the Gaia Data Analysis Handbook PDF at writeups/handbook/main.pdf"
+        )
     )
     parser.add_argument(
         "--clean",
@@ -107,8 +110,8 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.legacy_analysis_id:
         print(
-            "Note: build-writeup no longer takes an analysis id; "
-            "building the Gaia Data Analysis Handbook at writeup/main.pdf",
+            "Note: build-handbook no longer takes an analysis id; "
+            "building the Gaia Data Analysis Handbook at writeups/handbook/main.pdf",
             file=sys.stderr,
         )
     try:

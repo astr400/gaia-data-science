@@ -1,0 +1,131 @@
+\section{Results}
+\label{sec:results}
+
+\subsection{A reproducible field parent}
+\label{sec:parent}
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item A HEALPix level-8 cluster parent ($n_{\mathrm{pix}}=7{,}864$,
+    $p\approx 1.00\%$) plus stated astrometric/photometric floors yields a
+    working field sample of $N=1{,}220{,}183$ stars after the local colour-error
+    cut.
+  \item Figure~\ref{fig:field-cmd} shows the density CMD that later comparisons
+    overlay rather than redefine.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{field_cmd_density.png}
+  \caption{Field density CMD for the HEALPix $1\%$ parent after the stated
+    quality stack ($N=1{,}220{,}183$). Axes: $\MG$ (mag; bright up) vs $\BpRp$
+    (mag; blue left). Colour: $\log_{10} N$ per hexbin.}
+  \label{fig:field-cmd}
+\end{figure}
+
+\subsection{Sampling design variance}
+\label{sec:design}
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item On the full field parent, delete-a-pixel jackknives separate tracers
+    whose sky distribution is plane-locked from near-isotropic flags: plane
+    fraction ($\vert b\vert < 10^\circ$) is $0.454\pm 0.009$, while the
+    $\RUWE>1.4$ fraction stays tight ($0.0265\pm 0.0002$). Those standard
+    errors are text-only here; they are \emph{not} read off
+    Figures~\ref{fig:design-bars}--\ref{fig:design-cmds}.
+  \item Separately, equal-$N{=}40{,}000$ resamples of the parent pool compare
+    three draw designs: HEALPix pixel packs, a contiguous \texttt{source\_id}
+    window, and $\vert b\vert$-stratified draws
+    (Figures~\ref{fig:design-bars},~\ref{fig:design-cmds}). These are
+    offline resamples, not new TAP fetches.
+  \item For \texttt{latitude\_strata}, equal counts in $\vert b\vert$ bands
+    force the plane fraction to $\approx0.25$ by construction --- not a free
+    measurement of Galactic plane weight.
+  \item The right panel of Figure~\ref{fig:design-bars} counts stars in a
+    Hyades-like parallax/proper-motion window. Under one seed the counts are
+    $0$, $0$, and $1$: a fragile localised-recovery diagnostic (raw count,
+    not a fraction), not model collapse and not complete recovery of any
+    population. Figure~\ref{fig:design-cmds} CMDs look similar by eye; compare
+    plane fraction and that window count, not morphology alone.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{design_summary_bars.png}
+  \caption{Equal-$N{=}40{,}000$ design resamples of the field parent (not the
+    delete-a-pixel jackknife). Left: fraction with $\vert b\vert<10^\circ$
+    (the \texttt{latitude\_strata} bar is engineered by equal-band draws).
+    Right: count of stars in a Hyades-like parallax/PM window; bars are
+    $0$, $0$, and $1$ (a bar at $1$ is one star, not $100\%$ recovery).}
+  \label{fig:design-bars}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{cmd_three_designs.png}
+  \caption{CMDs for the three equal-$N{=}40{,}000$ designs in
+    Figure~\ref{fig:design-bars} (same $\MG$--$\BpRp$ axes as
+    Figure~\ref{fig:field-cmd}). Titles report $N$ and plane fraction; read
+    those summaries rather than eye-balling sequence morphology.}
+  \label{fig:design-cmds}
+\end{figure}
+
+\subsection{Measurement floors thin the CMD}
+\label{sec:measurement}
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item Graded quality stacks on the field parent run
+    \texttt{loose}$\to$baseline$\to$\texttt{strict}, combining parallax
+    signal-to-noise and colour-error floors (not colour cuts alone).
+  \item From \texttt{loose} ($N=1{,}261{,}049$) to \texttt{strict}
+    ($N=609{,}149$) removes $51.7\%$ of the loose stack. Faint dwarfs and
+    luminous giants disappear first: a ``clean'' CMD is not an unweighted
+    luminosity function (Figure~\ref{fig:cuts}).
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{selection_cut_stacks.png}
+  \caption{Graded quality stacks on the field parent: loose, baseline, and
+    strict (parallax S/N plus colour-error floors). Axes: $\MG$ vs $\BpRp$ as
+    in Figure~\ref{fig:field-cmd}; density scale as labelled.}
+  \label{fig:cuts}
+\end{figure}
+
+\subsection{Volume selection inverts the luminosity function}
+\label{sec:volume}
+
+\begin{enumerate}[leftmargin=1.4em]
+  \item A $d<100\,\mathrm{pc}$ ($\varpi>10\,\mathrm{mas}$) volume sample
+    ($N=273{,}042$ before optional blend hygiene) inverts the marginal $\MG$
+    distribution relative to flux- or magnitude-limited constructions
+    (sampling / volume design; Figure~\ref{fig:volume-cmd}).
+  \item Stated $\MG$ luminosity-function estimators --- volume, a $G$
+    magnitude limit, and a parallax S/N floor --- are \emph{not} complete
+    luminosity functions. Total variation between the volume and
+    magnitude-limit histograms is $\mathrm{TV}\approx 0.85$
+    (Figure~\ref{fig:volume-lf}).
+  \item Requiring \texttt{blended = false} clears a spurious
+    white-dwarf--main-sequence bridge in the local volume (definition /
+    hygiene variance); full WD science is deferred.
+\end{enumerate}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{volume_mg_lf.png}
+  \caption{Stated $\MG$ luminosity-function estimators (volume
+    $\varpi>10\,\mathrm{mas}$, magnitude limit, and parallax S/N floor) ---
+    not complete luminosity functions. Axes: $\MG$ (mag) and fraction per bin
+    as labelled. Text quotes $\mathrm{TV}\approx 0.85$ between the volume and
+    magnitude-limit histograms.}
+  \label{fig:volume-lf}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.82\linewidth]{volume_vs_field.png}
+  \caption{Volume-limited CMD contrasted with the flux-limited field parent
+    (same colour--magnitude axes). Conditions: $d<100\,\mathrm{pc}$ geometric
+    cut on the HEALPix-targeted local sample ($N=273{,}042$ before blend
+    hygiene).}
+  \label{fig:volume-cmd}
+\end{figure}

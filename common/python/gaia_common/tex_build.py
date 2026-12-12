@@ -1,4 +1,4 @@
-"""Shared LaTeX compile helper for handbook and findings-brief PDFs."""
+"""Shared LaTeX compile helper for handbook, brief, and paper PDFs."""
 
 from __future__ import annotations
 

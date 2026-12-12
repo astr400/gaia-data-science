@@ -1,18 +1,19 @@
 # gaia-data-science style
 
-House style for Gaia DR4 **analyses** and the single **Gaia Data Analysis Handbook** writeup. Agents: [gaia-data-science-style](.cursor/skills/gaia-data-science-style/SKILL.md). Setup: [`README.md`](README.md). Map: [`AGENTS.md`](AGENTS.md).
+House style for Gaia DR4 **analyses** and TeX products under **`writeups/`** (handbook, findings brief, research paper). Agents: [gaia-data-science-style](.cursor/skills/gaia-data-science-style/SKILL.md). Setup: [`README.md`](README.md). Map: [`AGENTS.md`](AGENTS.md).
 
-Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeup are separate trees**: notebooks explore under `analyses/`; one handbook PDF lives under repo-root [`writeup/`](writeup/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
+Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deliverable (notebook + LaTeX), but **analyses and writeups are separate trees**: notebooks explore under `analyses/`; handbook / brief / paper PDFs live under [`writeups/`](writeups/). Physics language: sibling [astro-study](https://github.com/astr400/astro-study).
 
-Cross-cutting Markdown: [`reports/`](reports/). Canonical handbook: [`writeup/main.pdf`](writeup/main.pdf). Findings brief: [`brief/main.pdf`](brief/main.pdf).
+Cross-cutting Markdown: [`reports/`](reports/). Canonical handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf). Findings brief: [`writeups/brief/main.pdf`](writeups/brief/main.pdf). Research paper: [`writeups/paper/main.pdf`](writeups/paper/main.pdf).
 
 ## Separation
 
 | Tree | Owns | Does not own |
 | --- | --- | --- |
 | `analyses/<id>/` | `plan.md`, notebooks, scripts, `img/` figures, cache under `GAIA_DS_CACHE_ROOT` | LaTeX / `main.pdf` |
-| `writeup/` | Gaia Data Analysis Handbook (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
-| `brief/` | Findings TLDR PDF (`main.tex` → `main.pdf`); five themes + hero figures | Chapter pedagogy; Sample Cards; TAP |
+| `writeups/handbook/` | Gaia Data Analysis Handbook (`main.tex` → `main.pdf`), chapter files, gathered figures | TAP fetches, notebooks |
+| `writeups/brief/` | Findings TLDR PDF (`main.tex` → `main.pdf`); five themes + hero figures | Chapter pedagogy; Sample Cards; TAP |
+| `writeups/paper/` | Research article PDF (survey design / budgets) | Handbook pedagogy; Sample Cards |
 
 ## Pedagogy (dual mission)
 
@@ -75,13 +76,13 @@ analyses/<analysis-id>/
 ├── notebooks/<analysis-id>.ipynb
 ├── scripts/          # optional NN_*.py figure exporters → img/
 ├── data/             # thin (.gitkeep)
-└── img/              # figures consumed by writeup/scripts/01_gather_figures.py
+└── img/              # figures consumed by writeups/handbook/scripts/01_gather_figures.py
 ```
 
-## Writeup (canonical handbook PDF)
+## Handbook (canonical handbook PDF)
 
 ```text
-writeup/
+writeups/handbook/
 ├── main.tex
 ├── preamble.tex
 ├── part1_open.tex … part5_open.tex
@@ -97,19 +98,36 @@ writeup/
 ## Brief (companion findings PDF)
 
 ```text
-brief/
+writeups/brief/
 ├── main.tex      # five themes + budgets + non-claims
-└── preamble.tex  # gaiads; graphicspath → writeup/figures/
+└── preamble.tex  # gaiads; graphicspath → ../handbook/figures/
 ```
 
-Hard numbers and claims must match handbook Key findings / Sample Cards. No second figure gather — reuse `writeup/figures/` after `build-writeup`.
+Hard numbers and claims must match handbook Key findings / Sample Cards. No second figure gather — reuse `writeups/handbook/figures/` after `build-handbook`.
 
 ```bash
-uv run build-writeup
-uv run build-writeup --clean
-uv run build-writeup --skip-exporters
+uv run build-handbook
+uv run build-handbook --clean
+uv run build-handbook --skip-exporters
 uv run build-brief
 uv run build-brief --clean
+```
+
+## Paper (research article)
+
+```text
+writeups/paper/
+├── main.tex
+├── preamble.tex
+├── figures/      # curated main-text set (self-contained)
+└── STYLE.md      # how-to-write fence vs handbook pedagogy
+```
+
+Research-article voice (brevity, clarity, storytelling); no Sample Cards or Concept/Terms beats. Skills: [paper-prose](.cursor/skills/paper-prose/SKILL.md), [paper-figures](.cursor/skills/paper-figures/SKILL.md), [paper-tex](.cursor/skills/paper-tex/SKILL.md).
+
+```bash
+uv run build-paper
+uv run build-paper --clean
 ```
 
 ## Notebook
@@ -118,7 +136,7 @@ uv run build-brief --clean
 2. Learning goal + selection summary; symbol table when needed.
 3. Never bind `pi` for parallax.
 4. Export figures to `paths.img_dir`.
-5. Long prose belongs in `writeup/`.
+5. Long prose belongs in `writeups/handbook/` (or the paper under `writeups/paper/`).
 
 Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-style](.cursor/skills/tex-writeup-style/SKILL.md).
 
@@ -129,4 +147,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeup/main.pdf`](writeup/main.pdf); findings-brief pointer: [`reports/findings-brief.md`](reports/findings-brief.md); the review guide is the dense claim checklist.
+DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf); findings-brief pointer: [`reports/findings-brief.md`](reports/findings-brief.md); the review guide is the dense claim checklist.

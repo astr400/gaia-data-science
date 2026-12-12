@@ -7,8 +7,10 @@ from dataclasses import dataclass
 from pathlib import Path
 
 ANALYSES_DIRNAME = "analyses"
-WRITEUP_DIRNAME = "writeup"
+WRITEUPS_DIRNAME = "writeups"
+HANDBOOK_DIRNAME = "handbook"
 BRIEF_DIRNAME = "brief"
+PAPER_DIRNAME = "paper"
 DEFAULT_CACHE_ROOT = Path.home() / ".cache" / "gaia-data-science"
 CACHE_ROOT_ENV = "GAIA_DS_CACHE_ROOT"
 
@@ -20,8 +22,9 @@ class AnalysisPaths:
     Bulk samples live under ``cache_dir`` (external ``ml_cache``). The in-repo
     ``data_dir`` stays thin (``.gitkeep`` only). Exploration notebooks live in
     ``notebooks_dir``. Figures for the handbook go under ``img_dir``; the
-    handbook LaTeX product lives at repo-root ``writeup/`` (see
-    ``course_writeup_dir``); the companion findings brief is ``brief/``.
+    handbook LaTeX product lives at ``writeups/handbook/`` (see
+    ``course_handbook_dir``); the companion findings brief is
+    ``writeups/brief/``; the research paper is ``writeups/paper/``.
     """
 
     repo_root: Path
@@ -60,20 +63,34 @@ class AnalysisPaths:
         return self.img_dir
 
 
-def course_writeup_dir(root: Path | None = None) -> Path:
-    """Gaia Data Analysis Handbook writeup directory (repo-root ``writeup/``)."""
+def writeups_dir(root: Path | None = None) -> Path:
+    """Parent directory for handbook, brief, and paper TeX products."""
     base = root if root is not None else repo_root()
-    return base / WRITEUP_DIRNAME
+    return base / WRITEUPS_DIRNAME
+
+
+def course_handbook_dir(root: Path | None = None) -> Path:
+    """Gaia Data Analysis Handbook TeX directory (``writeups/handbook/``)."""
+    return writeups_dir(root) / HANDBOOK_DIRNAME
+
+
+def course_writeup_dir(root: Path | None = None) -> Path:
+    """Deprecated alias for ``course_handbook_dir``."""
+    return course_handbook_dir(root)
 
 
 def course_brief_dir(root: Path | None = None) -> Path:
-    """Findings-brief TeX directory (repo-root ``brief/``)."""
-    base = root if root is not None else repo_root()
-    return base / BRIEF_DIRNAME
+    """Findings-brief TeX directory (``writeups/brief/``)."""
+    return writeups_dir(root) / BRIEF_DIRNAME
+
+
+def course_paper_dir(root: Path | None = None) -> Path:
+    """Research-paper TeX directory (``writeups/paper/``)."""
+    return writeups_dir(root) / PAPER_DIRNAME
 
 
 def course_figures_dir(root: Path | None = None) -> Path:
-    return course_writeup_dir(root) / "figures"
+    return course_handbook_dir(root) / "figures"
 
 
 def cache_root() -> Path:

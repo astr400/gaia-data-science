@@ -1,6 +1,6 @@
 # Gaia DR4 release briefing
 
-Dataset briefing for people who query Gaia Data Release 4. Column definitions for `gaia_source` and this repository’s HEALPix draws stay in the [field guide](gaia-dr4-gaia-source-fields.md). Worked samples stay in the handbook, [`writeup/main.pdf`](../writeup/main.pdf).
+Dataset briefing for people who query Gaia Data Release 4. Column definitions for `gaia_source` and this repository’s HEALPix draws stay in the [field guide](gaia-dr4-gaia-source-fields.md). Worked samples stay in the handbook, [`writeups/handbook/main.pdf`](../writeups/handbook/main.pdf).
 
 Sources for the numbers below: the [DR4 content page](https://www.cosmos.esa.int/web/gaia/dr4) (inventory last updated 14 September 2026), the [DR4 documentation](https://gea.esac.esa.int/archive/documentation/GDR4/) release 1.0 (30 November 2026), the [known-issues page](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) (items dated 2 December 2026), and the archive description (arXiv:2612.02808). The September inventory and the November documentation agree at the level used here; where a count is exact, it is the content-page inventory.
 

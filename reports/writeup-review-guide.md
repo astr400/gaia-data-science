@@ -1,7 +1,7 @@
 # Gaia Data Analysis Handbook
 
 **Review synthesis / claim checklist** for refining the handbook.
-Canonical PDF: [`writeup/main.pdf`](../writeup/main.pdf) (`uv run build-writeup`).
+Canonical PDF: [`writeups/handbook/main.pdf`](../writeups/handbook/main.pdf) (`uv run build-handbook`).
 Thin pointer: [`hr-cmd-study-guide.md`](hr-cmd-study-guide.md). Analysis↔chapter wiring: [`course-concept-roadmap.md`](course-concept-roadmap.md).
 
 **Core Analytical Framework**
@@ -15,7 +15,7 @@ Chapter subsections in the PDF use **Concept → Terms → Mathematics → Gaia 
 
 ## Handbook map
 
-Matches the live five-part spine in [`writeup/main.tex`](../writeup/main.tex) / [`STYLE.md`](../STYLE.md).
+Matches the live five-part spine in [`writeups/handbook/main.tex`](../writeups/handbook/main.tex) / [`STYLE.md`](../STYLE.md).
 
 | Part | Chapter | Writeup | Driving analyses |
 | --- | --- | --- | --- |

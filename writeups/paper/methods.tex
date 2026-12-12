@@ -1,0 +1,55 @@
+\section{Materials and methods}
+\label{sec:methods}
+
+\subsection{Parent sample and footprints}
+
+Field analyses use a HEALPix level-8 cluster sample of Gaia DR4
+\texttt{gaia\_source} with inclusion probability
+$p\approx 1\%$ ($n_{\mathrm{pix}}=7{,}864$ pixels), following the repository's
+stratified sampling protocol rather than a bare \texttt{TOP} draw
+\citep{Gorski2005,Prusti2016}.
+Astrometric and photometric floors (parallax signal-to-noise, $\RUWE$,
+colour-error cuts) match the published handbook Sample Cards for the same
+parent; this paper reports the resulting $N$ without reprinting the card
+format.
+
+Three footprints appear in the figures:
+
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Field parent]
+    $N=1{,}220{,}183$ after the colour-error cut (Figure~\ref{fig:field-cmd};
+    jackknife SEs; graded cut stacks).
+  \item[Equal-$N$ design draws]
+    $N{=}40{,}000$ resamples of that parent pool under three draw designs
+    (Figures~\ref{fig:design-bars},~\ref{fig:design-cmds}) --- offline
+    resamples, not independent catalogue fetches.
+  \item[Local volume]
+    $N=273{,}042$ at $d<100\,\mathrm{pc}$ before optional
+    \texttt{blended = false} hygiene (Figures~\ref{fig:volume-lf},
+   ~\ref{fig:volume-cmd}).
+\end{description}
+
+\subsection{Uncertainty budgets}
+
+We attribute discrepancies among CMD summaries to three budgets:
+
+\begin{description}[style=nextline,leftmargin=1.2em]
+  \item[Measurement]
+    Per-source quality floors and graded cut stacks
+    (loose$\to$baseline$\to$strict; parallax S/N plus colour).
+  \item[Sampling design]
+    Spatial HEALPix inclusion and geometric volume limits; delete-a-pixel
+    jackknife on the full parent where quoted; equal-$N$ design foils as a
+    separate experiment.
+  \item[Estimator / definition]
+    Choice of luminosity-function estimator, blend flags, and proxy
+    definitions that change $N$ without new photons.
+\end{description}
+
+\subsection{Figures}
+
+Main-text figures are curated under \texttt{figures/} for a self-contained
+build. Sources: analysis modules \texttt{01} (field CMD), \texttt{02-02}
+(graded cuts), \texttt{03} (volume CMD / LF estimators), and \texttt{19-02}
+(equal-$N$ design bars and CMDs). Regenerating those exporters should refresh
+the curated copies when hard numbers change.

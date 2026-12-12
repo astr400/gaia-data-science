@@ -1,6 +1,6 @@
 # gaia-data-science
 
-Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeup/main.pdf`), a short **findings brief** (`brief/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
+Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeups/handbook/main.pdf`), a short **findings brief** (`writeups/brief/main.pdf`), a **research paper** (`writeups/paper/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
 
 ## Setup
 
@@ -9,7 +9,7 @@ uv sync
 uv run python -m ipykernel install --sys-prefix --name gaia-data-science
 ```
 
-Requires Python ≥ 3.12 and network access to the [Gaia ESA Archive](https://gea.esac.esa.int/archive/). Handbook and brief PDFs need TeX Live (`pdflatex`; optional `latexmk`).
+Requires Python ≥ 3.12 and network access to the [Gaia ESA Archive](https://gea.esac.esa.int/archive/). Handbook, brief, and paper PDFs need TeX Live (`pdflatex`; optional `latexmk`).
 
 ## Cache layout
 
@@ -24,7 +24,7 @@ override with `GAIA_DS_CACHE_ROOT` (for example a fast local disk).
     chunks/
 ```
 
-In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<id>/img/`. Handbook figures: `writeup/figures/`.
+In-repo `analyses/<id>/data/` stays thin. Scratch / export figures: `analyses/<id>/img/`. Handbook figures: `writeups/handbook/figures/`.
 
 ## Fetch a representative sample
 
@@ -37,23 +37,25 @@ uv run fetch-gaia-sample
 uv run fetch-gaia-sample --assemble-only
 ```
 
-## Analyses vs writeup vs brief
+## Analyses vs writeups
 
 | Tree | Role |
 | --- | --- |
 | [`analyses/`](analyses/) | Numbered concept demos (notebooks + `img/`) |
-| [`writeup/`](writeup/) | Gaia Data Analysis Handbook → [`writeup/main.pdf`](writeup/main.pdf) |
-| [`brief/`](brief/) | Findings TLDR → [`brief/main.pdf`](brief/main.pdf) |
+| [`writeups/handbook/`](writeups/handbook/) | Gaia Data Analysis Handbook → [`main.pdf`](writeups/handbook/main.pdf) |
+| [`writeups/brief/`](writeups/brief/) | Findings TLDR → [`main.pdf`](writeups/brief/main.pdf) |
+| [`writeups/paper/`](writeups/paper/) | Research article → [`main.pdf`](writeups/paper/main.pdf) |
 
 ```bash
 uv run jupyter lab analyses/01-poc-hr-diagram/notebooks/01-poc-hr-diagram.ipynb
-uv run build-writeup
-uv run build-writeup --clean
+uv run build-handbook
+uv run build-handbook --clean
 uv run build-brief
 uv run build-brief --clean
+uv run build-paper
 ```
 
-`build-brief` reuses figures already gathered under `writeup/figures/` (run `build-writeup` first). House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
+`build-brief` reuses figures already gathered under `writeups/handbook/figures/` (run `build-handbook` first). `build-writeup` remains a deprecated alias for `build-handbook`. House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
 
 ## Analyses
 
@@ -89,16 +91,17 @@ uv run build-brief --clean
 | [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
-Gaia handbook: [`writeup/main.pdf`](writeup/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  
-Findings brief: [`brief/main.pdf`](brief/main.pdf) — pointer [`reports/findings-brief.md`](reports/findings-brief.md).  
+Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  
+Findings brief: [`writeups/brief/main.pdf`](writeups/brief/main.pdf) — pointer [`reports/findings-brief.md`](reports/findings-brief.md).  
+Research paper: [`writeups/paper/main.pdf`](writeups/paper/main.pdf).  
 Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md).
 
 ## Reports
 
 - [`reports/gaia-dr4-release.md`](reports/gaia-dr4-release.md) — DR4 release briefing (size, processing, selection, known issues)
-- [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md) — thin pointer to `writeup/main.pdf`
-- [`reports/findings-brief.md`](reports/findings-brief.md) — thin pointer to `brief/main.pdf`
-- [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — writeup review synthesis / claim checklist
+- [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md) — thin pointer to `writeups/handbook/main.pdf`
+- [`reports/findings-brief.md`](reports/findings-brief.md) — thin pointer to `writeups/brief/main.pdf`
+- [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — handbook review synthesis / claim checklist
 - [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md) — concept roadmap
 - [`reports/late-course-theme-map.md`](reports/late-course-theme-map.md) — Weeks 12–16 → `20-*` verdicts
 - [`reports/spine-gap-theme-map.md`](reports/spine-gap-theme-map.md) — spine gaps → `21-*` verdicts

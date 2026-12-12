@@ -1,0 +1,18 @@
+{
+  "analysis_id": "22-01-named-star-space-motion",
+  "verdict": "support",
+  "n_teaching": 5,
+  "n_recovered": 5,
+  "n_with_uvw": 5,
+  "tau_ceti_v_tot_kms": 37.113693632241684,
+  "tau_ceti_v_r_source": "midterm_halpha",
+  "field_vtot_p05": 13.454143653625598,
+  "field_vtot_p95": 106.36982409192325,
+  "tau_in_field_5_95": true,
+  "elapsed_s": 1.05,
+  "figures": [
+    "tau_ceti_midterm_quantities.png",
+    "uvw_toomre_teaching.png",
+    "vtots_vs_field.png"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "analysis_id": "22-02-40eri-wd-mass-radius",
+  "verdict": "support",
+  "n_cone": 32,
+  "has_A": true,
+  "has_B": true,
+  "has_C": true,
+  "source_id_A": 3195919528989223040,
+  "source_id_B": 3195919254111315712,
+  "source_id_C": 3195919254111314816,
+  "parallax_mas_system": 199.97120368656493,
+  "distance_pc": 5.000720011504262,
+  "a_au": 34.45496087926436,
+  "M_tot_sun": 0.6655830138201376,
+  "M_B_sun": 0.4858270173869617,
+  "M_C_sun": 0.17975599643317583,
+  "L_B_sun": 0.01137627285823431,
+  "R_B_sun": 0.012441685973659652,
+  "MV_B": 3.91929522950777e-06,
+  "MV_Sirius_B": 2.5323669637284663e-06,
+  "MV_ratio_B_over_SiriusB": 1.5476806030265438,
+  "n_volume_wd": 10828,
+  "note": "40 Eri B often lacks Gaia parallax; system \u03c0 from A/C; a_AU=a''/(\u03c0_mas/1000)",
+  "elapsed_s": 1.04,
+  "figures": [
+    "cmd_40eri_components.png",
+    "mass_radius_40eri.png",
+    "mass_volume_product.png"
+  ]
+}

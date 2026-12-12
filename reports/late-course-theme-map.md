@@ -3,7 +3,7 @@
 Bridge from [astro-study](https://github.com/astr400/astro-study) Weeks 12–16 into
 gaia-data-science via exploratory `20-*` notebooks. Modules reuse the shared
 **1% field parent** and existing complete cones / 100 pc sphere. They stay out of
-`writeup/` until a later promotion decision. Tracker:
+`writeups/handbook/` until a later promotion decision. Tracker:
 [`course-concept-roadmap.md`](course-concept-roadmap.md).
 
 ## Testable vs theory-only
