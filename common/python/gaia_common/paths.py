@@ -11,6 +11,8 @@ WRITEUPS_DIRNAME = "writeups"
 HANDBOOK_DIRNAME = "handbook"
 BRIEF_DIRNAME = "brief"
 PAPER_DIRNAME = "paper"
+EXPORTS_DIRNAME = "exports"
+VIDEO_STILLS_DIRNAME = "video_stills"
 DEFAULT_CACHE_ROOT = Path.home() / ".cache" / "gaia-data-science"
 CACHE_ROOT_ENV = "GAIA_DS_CACHE_ROOT"
 
@@ -91,6 +93,12 @@ def course_paper_dir(root: Path | None = None) -> Path:
 
 def course_figures_dir(root: Path | None = None) -> Path:
     return course_handbook_dir(root) / "figures"
+
+
+def video_stills_dir(root: Path | None = None) -> Path:
+    """Educational video stills export root (``exports/video_stills/``)."""
+    base = root if root is not None else repo_root()
+    return base / EXPORTS_DIRNAME / VIDEO_STILLS_DIRNAME
 
 
 def cache_root() -> Path:

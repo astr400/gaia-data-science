@@ -59,9 +59,11 @@ uv run build-handbook --clean
 uv run build-brief
 uv run build-brief --clean
 uv run build-paper
+uv run export-video-stills --list
+uv run export-video-stills --all
 ```
 
-`build-brief` reuses figures already gathered under `writeups/handbook/figures/` (run `build-handbook` first). `build-writeup` remains a deprecated alias for `build-handbook`. House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
+`build-brief` reuses figures already gathered under `writeups/handbook/figures/` (run `build-handbook` first). `build-writeup` remains a deprecated alias for `build-handbook`. Video stills copy analysis `img/` into [`exports/video_stills/`](exports/video_stills/) for educational packs ([`reports/video-stills-contract.md`](reports/video-stills-contract.md)). House style: [`STYLE.md`](STYLE.md). Agent map: [`AGENTS.md`](AGENTS.md).
 
 ## Analyses
 

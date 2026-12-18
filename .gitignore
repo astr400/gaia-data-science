@@ -51,3 +51,7 @@ writeups/paper/missfont.log
 writeups/paper/*.bbl
 writeups/paper/*.blg
 
+# Regenerable video stills (copies of analyses/*/img); keep top-level README
+exports/video_stills/*/
+!exports/video_stills/README.md
+

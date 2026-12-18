@@ -12,13 +12,14 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, T
 - **Brief** (`writeups/brief/`): findings TLDR → `writeups/brief/main.pdf` (five themes + hero figures; same TeX voice).
 - **Paper** (`writeups/paper/`): research article (survey design / uncertainty budgets) → `writeups/paper/main.pdf`.
 - Pipeline: explore in analysis notebooks → export figures to `img/` → `uv run build-handbook` → `uv run build-brief`; curated paper figures → `uv run build-paper`.
+- **Video stills** (`exports/video_stills/`): copy handbook-quality `img/` PNGs + `scene_card.json` for educational packs via `uv run export-video-stills` ([`reports/video-stills-contract.md`](reports/video-stills-contract.md)). No `packet.pdf` / Manim / TTS here.
 - Never download wholesale Gaia tables (~400 TB). Sample with HEALPix cluster
   draws (or complete/cone selections); see gaia-representative-sample skill.
 
 ## Environment
 
 - One virtualenv: `uv sync` from the repo root creates `.venv` (Python ≥ 3.12). Never `sudo`, `apt`, or a system/Conda interpreter for this project’s Python.
-- Run tools with `uv run` (e.g. `uv run fetch-gaia-sample`, `uv run build-handbook`, `uv run build-brief`, `uv run build-paper`, `uv run jupyter lab`).
+- Run tools with `uv run` (e.g. `uv run fetch-gaia-sample`, `uv run build-handbook`, `uv run build-brief`, `uv run build-paper`, `uv run export-video-stills`, `uv run jupyter lab`).
 - Kernel name: **gaia-data-science**.
 - Handbook, brief, and paper PDFs need TeX Live (`pdflatex` / optional `latexmk`) on PATH.
 
@@ -34,7 +35,8 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, T
 | TeX macros | [`common/tex/gaiads.sty`](common/tex/gaiads.sty) | `\parallax`, `\MG`, … | Narrative |
 | Math implementation | [`gaia_common/cmd.py`](common/python/gaia_common/cmd.py) | Numeric $M_G$ | Plot essays |
 | Build | [`gaia_common/build_writeup.py`](common/python/gaia_common/build_writeup.py), [`build_brief.py`](common/python/gaia_common/build_brief.py), [`build_paper.py`](common/python/gaia_common/build_paper.py) | Handbook + brief + paper PDFs | Style voice |
-| Paths | [`gaia_common/paths.py`](common/python/gaia_common/paths.py) | `analysis_paths`, `course_handbook_dir`, `course_brief_dir`, `course_paper_dir` | Sampling science |
+| Paths | [`gaia_common/paths.py`](common/python/gaia_common/paths.py) | `analysis_paths`, `course_handbook_dir`, `course_brief_dir`, `course_paper_dir`, `video_stills_dir` | Sampling science |
+| Video stills | [`gaia_common/export_video_stills.py`](common/python/gaia_common/export_video_stills.py) → `exports/video_stills/` | Packet `scene_card.json` + media copies | Google Vids / Manim / TTS; handbook TeX |
 | Handbook | [`writeups/handbook/`](writeups/handbook/) | `main.pdf` + seven Arabic parts (`N.M`; 6 = findings; 7 = appendices) | TAP / notebooks |
 | Brief | [`writeups/brief/`](writeups/brief/) | `main.pdf` TLDR (five themes + hero figures from `writeups/handbook/figures/`) | Chapter pedagogy; Sample Cards |
 | Paper | [`writeups/paper/`](writeups/paper/) | Research article PDF (survey design / budgets) | Handbook pedagogy |
