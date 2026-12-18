@@ -13,7 +13,7 @@ Skill: [gaia-ml-exploration](../.cursor/skills/gaia-ml-exploration/SKILL.md).
 | `18-03-variability-separator` | Logistic vs small net | support | Predictions differ on $\sim 10\%$ of holdout | no |
 | `18-04-mesa-envelopes` | MESA cool edge vs Upper Sco | support | $\sim 10\,\mathrm{Myr}$ comparison age still meets solar-mass bend | no |
 | `19-01-healpix-block-cv` | 1.1 HEALPix block CV | support | Block AUC std rises vs random splits | no |
-| `19-02-parent-design-variance` | Parent draw design | support | Plane fraction spread $\sim 0.21$ across designs | no |
+| `19-02-parent-design-variance` | Parent draw design | support | 50 seeds: plane-fraction design effect $\approx 390$ (pixel packs) vs RUWE $\approx 1.6$; `source_id` window spans $0$–$1$ | no (paper Figs 2–3) |
 | `19-03-volume-vs-mag-lf` | Volume vs mag vs S/N LF | support | TV(volume, magnitude) $=0.85$ | yes → §2.3 / `03` |
 | `19-04-binary-xd-gmm` | Hard vs soft binary proxy | support | Hard/soft disagree $17\%$ | yes → §2.2 / `05` |
 | `19-05-blended-anomaly` | Anomaly post-`blended` | support | $78\%$ of top anomalies unflagged | no |

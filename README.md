@@ -94,7 +94,8 @@ Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-road
 Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  
 Findings brief: [`writeups/brief/main.pdf`](writeups/brief/main.pdf) — pointer [`reports/findings-brief.md`](reports/findings-brief.md).  
 Research paper: [`writeups/paper/main.pdf`](writeups/paper/main.pdf).  
-Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md).
+Review guide: [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md).  
+Science + code review (paper spine): [`reports/science-code-review.md`](reports/science-code-review.md).
 
 ## Reports
 

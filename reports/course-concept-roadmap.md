@@ -224,7 +224,7 @@ Baseline-first and calibration-over-accuracy norms apply to every module.
 | Phase | Analysis id | Avenue | Status |
 | --- | --- | --- | --- |
 | A | `19-01-healpix-block-cv` | 1.1 HEALPix block CV | complete (support: block AUC std ↑) |
-| A | `19-02-parent-design-variance` | Selection: parent draw | complete (support: plane frac spread) |
+| A | `19-02-parent-design-variance` | Selection: parent draw | complete (support: across-seed plane-fraction design effect) |
 | A | `19-03-volume-vs-mag-lf` | Selection: volume vs mag LF | complete (support: TV diverge) |
 | B | `19-04-binary-xd-gmm` | 2.2 heteroscedastic GMM / XD | complete (support: 17% disagree) |
 | B | `19-05-blended-anomaly` | 2.3 anomaly post-`blended` | complete (support: 78% unflagged anomalies) |

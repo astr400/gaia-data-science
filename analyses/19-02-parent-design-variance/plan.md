@@ -25,7 +25,11 @@ HEALPix cluster design: all stars in a random subset of the parent's level-8 pix
 
 ## Reading
 
-Compare plane fraction ($|b|<10^\circ$), colour median, and a localised “Hyades-like” proper-motion window recovery. Large moves under equal $N$ → **support**. Designs that only reshuffle noise → **cut**.
+Repeat each equal-$N$ draw over 50 seeds and compare across-seed spread of plane fraction ($|b|<10^\circ$, a plane-locked tracer) and RUWE $>1.4$ fraction (a near-isotropic flag). Report design effects against simple random sampling of the same $N$. A non-engineered design with plane-fraction design effect $>4$ → **support**; otherwise **cut**.
+
+- `latitude_strata` fixes the plane fraction at $0.25$ by construction; it is excluded from the verdict.
+- The Hyades-like window (30 stars in the parent, $\approx 1$ expected per draw) is Poisson noise, not a design diagnostic; counts stay in `summary.json` only.
+- Representative CMDs use seed 0.
 
 ## Notes
 

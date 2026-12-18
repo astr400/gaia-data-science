@@ -29,43 +29,53 @@
   \item On the full field parent, delete-a-pixel jackknives separate tracers
     whose sky distribution is plane-locked from near-isotropic flags: plane
     fraction ($\vert b\vert < 10^\circ$) is $0.454\pm 0.009$, while the
-    $\RUWE>1.4$ fraction stays tight ($0.0265\pm 0.0002$). Those standard
-    errors are text-only here; they are \emph{not} read off
-    Figures~\ref{fig:design-bars}--\ref{fig:design-cmds}.
+    $\RUWE>1.4$ fraction stays tight ($0.0265\pm 0.0002$). Against simple
+    random sampling of the same $N$, those standard errors are design effects
+    of $\approx 360$ and $\approx 2$. They are text-only here; they are
+    \emph{not} read off Figures~\ref{fig:design-bars}--\ref{fig:design-cmds}.
   \item Separately, equal-$N{=}40{,}000$ resamples of the parent pool compare
-    three draw designs: HEALPix pixel packs, a contiguous \texttt{source\_id}
-    window, and $\vert b\vert$-stratified draws
-    (Figures~\ref{fig:design-bars},~\ref{fig:design-cmds}). These are
-    offline resamples, not new TAP fetches.
+    three draw designs over $50$ seeds each: HEALPix pixel packs, a contiguous
+    \texttt{source\_id} window, and $\vert b\vert$-stratified draws
+    (Figure~\ref{fig:design-bars}). These are offline resamples, not new TAP
+    fetches.
+  \item Pixel packs scatter the plane fraction by $0.049$ (SD;
+    range $0.32$--$0.55$), a design effect of $\approx 390$, while their
+    $\RUWE>1.4$ fraction moves by only $0.0010$ (design effect $\approx 1.6$;
+    Figure~\ref{fig:design-bars}). The pixel-pack scatter matches the jackknife
+    standard error scaled to the $\approx 1/30$ of parent pixels each draw
+    uses ($\approx 0.047$).
+  \item A contiguous \texttt{source\_id} window is one patch of sky: its plane
+    fraction spans $0$ to $1$ across seeds (SD $0.25$), and even the
+    near-isotropic $\RUWE$ flag loosens (SD $0.0028$).
   \item For \texttt{latitude\_strata}, equal counts in $\vert b\vert$ bands
-    force the plane fraction to $\approx0.25$ by construction --- not a free
-    measurement of Galactic plane weight.
-  \item The right panel of Figure~\ref{fig:design-bars} counts stars in a
-    Hyades-like parallax/proper-motion window. Under one seed the counts are
-    $0$, $0$, and $1$: a fragile localised-recovery diagnostic (raw count,
-    not a fraction), not model collapse and not complete recovery of any
-    population. Figure~\ref{fig:design-cmds} CMDs look similar by eye; compare
-    plane fraction and that window count, not morphology alone.
+    force the plane fraction to $0.25$ by construction --- not a free
+    measurement of Galactic plane weight; reweighting latitude also lifts the
+    $\RUWE>1.4$ median to $0.0275$.
+  \item Single-draw CMDs look similar by eye across designs
+    (Figure~\ref{fig:design-cmds}); the design signal lives in across-seed
+    spread, not in sequence morphology.
 \end{enumerate}
 
 \begin{figure}[H]
   \centering
-  \includegraphics[width=0.88\linewidth]{design_summary_bars.png}
-  \caption{Equal-$N{=}40{,}000$ design resamples of the field parent (not the
-    delete-a-pixel jackknife). Left: fraction with $\vert b\vert<10^\circ$
-    (the \texttt{latitude\_strata} bar is engineered by equal-band draws).
-    Right: count of stars in a Hyades-like parallax/PM window; bars are
-    $0$, $0$, and $1$ (a bar at $1$ is one star, not $100\%$ recovery).}
+  \includegraphics[width=0.95\linewidth]{design_summary_bars.png}
+  \caption{Equal-$N{=}40{,}000$ design resamples of the field parent, $50$
+    seeds per design (not the delete-a-pixel jackknife). Each dot is one seed;
+    black ticks are medians; the dashed line is the full-parent value.
+    (a) Fraction with $\vert b\vert<10^\circ$; the \texttt{latitude\_strata}
+    value is fixed at $0.25$ by equal-band draws (grey). (b) Fraction with
+    $\RUWE>1.4$, axis from zero.}
   \label{fig:design-bars}
 \end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{cmd_three_designs.png}
-  \caption{CMDs for the three equal-$N{=}40{,}000$ designs in
-    Figure~\ref{fig:design-bars} (same $\MG$--$\BpRp$ axes as
-    Figure~\ref{fig:field-cmd}). Titles report $N$ and plane fraction; read
-    those summaries rather than eye-balling sequence morphology.}
+  \caption{CMDs for one seed (seed $0$) of the three equal-$N{=}40{,}000$
+    designs in Figure~\ref{fig:design-bars} (same $\MG$--$\BpRp$ axes as
+    Figure~\ref{fig:field-cmd}). Titles report $N$ and that draw's plane
+    fraction; colour: $\log_{10} N$ per hexbin. A single draw does not show
+    design variance; Figure~\ref{fig:design-bars} does.}
   \label{fig:design-cmds}
 \end{figure}
 

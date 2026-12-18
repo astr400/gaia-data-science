@@ -38,7 +38,7 @@ This repository is **gaia-data-science**: Gaia DR4 sampling under `analyses/`, T
 | Handbook | [`writeups/handbook/`](writeups/handbook/) | `main.pdf` + seven Arabic parts (`N.M`; 6 = findings; 7 = appendices) | TAP / notebooks |
 | Brief | [`writeups/brief/`](writeups/brief/) | `main.pdf` TLDR (five themes + hero figures from `writeups/handbook/figures/`) | Chapter pedagogy; Sample Cards |
 | Paper | [`writeups/paper/`](writeups/paper/) | Research article PDF (survey design / budgets) | Handbook pedagogy |
-| Reports | [`reports/`](reports/) | DR4 release briefing, roadmap, field guide, writeup review guide, Valency lit audits, thin PDF pointers | Full chapter prose |
+| Reports | [`reports/`](reports/) | DR4 release briefing, roadmap, field guide, writeup review guide, science + code review, Valency lit audits, thin PDF pointers | Full chapter prose |
 
 ### Skills
 

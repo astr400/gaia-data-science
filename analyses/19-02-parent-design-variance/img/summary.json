@@ -1,37 +1,153 @@
 {
   "avenue": "selection parent draw design",
   "device": "cpu",
-  "elapsed_s": 0.207,
+  "elapsed_s": 51.314,
   "target_n": 40000,
-  "n_parent": 219086,
+  "n_seeds": 50,
+  "example_seed": 0,
+  "n_parent": 1220183,
+  "parent_manifest": "01-poc-hr-diagram/manifest.json",
+  "parent_sha256": "24f2bd64f03236daaa9adcf0408e861c8dd1949178db32021d33b5960e7245c8",
+  "parent_n_rows": 1220183,
+  "parent_sample_fraction": 0.009999593098958334,
+  "parent_metrics": {
+    "n": 1220183,
+    "plane_frac_absb_lt10": 0.4536876845522352,
+    "bp_rp_median": 1.3042164,
+    "absolute_g_mag_median": 5.210757997082329,
+    "hyades_like_n": 30,
+    "ruwe_gt_1p4_frac": 0.02648701055497413
+  },
+  "srs_sd_at_target_n": {
+    "plane_frac_absb_lt10": 0.0024892527464977655,
+    "ruwe_gt_1p4_frac": 0.0008028924091501117
+  },
   "designs": {
     "healpix_pixels": {
-      "n": 39960,
-      "plane_frac_absb_lt10": 0.4349099099099099,
-      "bp_rp_median": 1.2767501,
-      "absolute_g_mag_median": 5.197174167680741,
-      "hyades_like_n": 0,
-      "ruwe_gt_1p4_frac": 0.023898898898898898
+      "n_mean": 39816.52,
+      "plane_frac_absb_lt10": {
+        "mean": 0.45040674741011766,
+        "sd": 0.049416683264020746,
+        "min": 0.32415856018902545,
+        "max": 0.5472398485114495,
+        "median": 0.45033412423420704
+      },
+      "ruwe_gt_1p4_frac": {
+        "mean": 0.026497589691992767,
+        "sd": 0.0009999800931625562,
+        "min": 0.024875,
+        "max": 0.029742482807087998,
+        "median": 0.026348041191454716
+      },
+      "hyades_like_n": {
+        "mean": 1.08,
+        "sd": 1.0659861774958646,
+        "min": 0.0,
+        "max": 3.0,
+        "median": 1.0
+      },
+      "hyades_like_n_counts": [
+        21,
+        9,
+        15,
+        5
+      ],
+      "deff_plane_frac_absb_lt10": 394.1025059683041,
+      "deff_ruwe_gt_1p4_frac": 1.5512007464934872
+    },
+    "source_id_window": {
+      "n_mean": 40000.0,
+      "plane_frac_absb_lt10": {
+        "mean": 0.47195650000000006,
+        "sd": 0.2508572891824541,
+        "min": 0.0,
+        "max": 1.0,
+        "median": 0.5304
+      },
+      "ruwe_gt_1p4_frac": {
+        "mean": 0.0258355,
+        "sd": 0.002823096658794728,
+        "min": 0.020775,
+        "max": 0.0342,
+        "median": 0.025537499999999998
+      },
+      "hyades_like_n": {
+        "mean": 0.86,
+        "sd": 0.9478224237370498,
+        "min": 0.0,
+        "max": 3.0,
+        "median": 1.0
+      },
+      "hyades_like_n_counts": [
+        23,
+        14,
+        10,
+        3
+      ],
+      "deff_plane_frac_absb_lt10": 10155.83087150333,
+      "deff_ruwe_gt_1p4_frac": 12.363367879955211
+    },
+    "latitude_strata": {
+      "n_mean": 40000.0,
+      "plane_frac_absb_lt10": {
+        "mean": 0.25,
+        "sd": 0.0,
+        "min": 0.25,
+        "max": 0.25,
+        "median": 0.25
+      },
+      "ruwe_gt_1p4_frac": {
+        "mean": 0.027457500000000003,
+        "sd": 0.0007790995914960984,
+        "min": 0.02585,
+        "max": 0.029025,
+        "median": 0.027487499999999998
+      },
+      "hyades_like_n": {
+        "mean": 1.12,
+        "sd": 0.9398219544799159,
+        "min": 0.0,
+        "max": 3.0,
+        "median": 1.0
+      },
+      "hyades_like_n_counts": [
+        15,
+        18,
+        13,
+        4
+      ],
+      "deff_plane_frac_absb_lt10": null,
+      "deff_ruwe_gt_1p4_frac": 0.9416104060018359
+    }
+  },
+  "example_seed_designs": {
+    "healpix_pixels": {
+      "n": 39619,
+      "plane_frac_absb_lt10": 0.43827456523385244,
+      "bp_rp_median": 1.2933922,
+      "absolute_g_mag_median": 5.212234267871461,
+      "hyades_like_n": 1,
+      "ruwe_gt_1p4_frac": 0.02612382947575658
     },
     "source_id_window": {
       "n": 40000,
-      "plane_frac_absb_lt10": 0.459,
-      "bp_rp_median": 1.43951275,
-      "absolute_g_mag_median": 5.221263167803702,
+      "plane_frac_absb_lt10": 0.29585,
+      "bp_rp_median": 1.26902485,
+      "absolute_g_mag_median": 5.657478762756183,
       "hyades_like_n": 0,
-      "ruwe_gt_1p4_frac": 0.025525
+      "ruwe_gt_1p4_frac": 0.0342
     },
     "latitude_strata": {
       "n": 40000,
       "plane_frac_absb_lt10": 0.25,
-      "bp_rp_median": 1.28210735,
-      "absolute_g_mag_median": 5.488501482875624,
+      "bp_rp_median": 1.2688603,
+      "absolute_g_mag_median": 5.46899656026203,
       "hyades_like_n": 1,
-      "ruwe_gt_1p4_frac": 0.026625
+      "ruwe_gt_1p4_frac": 0.027775
     }
   },
-  "plane_frac_spread": 0.20900000000000002,
-  "hyades_like_n_spread": 1.0,
+  "hyades_like_expected_per_draw": 0.983459038521271,
+  "verdict_rule": "support if any non-engineered design has plane-fraction deff > 4 vs SRS at target_n",
   "verdict": "support",
-  "note": "Draws are equal-N resamples of the HEALPix cluster parent, not independent catalogue fetches."
+  "note": "Draws are equal-N resamples of the HEALPix cluster parent, not independent catalogue fetches. latitude_strata fixes the plane fraction at 0.25 by construction. Hyades-like counts are Poisson with mean ~1 per draw and are not a design diagnostic."
 }
