@@ -47,9 +47,13 @@ the flag removes.
 \paragraph{Gaia analysis}
 
 Figure~\ref{fig:selection-stacks} holds the parent fixed and varies only the
-photometric and parallax-S/N floors (loose$\to$baseline$\to$strict), testing how
+photometric and parallax-S/N floors (loose$\to$\allowbreak baseline$\to$\allowbreak strict), testing how
 the selection function reshapes the CMD. Ridges persist under all three stacks,
-but faint red dwarfs and distant giants thin first under the strict cuts ---
+but intrinsically faint stars and distant giants thin first under the strict
+cuts. Relative to baseline, \texttt{strict} keeps $50\%$ of stars overall but
+only $18\%$ at $\MG>12$. Giants as a class survive at an above-average $58\%$,
+because nearby giants pass the $\poe\ge 20$ floor easily ($99\%$ within
+$2\,\mathrm{kpc}$) while only $20\%$ survive beyond $4\,\mathrm{kpc}$ ---
 the diagram shows who survives the floors, not a reweighted complete luminosity
 function.
 
@@ -65,7 +69,8 @@ function.
 \paragraph{Key findings}
 \keyfindings{
   \item Graded colour-error and $\poe$ stacks on one parent make the selection
-    function visible: faint red dwarfs and distant giants thin first
+    function visible: intrinsically faint stars and distant giants thin
+    first, while nearby giants survive
     (per-source measurement floors --- Budget~1).
   \item Strict cuts shrink $N$ from $1{,}261{,}049$ (loose) to $609{,}149$
     ($51.7\%$ of the loose stack removed); ridges persist but ends are

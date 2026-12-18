@@ -106,6 +106,16 @@ def main() -> None:
         "strict_keep_frac_by_mg_bin": {
             f"({iv.left:g},{iv.right:g}]": round(float(v), 4) for iv, v in keep_by_mg.items()
         },
+        "strict_keep_frac_giants_by_distance_pc": {
+            f"({iv.left:g},{iv.right:g}]": round(float(v), 4)
+            for iv, v in in_strict[regions["giants"]]
+            .groupby(
+                pd.cut(1000.0 / baseline.loc[regions["giants"], "parallax"], [0, 2000, 4000, 1e5]),
+                observed=True,
+            )
+            .mean()
+            .items()
+        },
         "strict_keep_frac_by_region": {
             name: round(float(in_strict[mask].mean()), 4) for name, mask in regions.items()
         },

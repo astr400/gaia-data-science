@@ -103,9 +103,13 @@ gap between the white-dwarf sequence and the lower main sequence
 \textbf{WD--MS bridge}. Figure~\ref{fig:volume-blended} tests DR4's
 \texttt{blended} flag on that exact volume sample: requiring
 $\texttt{blended}=\mathrm{false}$ removes $7{,}888$ crowded sources
-($2.9\%$, leaving $N=265{,}154$) and strips away the dense bridge of faint
-white dwarfs whose integrated BP/RP prism spectra were pulled redward by
-background neighbours. One physical caveat remains essential: genuine
+($2.9\%$, leaving $N=265{,}154$) and thins the bridge without removing it.
+The removed sources look astrometrically poor, not only photometrically
+contaminated: $65\%$ lie at $\vert b\vert<10^\circ$ (vs $20\%$ of the rest),
+with median $\RUWE$ $13$ (vs $1.03$) and median $\poe$ $15$ (vs $668$). Crowded
+fields corrupt the parallax as well as the BP/RP colour, so many bridge
+objects are probably background stars scattered into the $100\,\mathrm{pc}$
+sphere by spurious parallaxes. One physical caveat remains essential: genuine
 unresolved \textbf{white-dwarf + M-dwarf binaries} (compact post-common-envelope
 systems) occupy that same intermediate region of colour--magnitude space and
 can survive the $\texttt{blended}=\mathrm{false}$ cut. Filtering on
@@ -123,7 +127,9 @@ that every object between the two sequences is an artifact.
   \centering
   \includegraphics[width=0.95\linewidth]{volume_blended.png}
   \caption{Local volume CMD before and after $\texttt{blended}=\mathrm{false}$
-    (removes $N=7{,}888$ crowded sources from $273{,}042$; not a complete LF).}
+    (removes $N=7{,}888$ crowded sources from $273{,}042$; not a complete LF).
+    The bridge thins but remains. The plotted range stops at $\MG=16$:
+    $6{,}778$ sources lie fainter ($3{,}152$ after the cut).}
   \label{fig:volume-blended}
 \end{figure}
 
@@ -162,7 +168,8 @@ that every object between the two sequences is an artifact.
     an unweighted Galactic LF claim (Sampling design --- Budget~2).
   \item Even inside $100\,\mathrm{pc}$, requiring \texttt{blended = false}
     removes $7{,}888$ crowded sources ($2.9\%$, leaving $N=265{,}154$) and
-    clears the spurious WD--MS bridge (Estimator/definition variance ---
-    Budget~3), while leaving room for genuine compact WD+M-dwarf binaries in
-    that locus.
+    thins, but does not remove, the WD--MS bridge (Estimator/definition
+    variance --- Budget~3). The removed sources carry median $\RUWE$ $13$,
+    pointing to spurious astrometry; the residue mixes further bad parallaxes
+    with genuine compact WD+M-dwarf binaries.
 }
