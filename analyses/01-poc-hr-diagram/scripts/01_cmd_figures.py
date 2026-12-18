@@ -56,7 +56,16 @@ def _pixel_jackknife(sample: pd.DataFrame) -> dict[str, float]:
     se_ruwe = float(
         np.sqrt(((n_pix - 1) / n_pix) * np.sum((theta_ruwe - theta_ruwe.mean()) ** 2))
     )
+    # Design effect vs simple random sampling of the same N; n_eff = N / deff.
+    se_srs_plane = float(np.sqrt(g_plane * (1 - g_plane) / n))
+    se_srs_ruwe = float(np.sqrt(g_ruwe * (1 - g_ruwe) / n))
+    deff_plane = (se_plane / se_srs_plane) ** 2
+    deff_ruwe = (se_ruwe / se_srs_ruwe) ** 2
     return {
+        "deff_frac_abs_b_lt_10": deff_plane,
+        "n_eff_frac_abs_b_lt_10": n / deff_plane,
+        "deff_frac_ruwe_gt_1_4": deff_ruwe,
+        "n_eff_frac_ruwe_gt_1_4": n / deff_ruwe,
         "n_pixels_observed": int(n_pix),
         "frac_abs_b_lt_10": g_plane,
         "se_frac_abs_b_lt_10": se_plane,

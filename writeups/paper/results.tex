@@ -1,23 +1,23 @@
 \section{Results}
 \label{sec:results}
 
-\subsection{A reproducible field parent}
+\subsection{A reproducible field sample}
 \label{sec:parent}
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item A HEALPix level-8 cluster parent ($n_{\mathrm{pix}}=7{,}864$,
-    $p\approx 1.00\%$) plus stated astrometric/photometric floors yields a
-    working field sample of $N=1{,}220{,}183$ stars after the local colour-error
-    cut.
-  \item Figure~\ref{fig:field-cmd} shows the density CMD that later comparisons
-    overlay rather than redefine.
+  \item The field parent keeps every star in $n_{\mathrm{pix}}=7{,}864$
+    HEALPix level-8 pixels ($p\approx 1.00\%$ of the sky) that passes the
+    quality cuts of Section~\ref{sec:methods}: $N=1{,}220{,}183$ stars.
+  \item Figure~\ref{fig:field-cmd} shows its CMD: the main sequence, the red
+    clump and giant branch, and a sparse white-dwarf sequence. Later sections
+    compare subsets of this sample against it.
 \end{enumerate}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{field_cmd_density.png}
-  \caption{Field density CMD for the HEALPix $1\%$ parent after the stated
-    quality stack ($N=1{,}220{,}183$). Axes: $\MG$ (mag; bright up) vs $\BpRp$
+  \caption{Density CMD of the $1\%$ HEALPix field parent after the quality
+    cuts of Section~\ref{sec:methods} ($N=1{,}220{,}183$). Axes: $\MG$ (mag; bright up) vs $\BpRp$
     (mag; blue left). Colour: $\log_{10} N$ per hexbin.}
   \label{fig:field-cmd}
 \end{figure}
@@ -26,18 +26,22 @@
 \label{sec:design}
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item On the full field parent, delete-a-pixel jackknives separate tracers
-    whose sky distribution is plane-locked from near-isotropic flags: plane
-    fraction ($\vert b\vert < 10^\circ$) is $0.454\pm 0.009$, while the
-    $\RUWE>1.4$ fraction stays tight ($0.0265\pm 0.0002$). Against simple
-    random sampling of the same $N$, those standard errors are design effects
-    of $\approx 360$ and $\approx 2$. They are text-only here; they are
-    \emph{not} read off Figures~\ref{fig:design-bars}--\ref{fig:design-cmds}.
+  \item Deleting one pixel at a time (a delete-a-pixel jackknife) gives
+    standard errors on the full parent. The fraction of stars at
+    $\vert b\vert < 10^\circ$ is $0.454\pm 0.009$, while the fraction with
+    $\RUWE>1.4$ is $0.0265\pm 0.0002$. RUWE, the renormalised unit weight
+    error, measures how badly a single-star astrometric model fits; values
+    above $1.4$ often flag unresolved binaries, which are spread nearly
+    evenly over the sky.
+  \item Compared with simple random sampling of the same $N$, these are
+    design effects of $\approx 360$ and $\approx 2$. For the plane fraction
+    the $1.2$-million-star sample carries the information of about $3{,}400$
+    independent stars; for the $\RUWE$ fraction, about $580{,}000$.
   \item Separately, equal-$N{=}40{,}000$ resamples of the parent pool compare
     three draw designs over $50$ seeds each: HEALPix pixel packs, a contiguous
     \texttt{source\_id} window, and $\vert b\vert$-stratified draws
-    (Figure~\ref{fig:design-bars}). These are offline resamples, not new TAP
-    fetches.
+    (Figure~\ref{fig:design-bars}). They resample the parent rather than
+    querying the archive again.
   \item Pixel packs scatter the plane fraction by $0.049$ (SD;
     range $0.32$--$0.55$), a design effect of $\approx 390$, while their
     $\RUWE>1.4$ fraction moves by only $0.0010$ (design effect $\approx 1.6$;
@@ -83,75 +87,93 @@
 \label{sec:measurement}
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item Graded quality stacks on the field parent run
-    \texttt{loose}$\to$baseline$\to$\texttt{strict}, combining parallax
-    signal-to-noise and colour-error floors (not colour cuts alone).
+  \item A ladder of quality cuts on the field parent tightens the colour
+    uncertainty and parallax signal-to-noise floors together: \texttt{loose}
+    (colour uncertainty $\le 0.10\,\mathrm{mag}$), baseline
+    ($\le 0.05\,\mathrm{mag}$), and \texttt{strict} ($\le 0.02\,\mathrm{mag}$
+    and $\parallax/\sigma_{\parallax}\ge 20$). All three keep
+    $\parallax/\sigma_{\parallax}\ge 10$.
   \item From \texttt{loose} ($N=1{,}261{,}049$) to \texttt{strict}
     ($N=609{,}149$) removes $51.7\%$ of the loose stack
     (Figure~\ref{fig:cuts}).
   \item Losses grow toward the faint end. Relative to baseline, \texttt{strict}
     keeps $50\%$ of stars overall, $58$--$61\%$ at $\MG<2.5$ (luminous
     giants included), $39\%$ at $8<\MG\le 10$, and $18\%$ at $\MG>12$.
-    A ``clean'' CMD is therefore not an unweighted luminosity function. These
-    keep fractions are text-only; they are \emph{not} read off
-    Figure~\ref{fig:cuts}.
+    A ``clean'' CMD is therefore not an unweighted luminosity function.
 \end{enumerate}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.95\linewidth]{selection_cut_stacks.png}
-  \caption{Graded quality stacks on the field parent: loose, baseline, and
-    strict (parallax S/N plus colour-error floors). Axes: $\MG$ vs $\BpRp$ as
-    in Figure~\ref{fig:field-cmd}; density scale as labelled.}
+  \caption{Field-parent CMDs under the three quality cuts, left to right:
+    \texttt{loose} (colour uncertainty $\le 0.10\,\mathrm{mag}$), baseline
+    ($\le 0.05\,\mathrm{mag}$), and \texttt{strict} ($\le 0.02\,\mathrm{mag}$,
+    $\parallax/\sigma_{\parallax}\ge 20$); all keep
+    $\parallax/\sigma_{\parallax}\ge 10$. Panel titles give $N$. Axes as in
+    Figure~\ref{fig:field-cmd}; colour: $\log_{10} N$ per hexbin.}
   \label{fig:cuts}
 \end{figure}
 
-\subsection{Volume selection inverts the luminosity function}
+\subsection{Volume and flux limits select different stars}
 \label{sec:volume}
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item A $d<100\,\mathrm{pc}$ ($\varpi>10\,\mathrm{mas}$) volume sample
-    ($N=273{,}042$ before optional blend hygiene) inverts the marginal $\MG$
-    distribution relative to flux- or magnitude-limited constructions
-    (sampling / volume design; Figure~\ref{fig:volume-cmd}).
-  \item Stated $\MG$ luminosity-function estimators --- volume
-    ($N=273{,}042$), magnitude ($G<14$, $N=145{,}648$), and parallax S/N
-    ($\parallax/\sigma_{\parallax}\ge 50$, $N=252{,}730$) --- are \emph{not}
-    complete luminosity functions. Total variation between the volume and
-    $G<14$ histograms is $\mathrm{TV}\approx 0.85$
-    (Figure~\ref{fig:volume-lf}).
+  \item An all-sky $d<100\,\mathrm{pc}$ ($\varpi>10\,\mathrm{mas}$) volume
+    sample ($N=273{,}042$ before blend hygiene) is dominated by M dwarfs,
+    whereas the flux-limited field parent is dominated by stars near the
+    main-sequence turnoff (Figure~\ref{fig:volume-cmd}).
+  \item The volume sample is not complete: it holds about $82\%$ of the
+    $331{,}312$ objects that the Gaia Catalogue of Nearby Stars places within
+    $100\,\mathrm{pc}$ \citep{Smart2021}. The BP/RP flux and colour floors,
+    which drop the faintest red dwarfs, are the likely main cause.
+  \item Three $\MG$ histograms compare selections, not luminosity functions:
+    the volume sample, and two subsets of the field parent, $G<14$
+    ($N=145{,}648$) and $\parallax/\sigma_{\parallax}\ge 50$ ($N=252{,}730$).
+    Both subsets inherit the parent's $\parallax/\sigma_{\parallax}\ge 10$
+    and colour floors, so the $G<14$ histogram is a flux-limited cut of a
+    parallax-limited sample, not a pure magnitude-limited one.
+  \item The volume histogram peaks at $\MG\approx 10$--$11$ and the $G<14$
+    histogram near $\MG\approx 4$ (Figure~\ref{fig:volume-lf}). Their total
+    variation is $\mathrm{TV}\approx 0.85$, and stays between $0.76$ and
+    $0.88$ for limits from $G<12$ to $G<17$.
   \item Requiring \texttt{blended = false} removes $7{,}888$ crowded sources
     ($2.9\%$, leaving $N=265{,}154$) and thins, but does not remove, the
     sparse scatter between the white-dwarf sequence and the lower main
-    sequence (Figure~\ref{fig:volume-blended}; definition / hygiene variance).
+    sequence (Figure~\ref{fig:volume-blended}), an estimator/definition
+    effect.
   \item The removed sources look astrometrically poor, not only
     photometrically contaminated: $65\%$ lie at $\vert b\vert<10^\circ$
     (vs $20\%$ of the rest), with median $\RUWE$ $13$ (vs $1.03$) and median
-    $\parallax/\sigma_{\parallax}$ $15$ (vs $668$). The residual bridge
+    $\parallax/\sigma_{\parallax}$ $15$ (vs $668$), the signature of
+    spurious astrometric solutions in crowded fields \citep{Rybizki2022}.
+    The residual bridge
     plausibly mixes further spurious parallaxes with genuine white-dwarf +
     M-dwarf binaries; separating them, and full WD science, are deferred.
 \end{enumerate}
 
-\begin{figure}[H]
-  \centering
-  \includegraphics[width=0.88\linewidth]{volume_mg_lf.png}
-  \caption{Stated $\MG$ luminosity-function estimators: volume
-    ($\varpi>10\,\mathrm{mas}$, $N=273{,}042$), magnitude ($G<14$,
-    $N=145{,}648$), and S/N ($\parallax/\sigma_{\parallax}\ge 50$,
-    $N=252{,}730$) --- not complete luminosity functions. Axes: $\MG$ (mag)
-    and fraction per bin as labelled. Text quotes $\mathrm{TV}\approx 0.85$
-    between the volume and $G<14$ histograms only.}
-  \label{fig:volume-lf}
-\end{figure}
 
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.82\linewidth]{volume_vs_field.png}
-  \caption{Volume-limited CMD contrasted with the flux-limited field parent
-    (same colour--magnitude axes). Conditions: $d<100\,\mathrm{pc}$ geometric
-    cut on the HEALPix-targeted local sample ($N=273{,}042$ before blend
-    hygiene; $N=265{,}154$ after \texttt{blended = false}).}
+  \caption{Left: the all-sky volume sample ($\varpi>10\,\mathrm{mas}$,
+    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, colour
+    uncertainty $\le 0.05\,\mathrm{mag}$; $N=273{,}042$ before
+    \texttt{blended = false}). Right: the $1\%$ HEALPix field parent
+    ($N=1{,}220{,}183$). Axes: $\MG$ vs $\BpRp$; colour: $\log_{10} N$ per
+    hexbin.}
   \label{fig:volume-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.88\linewidth]{volume_mg_lf.png}
+  \caption{$\MG$ histograms (fraction per $0.5\,\mathrm{mag}$ bin) for three
+    selections: the all-sky volume sample ($\varpi>10\,\mathrm{mas}$,
+    $N=273{,}042$), and the field parent cut at $G<14$ ($N=145{,}648$) or at
+    $\parallax/\sigma_{\parallax}\ge 50$ ($N=252{,}730$). Both field subsets
+    keep the parent's $\parallax/\sigma_{\parallax}\ge 10$ and colour floors.
+    None is a complete luminosity function.}
+  \label{fig:volume-lf}
 \end{figure}
 
 \begin{figure}[H]

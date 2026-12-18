@@ -126,14 +126,22 @@ def main() -> None:
     h_mag = _mg_hist(mag_lim, bins)
     h_sn = _mg_hist(sn_lim, bins)
     tv_vol_mag = 0.5 * float(np.abs(h_vol - h_mag).sum())
+    # Robustness: TV against the field parent cut at other G limits.
+    g_parent = pd.to_numeric(poc_sample["phot_g_mean_mag"], errors="coerce")
+    tv_by_g_lim = {
+        f"G<{gl:g}": round(
+            0.5 * float(np.abs(h_vol - _mg_hist(poc_sample.loc[g_parent < gl], bins)).sum()), 4
+        )
+        for gl in (12, 13, 14, 15, 16, 17)
+    }
 
     fig, ax = plt.subplots(figsize=(7.5, 4.5), constrained_layout=True)
     ax.step(centers, h_vol, where="mid", label=rf"volume $\varpi>10$ ($N={len(sample):,}$)")
-    ax.step(centers, h_mag, where="mid", label=rf"$G<{g_lim:.2f}$ ($N={len(mag_lim):,}$)")
-    ax.step(centers, h_sn, where="mid", label=rf"$\varpi/\sigma_\varpi\geq50$ ($N={len(sn_lim):,}$)")
+    ax.step(centers, h_mag, where="mid", label=rf"field $G<{g_lim:g}$ ($N={len(mag_lim):,}$)")
+    ax.step(centers, h_sn, where="mid", label=rf"field $\varpi/\sigma_\varpi\geq50$ ($N={len(sn_lim):,}$)")
     ax.set_xlabel(r"$M_G$")
     ax.set_ylabel("Fraction per bin")
-    ax.set_title("Stated estimators — not complete luminosity functions")
+    ax.set_title(r"$M_G$ histograms of three selections")
     ax.invert_xaxis()
     ax.legend(frameon=False, fontsize=8)
     lf_out = fig_dir / "mg_lf_estimators.png"
@@ -165,6 +173,7 @@ def main() -> None:
             "n_mg_gt_16_unblended": int((clean["absolute_g_mag"] > 16).sum()),
         },
         "tv_volume_vs_magnitude": round(tv_vol_mag, 4),
+        "tv_volume_vs_field_by_g_lim": tv_by_g_lim,
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {out.name}, {blend_out.name}, {lf_out.name} (blended={n_blended})")

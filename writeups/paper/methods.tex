@@ -4,14 +4,17 @@
 \subsection{Parent sample and footprints}
 
 Field analyses use a HEALPix level-8 cluster sample of Gaia DR4
-\texttt{gaia\_source} with inclusion probability
-$p\approx 1\%$ ($n_{\mathrm{pix}}=7{,}864$ pixels), following the repository's
-stratified sampling protocol rather than a bare \texttt{TOP} draw
-\citep{Gorski2005,Prusti2016}.
-Astrometric and photometric floors (parallax signal-to-noise, $\RUWE$,
-colour-error cuts) match the published handbook Sample Cards for the same
-parent; this paper reports the resulting $N$ without reprinting the card
-format.
+\texttt{gaia\_source} \citep{Prusti2016,GaiaDR4,Gorski2005}. A fixed random
+permutation (seed $20261205$) orders all $786{,}432$ level-8 pixels; the
+parent keeps every source in the first $n_{\mathrm{pix}}=7{,}864$, so each
+star's inclusion probability is $p\approx 1\%$ wherever it lies on the sky.
+Each pixel is one contiguous \texttt{source\_id} range, so the parent is
+fetched in full rather than truncated by a \texttt{TOP} clause.
+Server-side cuts require $\parallax>0$, $\parallax/\sigma_{\parallax}\ge 10$,
+BP and RP flux signal-to-noise $>10$, and non-null $G$ and $\BpRp$; a local
+cut then keeps colour uncertainty $\le 0.05\,\mathrm{mag}$, propagated from
+the BP and RP flux signal-to-noise. $\RUWE$ is not cut; it is analysed as a
+flag.
 
 Three footprints appear in the figures:
 
@@ -25,9 +28,11 @@ Three footprints appear in the figures:
     --- offline resamples, not independent catalogue fetches. Design effects
     compare across-seed variance with simple random sampling of the same $N$.
   \item[Local volume]
-    $N=273{,}042$ at $d<100\,\mathrm{pc}$ before hygiene;
-    $N=265{,}154$ after \texttt{blended = false} ($7{,}888$ removed)
-    (Figures~\ref{fig:volume-lf},~\ref{fig:volume-cmd}).
+    A complete all-sky fetch with the same cuts plus $\parallax>10\,\mathrm{mas}$
+    ($d<100\,\mathrm{pc}$): $320{,}548$ sources pass the server-side cuts and
+    $N=273{,}042$ remain after the colour-uncertainty cut; $N=265{,}154$ after
+    \texttt{blended = false} ($7{,}888$ removed)
+    (Figures~\ref{fig:volume-cmd}--\ref{fig:volume-blended}).
 \end{description}
 
 \subsection{Uncertainty budgets}
@@ -36,21 +41,35 @@ We attribute discrepancies among CMD summaries to three budgets:
 
 \begin{description}[style=nextline,leftmargin=1.2em]
   \item[Measurement]
-    Per-source quality floors and graded cut stacks
-    (loose$\to$baseline$\to$strict; parallax S/N plus colour).
+    Per-source quality floors and the ladder of quality cuts
+    (\texttt{loose}, baseline, \texttt{strict};
+    Section~\ref{sec:measurement}).
   \item[Sampling design]
     Spatial HEALPix inclusion and geometric volume limits; delete-a-pixel
-    jackknife on the full parent where quoted; equal-$N$ design foils as a
+    jackknife on the full parent where quoted; equal-$N$ design resamples as a
     separate experiment.
   \item[Estimator / definition]
     Choice of luminosity-function estimator, blend flags, and proxy
     definitions that change $N$ without new photons.
 \end{description}
 
-\subsection{Figures}
+\subsection{Estimators}
 
-Main-text figures are curated under \texttt{figures/} for a self-contained
-build. Sources: analysis modules \texttt{01} (field CMD), \texttt{02-02}
-(graded cuts), \texttt{03} (volume CMD / LF estimators), and \texttt{19-02}
-(equal-$N$ design bars and CMDs). Regenerating those exporters should refresh
-the curated copies when hard numbers change.
+The delete-a-pixel jackknife removes one of the $K=7{,}864$ pixels at a time
+and recomputes a statistic $\hat\theta_{(k)}$; its variance is
+$\widehat{\mathrm{SE}}^2=\frac{K-1}{K}\sum_k
+(\hat\theta_{(k)}-\bar\theta)^2$, where $\bar\theta$ is the mean of the
+$\hat\theta_{(k)}$. For a fraction $\hat p$ the design effect is
+$\mathrm{deff}=\widehat{\mathrm{SE}}^2/[\hat p(1-\hat p)/N]$, and the
+effective sample size is $N/\mathrm{deff}$ \citep{Kish1965}. Total variation
+between two normalised histograms $h$ and $g$ on the same
+$0.5\,\mathrm{mag}$ bins is $\mathrm{TV}=\tfrac12\sum_i\vert h_i-g_i\vert$,
+from $0$ (identical) to $1$ (disjoint).
+
+\subsection{Data and code availability}
+
+All samples, figures, and quoted numbers are regenerated from cached ESA Gaia
+Archive queries by the analysis code at
+\url{https://github.com/astr400/gaia-data-science}: modules \texttt{01}
+(field parent and jackknife), \texttt{02-02} (graded cuts), \texttt{03}
+(volume sample), and \texttt{19-02} (design resamples).

@@ -4,24 +4,33 @@
 Wide-field astrometric surveys have made the observational colour--magnitude
 diagram (CMD) a standard diagnostic of Galactic stellar populations
 \citep{Babusiaux2018,Prusti2016}.
-The hard constraint is that every plotted locus is a product of
-\textit{selection}: sky sampling, measurement floors, volume limits, and
-pipeline definitions that are easy to understate when figures look clean.
+The hard constraint is selection. Every plotted locus has passed through sky
+sampling, quality cuts on parallax and photometry, distance limits, and
+pipeline flags, and a clean-looking figure hides how much each step shaped
+it.
 
-Selection-function and completeness work on Gaia already maps how the
-catalogue is incomplete as a function of magnitude, colour, and sky
-\citep{Everall2022}.
-What remains under-emphasised in teaching-scale CMD practice is a compact,
-reproducible accounting of \textit{which} uncertainty dominates a given
-summary statistic on a stated parent: measurement noise, spatial design, or
-the choice of estimator/definition.
+Work on the Gaia selection function maps how the catalogue's completeness
+varies with magnitude, colour, and sky position \citep{Everall2022}, and the
+Gaia Catalogue of Nearby Stars assembles a near-complete census within
+$100\,\mathrm{pc}$ \citep{Smart2021}. Survey statisticians have long priced
+sampling in clusters with the design effect: the ratio of a statistic's
+variance under the actual design to its variance under simple random
+sampling of the same size \citep{Kish1965}. What is missing from everyday
+CMD practice is a compact accounting of which uncertainty dominates a given
+summary: noise in the measurements, the spatial design of the sample, or the
+choice of estimator.
 
-Here we report results on a HEALPix level-8 cluster draw of Gaia DR4
-\texttt{gaia\_source} \citep{Gorski2005} with fixed quality floors, using
-delete-a-pixel jackknives, graded cut stacks, equal-$N$ parent-design
-resamples, and volume versus magnitude-limit luminosity-function comparisons.
-We organise discrepancies under three uncertainty budgets---measurement,
-sampling design, and estimator/definition---so that CMD morphology claims
-carry an explicit variance attribution.
-Binary-proxy and MNAR studies on the same parent are deferred to companion
-work.
+Here we report that accounting for a random $1\%$ of the sky drawn from
+Gaia DR4 \texttt{gaia\_source} \citep{Prusti2016,GaiaDR4}. The sample keeps
+every star in $7{,}864$ randomly chosen HEALPix pixels, equal-area cells of
+about $0.05\,\mathrm{deg}^2$ \citep{Gorski2005}, and holds
+$N=1{,}220{,}183$ stars after quality cuts. We estimate design variance by
+deleting one pixel at a time (a jackknife) and by repeating equal-size
+subsamples under three designs; measurement effects with a ladder of
+increasingly strict quality cuts; and estimator effects by comparing $M_G$
+distributions under volume and flux limits.
+
+The design effect becomes a planning number: it tells a survey user how much
+sky a statistic needs, not only how many stars. The same accounting extends
+to joins with Gaia's astrophysical-parameter, variability, and binary-star
+tables, which we leave to companion work.

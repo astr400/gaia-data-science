@@ -22,5 +22,13 @@
     "n_mg_gt_16_all": 6778,
     "n_mg_gt_16_unblended": 3152
   },
-  "tv_volume_vs_magnitude": 0.8456
+  "tv_volume_vs_magnitude": 0.8456,
+  "tv_volume_vs_field_by_g_lim": {
+    "G<12": 0.8775,
+    "G<13": 0.8625,
+    "G<14": 0.8456,
+    "G<15": 0.8246,
+    "G<16": 0.7996,
+    "G<17": 0.7596
+  }
 }
