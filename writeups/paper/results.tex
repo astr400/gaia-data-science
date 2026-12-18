@@ -87,9 +87,14 @@
     \texttt{loose}$\to$baseline$\to$\texttt{strict}, combining parallax
     signal-to-noise and colour-error floors (not colour cuts alone).
   \item From \texttt{loose} ($N=1{,}261{,}049$) to \texttt{strict}
-    ($N=609{,}149$) removes $51.7\%$ of the loose stack. Faint dwarfs and
-    luminous giants disappear first: a ``clean'' CMD is not an unweighted
-    luminosity function (Figure~\ref{fig:cuts}).
+    ($N=609{,}149$) removes $51.7\%$ of the loose stack
+    (Figure~\ref{fig:cuts}).
+  \item Losses grow toward the faint end. Relative to baseline, \texttt{strict}
+    keeps $50\%$ of stars overall, $58$--$61\%$ at $\MG<2.5$ (luminous
+    giants included), $39\%$ at $8<\MG\le 10$, and $18\%$ at $\MG>12$.
+    A ``clean'' CMD is therefore not an unweighted luminosity function. These
+    keep fractions are text-only; they are \emph{not} read off
+    Figure~\ref{fig:cuts}.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -116,9 +121,15 @@
     $G<14$ histograms is $\mathrm{TV}\approx 0.85$
     (Figure~\ref{fig:volume-lf}).
   \item Requiring \texttt{blended = false} removes $7{,}888$ crowded sources
-    ($2.9\%$, leaving $N=265{,}154$) and clears a spurious
-    white-dwarf--main-sequence bridge in the local volume (definition /
-    hygiene variance); full WD science is deferred.
+    ($2.9\%$, leaving $N=265{,}154$) and thins, but does not remove, the
+    sparse scatter between the white-dwarf sequence and the lower main
+    sequence (Figure~\ref{fig:volume-blended}; definition / hygiene variance).
+  \item The removed sources look astrometrically poor, not only
+    photometrically contaminated: $65\%$ lie at $\vert b\vert<10^\circ$
+    (vs $20\%$ of the rest), with median $\RUWE$ $13$ (vs $1.03$) and median
+    $\parallax/\sigma_{\parallax}$ $15$ (vs $668$). The residual bridge
+    plausibly mixes further spurious parallaxes with genuine white-dwarf +
+    M-dwarf binaries; separating them, and full WD science, are deferred.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -141,4 +152,17 @@
     cut on the HEALPix-targeted local sample ($N=273{,}042$ before blend
     hygiene; $N=265{,}154$ after \texttt{blended = false}).}
   \label{fig:volume-cmd}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.95\linewidth]{volume_blended.png}
+  \caption{Local volume sample before (left, $N=273{,}042$) and after (right,
+    $N=265{,}154$) requiring \texttt{blended = false}. Axes: $\MG$ vs
+    $\BpRp$; colour: $\log_{10} N$ per hexbin, hexbins with fewer than $2$
+    stars omitted. Conditions: $\varpi>10\,\mathrm{mas}$,
+    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, colour error
+    $\le 0.05\,\mathrm{mag}$. The plotted range stops at $\MG=16$:
+    $6{,}778$ sources lie fainter ($3{,}152$ after the cut).}
+  \label{fig:volume-blended}
 \end{figure}

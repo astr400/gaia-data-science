@@ -150,6 +150,20 @@ def main() -> None:
         "g_lim": g_lim,
         "n_magnitude": len(mag_lim),
         "n_sn": len(sn_lim),
+        "blended_diagnostics": {
+            "frac_absb_lt10_blended": round(float((sample.loc[is_blended, "b"].abs() < 10).mean()), 4),
+            "frac_absb_lt10_unblended": round(float((clean["b"].abs() < 10).mean()), 4),
+            "ruwe_median_blended": round(float(sample.loc[is_blended, "ruwe"].median()), 3),
+            "ruwe_median_unblended": round(float(clean["ruwe"].median()), 3),
+            "parallax_over_error_median_blended": round(
+                float(sample.loc[is_blended, "parallax_over_error"].median()), 1
+            ),
+            "parallax_over_error_median_unblended": round(
+                float(clean["parallax_over_error"].median()), 1
+            ),
+            "n_mg_gt_16_all": int((sample["absolute_g_mag"] > 16).sum()),
+            "n_mg_gt_16_unblended": int((clean["absolute_g_mag"] > 16).sum()),
+        },
         "tv_volume_vs_magnitude": round(tv_vol_mag, 4),
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")

@@ -91,10 +91,24 @@ def main() -> None:
     loss = pd.DataFrame(rows)
     loss.to_csv(paths.cache_dir / "cut_stack_loss.csv", index=False)
 
+    # Share of baseline stars that survive the strict stack, by M_G bin.
+    mg_edges = [-5.0, 0.0, 2.5, 4.0, 6.0, 8.0, 10.0, 12.0, 20.0]
+    strict_ids = pd.Index(stacks["strict"]["source_id"])
+    in_strict = baseline["source_id"].isin(strict_ids)
+    mg_bin = pd.cut(baseline["absolute_g_mag"], mg_edges)
+    keep_by_mg = in_strict.groupby(mg_bin, observed=True).mean()
+
     meta = {
         "figures": ["cmd_cut_stacks.png"],
         "n_raw": len(raw),
         "n_stacks": {k: len(v) for k, v in stacks.items()},
+        "strict_keep_frac_of_baseline": float(in_strict.mean()),
+        "strict_keep_frac_by_mg_bin": {
+            f"({iv.left:g},{iv.right:g}]": round(float(v), 4) for iv, v in keep_by_mg.items()
+        },
+        "strict_keep_frac_by_region": {
+            name: round(float(in_strict[mask].mean()), 4) for name, mask in regions.items()
+        },
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {out} and cut_stack_loss.csv")

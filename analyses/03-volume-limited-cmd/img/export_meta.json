@@ -12,5 +12,15 @@
   "g_lim": 14.0,
   "n_magnitude": 145648,
   "n_sn": 252730,
+  "blended_diagnostics": {
+    "frac_absb_lt10_blended": 0.65,
+    "frac_absb_lt10_unblended": 0.199,
+    "ruwe_median_blended": 13.057,
+    "ruwe_median_unblended": 1.028,
+    "parallax_over_error_median_blended": 15.4,
+    "parallax_over_error_median_unblended": 668.3,
+    "n_mg_gt_16_all": 6778,
+    "n_mg_gt_16_unblended": 3152
+  },
   "tv_volume_vs_magnitude": 0.8456
 }
