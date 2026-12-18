@@ -9,6 +9,12 @@ uv sync
 uv run python -m ipykernel install --sys-prefix --name gaia-data-science
 ```
 
+`uv sync` includes the `dust` group (`dustmaps`, `healpy`), which `build-handbook` needs for the `14-01` exporter. CUDA torch for the ML explorations is opt-in: `uv sync --group gpu`. The SFD dust maps (~130 MB) are a one-time download into the cache:
+
+```bash
+uv run python -c "from gaia_common.dust_sfd import configure_dustmaps; configure_dustmaps(); from dustmaps.sfd import fetch; fetch()"
+```
+
 Requires Python ≥ 3.12 and network access to the [Gaia ESA Archive](https://gea.esac.esa.int/archive/). Handbook, brief, and paper PDFs need TeX Live (`pdflatex`; optional `latexmk`).
 
 ## Cache layout

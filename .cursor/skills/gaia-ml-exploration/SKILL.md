@@ -50,7 +50,7 @@ analyses/19-SS-slug/
 | `gaia_common.ml_splits` | `source_id_to_healpix`, `healpix_block_folds`, `random_folds` |
 | `gaia_common.ml_metrics` | `brier_score`, `reliability_curve`, `plot_reliability` |
 
-Extras: `uv sync --group gpu` (torch cu128); `uv sync --group dust` (dustmaps + healpy for SFD). CPU fallback must still run. DataLink XP spectra: `gaia_common.datalink.probe_mean_spectrum_xp` (often 503 — use TAP `xp_summary` fallback as in `19-15`).
+Extras: `uv sync --group gpu` (torch cu128). `dust` (dustmaps + healpy for SFD) is a default group, installed by plain `uv sync`. CPU fallback must still run. DataLink XP spectra: `gaia_common.datalink.probe_mean_spectrum_xp` (often 503 — use TAP `xp_summary` fallback as in `19-15`).
 
 ## Parent caches (reuse; no wholesale TAP)
 

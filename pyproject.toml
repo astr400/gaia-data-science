@@ -33,6 +33,11 @@ Issues = "https://github.com/astr400/gaia-data-science/issues"
 gpu = ["torch>=2.7"]
 dust = ["dustmaps>=1.0.13", "healpy>=1.18"]
 
+[tool.uv]
+# Plain `uv sync` installs `dust` (needed by build-handbook's 14-01 exporter);
+# `gpu` (CUDA torch) stays opt-in: `uv sync --group gpu`.
+default-groups = ["dust"]
+
 [tool.uv.sources]
 gaia-common = { path = "common/python", editable = true }
 torch = { index = "pytorch-cu128" }
