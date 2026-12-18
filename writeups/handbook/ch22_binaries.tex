@@ -65,22 +65,23 @@ $\Delta\MG\ge 0.75\,\mathrm{mag}$ cuts.
 \samplecard
   {Field CMD parent (Section~1.4; $N=1{,}220{,}183$)}
   {Baseline quality; split on non-null $\RUWE$ at $1.4$}
-  {Low $\RUWE$ $198{,}865$; high $\RUWE$ $5{,}675$; null $\RUWE$ $14{,}546$}
+  {Low $\RUWE$ $1{,}105{,}702$; high $\RUWE$ $32{,}319$; null $\RUWE$ $82{,}162$}
   {RUWE contaminants and blends remain; nulls excluded from the split totals}
 \proxycard
   {Hard membership: $\RUWE>1.4$ or ridge excess $\Delta\MG\ge 0.75\,\mathrm{mag}$; soft GMM
    on CMD residuals}
   {$q$, photocentre noise, and blends in one binary/blend flag}
-  {Hard $N=84{,}824$ vs soft $N=52{,}007$ disagree on $17\%$ of stars;
+  {Hard $N=460{,}618$ vs soft $N=291{,}023$ disagree on $16\%$ of stars;
    phot$\cap$RUWE overlap $13{,}619$ (Budget~3)}
 
 \paragraph{Gaia analysis}
 
 Figure~\ref{fig:ruwe-split} splits the field CMD at $\RUWE=1.4$, contrasting
-well-behaved single-star fits ($\RUWE\le 1.4$, $N=198{,}865$) against
-high-excess-noise sources ($\RUWE>1.4$, $N=5{,}675$). Among the $204{,}540$
-parent stars with published $\RUWE$ values, $2.8\%$ exceed $1.4$ (while
-$14{,}546$ parent rows have null $\RUWE$ and are excluded from the split).
+well-behaved single-star fits ($\RUWE\le 1.4$, $N=1{,}105{,}702$) against
+high-excess-noise sources ($\RUWE>1.4$, $N=32{,}319$). Among the
+$1{,}138{,}021$ parent stars with published $\RUWE$ values, $2.8\%$ exceed
+$1.4$ (while $82{,}162$ parent rows have null $\RUWE$ and are excluded from
+the split).
 Figure~\ref{fig:ruwe-overlay} overlays the high-$\RUWE$ population on the field
 density: stars systematically shift upward above the single-star main-sequence
 ridge, confirming that astrometric excess noise traces unresolved multiplicity.
@@ -90,20 +91,24 @@ binary excess score above the main sequence clarifies why neither proxy
 captures the full binary population alone. Cross-tabulating the independent
 photometric ridge-excess cut ($\Delta\MG\ge 0.75\,\mathrm{mag}$, defined
 strictly from photometry without feeding $\RUWE$ into the ridge fit) against
-$\RUWE>1.4$ across the $190{,}048$ common stars with a defined ridge and
-published $\RUWE$ yields $442{,}174$ photometric candidates and $32{,}063$
-astrometric candidates, but an intersection of only $1{,}528$ stars ($29\%$ of
-the high-$\RUWE$ group and $2.8\%$ of the photometric group). Rather than
-signalling a pipeline defect, that partial overlap directly reflects orbital
-mechanics: high $\RUWE$ preferentially isolates intermediate-$q$ systems with
-large photocentre wobble, whereas photometric excess and the soft binary score
-isolate near-equal-mass pairs ($q\approx 1$) that sit maximally above the main
-sequence while remaining astrometrically quiet.
+$\RUWE>1.4$ across the $1{,}130{,}541$ common stars with a defined ridge and
+published $\RUWE$ yields $442{,}174$ photometric candidates ($39\%$ of those
+stars) and $32{,}063$ astrometric candidates, with $13{,}619$ in both ($42\%$
+of the high-$\RUWE$ group and $3.1\%$ of the photometric group). Two
+independent flags at these rates would share about $12{,}500$ stars, so the
+overlap is barely above chance: the two proxies select largely different
+stars. That is consistent with their different sensitivity to mass ratio ---
+high $\RUWE$ favours intermediate-$q$ systems with large photocentre wobble,
+whereas photometric excess favours near-equal-mass pairs ($q\approx 1$) that
+sit highest above the main sequence while staying astrometrically quiet ---
+but with $39\%$ of stars flagged, the $0.75\,\mathrm{mag}$ cut also sweeps in
+turnoff, subgiant, and other non-binary stars, so the overlap alone cannot
+confirm that picture.
 
 Figure~\ref{fig:ruwe-hard-soft} contrasts that hard $\RUWE\,\cup\,$ridge rule with
 a soft two-component GMM on ridge residuals and colour. The soft membership
-($P(\mathrm{bright})\ge 0.5$) selects $52{,}007$ stars against the hard
-$84{,}824$; the two labels disagree on $17\%$ of the common parent --- the same
+($P(\mathrm{bright})\ge 0.5$) selects $291{,}023$ stars against the hard
+$460{,}618$; the two labels disagree on $16\%$ of the common parent --- the same
 proxy can be stated as a cut or as a probability without selecting the same
 stars. The soft score recovers the equal-mass twin ridge that $\RUWE$ misses,
 while Section~5.3 calibrates $\RUWE$ directly against published orbital
@@ -134,16 +139,17 @@ solutions.
 \paragraph{Key findings}
 \keyfindings{
   \item High-$\RUWE$ sources ($\RUWE>1.4$) preferentially populate the region
-    above the single-star main sequence, accounting for $5{,}675$ of the
-    $1{,}137{,}021$ parent stars with published $\RUWE$ ($2.8\%$, with $32{,}319$
+    above the single-star main sequence, accounting for $32{,}319$ of the
+    $1{,}138{,}021$ parent stars with published $\RUWE$ ($2.8\%$, with $82{,}162$
     rows lacking published $\RUWE$).
   \item Cross-tabulating photometric ridge excess ($\Delta\MG\ge 0.75$,
-    $55{,}279$ stars) against $\RUWE>1.4$ ($5{,}256$ stars) across $190{,}048$
-    common stars yields an overlap of only $1{,}528$ stars
-    (Estimator/definition variance --- Budget~3), consistent with opposing
-    sensitivity across binary mass ratio $q$ (equal-mass twins vs
-    intermediate-$q$ wobble).
-  \item Hard $\RUWE\,\cup\,$ridge and soft GMM membership disagree on $17\%$ of
+    $442{,}174$ stars) against $\RUWE>1.4$ ($32{,}063$ stars) across
+    $1{,}130{,}541$ common stars yields an overlap of $13{,}619$ stars, barely
+    above the $\approx 12{,}500$ expected by chance (Estimator/definition
+    variance --- Budget~3): the proxies select largely different stars,
+    consistent with opposing sensitivity across binary mass ratio $q$ but not
+    proof of it.
+  \item Hard $\RUWE\,\cup\,$ridge and soft GMM membership disagree on $16\%$ of
     stars --- a cut and a probability are not interchangeable labels; the soft
     score recovers the twin ridge that $\RUWE$ misses (Section~5.3 calibrates
     against published orbits).

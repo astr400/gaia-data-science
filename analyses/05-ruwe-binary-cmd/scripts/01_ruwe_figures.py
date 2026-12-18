@@ -91,6 +91,19 @@ def main() -> None:
     delta = delta[ok]
     ruwe = pd.to_numeric(work["ruwe"], errors="coerce").to_numpy(dtype=float)
     hard = (ruwe > threshold) | (delta >= BINARY_OFFSET)
+    # Photometric (ridge excess) vs astrometric (RUWE) proxy cross-tab,
+    # on stars with a defined ridge and a published RUWE.
+    phot = delta >= BINARY_OFFSET
+    ast = ruwe > threshold
+    crosstab = {
+        "n_common": int(len(work)),
+        "n_phot": int(phot.sum()),
+        "n_ruwe_hi": int(ast.sum()),
+        "phot_true_ruwe_true": int((phot & ast).sum()),
+        "phot_true_ruwe_false": int((phot & ~ast).sum()),
+        "phot_false_ruwe_true": int((~phot & ast).sum()),
+        "phot_false_ruwe_false": int((~phot & ~ast).sum()),
+    }
     features = np.column_stack(
         [delta, pd.to_numeric(work["bp_rp"], errors="coerce").to_numpy(dtype=float)]
     )
@@ -169,6 +182,7 @@ def main() -> None:
         "n_hard_proxy": int(hard.sum()),
         "n_soft_proxy": int(gmm_label.sum()),
         "hard_soft_disagree_frac": round(disagree_frac, 4),
+        "phot_ruwe_crosstab": crosstab,
     }
     (fig_dir / "export_meta.json").write_text(json.dumps(meta, indent=2) + "\n")
     print(f"Wrote {split.name}, {overlay.name}, {soft.name}, ruwe_counts.csv")

@@ -9,5 +9,14 @@
   "n_high": 32319,
   "n_hard_proxy": 460618,
   "n_soft_proxy": 291023,
-  "hard_soft_disagree_frac": 0.1564
+  "hard_soft_disagree_frac": 0.1564,
+  "phot_ruwe_crosstab": {
+    "n_common": 1130541,
+    "n_phot": 442174,
+    "n_ruwe_hi": 32063,
+    "phot_true_ruwe_true": 13619,
+    "phot_true_ruwe_false": 428555,
+    "phot_false_ruwe_true": 18444,
+    "phot_false_ruwe_false": 669923
+  }
 }
