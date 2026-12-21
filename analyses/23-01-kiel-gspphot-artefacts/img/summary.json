@@ -1,0 +1,100 @@
+{
+  "n": 2343516,
+  "libraries": {
+    "MARCS": 2147001,
+    "A": 194092,
+    "OB": 2423
+  },
+  "block": {
+    "n": 6745,
+    "median_a0": 4.2264,
+    "median_bp_rp": 2.2495,
+    "median_absolute_g_mag": 2.6881,
+    "median_mh": 0.2794,
+    "median_logg_width": 0.0375,
+    "frac_abs_b_lt_10": 0.9296,
+    "frac_a0_gt_2": 0.7706,
+    "library_mix": {
+      "A": 0.7746,
+      "MARCS": 0.2254
+    },
+    "frac_survive_cuts": 0.1044
+  },
+  "hot_dwarf_reference": {
+    "n": 296147,
+    "median_a0": 0.9202,
+    "median_bp_rp": 1.0307,
+    "median_logg_width": 0.046,
+    "frac_abs_b_lt_10": 0.6426
+  },
+  "streak": {
+    "n": 1450,
+    "frac_in_cmd_wd_region": 0.96,
+    "median_absolute_g_mag": 12.002,
+    "median_bp_rp": 0.1463,
+    "median_mh": -2.1841,
+    "library_mix": {
+      "MARCS": 1.0
+    },
+    "frac_survive_cuts": 0.0117
+  },
+  "cmd_white_dwarfs": {
+    "n": 2543,
+    "median_logg": 1.1752,
+    "frac_logg_lt_3": 0.5517
+  },
+  "grid_edges": {
+    "logg_max": 5.4999,
+    "mh_max": 0.8,
+    "n_mh_at_max": 1576,
+    "teff_min": 2500.0,
+    "n_teff_le_2510": 61
+  },
+  "cut_flow": {
+    "all": 2343516,
+    "not_cmd_white_dwarf": 2340973,
+    "a0_le_2.0": 2010805,
+    "logg_width_le_0.3": 2008876,
+    "teff_rel_width_le_0.1": 2006295,
+    "poe_ge_10": 1150452,
+    "ruwe_le_1.4": 1048421
+  },
+  "thresholds": {
+    "block": {
+      "teff": [
+        6000.0,
+        7300.0
+      ],
+      "logg": [
+        2.5,
+        3.5
+      ]
+    },
+    "streak": {
+      "teff": [
+        6000.0,
+        7200.0
+      ],
+      "logg": [
+        0.8,
+        1.5
+      ]
+    },
+    "wd_mg_min": 10.0,
+    "wd_bprp_max": 1.0,
+    "a0_max": 2.0,
+    "logg_width_max": 0.3,
+    "teff_rel_width_max": 0.1,
+    "poe_min": 10.0,
+    "ruwe_max": 1.4
+  },
+  "figures": [
+    "kiel_scatter_vs_density.png",
+    "kiel_by_library.png",
+    "block_is_extinction.png",
+    "streak_is_white_dwarfs.png",
+    "grid_edge_marginals.png",
+    "kiel_posterior_width.png",
+    "kiel_before_after_cuts.png"
+  ]
+}

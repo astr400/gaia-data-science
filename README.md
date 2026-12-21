@@ -97,6 +97,7 @@ uv run export-video-stills --all
 | [`18-04-mesa-envelopes`](analyses/18-04-mesa-envelopes/) | exploration | Hayashi / Henyey on existing MESA tracks; not in the handbook |
 | [`20-01`…`20-05`](reports/late-course-theme-map.md) | exploration | Course-bridge Weeks 12–16 (`support`; not in handbook yet) |
 | [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
+| [`23-01-kiel-gspphot-artefacts`](analyses/23-01-kiel-gspphot-artefacts/) | exploration | GSP-Phot Kiel artefacts: extinction block, WD streak, library edges; not in the handbook |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  

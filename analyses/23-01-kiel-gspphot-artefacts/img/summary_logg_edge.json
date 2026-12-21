@@ -1,0 +1,263 @@
+{
+  "selection": {
+    "teff": [
+      6000.0,
+      8000.0
+    ],
+    "poe_min": 10.0,
+    "n": 235030
+  },
+  "library_ranges": {
+    "A": {
+      "teff_gspphot_min": 6002.501,
+      "teff_gspphot_max": 19996.8,
+      "logg_gspphot_min": 2.5,
+      "logg_gspphot_max": 4.5,
+      "mh_gspphot_min": -1.5,
+      "mh_gspphot_max": 0.8
+    },
+    "MARCS": {
+      "teff_gspphot_min": 2500.001,
+      "teff_gspphot_max": 7997.497,
+      "logg_gspphot_min": -0.427,
+      "logg_gspphot_max": 5.5,
+      "mh_gspphot_min": -3.969,
+      "mh_gspphot_max": 0.8
+    },
+    "OB": {
+      "teff_gspphot_min": 15002.616,
+      "teff_gspphot_max": 41479.555,
+      "logg_gspphot_min": 2.003,
+      "logg_gspphot_max": 4.75,
+      "mh_gspphot_min": -1.0,
+      "mh_gspphot_max": 0.299
+    }
+  },
+  "median_logg_plx_minus_gsp": -0.064,
+  "step_ratio_gsp": {
+    "all": 2.366,
+    "low_a0": 1.904,
+    "high_a0": 2.863
+  },
+  "step_ratio_plx": {
+    "all": 1.461,
+    "low_a0": 2.006,
+    "high_a0": 1.255
+  },
+  "edge_band": {
+    "n": 827,
+    "median_logg_plx": 3.421,
+    "median_logg_width": 0.0152,
+    "median_a0": 1.698,
+    "median_mass": 1.969,
+    "median_age_gyr": 1.204,
+    "frac_lib_A": 0.435
+  },
+  "below_edge_3p6_3p7": {
+    "n": 5552,
+    "median_logg_plx": 3.58,
+    "median_logg_width": 0.014,
+    "median_a0": 1.14,
+    "median_mass": 1.606,
+    "median_age_gyr": 2.198,
+    "frac_lib_A": 0.274
+  },
+  "above_edge_3p3_3p45": {
+    "n": 1094,
+    "median_logg_plx": 3.295,
+    "median_logg_width": 0.0215,
+    "median_a0": 1.813,
+    "median_mass": 2.061,
+    "median_age_gyr": 1.027,
+    "frac_lib_A": 0.44
+  },
+  "frac_in_edge_band_by_teff": {
+    "6000": 0.0011,
+    "6250": 0.0016,
+    "6500": 0.003,
+    "6750": 0.0047,
+    "7000": 0.0122,
+    "7250": 0.0126,
+    "7500": 0.0232,
+    "7750": 0.0123
+  },
+  "parsec": {
+    "file": "parsec_isochrones.parquet",
+    "ms_logg_floor": [
+      {
+        "mh": -0.5,
+        "log_age": 8.7,
+        "teff": 9471.0,
+        "logg": 3.629,
+        "m_ini": 2.486
+      },
+      {
+        "mh": -0.5,
+        "log_age": 8.8,
+        "teff": 8898.0,
+        "logg": 3.635,
+        "m_ini": 2.273
+      },
+      {
+        "mh": -0.5,
+        "log_age": 8.9,
+        "teff": 8383.0,
+        "logg": 3.644,
+        "m_ini": 2.084
+      },
+      {
+        "mh": -0.5,
+        "log_age": 9.0,
+        "teff": 7912.0,
+        "logg": 3.657,
+        "m_ini": 1.914
+      },
+      {
+        "mh": -0.5,
+        "log_age": 9.1,
+        "teff": 7483.0,
+        "logg": 3.67,
+        "m_ini": 1.761
+      },
+      {
+        "mh": -0.5,
+        "log_age": 9.2,
+        "teff": 7097.0,
+        "logg": 3.687,
+        "m_ini": 1.623
+      },
+      {
+        "mh": -0.5,
+        "log_age": 9.3,
+        "teff": 6790.0,
+        "logg": 3.716,
+        "m_ini": 1.499
+      },
+      {
+        "mh": -0.5,
+        "log_age": 9.4,
+        "teff": 6761.0,
+        "logg": 3.785,
+        "m_ini": 1.387
+      },
+      {
+        "mh": 0.0,
+        "log_age": 8.7,
+        "teff": 8243.0,
+        "logg": 3.455,
+        "m_ini": 2.69
+      },
+      {
+        "mh": 0.0,
+        "log_age": 8.8,
+        "teff": 7714.0,
+        "logg": 3.459,
+        "m_ini": 2.472
+      },
+      {
+        "mh": 0.0,
+        "log_age": 8.9,
+        "teff": 7233.0,
+        "logg": 3.465,
+        "m_ini": 2.274
+      },
+      {
+        "mh": 0.0,
+        "log_age": 9.0,
+        "teff": 6811.0,
+        "logg": 3.477,
+        "m_ini": 2.096
+      },
+      {
+        "mh": 0.0,
+        "log_age": 9.1,
+        "teff": 6495.0,
+        "logg": 3.511,
+        "m_ini": 1.933
+      },
+      {
+        "mh": 0.0,
+        "log_age": 9.2,
+        "teff": 6400.0,
+        "logg": 3.567,
+        "m_ini": 1.791
+      },
+      {
+        "mh": 0.0,
+        "log_age": 9.3,
+        "teff": 6624.0,
+        "logg": 3.629,
+        "m_ini": 1.659
+      },
+      {
+        "mh": 0.0,
+        "log_age": 9.4,
+        "teff": 6480.0,
+        "logg": 3.679,
+        "m_ini": 1.536
+      },
+      {
+        "mh": 0.3,
+        "log_age": 8.7,
+        "teff": 7755.0,
+        "logg": 3.397,
+        "m_ini": 2.78
+      },
+      {
+        "mh": 0.3,
+        "log_age": 8.8,
+        "teff": 7273.0,
+        "logg": 3.407,
+        "m_ini": 2.564
+      },
+      {
+        "mh": 0.3,
+        "log_age": 8.9,
+        "teff": 6811.0,
+        "logg": 3.414,
+        "m_ini": 2.364
+      },
+      {
+        "mh": 0.3,
+        "log_age": 9.0,
+        "teff": 6479.0,
+        "logg": 3.433,
+        "m_ini": 2.189
+      },
+      {
+        "mh": 0.3,
+        "log_age": 9.1,
+        "teff": 6391.0,
+        "logg": 3.488,
+        "m_ini": 2.03
+      },
+      {
+        "mh": 0.3,
+        "log_age": 9.2,
+        "teff": 6414.0,
+        "logg": 3.551,
+        "m_ini": 1.88
+      },
+      {
+        "mh": 0.3,
+        "log_age": 9.3,
+        "teff": 6417.0,
+        "logg": 3.596,
+        "m_ini": 1.74
+      },
+      {
+        "mh": 0.3,
+        "log_age": 9.4,
+        "teff": 6247.0,
+        "logg": 3.66,
+        "m_ini": 1.614
+      }
+    ]
+  },
+  "figures": [
+    "logg_edge_marginals.png",
+    "logg_edge_plx_vs_gsp.png",
+    "logg_edge_kiel_zoom.png",
+    "logg_edge_parsec.png"
+  ]
+}
