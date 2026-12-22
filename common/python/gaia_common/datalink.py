@@ -92,16 +92,28 @@ def fetch_mean_spectra_xp(
     cache = Path(cache_dir) / "xp_batches"
     cache.mkdir(parents=True, exist_ok=True)
     ids = [int(s) for s in source_ids]
-    parts = []
-    for start in range(0, len(ids), batch_size):
-        batch = ids[start : start + batch_size]
-        # Key the cache by the ids themselves so a reordered or resized request never
-        # reuses a batch holding different sources.
+    wanted = set(ids)
+    # Reuse every cached batch, whatever batch size wrote it, so changing batch_size
+    # after a partial run never re-requests sources already on disk. A batch's ``.ids``
+    # sidecar lists what was requested, so sources without an XP product count as done.
+    parts, done = [], set()
+    for path in sorted(cache.glob(f"{name}_*.parquet")):
+        frame = pd.read_parquet(path)
+        sidecar = path.with_suffix(".ids")
+        requested = (
+            {int(x) for x in sidecar.read_text().split()} if sidecar.is_file()
+            else set(frame["source_id"].astype("int64")) if "source_id" in frame else set()
+        )
+        if requested & wanted:
+            parts.append(frame[frame["source_id"].isin(wanted)] if "source_id" in frame else frame)
+            done |= requested
+    todo = [i for i in ids if i not in done]
+    if verbose and done:
+        print(f"  cached: {len(wanted & done)}/{len(wanted)} sources; requesting {len(todo)}", flush=True)
+    for start in range(0, len(todo), batch_size):
+        batch = todo[start : start + batch_size]
         digest = hashlib.sha1(",".join(map(str, sorted(batch))).encode()).hexdigest()[:12]
         path = cache / f"{name}_{digest}_{len(batch)}.parquet"
-        if path.is_file():
-            parts.append(pd.read_parquet(path))
-            continue
         for attempt in range(1, retries + 1):
             try:
                 products = Gaia.load_data(
@@ -136,6 +148,7 @@ def fetch_mean_spectra_xp(
                     rows.append(rec)
         frame = pd.DataFrame(rows)
         frame.to_parquet(path, index=False)
+        path.with_suffix(".ids").write_text("\n".join(map(str, batch)) + "\n")
         parts.append(frame)
         if verbose:
             print(f"  batch {start // batch_size}: {len(frame)}/{len(batch)} spectra", flush=True)

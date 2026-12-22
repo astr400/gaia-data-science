@@ -76,9 +76,10 @@ def main() -> None:
     groups.to_parquet(paths.cache_dir / "groups.parquet", index=False)
     print(groups["group"].value_counts().to_string(), flush=True)
 
-    # 200-source requests stall on the archive (connection closed after ~9 min); 50 is safer.
+    # The archive closes connections after ~9 min; at ~23 s/source (degraded archive,
+    # Dec 2026) 50-source batches never finish, so request 10 at a time.
     xp = fetch_mean_spectra_xp(groups["source_id"].tolist(), cache_dir=paths.cache_dir, name="xp",
-                               batch_size=50)
+                               batch_size=10)
     xp.to_parquet(paths.cache_dir / "xp_coefficients.parquet", index=False)
     have = groups["source_id"].isin(xp["source_id"])
     by_group = groups.assign(has_xp=have).groupby("group")["has_xp"].agg(["size", "sum"])
