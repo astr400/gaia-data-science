@@ -32,10 +32,14 @@ Issues = "https://github.com/astr400/gaia-data-science/issues"
 [dependency-groups]
 gpu = ["torch>=2.7"]
 dust = ["dustmaps>=1.0.13", "healpy>=1.18"]
+xp = [
+    "gaiaxpy>=3.0",
+]
 
 [tool.uv]
 # Plain `uv sync` installs `dust` (needed by build-handbook's 14-01 exporter);
 # `gpu` (CUDA torch) stays opt-in: `uv sync --group gpu`.
+# `xp` (GaiaXPy, XP spectra for 23-02) is opt-in: `uv sync --group xp`.
 default-groups = ["dust"]
 
 [tool.uv.sources]

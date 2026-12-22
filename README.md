@@ -9,7 +9,7 @@ uv sync
 uv run python -m ipykernel install --sys-prefix --name gaia-data-science
 ```
 
-`uv sync` includes the `dust` group (`dustmaps`, `healpy`), which `build-handbook` needs for the `14-01` exporter. CUDA torch for the ML explorations is opt-in: `uv sync --group gpu`. The SFD dust maps (~130 MB) are a one-time download into the cache:
+`uv sync` includes the `dust` group (`dustmaps`, `healpy`), which `build-handbook` needs for the `14-01` exporter. CUDA torch for the ML explorations is opt-in: `uv sync --group gpu`. GaiaXPy (XP spectra, `23-02`) is opt-in: `uv sync --group xp`. The SFD dust maps (~130 MB) are a one-time download into the cache:
 
 ```bash
 uv run python -c "from gaia_common.dust_sfd import configure_dustmaps; configure_dustmaps(); from dustmaps.sfd import fetch; fetch()"
@@ -98,6 +98,7 @@ uv run export-video-stills --all
 | [`20-01`…`20-05`](reports/late-course-theme-map.md) | exploration | Course-bridge Weeks 12–16 (`support`; not in handbook yet) |
 | [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
 | [`23-01-kiel-gspphot-artefacts`](analyses/23-01-kiel-gspphot-artefacts/) | exploration | GSP-Phot Kiel artefacts: extinction block, WD streak, library edges; not in the handbook |
+| [`23-02-streak-wd-xp`](analyses/23-02-streak-wd-xp/) | exploration | XP spectra of the GSP-Phot Kiel streak: white dwarfs vs 6500 K dwarfs; not in the handbook |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  

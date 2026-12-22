@@ -1,0 +1,91 @@
+{
+  "partial_download": true,
+  "groups": {
+    "streak_wd": {
+      "n_requested": 1392,
+      "n_with_xp": 142,
+      "median_g": 19.56,
+      "median_snr": 5.77,
+      "median_depth_Hbeta": 0.247,
+      "median_depth_Halpha": 0.176,
+      "frac_da_like": 0.676
+    },
+    "hot_wd": {
+      "n_requested": 619,
+      "n_with_xp": 63,
+      "median_g": 18.85,
+      "median_snr": 8.4,
+      "median_depth_Hbeta": 0.186,
+      "median_depth_Halpha": 0.163,
+      "frac_da_like": 0.603
+    },
+    "cool_wd": {
+      "n_requested": 532,
+      "n_with_xp": 54,
+      "median_g": 19.43,
+      "median_snr": 2.63,
+      "median_depth_Hbeta": 0.041,
+      "median_depth_Halpha": 0.005,
+      "frac_da_like": 0.37
+    },
+    "ms_6500": {
+      "n_requested": 400,
+      "n_with_xp": 41,
+      "median_g": 14.69,
+      "median_snr": 152.52,
+      "median_depth_Hbeta": 0.042,
+      "median_depth_Halpha": 0.049,
+      "frac_da_like": 0.0
+    }
+  },
+  "calibration_check": {
+    "pearson_spec_colour_vs_bp_rp": 0.627,
+    "pearson_snr_gt_5": 0.978,
+    "n_snr_gt_5": 184
+  },
+  "streak_internal": {
+    "spearman_logg_vs_g": -0.308,
+    "spearman_logg_vs_hbeta": 0.188,
+    "spearman_teff_vs_bp_rp": -0.039
+  },
+  "thresholds": {
+    "da_depth": 0.1,
+    "balmer": {
+      "Hbeta": [
+        486.1,
+        6.0,
+        [
+          456.0,
+          466.0
+        ],
+        [
+          506.0,
+          516.0
+        ]
+      ],
+      "Halpha": [
+        656.3,
+        6.0,
+        [
+          616.0,
+          626.0
+        ],
+        [
+          696.0,
+          706.0
+        ]
+      ]
+    },
+    "norm_band": [
+      500.0,
+      600.0
+    ]
+  },
+  "figures": [
+    "xp_group_medians.png",
+    "xp_sorted_spectra.png",
+    "xp_balmer_vs_colour.png",
+    "xp_calibration_snr.png",
+    "xp_streak_subtracks.png"
+  ]
+}
