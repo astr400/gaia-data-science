@@ -37,6 +37,10 @@ BALMER = {
 LINES = {r"H$\alpha$": 656.3, r"H$\beta$": 486.1, r"H$\gamma$": 434.0, r"H$\delta$": 410.2}
 DA_DEPTH = 0.10  # Hbeta depth above which a spectrum is called DA-like (stated, not tuned)
 
+COLOUR_BINS = [-0.45, -0.30, -0.15, 0.0, 0.15, 0.30, 0.45, 0.60]  # BP−RP bin edges, figure 6
+MIN_PER_BIN = 5  # draw a bin only when both groups have at least this many spectra
+N_BOOT = 300
+
 GROUPS = ["streak_wd", "hot_wd", "cool_wd", "ms_6500"]
 LABELS = {
     "streak_wd": "WDs in Kiel streak",
@@ -75,10 +79,11 @@ def balmer_depth(norm: np.ndarray, line: str) -> np.ndarray:
     return 1.0 - core / cont
 
 
-def _mark_lines(ax, ymax: float) -> None:
+def _mark_lines(ax, ymax: float, labels: bool = True) -> None:
     for name, w in LINES.items():
         ax.axvline(w, color="0.6", lw=0.8, ls=":")
-        ax.text(w, ymax, name, ha="center", va="bottom", fontsize=8, color="0.35")
+        if labels:
+            ax.text(w, ymax, name, ha="center", va="bottom", fontsize=8, color="0.35")
 
 
 def main() -> None:
@@ -203,10 +208,13 @@ def main() -> None:
     fig, axes = plt.subplots(1, 3, figsize=(17, 4.8), sharex=True, sharey=True)
     for ax, col, label, cmap in (
         (axes[0], "phot_g_mean_mag", r"$G$ (mag)", "viridis"),
-        (axes[1], "depth_Hbeta", r"H$\beta$ depth", "coolwarm"),
+        (axes[1], "depth_Hbeta", r"H$\beta$ depth", "cividis"),
         (axes[2], "bp_rp", "observed BP−RP", "plasma"),
     ):
-        sc = ax.scatter(s["teff_gspphot"], s["logg_gspphot"], c=s[col], s=8, cmap=cmap, linewidths=0)
+        # Clip the colour range to the 2–98th percentile so one outlier cannot flatten the panel.
+        lo, hi = np.nanpercentile(s[col], [2, 98]) if len(s) else (None, None)
+        sc = ax.scatter(s["teff_gspphot"], s["logg_gspphot"], c=s[col], s=8, cmap=cmap, linewidths=0,
+                        vmin=lo, vmax=hi)
         fig.colorbar(sc, ax=ax, pad=0.02, label=label)
         ax.set_xlabel(r"GSP-Phot $T_{\mathrm{eff}}$ (K)")
         ax.set_title(f"Streak coloured by {label}")
@@ -217,6 +225,74 @@ def main() -> None:
     fig.savefig(out / "xp_streak_subtracks.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
     figures.append("xp_streak_subtracks.png")
+
+    # 6 — Colour-matched comparison: streak vs hot WDs outside it, in bins of observed BP−RP.
+    # The groups have different colour mixes (streak median BP−RP is redder), so the
+    # all-colour medians in figure 1 confound "in the streak" with "redder". Within a bin
+    # the colour is held fixed; the bootstrap band says how big a difference noise alone makes.
+    rng = np.random.default_rng(20261222)
+    edges = COLOUR_BINS
+    nb = len(edges) - 1
+    fig, axes = plt.subplots(2, nb, figsize=(2.6 * nb, 5.6), sharex=True, sharey="row",
+                             gridspec_kw={"height_ratios": [2.2, 1]})
+    in_band = (WAVE >= 400) & (WAVE <= 900)
+    matched = []
+    for i in range(nb):
+        a, b = edges[i], edges[i + 1]
+        top, bot = axes[0, i], axes[1, i]
+        sel = {g: np.where(((meta["group"] == g) & (meta["bp_rp"] >= a) & (meta["bp_rp"] < b)).to_numpy())[0]
+               for g in ("streak_wd", "hot_wd")}
+        ns, nh = len(sel["streak_wd"]), len(sel["hot_wd"])
+        top.set_title(f"BP−RP {a:+.2f}…{b:+.2f}\n$N$ = {ns} streak / {nh} other", fontsize=9)
+        row = {"bp_rp_bin": [a, b], "n_streak": ns, "n_hot": nh}
+        if min(ns, nh) < MIN_PER_BIN:
+            top.text(0.5, 0.5, f"fewer than {MIN_PER_BIN}\nin a group", transform=top.transAxes,
+                     ha="center", va="center", fontsize=9, color="0.4")
+            matched.append(row)
+            continue
+        meds = {}
+        for g in ("streak_wd", "hot_wd"):
+            lo, med, hi = np.nanpercentile(norm[sel[g]], [16, 50, 84], axis=0)
+            top.fill_between(WAVE, lo, hi, color=COLORS[g], alpha=0.15, linewidth=0)
+            top.plot(WAVE, med, color=COLORS[g], lw=1.6, label=LABELS[g])
+            meds[g] = med
+        diff = meds["streak_wd"] - meds["hot_wd"]
+        boot = np.empty((N_BOOT, len(WAVE)))
+        for k in range(N_BOOT):
+            bs = rng.choice(sel["streak_wd"], ns)
+            bh = rng.choice(sel["hot_wd"], nh)
+            boot[k] = np.nanmedian(norm[bs], axis=0) - np.nanmedian(norm[bh], axis=0)
+        sig = np.nanstd(boot, axis=0)
+        bot.fill_between(WAVE, -2 * sig, 2 * sig, color="0.6", alpha=0.35, linewidth=0,
+                         label="±2σ bootstrap")
+        bot.plot(WAVE, diff, color="0.15", lw=1.2, label="streak − other")
+        bot.axhline(0, color="0.4", lw=0.6)
+        within = np.abs(diff[in_band]) <= 2 * sig[in_band]
+        row.update({
+            "frac_400_900_within_2sigma": round(float(np.mean(within)), 3),
+            "mean_abs_diff_400_900": round(float(np.nanmean(np.abs(diff[in_band]))), 3),
+            "median_depth_Hbeta_streak": round(float(meta["depth_Hbeta"].iloc[sel["streak_wd"]].median()), 3),
+            "median_depth_Hbeta_hot": round(float(meta["depth_Hbeta"].iloc[sel["hot_wd"]].median()), 3),
+            "median_snr_streak": round(float(meta["snr"].iloc[sel["streak_wd"]].median()), 1),
+            "median_snr_hot": round(float(meta["snr"].iloc[sel["hot_wd"]].median()), 1),
+        })
+        matched.append(row)
+    for ax in axes[0]:
+        _mark_lines(ax, 3.0, labels=False)  # narrow panels: labels would hit the titles
+        ax.set_ylim(0, 3.0)
+    for ax in axes[1]:
+        ax.set_ylim(-0.8, 0.8)
+        ax.set_xlabel("λ (nm)")
+    axes[0, 0].set_xlim(WAVE[0], WAVE[-1])
+    axes[0, 0].set_ylabel("flux / mean 500–600 nm")
+    axes[1, 0].set_ylabel("difference")
+    axes[0, 0].legend(frameon=False, fontsize=8, loc="upper right")
+    axes[1, 0].legend(frameon=False, fontsize=7, loc="lower right")
+    fig.suptitle("Colour-matched XP medians: Kiel-streak WDs vs hot WDs outside the streak", y=1.0)
+    fig.tight_layout()
+    fig.savefig(out / "xp_colour_matched.png", dpi=160, bbox_inches="tight")
+    plt.close(fig)
+    figures.append("xp_colour_matched.png")
 
     # Summary numbers.
     def gstats(g: str) -> dict:
@@ -248,6 +324,7 @@ def main() -> None:
             "spearman_logg_vs_hbeta": round(float(s[["logg_gspphot", "depth_Hbeta"]].corr("spearman").iloc[0, 1]), 3),
             "spearman_teff_vs_bp_rp": round(float(s[["teff_gspphot", "bp_rp"]].corr("spearman").iloc[0, 1]), 3),
         },
+        "colour_matched": matched,
         "thresholds": {"da_depth": DA_DEPTH, "balmer": BALMER, "norm_band": NORM_BAND},
         "figures": figures,
     }
