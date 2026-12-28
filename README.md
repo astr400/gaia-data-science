@@ -112,6 +112,7 @@ Science + code review (paper spine): [`reports/science-code-review.md`](reports/
 - [`reports/gaia-dr4-release.md`](reports/gaia-dr4-release.md) — DR4 release briefing (size, processing, selection, known issues)
 - [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md) — thin pointer to `writeups/handbook/main.pdf`
 - [`reports/findings-brief.md`](reports/findings-brief.md) — thin pointer to `writeups/brief/main.pdf`
+- [`reports/striking-figures.md`](reports/striking-figures.md) — most striking figures, ranked, with what not to claim
 - [`reports/writeup-review-guide.md`](reports/writeup-review-guide.md) — handbook review synthesis / claim checklist
 - [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md) — concept roadmap
 - [`reports/late-course-theme-map.md`](reports/late-course-theme-map.md) — Weeks 12–16 → `20-*` verdicts
