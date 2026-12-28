@@ -54,7 +54,7 @@ Validation report schema: [`reports/valency-validation-spine.md`](../../../repor
 | --- | --- | --- |
 | 1.1 | `ch11_parent_sample` | HEALPix equal-area / cluster samples, survey design variance, Malmquist bias, Gaia selection function |
 | 1.2 | `ch12_astrometric_quality` | parallax S/N → $\sigma_{M_G}$, Lutz–Kelker, RUWE, parallax zero-point |
-| 1.3 | `ch13_photometric_quality` | colour-error stacks as selection, flux S/N, blends |
+| 1.3 | `ch13_photometric_quality` | color-error stacks as selection, flux S/N, blends |
 | 1.4 | `ch14_clean_cmd` | Gaia observational HR diagrams (Babusiaux lineage), field CMD morphology |
 | 2.1 | `ch21_sequences` | morphological ridges, residual density / binary sequence, red clump |
 | 2.2 | `ch22_binaries` | RUWE binary proxy, unequal-$q$ CMD shifts, phot excess vs RUWE overlap |
@@ -66,14 +66,14 @@ Validation report schema: [`reports/valency-validation-spine.md`](../../../repor
 | --- | --- | --- |
 | 3.1 | `ch31_dust` | plane vs pole reddening, Gaia extinction, sightline selection |
 | 3.2 | `ch32_clusters` | open-cluster CMDs, didactic isochrones (not $\chi^2$ fits), Pleiades membership |
-| 3.3 | `ch33_white_dwarfs` | local WD sequence, crystallisation Q-branch |
+| 3.3 | `ch33_white_dwarfs` | local WD sequence, crystallization Q-branch |
 | 3.4 | `ch34_young` | Upper Sco / PMS above ZAMS, Hayashi–Henyey, bend-age caveats |
 
 ### Part IV
 
 | Section | Chapter | Seeds |
 | --- | --- | --- |
-| 4.1 | `ch41_extcorr` | catalogue $A_G$ / $E(BP-RP)$, extinction-corrected CMDs, selection on published $A_G$ |
+| 4.1 | `ch41_extcorr` | catalog $A_G$ / $E(BP-RP)$, extinction-corrected CMDs, selection on published $A_G$ |
 | 4.2 | `ch42_phot_vs_spec` | GSP-Phot vs GSP-Spec, metallicity offset / Kiel diagrams |
 | 4.3 | `ch43_rvs_chemistry` | ap_chem Mg/Si/Ni, $\alpha$ vs iron-peak |
 | 4.4 | `ch44_map_vs_stellar` | TGE vs stellar $A_0$, map–star extinction diverge |

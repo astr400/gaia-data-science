@@ -67,7 +67,7 @@ def main() -> None:
     nss_hit = int(pool["source_id"].isin(ids).sum())
 
     n_overlap_any = int(len(set(in_parent["source_id"]) | set(in_nss["source_id"]) | set(in_vol["source_id"])))
-    # Support: non-empty overlap OR clean documented null (catalogue loaded, matches computed).
+    # Support: non-empty overlap OR clean documented null (catalog loaded, matches computed).
     clean_null = n_overlap_any == 0 and len(cat) >= 3
     verdict = "support" if (n_overlap_any > 0 or clean_null) else "cut"
 
@@ -105,7 +105,7 @@ def main() -> None:
     fig.savefig(paths.img_dir / "cmd_xmatch_hits.png", dpi=160)
     plt.close(fig)
 
-    # Table-like text figure of catalogue provenance
+    # Table-like text figure of catalog provenance
     fig, ax = plt.subplots(figsize=(8.5, 3.8))
     ax.axis("off")
     lines = ["name | class | in_parent | in_nss | reference"]
@@ -116,13 +116,13 @@ def main() -> None:
             f"{sid in set(in_parent['source_id'])} | {sid in set(in_nss['source_id'])} | {row['reference']}"
         )
     ax.text(0.01, 0.98, "\n".join(lines), va="top", family="monospace", fontsize=8)
-    ax.set_title("Catalogue provenance (no BH claims from NSS alone)")
+    ax.set_title("Catalog provenance (no BH claims from NSS alone)")
     fig.tight_layout()
     fig.savefig(paths.img_dir / "catalogue_provenance.png", dpi=160)
     plt.close(fig)
 
     summary = {
-        "avenue": "Remnant catalogue xmatch",
+        "avenue": "Remnant catalog xmatch",
         "device": "cpu",
         "elapsed_s": {"total": round(time.perf_counter() - t0, 3)},
         "n": int(len(cat)),

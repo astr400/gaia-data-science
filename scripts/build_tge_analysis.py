@@ -82,7 +82,7 @@ def export_figures(frame, fig_dir) -> list[str]:
     n = len(frame)
     figures: list[str] = []
 
-    # Observe: sky positions coloured by TGE A0 (map) and stellar A0.
+    # Observe: sky positions colored by TGE A0 (map) and stellar A0.
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.2), sharey=True)
     for ax, col, label, vmin, vmax in [
         (axes[0], "a0_tge", r"$A_{0,\mathrm{TGE}}$ (map)", 0.0, 6.0),
@@ -237,7 +237,7 @@ sky (for extragalactic sightlines). GSP-Phot `azero_gspphot` is $A_0$
 | --- | --- | --- |
 | $A_{0,\\mathrm{TGE}}$ | `a0_tge` | map median $A_0$ (mag) |
 | $A_{0,\\star}$ | `azero_gspphot` | stellar GSP-Phot $A_0$ |
-| $A_G$ | `ag` | catalogue extinction in $G$ (different band) |
+| $A_G$ | `ag` | catalog extinction in $G$ (different band) |
 """
             ),
             code_cell(

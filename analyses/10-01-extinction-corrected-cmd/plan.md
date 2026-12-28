@@ -1,6 +1,6 @@
 # 10-01-extinction-corrected-cmd — plan
 
-**Status:** complete — Phase-4 extinction correction using catalogue `ag` / `ebpminrp`.
+**Status:** complete — Phase-4 extinction correction using catalog `ag` / `ebpminrp`.
 
 ## Goal
 

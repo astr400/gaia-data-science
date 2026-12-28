@@ -4,7 +4,7 @@
 
 ## Gap
 
-The `11-01` Kiel diagram (GSP-Phot $T_{\mathrm{eff}}$ vs $\log g$, coloured by
+The `11-01` Kiel diagram (GSP-Phot $T_{\mathrm{eff}}$ vs $\log g$, colored by
 $[\mathrm{M/H}]$) shows features that do not look like stellar evolution:
 
 1. a hard-edged block at $T_{\mathrm{eff}}\approx 6000$–$7300$ K,
@@ -14,7 +14,7 @@ $[\mathrm{M/H}]$) shows features that do not look like stellar evolution:
 3. sharp edges and pile-ups at model-grid limits (a vertical wall at
    $6000$ K, a $\log g$ ceiling, the $[\mathrm{M/H}]$ upper bound).
 
-The alpha-blended scatter also hides density: the last-drawn points set the colour.
+The alpha-blended scatter also hides density: the last-drawn points set the color.
 
 ## Baseline
 
@@ -63,8 +63,8 @@ $T_{\mathrm{eff}}$. Shape is judged from the fine-binned marginals, not a bin ra
 
 `scripts/03_globs.py`. Block stars with GSP-Spec (RVS, from `12-01`, same footprint)
 are compared star by star with their GSP-Phot solutions; the block is placed among
-its observed-CMD neighbours at $|b|<10^\circ$; CMD white dwarfs are plotted as
-GSP-Phot $T_{\mathrm{eff}}$ / $\log g$ against observed colour. The GSP-Spec subset
+its observed-CMD neighbors at $|b|<10^\circ$; CMD white dwarfs are plotted as
+GSP-Phot $T_{\mathrm{eff}}$ / $\log g$ against observed color. The GSP-Spec subset
 is brighter than the block as a whole (median $G$ 14.2 vs 15.8).
 
 PARSEC isochrones ($\log\,$age 8.7–9.4, $[\mathrm{M/H}]=-0.5,0,+0.3$) are cached as

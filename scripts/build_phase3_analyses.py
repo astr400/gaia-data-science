@@ -179,7 +179,7 @@ Cepheids and RR Lyrae from DR4 variability tables, joined to `gaia_source` for p
 | --- | --- | --- |
 | $P$ | `period_day` | fundamental period (day) from `pf` |
 | $M_G$ | `absolute_g_mag` | absolute G |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 """
             ),
             code_cell(
@@ -401,7 +401,7 @@ def build_high_mass() -> None:
 
     poc = analysis_paths("01-poc-hr-diagram")
     sample = add_absolute_g_mag(load_sample(poc.sample_parquet_path))
-    # Luminous / blue-ish outliers: teaching cut, not a mass catalogue.
+    # Luminous / blue-ish outliers: teaching cut, not a mass catalog.
     luminous = sample.loc[
         (sample["absolute_g_mag"] < 0.0)
         & (sample["bp_rp"] < 1.5)
@@ -449,7 +449,7 @@ Photometric selection of luminous CMD outliers from the stratified POC sample. T
 | Symbol | Code name | Content |
 | --- | --- | --- |
 | $M_G$ | `absolute_g_mag` | absolute G |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 """
             ),
             code_cell(

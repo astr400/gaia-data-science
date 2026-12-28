@@ -2,11 +2,11 @@
 
 ## Learning goal
 
-Plane vs high-|b| sightlines show dust as colour/magnitude shifts (no full extinction correction).
+Plane vs high-|b| sightlines show dust as color/magnitude shifts (no full extinction correction).
 
 ## Goal
 
-Observational dust signature: Galactic plane vs high-latitude sightlines as colour/magnitude shifts on the CMD.
+Observational dust signature: Galactic plane vs high-latitude sightlines as color/magnitude shifts on the CMD.
 
 ## Data
 
@@ -16,7 +16,7 @@ Observational dust signature: Galactic plane vs high-latitude sightlines as colo
 ## Sections
 
 1. Fetch/load plane vs high-$|b|$ samples; state cuts.
-2. Compare CMDs and colour histograms.
+2. Compare CMDs and color histograms.
 3. Notes: reddening/dimming observational only.
 
 ## Out of scope

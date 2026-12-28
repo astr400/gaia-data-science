@@ -28,7 +28,7 @@ def plot_cmd(
     ax: Axes | None = None,
     gridsize: int = 120,
     cmap: str = "viridis",
-    title: str | None = "Gaia DR4 colour–magnitude diagram",
+    title: str | None = "Gaia DR4 color–magnitude diagram",
     xlim: tuple[float, float] | None = (-0.5, 3.5),
     ylim: tuple[float, float] | None = (-2.0, 14.0),
     mincnt: int = 3,

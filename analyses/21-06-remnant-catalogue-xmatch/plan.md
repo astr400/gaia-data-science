@@ -4,7 +4,7 @@
 
 ## Gap
 
-External remnant catalogue join (curated `source_id`s only).
+External remnant catalog join (curated `source_id`s only).
 
 ## Baseline
 

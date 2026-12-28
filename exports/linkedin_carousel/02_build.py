@@ -60,11 +60,11 @@ def pointer(ax, text, tip, at, ha="left"):
 
 
 def one():
-    fig = slide(1, "1.2 million stars,\none picture", "Each star is placed by its colour and its brightness\nadjusted for distance. Position hints at life stage.")
+    fig = slide(1, "1.2 million stars,\none picture", "Each star is placed by its color and its brightness\nadjusted for distance. Position hints at life stage.")
     ax = cmd(fig, (0.1, 0.095, 0.83, 0.6), Z["h_field"])
     pointer(ax, "Main sequence\nwhere the Sun sits", (1.0, 5.9), (-0.42, 7.2))
     pointer(ax, "Giants", (1.35, 0.3), (0.75, -2.2), "right")
-    pointer(ax, "White dwarfs\nburnt-out cores", (0.12, 12.1), (0.75, 13.1))
+    pointer(ax, "White dwarfs\nburned-out cores", (0.12, 12.1), (0.75, 13.1))
     return fig
 
 
@@ -78,8 +78,8 @@ def pair(fig, left, right, names, subs):
 
 
 def two():
-    fig = slide(2, "Dust blurs\nour view", "Space dust dims starlight and turns it redder. It is\nthickest along the disc of the Milky Way.")
-    pair(fig, "h_plane", "h_pole", ("Through the disc", "Away from the disc"),
+    fig = slide(2, "Dust blurs\nour view", "Space dust dims starlight and turns it redder. It is\nthickest along the disk of the Milky Way.")
+    pair(fig, "h_plane", "h_pole", ("Through the disk", "Away from the disk"),
          (f"{int(Z['n_plane']):,} stars", f"{int(Z['n_pole']):,} stars"))
     fig.text(0.07, 0.125, "The two views also hold different mixes of stars,\nso not every difference is dust.", color=INK, fontsize=22, va="center", linespacing=1.3)
     return fig
@@ -93,7 +93,7 @@ def three():
 
 
 def four():
-    fig = slide(4, "Some stars\nchange brightness", "Different kinds of variable star (orange) favour\ndifferent parts of the picture.")
+    fig = slide(4, "Some stars\nchange brightness", "Different kinds of variable star (orange) favor\ndifferent parts of the picture.")
     grey = plt.get_cmap("gray").copy()
     grey.set_bad(BG)
     kinds = [("Cepheid", "Cepheids", "pulsing giants"), ("RRLyrae", "RR Lyrae", "old pulsing stars"),
@@ -107,7 +107,7 @@ def four():
         ax.scatter(v[:, 0], v[:, 1], s=5, color=HOT, alpha=0.6, lw=0)
         fig.text(x, y + h + 0.034, name, color=INK, fontsize=22, weight="bold")
         fig.text(x, y + h + 0.01, sub, color=SOFT, fontsize=17)
-    fig.text(0.66, 0.325, "Grey: all 1.2 million\nstars from slide 1.\n\nWe capped how many\nof each kind we drew,\nso don't compare\nthe totals.", color=SOFT, fontsize=19, va="top", linespacing=1.3)
+    fig.text(0.66, 0.325, "Gray: all 1.2 million\nstars from slide 1.\n\nWe capped how many\nof each kind we drew,\nso don't compare\nthe totals.", color=SOFT, fontsize=19, va="top", linespacing=1.3)
     return fig
 
 

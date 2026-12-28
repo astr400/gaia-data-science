@@ -5,7 +5,7 @@ Reads ``groups.parquet`` and ``xp_coefficients.parquet`` (``00_fetch_xp.py``),
 converts coefficients to sampled, flux-calibrated spectra with GaiaXPy
 (``uv sync --group xp``), and writes figures + ``img/summary.json``.
 
-GaiaXPy 3.0 was built for DR3 bases; the spectral-colour vs observed BP-RP panel
+GaiaXPy 3.0 was built for DR3 bases; the spectral-color vs observed BP-RP panel
 is the sanity check that the DR4 coefficients calibrate sensibly.
 """
 
@@ -29,7 +29,7 @@ WAVE = np.arange(336.0, 1021.0, 2.0)  # nm
 NORM_BAND = (500.0, 600.0)
 BLUE_BAND = (440.0, 500.0)
 RED_BAND = (640.0, 760.0)
-# Balmer line windows: (centre, half-width, blue continuum, red continuum), nm.
+# Balmer line windows: (center, half-width, blue continuum, red continuum), nm.
 BALMER = {
     "Hbeta": (486.1, 6.0, (456.0, 466.0), (506.0, 516.0)),
     "Halpha": (656.3, 6.0, (616.0, 626.0), (696.0, 706.0)),
@@ -121,7 +121,7 @@ def main() -> None:
     meta.to_parquet(paths.cache_dir / "xp_features.parquet", index=False)
     figures: list[str] = []
 
-    # 1 — Median normalised spectrum per group.
+    # 1 — Median normalized spectrum per group.
     fig, ax = plt.subplots(figsize=(11, 5.6))
     for g in GROUPS:
         sel = (meta["group"] == g).to_numpy()
@@ -142,7 +142,7 @@ def main() -> None:
     plt.close(fig)
     figures.append("xp_group_medians.png")
 
-    # 2 — Every spectrum, sorted by observed colour: streak vs hot WDs outside it.
+    # 2 — Every spectrum, sorted by observed color: streak vs hot WDs outside it.
     fig, axes = plt.subplots(1, 2, figsize=(14, 6.2), sharex=True)
     for ax, g in zip(axes, ("streak_wd", "hot_wd")):
         sel = np.where((meta["group"] == g).to_numpy())[0]
@@ -158,12 +158,12 @@ def main() -> None:
         ax.set_title(f"{LABELS[g]} ($N={len(sel):,}$)")
         for w in LINES.values():
             ax.axvline(w, color="w", lw=0.5, ls=":", alpha=0.6)
-    fig.colorbar(mesh, ax=axes, pad=0.01, label="log$_{10}$ normalised flux")
+    fig.colorbar(mesh, ax=axes, pad=0.01, label="log$_{10}$ normalized flux")
     fig.savefig(out / "xp_sorted_spectra.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
     figures.append("xp_sorted_spectra.png")
 
-    # 3 — Balmer depth vs colour.
+    # 3 — Balmer depth vs color.
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.0), sharex=True)
     for ax, line, title in ((axes[0], "Hbeta", r"H$\beta$ depth"), (axes[1], "Halpha", r"H$\alpha$ depth")):
         for g in GROUPS:
@@ -191,8 +191,8 @@ def main() -> None:
         axes[1].scatter(meta.loc[sel, "phot_g_mean_mag"], meta.loc[sel, "snr"], s=6, alpha=0.5,
                         color=COLORS[g], linewidths=0, label=LABELS[g])
     axes[0].set_xlabel("observed BP−RP (mag)")
-    axes[0].set_ylabel(f"XP colour {BLUE_BAND[0]:.0f}–{BLUE_BAND[1]:.0f} vs {RED_BAND[0]:.0f}–{RED_BAND[1]:.0f} nm (mag)")
-    axes[0].set_title("Calibration check: XP colour tracks observed colour")
+    axes[0].set_ylabel(f"XP color {BLUE_BAND[0]:.0f}–{BLUE_BAND[1]:.0f} vs {RED_BAND[0]:.0f}–{RED_BAND[1]:.0f} nm (mag)")
+    axes[0].set_title("Calibration check: XP color tracks observed color")
     axes[1].set_yscale("log")
     axes[1].set_xlabel(r"$G$ (mag)")
     axes[1].set_ylabel("median flux / flux error, 400–900 nm")
@@ -211,13 +211,13 @@ def main() -> None:
         (axes[1], "depth_Hbeta", r"H$\beta$ depth", "cividis"),
         (axes[2], "bp_rp", "observed BP−RP", "plasma"),
     ):
-        # Clip the colour range to the 2–98th percentile so one outlier cannot flatten the panel.
+        # Clip the color range to the 2–98th percentile so one outlier cannot flatten the panel.
         lo, hi = np.nanpercentile(s[col], [2, 98]) if len(s) else (None, None)
         sc = ax.scatter(s["teff_gspphot"], s["logg_gspphot"], c=s[col], s=8, cmap=cmap, linewidths=0,
                         vmin=lo, vmax=hi)
         fig.colorbar(sc, ax=ax, pad=0.02, label=label)
         ax.set_xlabel(r"GSP-Phot $T_{\mathrm{eff}}$ (K)")
-        ax.set_title(f"Streak coloured by {label}")
+        ax.set_title(f"Streak colored by {label}")
     axes[0].set_ylabel(r"GSP-Phot $\log g$")
     axes[0].invert_xaxis()
     axes[0].invert_yaxis()
@@ -226,10 +226,10 @@ def main() -> None:
     plt.close(fig)
     figures.append("xp_streak_subtracks.png")
 
-    # 6 — Colour-matched comparison: streak vs hot WDs outside it, in bins of observed BP−RP.
-    # The groups have different colour mixes (streak median BP−RP is redder), so the
-    # all-colour medians in figure 1 confound "in the streak" with "redder". Within a bin
-    # the colour is held fixed; the bootstrap band says how big a difference noise alone makes.
+    # 6 — Color-matched comparison: streak vs hot WDs outside it, in bins of observed BP−RP.
+    # The groups have different color mixes (streak median BP−RP is redder), so the
+    # all-color medians in figure 1 confound "in the streak" with "redder". Within a bin
+    # the color is held fixed; the bootstrap band says how big a difference noise alone makes.
     rng = np.random.default_rng(20261222)
     edges = COLOUR_BINS
     nb = len(edges) - 1
@@ -288,7 +288,7 @@ def main() -> None:
     axes[1, 0].set_ylabel("difference")
     axes[0, 0].legend(frameon=False, fontsize=8, loc="upper right")
     axes[1, 0].legend(frameon=False, fontsize=7, loc="lower right")
-    fig.suptitle("Colour-matched XP medians: Kiel-streak WDs vs hot WDs outside the streak", y=1.0)
+    fig.suptitle("Color-matched XP medians: Kiel-streak WDs vs hot WDs outside the streak", y=1.0)
     fig.tight_layout()
     fig.savefig(out / "xp_colour_matched.png", dpi=160, bbox_inches="tight")
     plt.close(fig)

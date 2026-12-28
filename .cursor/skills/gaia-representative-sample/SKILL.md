@@ -1,7 +1,7 @@
 ---
 name: gaia-representative-sample
 description: >-
-  Builds representative Gaia catalogue subsets: complete fetches of small
+  Builds representative Gaia catalog subsets: complete fetches of small
   selections, HEALPix level-8 cluster samples for the field parent and large
   joins, cone-complete geometric cuts, and per-request disk cache. Use when
   sampling gaia_source or joined DR4 tables, avoiding bare TOP bias, or resuming
@@ -27,8 +27,8 @@ stated HEALPix pixel set), with no `TOP`.
 | `strip` | Sparse geometric cuts that time out | Dec or $(l,b)$ strips; disclose in the Sample Card |
 
 Inclusion probability for a cluster sample is $p = K / N_{\mathrm{pix}}$
-(uniform per star). Design variance is higher for spatially localised
-populations than for a pure catalogue permutation — say so on the Sample Card.
+(uniform per star). Design variance is higher for spatially localized
+populations than for a pure catalog permutation — say so on the Sample Card.
 
 Helper: `gaia_common.query_cache.fetch_selection(select, from_where, name=…,
 cache_dir=…, sky_fraction=0.01)` (or legacy `target_n=…`) returns a
@@ -136,7 +136,7 @@ DR4 `blended` (classic `phot_bp_rp_excess_factor` is not on
 
 ## Quality cuts
 
-TAP-side parallax/photometry S/N; local colour-error cut. State them in
+TAP-side parallax/photometry S/N; local color-error cut. State them in
 notebooks — they define the **filtered** population the sample represents.
 
 ## Sparse or geometric selections

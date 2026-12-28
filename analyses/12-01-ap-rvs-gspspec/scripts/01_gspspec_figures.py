@@ -70,7 +70,7 @@ def main() -> None:
     axes[1].set_ylabel(r"$\log g$ (cgs)")
     axes[1].set_xlim(7500, 3500)
     axes[1].set_ylim(5.5, 0.0)
-    axes[1].set_title(r"Kiel diagram coloured by $[\alpha/\mathrm{Fe}]$")
+    axes[1].set_title(r"Kiel diagram colored by $[\alpha/\mathrm{Fe}]$")
     cb2 = fig.colorbar(sc2, ax=axes[1], pad=0.02)
     cb2.set_label(r"$[\alpha/\mathrm{Fe}]$ (dex)")
     out1 = fig_dir / "cmd_mh_kiel_alpha.png"

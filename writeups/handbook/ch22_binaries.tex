@@ -6,11 +6,11 @@ When two gravitationally bound stars lie closer on the sky than Gaia's angular
 resolution ($\sim 0.1$--$0.2\,\mathrm{arcsec}$), the telescope records a single
 blended source whose light and motion encode the hidden companion.
 Photometrically, the combined system appears brighter than a single star of the
-same colour. Astrometrically, if the primary star orbits the system's centre of
+same color. Astrometrically, if the primary star orbits the system's center of
 mass over Gaia's multi-year observing baseline, the resulting
-\textbf{photocentre wobble} perturbs the single-star sky trajectory and inflates
+\textbf{photocenter wobble} perturbs the single-star sky trajectory and inflates
 $\RUWE$ above its single-star baseline near~$1.0$. Crucially, elevated $\RUWE$
-is a noisy goodness-of-fit proxy for unmodelled orbital motion or crowding ---
+is a noisy goodness-of-fit proxy for unmodeled orbital motion or crowding ---
 not a direct measurement of the binary mass ratio $q=M_2/M_1$. Part~5
 (Section~5.3) tests this proxy directly against published two-body orbital
 solutions.
@@ -24,7 +24,7 @@ Term / column & Meaning \\
 \midrule
 \texttt{ruwe} / $\RUWE$ & Excess noise vs single-star astrometry \\
 Mass ratio $q$ & $M_2/M_1\le 1$; latent in single-star data \\
-Photocentre wobble & Light vs mass centre offset during orbit \\
+Photocenter wobble & Light vs mass center offset during orbit \\
 Soft binary excess & Continuous ridge-excess score vs local scatter \\
 \bottomrule
 \end{tabular}
@@ -48,10 +48,10 @@ regimes:
 \begin{itemize}[leftmargin=1.2em,itemsep=0.2em]
   \item \textbf{Equal-mass twins ($q\approx 1$):} two identical stars produce
     maximum photometric lift ($\Delta\MG\approx 0.75\,\mathrm{mag}$), yet their
-    centre of light coincides with their centre of mass, so they remain
+    center of light coincides with their center of mass, so they remain
     RUWE-blind.
   \item \textbf{Intermediate-$q$ pairs ($0.3\lesssim q\lesssim 0.7$):} a
-    luminous primary with a fainter companion maximises photocentre wobble
+    luminous primary with a fainter companion maximizes photocenter wobble
     ($\RUWE>1.4$) while lifting combined brightness by only
     $\sim 0.05$--$0.2\,\mathrm{mag}$.
 \end{itemize}
@@ -70,7 +70,7 @@ $\Delta\MG\ge 0.75\,\mathrm{mag}$ cuts.
 \proxycard
   {Hard membership: $\RUWE>1.4$ or ridge excess $\Delta\MG\ge 0.75\,\mathrm{mag}$; soft GMM
    on CMD residuals}
-  {$q$, photocentre noise, and blends in one binary/blend flag}
+  {$q$, photocenter noise, and blends in one binary/blend flag}
   {Hard $N=460{,}618$ vs soft $N=291{,}023$ disagree on $16\%$ of stars;
    phot$\cap$RUWE overlap $13{,}619$ (Budget~3)}
 
@@ -98,15 +98,15 @@ of the high-$\RUWE$ group and $3.1\%$ of the photometric group). Two
 independent flags at these rates would share about $12{,}500$ stars, so the
 overlap is barely above chance: the two proxies select largely different
 stars. That is consistent with their different sensitivity to mass ratio ---
-high $\RUWE$ favours intermediate-$q$ systems with large photocentre wobble,
-whereas photometric excess favours near-equal-mass pairs ($q\approx 1$) that
+high $\RUWE$ favors intermediate-$q$ systems with large photocenter wobble,
+whereas photometric excess favors near-equal-mass pairs ($q\approx 1$) that
 sit highest above the main sequence while staying astrometrically quiet ---
 but with $39\%$ of stars flagged, the $0.75\,\mathrm{mag}$ cut also sweeps in
 turnoff, subgiant, and other non-binary stars, so the overlap alone cannot
 confirm that picture.
 
 Figure~\ref{fig:ruwe-hard-soft} contrasts that hard $\RUWE\,\cup\,$ridge rule with
-a soft two-component GMM on ridge residuals and colour. The soft membership
+a soft two-component GMM on ridge residuals and color. The soft membership
 ($P(\mathrm{bright})\ge 0.5$) selects $291{,}023$ stars against the hard
 $460{,}618$; the two labels disagree on $16\%$ of the common parent --- the same
 proxy can be stated as a cut or as a probability without selecting the same

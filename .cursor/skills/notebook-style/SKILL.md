@@ -27,4 +27,4 @@ configure_plots()
 - Prefer a `scripts/01_*.py` exporter that regenerates `img/` from cache (notebooks may call the same logic).
 - Valid `.ipynb` JSON: double-escape LaTeX backslashes (`\\varpi`, not bare `\mathrm` in the raw file). Prefer `$BP-RP$` over `$\mathrm{BP}$` in notebook markdown when hand-editing.
 - Parallax $\varpi$ only; never bind `pi`; one idea per figure; bright $M_G$ up.
-- Derived tables (loss / counts) should be written by the notebook or exporter, not assumed as opaque CSV-only artefacts.
+- Derived tables (loss / counts) should be written by the notebook or exporter, not assumed as opaque CSV-only artifacts.

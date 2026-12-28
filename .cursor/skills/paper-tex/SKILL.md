@@ -28,7 +28,7 @@ description: >-
 - Concept / Terms / Mathematics / Gaia analysis / Key findings `\paragraph` beats
 - `\samplecard`, `\keyfindings`
 - Arabic `N.M` part.section handbook numbering
-- ESA/DPAC colophon as a pasted citation-prompt line (a short data acknowledgement is fine)
+- ESA/DPAC colophon as a pasted citation-prompt line (a short data acknowledgment is fine)
 - Pedagogical “Budget~1/2/3” Key-findings labels — if naming the three uncertainty budgets, use plain scientific prose (measurement / sampling design / estimator–definition)
 
 Gaia domain macros (`\parallax`, `\BpRp`, `\MG`, …) are allowed in this Gaia methods paper via a thin local preamble or `gaiads` subset.

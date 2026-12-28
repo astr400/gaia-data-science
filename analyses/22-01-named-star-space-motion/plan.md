@@ -4,7 +4,7 @@
 
 ## Gap
 
-PS02 midterm Tau Ceti space-motion hand calculation → DR4 catalogue reality
+PS02 midterm Tau Ceti space-motion hand calculation → DR4 catalog reality
 (distance, modulus, $v_r$, $v_t$, $v_{\mathrm{tot}}$, UVW vs field).
 
 ## Baseline
@@ -13,7 +13,7 @@ Reproduce midterm formulae from Gaia $\varpi$, $\mu$, $v_r$ for Tau Ceti.
 
 ## Second view
 
-Place a short solar-neighbourhood teaching set on a Toomre / $(U,V)$ panel vs
+Place a short solar-neighborhood teaching set on a Toomre / $(U,V)$ panel vs
 1% field stars with finite RV.
 
 ## Data

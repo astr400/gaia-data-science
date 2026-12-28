@@ -6,7 +6,7 @@ Upload `gaia_dr4_carousel.pdf` as a document. Document title: **1.2 million star
 
 What does 1.2 million stars look like in one picture?
 
-I took a sample covering 1% of the sky from Gaia DR4, the European Space Agency's latest star catalogue, and placed each star by its colour and brightness.
+I took a sample covering 1% of the sky from Gaia DR4, the European Space Agency's latest star catalog, and placed each star by its color and brightness.
 
 Swipe through to see:
 → where the Sun sits, and where stars end up
@@ -26,4 +26,4 @@ Data: ESA/Gaia/DPAC, Gaia DR4.
 
 ## Alt text (single-image version, `slide_1.png`)
 
-Density plot of 1.2 million stars on a dark background. Colour runs from blue on the left to red on the right, brightness from faint at the bottom to bright at the top. A bright diagonal band is the main sequence, a fainter band above it is the giants, and a faint streak at lower left is the white dwarfs.
+Density plot of 1.2 million stars on a dark background. Color runs from blue on the left to red on the right, brightness from faint at the bottom to bright at the top. A bright diagonal band is the main sequence, a fainter band above it is the giants, and a faint streak at lower left is the white dwarfs.

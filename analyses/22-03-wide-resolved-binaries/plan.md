@@ -20,7 +20,7 @@ unresolved candidates.
 ## Data
 
 `03-volume-limited-cmd`; `16-01-nss-solution-census` for unresolved contrast.
-No wholesale wide-binary catalogue download.
+No wholesale wide-binary catalog download.
 
 ## Reading
 

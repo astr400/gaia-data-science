@@ -20,4 +20,4 @@ Show coherent $(\mu,\varpi)$ structure in the local volume as a moving-group / c
 
 ## Out of scope
 
-Orbit integration; published moving-group catalogues as truth tables.
+Orbit integration; published moving-group catalogs as truth tables.

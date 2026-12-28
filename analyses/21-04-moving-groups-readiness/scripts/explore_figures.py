@@ -79,7 +79,7 @@ def main() -> None:
     n_window = int(window.sum())
     win = sample.loc[window]
 
-    # Second view: HDBSCAN inside a broad Hyades PM neighbourhood (not all-sky local).
+    # Second view: HDBSCAN inside a broad Hyades PM neighborhood (not all-sky local).
     neigh = sample.loc[
         (sample["parallax"] > 12)
         & (sample["parallax"] < 35)
@@ -109,7 +109,7 @@ def main() -> None:
     scat_hdb = ms_scatter(clump)
 
     # Coherent if kinematic window is more concentrated on sky than random *or*
-    # has a tighter CMD sequence, and HDBSCAN in the PM neighbourhood overlaps it.
+    # has a tighter CMD sequence, and HDBSCAN in the PM neighborhood overlaps it.
     sky_ok = np.isfinite(span_win) and np.isfinite(span_rand) and span_win < 0.85 * span_rand
     cmd_ok = np.isfinite(scat_win) and np.isfinite(scat_rand) and scat_win < 0.9 * scat_rand
     coherent = (

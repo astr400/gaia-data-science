@@ -7,11 +7,11 @@ Human review and `02_figures.py` still to do.
 ## Prompt
 
 Sixty Symbols, *"A GREEN STAR is Discovered"* (YouTube `4Lo9LTOTZUA`), discussing
-Hollands, Gänsicke, Tremblay & Koester (2026), *Any colour you like: the diverse
+Hollands, Gänsicke, Tremblay & Koester (2026), *Any color you like: the diverse
 chromaticities of white dwarfs* ([arXiv:2610.18966](https://arxiv.org/abs/2610.18966)).
 Points from the video that this plan uses:
 
-- Perceived colour has two degrees of freedom: chromaticity $(x, y)$ on the CIE 1931
+- Perceived color has two degrees of freedom: chromaticity $(x, y)$ on the CIE 1931
   diagram. Blackbodies trace the Planckian locus, which never enters the green region.
   Main-sequence stars sit close to it. Red giants sit slightly above it and M dwarfs
   slightly below, because molecular bands distort the spectrum.
@@ -21,7 +21,7 @@ Points from the video that this plan uses:
   Ca removes the blue and ultraviolet, which leaves a green peak. That star also shows Li
   and is thought to have accreted planetary crust material. Pink, yellow, cyan and purple
   white dwarfs exist too.
-- In the 20 pc sample, most white dwarfs lie near the locus (median correlated colour
+- In the 20 pc sample, most white dwarfs lie near the locus (median correlated color
   temperature $\approx6800$ K). Outliers are rare and nearby.
 
 ### What the paper says (read 2026-12-21)
@@ -31,7 +31,7 @@ Points from the video that this plan uses:
   hex `#DDFFB8`, described in the paper as "chartreuse green". Broad Na I absorbs the
   orange and Ca absorbs the violet, so the flux peaks near 500 nm. The paper notes that
   its spectrum is noisy. It is the only *vivid* green star among the 36 DZs.
-- **WD J0851+1543** is also green, but pale (between green and cyan). Its colour comes
+- **WD J0851+1543** is also green, but pale (between green and cyan). Its color comes
   from strong Ca II in the blue plus a steep red tail, not from Na. Other DZs come out
   yellow-green (WD J0744+4649, `#F6FFA3`) or white (WD J1330+3029, `#FFFEFF`, despite
   strong metal lines).
@@ -45,15 +45,15 @@ Points from the video that this plan uses:
   by H$_2$–He removes the red, for example WD J0039+3035 and WD J1403+4533.
 - **Pink and purple:** DQ white dwarfs lie *below* the locus because C$_2$ Swan bands
   remove the green. WD J1011+2845 (LHS 2229) is deep salmon pink, "likely the reddest
-  star known in terms of perceived colour". WD J1333+0016 is the pink star furthest
+  star known in terms of perceived color". WD J1333+0016 is the pink star furthest
   from the locus.
 - **20 pc sample** (paper Table 6, 151 stars with spectral types): median CCT
   $\approx6800$ K. On average, white dwarfs are white.
 
-### $D_{uv}$ of the published colours
+### $D_{uv}$ of the published colors
 
 Computed from the paper's $(x, y)$ against the Krystek (1985) Planckian locus; positive
-values lie above the locus, towards green:
+values lie above the locus, toward green:
 
 | Set | $D_{uv}$ |
 | --- | --- |
@@ -92,9 +92,9 @@ white dwarf near the cooling track looks the same.
 
 From each XP sampled spectrum, compute three things that do not depend on CMD position:
 
-1. **Chromaticity.** Fold the spectrum through the CIE 1931 2° colour-matching
+1. **Chromaticity.** Fold the spectrum through the CIE 1931 2° color-matching
    functions to get $(x, y)$, then convert to CIE 1960 $(u, v)$. Report the correlated
-   colour temperature (CCT) and $D_{uv}$, the signed distance from the Planckian locus.
+   color temperature (CCT) and $D_{uv}$, the signed distance from the Planckian locus.
    Positive $D_{uv}$ (above the locus) means green; negative means pink or purple.
    This reproduces the diagram from the video.
 2. **Blackbody residual.** Fit a scaled blackbody to the 400–950 nm range, weighted by
@@ -147,7 +147,7 @@ about one in the 20 pc sample, so a 1% footprint would hold none.
     failure.
 - Reference set: `scripts/hollands26_chromaticity.csv`, transcribed from paper Tables
   3–6. It has 238 rows: 15 IR-faint, 36 DQ, 36 DZ and the 151-star 20 pc sample, each
-  with published $(x, y)$, CCT and hex colour. The WD J names are positions at epoch
+  with published $(x, y)$, CCT and hex color. The WD J names are positions at epoch
   2000; matching at epoch 2016 recovered only 28 stars, while epoch 2000 gave a median
   separation of 0.05″. Cross-matched to DR4 at ≤1″ after moving DR4 positions to 2000
   (90″ cones for high proper-motion stars): **224/238 matched** (DQ 36/36, DZ 34/36,
@@ -175,7 +175,7 @@ Figures:
 
 - the CIE diagram with the locus and all white dwarfs;
 - $D_{uv}$ against CCT;
-- deficit width against CCT, coloured by the line tag;
+- deficit width against CCT, colored by the line tag;
 - positive controls highlighted on each plot;
 - contact sheets of candidate spectra.
 
@@ -191,7 +191,7 @@ features. 23-01 found that faint white dwarfs attract junk solutions. Apply thes
   and RP fluxes because DR4 has no `phot_bp_rp_excess_factor`;
 - RUWE $<1.4$;
 - `ipd_frac_multi_peak` $\leq2$;
-- no neighbour brighter than $G+3$ within 3″.
+- no neighbor brighter than $G+3$ within 3″.
 
 Report candidates that fail hygiene in a separate list. Do not drop them silently.
 
@@ -229,7 +229,7 @@ source_id and plotted, but they do not count in the volume statistics.
   within ±1500 K of 6800 K and a median $|D_{uv}|<0.005$.
 - **XP sees the green star:** support if WD J1330+6435 (if it has XP) has an XP
   $D_{uv}>+0.015$, above every 20 pc star, and a Na-tagged deficit at least 100 nm wide
-  centred within 30 nm of 589 nm. The paper calls its spectrum noisy, so report its XP
+  centerd within 30 nm of 589 nm. The paper calls its spectrum noisy, so report its XP
   S/N with the result.
 - **XP recovers the peculiar types:** support if at least 5 of the 7 must-recover stars
   that have XP rank in the top 2% of the anomaly score, and the DQs have
@@ -251,7 +251,7 @@ Verdicts below apply the criteria above, unchanged, to the first run (all S/N ra
 
 | Reading | Result | Verdict |
 | --- | --- | --- |
-| XP agrees with published colours | 137 stars within 20 pc: median $\lvert\Delta D_{uv}\rvert$ 0.0005; CCT $r=0.98$ | support |
+| XP agrees with published colors | 137 stars within 20 pc: median $\lvert\Delta D_{uv}\rvert$ 0.0005; CCT $r=0.98$ | support |
 | Population is white | median CCT 6235 K; median $\lvert D_{uv}\rvert$ 0.0019 | support |
 | XP sees the green star | WD J1330+6435: $D_{uv}=-0.004$ (published $+0.029$), no wide Na deficit, S/N 1.7 | cut |
 | Peculiar types recovered | 3 of 7 in the top 2%, one of them at S/N 1.6. Both pink DQs have $D_{uv}<-0.02$ | cut |
@@ -328,11 +328,11 @@ arXiv:2612.03817). What that means here:
 - No extinction correction is applied; stars are within 100 pc.
 
 **Test.** Flux deficit at Ca, Mg and Na compared with spectroscopic DA/DB/DC stars of the same
-red colour (600-640 vs 780-900 nm). Errors: photon noise with full covariance, the spread
+red color (600-640 vs 780-900 nm). Errors: photon noise with full covariance, the spread
 between four calibrations, and star-to-star scatter. *Metal-like* means at least 3 sigma in both
-385-440 nm and Ca I, with Ca I deeper than the C$_2$ bands. The rule was chosen on labelled stars.
+385-440 nm and Ca I, with Ca I deeper than the C$_2$ bands. The rule was chosen on labeled stars.
 
-- Labelled stars: 16 of 108 polluted stars pass, 5 of 761 ordinary stars pass. Most polluted
+- Labeled stars: 16 of 108 polluted stars pass, 5 of 761 ordinary stars pass. Most polluted
   white dwarfs have lines too weak for XP, so **a non-detection does not rule metals out**.
 - Scatter of z for ordinary stars is 0.6-0.9, so errors are slightly too large on average.
 - Changed after the first queue run: z for noisy stars was up to 3 times too large, because an
@@ -390,7 +390,7 @@ without merely rediscovering known objects.
    - the archival spectrum, if any, overplotted at XP resolution.
 
    Contact sheets hold 12 per page. The human verdict goes in `review_queue.csv`
-   (`real` / `artefact` / `unsure` + note).
+   (`real` / `artifact` / `unsure` + note).
 5. **Budget.** About 50 candidates in the first pass. After review, estimate precision
    (the fraction marked `real`) for each score bin and each $G$ bin, and use that to
    set thresholds before any larger run (for example, the 200 pc volume or DR4
@@ -400,6 +400,6 @@ without merely rediscovering known objects.
 
 - White-dwarf model-atmosphere fitting and abundances.
 - Proposing telescope time.
-- Resolved-disc rendering or limb darkening (part of the paper, not needed here).
+- Resolved-disk rendering or limb darkening (part of the paper, not needed here).
 - Handbook text (promote only if the readings support it).
 - RVS spectra (white dwarfs are too faint).

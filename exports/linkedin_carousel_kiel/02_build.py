@@ -107,11 +107,11 @@ def two():
 def three():
     fig = slide(3, "So what are\nthese stars?", "Checking them against facts the diagram doesn't show\npoints to poor fits in both shapes.")
     rows = ((0.435, BLOCK, (7500, 5800), (3.6, 2.4), "The red block", (
-                f"{pct(Z['block_near_plane'])} lie near the Milky Way's dusty\ndisc. For ordinary stars fitted at the\nsame temperature, it's {pct(Z['dwarf_near_plane'])}.",
+                f"{pct(Z['block_near_plane'])} lie near the Milky Way's dusty\ndisk. For ordinary stars fitted at the\nsame temperature, it's {pct(Z['dwarf_near_plane'])}.",
                 "Dust reddens starlight, so a dusty\nstar is easily given the wrong\ntemperature.")),
             (0.105, STREAK, (7400, 5800), (1.6, 0.7), "The blue streak", (
-                f"{pct(Z['streak_wd'])} are where white dwarfs sit by\ncolour and brightness: tiny, dense\nstars, labelled here as giants.",
-                f"Their colours vary widely, yet half\nwere fitted within {float(Z['streak_teff_iqr']):.0f} degrees of\neach other.")))
+                f"{pct(Z['streak_wd'])} are where white dwarfs sit by\ncolor and brightness: tiny, dense\nstars, labeled here as giants.",
+                f"Their colors vary widely, yet half\nwere fitted within {float(Z['streak_teff_iqr']):.0f} degrees of\neach other.")))
     for y, box, xl, yl, name, facts in rows:
         ax = kiel(fig, (0.07, y, 0.33, 0.255), "mh" if box is STREAK else "count", xlim=xl, ylim=yl)
         outline(ax, box)

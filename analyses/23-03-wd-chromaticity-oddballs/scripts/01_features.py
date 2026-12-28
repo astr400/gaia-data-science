@@ -5,11 +5,11 @@ Reads ``volume.parquet``, ``refs_matched.parquet`` and ``xp_coefficients.parquet
 (``00_fetch_wd100.py``). Converts coefficients to sampled, flux-calibrated spectra with
 GaiaXPy (``uv sync --group xp``; 336-1020 nm, 2 nm steps), then for every spectrum:
 
-1. **Chromaticity.** CIE 1931 2-degree XYZ from the spectrum (colour-matching functions:
+1. **Chromaticity.** CIE 1931 2-degree XYZ from the spectrum (color-matching functions:
    Wyman, Sloan & Shirley 2013, multi-lobe fit, 380-780 nm), then CIE 1960 (u, v), the
-   correlated colour temperature (nearest point on the Krystek 1985 Planckian locus,
+   correlated color temperature (nearest point on the Krystek 1985 Planckian locus,
    1000-15000 K) and ``duv``, the signed distance from the locus (positive = above, i.e.
-   towards green; negative = towards pink/purple).
+   toward green; negative = toward pink/purple).
 2. **Blackbody residual.** A scaled blackbody fitted over 400-950 nm with weights from the
    XP flux errors plus a 2% flux floor (``SYS_FLOOR``; stated, not tuned, so smooth model
    mismatch does not become infinite chi-square). Records chi2_nu, the integrated
@@ -19,7 +19,7 @@ GaiaXPy (``uv sync --group xp``; 336-1020 nm, 2 nm steps), then for every spectr
    the one with the largest equivalent width (``deficit_score``, nm) is kept, with its
    maximum depth, effective width (equivalent width / depth), centroid and line tag.
    Detection still depends on S/N; the width definition does not.
-3. **Coefficient-space anomaly.** BP+RP coefficients, normalised to unit length, projected
+3. **Coefficient-space anomaly.** BP+RP coefficients, normalized to unit length, projected
    on a PCA fitted to hygiene-passing volume stars; reconstruction error is the score. An
    isolation forest on the PCA scores is a cross-check (skipped if scikit-learn is absent).
 
@@ -28,7 +28,7 @@ CCT in the same S/N tier (``pct_*``); ``anomaly_max`` is their maximum. Tiers: `
 S/N >= 10 (the ranked list), ``B`` 5-10 (listed separately), ``C`` < 5 (not ranked). The
 PCA is fitted on tier A. The S/N limits were chosen after the first run, in which the
 top 50 had a median S/N of 0.7; they are not a pre-registered cut. Hygiene is reported as flags, never
-applied as a cut here. Not computed here: the "no brighter neighbour within 3 arcsec" test
+applied as a cut here. Not computed here: the "no brighter neighbor within 3 arcsec" test
 (needs a TAP query; belongs to ``03_review_queue.py``).
 
 Assumption to verify: ``rp/bp_relative_shrinking`` is flagged when *low* (below the
@@ -69,7 +69,7 @@ LOCUS_T = np.arange(1000.0, 15000.0 + 1, 5.0)
 BB_T = np.logspace(np.log10(2500.0), np.log10(40000.0), 160)
 CCT_EDGES = [0, 4000, 5000, 6000, 7500, 10000, 15000, np.inf]
 
-# (label, centre nm). Tags are the nearest label to the centroid, not identifications.
+# (label, center nm). Tags are the nearest label to the centroid, not identifications.
 # Dips wider than BALMER_MAX_NM never get a Balmer label: two C2 Swan bands blended by XP
 # have a centroid near 500 nm and would otherwise be called H-beta.
 BALMER_MAX_NM = 40.0
@@ -85,7 +85,7 @@ IPD_MAX = 2
 SNR_TIERS = {"A": (10.0, np.inf), "B": (5.0, 10.0)}  # below 5 (or no S/N): tier C, unranked
 
 
-# --- colour science -----------------------------------------------------------------------
+# --- color science -----------------------------------------------------------------------
 
 
 def _g(w, mu, s1, s2):
@@ -104,7 +104,7 @@ def cmf(w: np.ndarray) -> np.ndarray:
 
 
 def planck(w: np.ndarray, temp: np.ndarray) -> np.ndarray:
-    """Planck F_lambda shape (unnormalised), rows = temperatures, columns = wavelengths (nm)."""
+    """Planck F_lambda shape (unnormalized), rows = temperatures, columns = wavelengths (nm)."""
     t = np.atleast_1d(temp)[:, None]
     with np.errstate(over="ignore"):
         return w[None, :] ** -5 / np.expm1(C2 / (w[None, :] * t))
@@ -152,7 +152,7 @@ def cct_duv(x: np.ndarray, y: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.nd
 
 
 def selftest() -> dict:
-    """Numerical checks of the colour pipeline; raises AssertionError on failure."""
+    """Numerical checks of the color pipeline; raises AssertionError on failure."""
     flat = np.ones((1, len(WAVE)))
     x, y = xy_from_flux(flat)
     assert abs(x[0] - 1 / 3) < 0.01 and abs(y[0] - 1 / 3) < 0.01, ("equal-energy white", x, y)
@@ -393,7 +393,7 @@ def main() -> None:
         print("scikit-learn not installed; iforest_score left empty", flush=True)
 
     cct = df["xp_cct"].to_numpy()
-    # Past the 15000 K end of the locus, Duv is a distance to the endpoint, not a colour offset.
+    # Past the 15000 K end of the locus, Duv is a distance to the endpoint, not a color offset.
     signals = {"pct_duv": df["xp_duv"].abs().where(~df["cct_clipped"]).to_numpy(), "pct_deficit": df["deficit_score"].to_numpy(),
                "pct_pca": df["pca_err"].to_numpy()}
     for name, values in signals.items():

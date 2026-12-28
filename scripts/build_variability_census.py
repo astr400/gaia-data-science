@@ -230,7 +230,7 @@ def main() -> None:
                 """# Variability census (multi-class)
 
 Several DR4 `vari_*` tables joined to `gaia_source`. Classes **diverge** on the
-photometric CMD; periods (where published) are the specialised product that
+photometric CMD; periods (where published) are the specialized product that
 photometry alone cannot invent.
 
 | Family | Table | Period |

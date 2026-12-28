@@ -52,7 +52,7 @@ def _block_ridge_rms(frame, prefer: str, folds: np.ndarray) -> dict:
 
 
 def _peak_width(frame, colour_lo: float, colour_hi: float) -> float:
-    """FWHM of M_G histogram in a colour slice (proxy for ridge sharpness)."""
+    """FWHM of M_G histogram in a color slice (proxy for ridge sharpness)."""
     m = (
         (frame["bp_rp"] >= colour_lo)
         & (frame["bp_rp"] < colour_hi)

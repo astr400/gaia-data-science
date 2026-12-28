@@ -3,10 +3,10 @@
 
 Block (T_eff 6000-7300 K, log g 2.5-3.5): compared against GSP-Spec (RVS) for the
 same stars from the 12-01 cache (same 1% level-8 footprint), and against the
-GSP-Phot solutions of their CMD neighbours at low latitude.
+GSP-Phot solutions of their CMD neighbors at low latitude.
 
 Streak (log g 0.8-1.5, T_eff 6000-7200 K): CMD white dwarfs; GSP-Phot T_eff and
-log g against observed colour, to show the solution does not track the star.
+log g against observed color, to show the solution does not track the star.
 
 Writes figures and ``img/summary_globs.json``.
 """
@@ -100,14 +100,14 @@ def main() -> None:
                     linewidths=0, rasterized=True)
     _kiel(axes[1], "Same stars, GSP-Spec (RVS)")
     axes[1].set_ylabel("")
-    fig.text(0.5, -0.01, "Grey: all GSP-Spec stars in the footprint (GSP-Spec Kiel)", ha="center",
+    fig.text(0.5, -0.01, "Gray: all GSP-Spec stars in the footprint (GSP-Spec Kiel)", ha="center",
              fontsize=9, color="0.35")
     fig.tight_layout()
     fig.savefig(out / "block_vs_gspspec.png", dpi=160, bbox_inches="tight")
     plt.close(fig)
     figures.append("block_vs_gspspec.png")
 
-    # 2 — Block in context: its CMD neighbours mostly get cool-giant solutions.
+    # 2 — Block in context: its CMD neighbors mostly get cool-giant solutions.
     box = df[cmd_box]
     in_block = block[box.index]
     fig, axes = plt.subplots(1, 3, figsize=(18, 5.4))
@@ -149,7 +149,7 @@ def main() -> None:
     plt.close(fig)
     figures.append("block_cmd_context.png")
 
-    # 3 — Streak: GSP-Phot T_eff and log g do not follow white-dwarf colour.
+    # 3 — Streak: GSP-Phot T_eff and log g do not follow white-dwarf color.
     w = df[wd]
     fig, axes = plt.subplots(1, 2, figsize=(13, 5.0), sharex=True)
     for ax, col, label in ((axes[0], "teff_gspphot", r"GSP-Phot $T_{\mathrm{eff}}$ (K)"),

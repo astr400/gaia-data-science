@@ -34,7 +34,7 @@ Claim↔figure (see [`writeups/paper/STYLE.md`](../../../writeups/paper/STYLE.md
 
 - Caption names the experiment (e.g. equal-$N$ resample vs jackknife).
 - Raw-count axes state what zero and a bar at $1$ mean.
-- Engineered quantities (forced strata) are labelled as such.
+- Engineered quantities (forced strata) are labeled as such.
 
 ## Anti-patterns
 

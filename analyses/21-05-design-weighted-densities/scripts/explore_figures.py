@@ -41,7 +41,7 @@ def main() -> None:
 
     # Empirical completeness proxy: in overlapping nearby bins, ratio of
     # volume density to field density (clipped), transferred onto parent rows.
-    # Use coarse G × colour bins for stars with ϖ>10 (volume-complete regime).
+    # Use coarse G × color bins for stars with ϖ>10 (volume-complete regime).
     near_parent = parent.loc[parent["parallax"] > 10].copy()
     g_edges = np.arange(5, 18.1, 1.0)
     c_edges = np.array([-0.5, 0.5, 1.0, 1.5, 2.0, 2.5, 3.5])

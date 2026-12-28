@@ -25,7 +25,7 @@ Term / column & Meaning \\
 Volume limit & Hard $d<d_{\max}$ ($\parallax>\parallax_{\min}$) \\
 Local sphere & Volume sample inside $d<100\,\mathrm{pc}$ \\
 Malmquist selection & Bright stars visible over larger volumes \\
-\texttt{blended} & DR4 flag: BP/RP contaminated by a neighbour \\
+\texttt{blended} & DR4 flag: BP/RP contaminated by a neighbor \\
 WD--MS bridge & Faint red locus between WDs and M dwarfs \\
 \bottomrule
 \end{tabular}
@@ -59,7 +59,7 @@ sampling design governs statistical precision across distance regimes.
    or S/N ($\parallax/\sigma_{\parallax}\ge 50$)}
   {Completeness with a selection function that is not a luminosity function}
   {Volume vs magnitude $\MG$ histograms: total variation $0.85$
-   (refuse ``complete LF''; partners as labelled on
+   (refuse ``complete LF''; partners as labeled on
    Figure~\ref{fig:volume-mg-lf})}
 
 \paragraph{Gaia analysis}
@@ -107,11 +107,11 @@ $\texttt{blended}=\mathrm{false}$ removes $7{,}888$ crowded sources
 The removed sources look astrometrically poor, not only photometrically
 contaminated: $65\%$ lie at $\vert b\vert<10^\circ$ (vs $20\%$ of the rest),
 with median $\RUWE$ $13$ (vs $1.03$) and median $\poe$ $15$ (vs $668$). Crowded
-fields corrupt the parallax as well as the BP/RP colour, so many bridge
+fields corrupt the parallax as well as the BP/RP color, so many bridge
 objects are probably background stars scattered into the $100\,\mathrm{pc}$
 sphere by spurious parallaxes. One physical caveat remains essential: genuine
 unresolved \textbf{white-dwarf + M-dwarf binaries} (compact post-common-envelope
-systems) occupy that same intermediate region of colour--magnitude space and
+systems) occupy that same intermediate region of color--magnitude space and
 can survive the $\texttt{blended}=\mathrm{false}$ cut. Filtering on
 \texttt{blended} removes chance-alignment crowding blends rather than proving
 that every object between the two sequences is an artifact.

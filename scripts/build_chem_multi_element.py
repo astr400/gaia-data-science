@@ -162,7 +162,7 @@ def export_figures(frame, fig_dir) -> list[str]:
     plt.close(fig)
     figures.append(out3.name)
 
-    # CMD coloured by [Si/Fe] vs [Ni/Fe] — loci under different enrichment tracers.
+    # CMD colored by [Si/Fe] vs [Ni/Fe] — loci under different enrichment tracers.
     fig, axes = plt.subplots(1, 2, figsize=(12, 5.5))
     for ax, col, label, vmin, vmax, cmap in (
         (axes[0], si, r"$[\mathrm{Si/Fe}]$ (dex)", -0.3, 0.45, "viridis"),
@@ -303,7 +303,7 @@ enrichment channels **diverge**.
 
 1. Chemical planes $[X/\\mathrm{{Fe}}]$ vs $[\\mathrm{{M/H}}]$ for Mg, Si, Ni.
 2. Si vs Mg (α track) and Ni vs Mg (iron-peak diverge).
-3. CMD coloured by Si and Ni.
+3. CMD colored by Si and Ni.
 4. Handbook chapter `ch51_chemelem`.
 
 ## Out of scope

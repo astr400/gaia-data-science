@@ -5,8 +5,8 @@ Reads ``xp_features.parquet`` (written by ``01_xp_figures.py``). Fits logistic m
 streak membership among hot WDs (``streak_wd`` + ``hot_wd``, BP−RP < 0.7), all with G and
 G^2, and asks (criteria stated in ``plan.md`` before the run):
 
-- Q1: does Hβ depth add to (G + colour bins)? LR test + bootstrap interval on its coefficient.
-- Q2: does Hβ remove the colour dependence? Spread of colour-bin log-odds with vs without Hβ.
+- Q1: does Hβ depth add to (G + color bins)? LR test + bootstrap interval on its coefficient.
+- Q2: does Hβ remove the color dependence? Spread of color-bin log-odds with vs without Hβ.
 
 Sensitivity: S/N > 5, and Hα in place of Hβ. Writes ``img/balmer_streak_test.png`` and
 ``img/summary_balmer_test.json``.
@@ -53,7 +53,7 @@ def fit(x: np.ndarray, y: np.ndarray) -> tuple[LogisticRegression, float]:
 
 
 def colour_logodds(m: LogisticRegression, line: bool) -> np.ndarray:
-    """Log-odds of each colour bin relative to the bluest bin (which is 0)."""
+    """Log-odds of each color bin relative to the bluest bin (which is 0)."""
     c = m.coef_[0][2 : 2 + len(EDGES) - 2]
     return np.concatenate([[0.0], c])
 
@@ -122,8 +122,8 @@ def main() -> None:
         "main_Halpha": run(d, "Halpha", rng, boot=False),
     }
 
-    # Figure: (a) streak fraction vs Hβ depth in three colour ranges;
-    # (b) colour-bin log-odds with and without Hβ; (c) Hβ depth vs colour per group.
+    # Figure: (a) streak fraction vs Hβ depth in three color ranges;
+    # (b) color-bin log-odds with and without Hβ; (c) Hβ depth vs color per group.
     fig, axes = plt.subplots(1, 3, figsize=(16, 4.8))
     ax = axes[0]
     dbins = [-np.inf, 0.0, 0.1, 0.2, 0.3, 0.4, np.inf]
@@ -147,8 +147,8 @@ def main() -> None:
     r = res["main_Hbeta"]
     labels = ["<−0.30", "−0.30", "−0.15", "0.00", "0.15", "0.30", "0.45"]
     xs = np.arange(len(labels))
-    for key, band, c, lab, off in (("colour_logodds_without_line", "_lo_c_band", "0.35", "G + colour", -0.1),
-                                   ("colour_logodds_with_line", "_lo_ch_band", "#f47230", r"G + colour + H$\beta$", 0.1)):
+    for key, band, c, lab, off in (("colour_logodds_without_line", "_lo_c_band", "0.35", "G + color", -0.1),
+                                   ("colour_logodds_with_line", "_lo_ch_band", "#f47230", r"G + color + H$\beta$", 0.1)):
         v = np.array(r[key])
         lo, hi_ = r[band]
         ax.errorbar(xs + off, v, yerr=[v - lo, hi_ - v], fmt="o", color=c, capsize=2, ms=6, label=lab)
@@ -156,7 +156,7 @@ def main() -> None:
     ax.set_xticks(xs, labels)
     ax.set_xlabel("BP−RP bin (lower edge)")
     ax.set_ylabel("log-odds of streak vs bluest bin")
-    ax.set_title(f"(b) Colour effect, with/without Hβ  (shrink {r['q2_spread_shrink']:.0%})")
+    ax.set_title(f"(b) Color effect, with/without Hβ  (shrink {r['q2_spread_shrink']:.0%})")
     ax.legend(frameon=False, fontsize=8)
 
     ax = axes[2]
@@ -170,7 +170,7 @@ def main() -> None:
     ax.set_xticks(xs, labels)
     ax.set_xlabel("BP−RP bin (lower edge)")
     ax.set_ylabel(r"median H$\beta$ depth")
-    ax.set_title(r"(c) H$\beta$ depth vs colour")
+    ax.set_title(r"(c) H$\beta$ depth vs color")
     ax.legend(frameon=False, fontsize=8)
     fig.tight_layout()
     fig.savefig(out / "balmer_streak_test.png", dpi=160, bbox_inches="tight")

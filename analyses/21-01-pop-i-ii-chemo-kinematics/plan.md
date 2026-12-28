@@ -20,4 +20,4 @@ Join parent PM / $|b|$ / tangential-speed proxy; CMD overlay of metal-poor vs me
 
 ## Reading
 
-**Support** if the metal-poor side is kinematically hotter / higher $|b|$. **Cut** if the split is colour-only.
+**Support** if the metal-poor side is kinematically hotter / higher $|b|$. **Cut** if the split is color-only.

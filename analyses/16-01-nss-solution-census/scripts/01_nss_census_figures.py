@@ -194,7 +194,7 @@ def main() -> None:
     ax.set_xticks(xpos)
     ax.set_xticklabels(types, rotation=30, ha="right", fontsize=8)
     ax.set_ylabel("Fraction")
-    ax.set_title(rf"Teaching cap vs catalogue abundance (TV$={tv:.2f}$)")
+    ax.set_title(rf"Teaching cap vs catalog abundance (TV$={tv:.2f}$)")
     ax.legend(fontsize=8, frameon=False)
     out5 = fig_dir / "nss_capped_vs_abundance.png"
     fig.savefig(out5, dpi=160, bbox_inches="tight")

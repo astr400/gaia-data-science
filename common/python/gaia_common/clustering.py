@@ -561,7 +561,7 @@ def threshold_silhouette_grid(
 
 @dataclass(frozen=True)
 class RidgeTrack:
-    """Per-colour-bin modal $M_G$ track (CMD density ridge)."""
+    """Per-color-bin modal $M_G$ track (CMD density ridge)."""
 
     colour: np.ndarray
     absolute_g_mag: np.ndarray
@@ -593,7 +593,7 @@ def cmd_ridge_track(
     min_count: int = 15,
     prefer: str = "faint",
 ) -> RidgeTrack:
-    """Extract a CMD density ridge: modal $M_G$ in each colour bin.
+    """Extract a CMD density ridge: modal $M_G$ in each color bin.
 
     ``prefer="faint"`` picks the fainter mode when multimodal (MS under giants);
     ``prefer="bright"`` picks the brighter mode (giant/RC side of the field).
@@ -648,7 +648,7 @@ def cmd_ridge_track(
 
 
 def interpolate_ridge_mg(ridge: RidgeTrack, bp_rp: ArrayLike) -> np.ndarray:
-    """Interpolate ridge $M_G$ at given colours (NaN outside ridge span)."""
+    """Interpolate ridge $M_G$ at given colors (NaN outside ridge span)."""
     x = np.asarray(bp_rp, dtype=float)
     if len(ridge.colour) < 2:
         return np.full(x.shape, np.nan)
@@ -771,7 +771,7 @@ def find_residual_peaks(
     h = residual_hist
     if h.size == 0 or h.max() <= 0:
         return pd.DataFrame(columns=["bp_rp", "absolute_g_mag", "count"])
-    # Simple 8-neighbour peaks.
+    # Simple 8-neighbor peaks.
     from scipy.ndimage import maximum_filter
 
     local_max = maximum_filter(h, size=5) == h

@@ -37,7 +37,7 @@ def main() -> None:
 
     g = frame["phot_g_mean_mag"].astype(float)
     bp_rp = frame["bp_rp"].astype(float)
-    # Absolute Wesenheit: same distance modulus as M_G, reddening-free colour combo.
+    # Absolute Wesenheit: same distance modulus as M_G, reddening-free color combo.
     frame = frame.copy()
     frame["w_g_bprp"] = (
         g

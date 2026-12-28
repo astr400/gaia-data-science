@@ -16,7 +16,7 @@ Equal-target / capped counts from `16-01` (near-equal bars per `solution_type`).
 
 ## Second estimator
 
-Estimated catalogue mix $n_{\mathrm{total},t}/\sum n_{\mathrm{total}}$ and inverse-fraction weights on the cached rows. Compare RUWE$>1.4$ and period summaries under capped vs abundance-weighted views.
+Estimated catalog mix $n_{\mathrm{total},t}/\sum n_{\mathrm{total}}$ and inverse-fraction weights on the cached rows. Compare RUWE$>1.4$ and period summaries under capped vs abundance-weighted views.
 
 ## Data
 

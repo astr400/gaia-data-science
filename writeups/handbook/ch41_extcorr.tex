@@ -5,9 +5,9 @@
 Part~3 demonstrated that sightlines piercing the Galactic mid-plane appear
 systematically redder and more dispersed than high-latitude sightlines because
 interstellar dust dims and reddens starlight. To recover intrinsic stellar
-brightness and colour, \texttt{gaiadr4.gaia\_source} publishes per-star
+brightness and color, \texttt{gaiadr4.gaia\_source} publishes per-star
 estimates of $G$-band \textbf{extinction} ($A_G$, dimming in magnitudes) and
-\textbf{reddening} ($E(\BpRp)$, wavelength-selective colour excess;
+\textbf{reddening} ($E(\BpRp)$, wavelength-selective color excess;
 \citealt{Danielski2018}). Crucially, these columns are not read off an
 independent, purely empirical dust map: they are inferred jointly with stellar
 effective temperature, surface gravity, and metallicity from low-resolution
@@ -22,9 +22,9 @@ non-null extinction labels acts as an implicit sample selection filter.
 Term / column & Meaning \\
 \midrule
 $A_G$ / \texttt{ag} & Published extinction in $G$ (mag) \\
-$E(\BpRp)$ / \texttt{ebpminrp} & Published colour excess (mag) \\
+$E(\BpRp)$ / \texttt{ebpminrp} & Published color excess (mag) \\
 $M_{G,0}$ & Intrinsic absolute $G$: $\MG - A_G$ \\
-$(\BpRp)_0$ & Dereddened colour: $(\BpRp) - E(\BpRp)$ \\
+$(\BpRp)_0$ & Dereddened color: $(\BpRp) - E(\BpRp)$ \\
 Coupled dereddening & Joint inference of extinction + stellar params \\
 \bottomrule
 \end{tabular}
@@ -32,7 +32,7 @@ Coupled dereddening & Joint inference of extinction + stellar params \\
 
 \paragraph{Mathematics}
 
-Subtracting per-star extinction and colour excess shifts each star back along
+Subtracting per-star extinction and color excess shifts each star back along
 the reddening vector to its estimated intrinsic CMD coordinates:
 \begin{align*}
   M_{G,0} &= \MG - A_G,\\
@@ -63,7 +63,7 @@ photometry alone.
 
 Figure~\ref{fig:extcorr-cmd} contrasts the observed field CMD ($N=1{,}216{,}615$)
 side by side with the extinction-corrected diagram $(\BpRp)_0$ versus
-$M_{G,0}$. Subtracting catalogue $A_G$ and $E(\BpRp)$ collapses the
+$M_{G,0}$. Subtracting catalog $A_G$ and $E(\BpRp)$ collapses the
 dust-smeared mid-plane spread into a substantially narrower main sequence and
 produces a cleaner separation between the subgiant branch, red giant branch,
 and red clump than an independent dust screen would yield in the presence of
@@ -94,7 +94,7 @@ coupling alongside real Galactic dust structure.
 
 \paragraph{Key findings}
 \keyfindings{
-  \item Applying per-star catalogue $A_G$ and $E(\BpRp)$ corrections
+  \item Applying per-star catalog $A_G$ and $E(\BpRp)$ corrections
     ($N=1{,}216{,}615$, median $A_G\approx 0.55\,\mathrm{mag}$, 90th percentile
     $\approx 1.58\,\mathrm{mag}$) tightens the main sequence, red giant
     branch, and red clump relative to the observed CMD.

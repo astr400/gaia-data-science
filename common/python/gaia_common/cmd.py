@@ -1,4 +1,4 @@
-"""Colour–magnitude / HR helpers for Gaia photometry + parallax."""
+"""Color–magnitude / HR helpers for Gaia photometry + parallax."""
 
 from __future__ import annotations
 

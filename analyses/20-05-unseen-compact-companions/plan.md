@@ -26,7 +26,7 @@ rank by significance × period only as a soft priority score.
 ## Data
 
 `16-01-nss-solution-census` `nss_all_types.parquet` + `01-poc-hr-diagram`.
-No new TAP; no XRB / BH catalogue cross-match in this pass.
+No new TAP; no XRB / BH catalog cross-match in this pass.
 
 ## Reading
 

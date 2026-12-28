@@ -17,14 +17,14 @@ light curves, and radial-velocity spectra (RVS)---and \textbf{latent physical
 space}, the intrinsic properties astronomers seek to infer, such as distance
 ($d$), stellar mass ($M$), age, dust extinction ($A_V$), chemical metallicity
 ($[\mathrm{Fe/H}]$), binary mass ratio ($q$), and orbital period ($P$).
-Because catalogue columns are noisy measurements or model-dependent pipeline
+Because catalog columns are noisy measurements or model-dependent pipeline
 estimates rather than ground truth, Gaia's systematic quirks serve directly as
 the primary teaching vehicle.
 
-The spine is the observational \textbf{colour--magnitude diagram (CMD)}, which
+The spine is the observational \textbf{color--magnitude diagram (CMD)}, which
 plots \textbf{absolute magnitude} $\MG$ (intrinsic luminosity scaled to a
 standard $10\,\mathrm{pc}$ distance, with brighter stars upward) against
-optical colour $\BpRp$ (blue minus red passband flux, placing hotter stars to
+optical color $\BpRp$ (blue minus red passband flux, placing hotter stars to
 the left). Geometric \textbf{parallax} ($\parallax$, the apparent annual
 angular shift of a nearby star in milliarcseconds as Earth orbits the Sun)
 yields distance $d\approx 1000/\parallax_{\mathrm{mas}}$ and
@@ -38,7 +38,7 @@ logarithmic dimming offset between apparent and intrinsic brightness:
 Each numbered section follows six beats:
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
   \item \textbf{Concept} --- one physical idea and a simple known model.
-  \item \textbf{Terms \& DR4 columns} --- symbols and exact catalogue fields.
+  \item \textbf{Terms \& DR4 columns} --- symbols and exact catalog fields.
   \item \textbf{Mathematics} --- the ideal relation and its validity regime.
   \item \textbf{Sample Card} --- parent table, cuts, $N$ retained out of the
     full selection, how the rows were drawn, and known biases
@@ -63,7 +63,7 @@ Gaia DR4 opened on 2~December~2026, covering 66 months of mission observations
 (25~July~2014 -- 20~January~2020). Querying \texttt{gaiadr4.gaia\_source}
 already imposes an upstream selection: that table is the high-quality
 consolidated subset ($2{,}000{,}033{,}276$ sources with usable astrometry and
-photometry). The full processed catalogue lives in
+photometry). The full processed catalog lives in
 \texttt{all\_source\_astrometry} and \texttt{all\_source\_photometry}
 ($2.79\times 10^{9}$ total processed sources). Analyses here use
 \texttt{gaia\_source} subsamples.
@@ -84,14 +84,14 @@ an unordered \texttt{TOP}, which would return rows in archive
     $786{,}432$ pixels, $1\%$ sky, seed $20261205$). Each star has inclusion
     probability $p=n_{\mathrm{pix}}/N_{\mathrm{pix}}$; totals are estimated as
     $n/p$. The
-    draw is spatially clustered --- design variance is higher for localised
-    populations than for a pure catalogue permutation;
+    draw is spatially clustered --- design variance is higher for localized
+    populations than for a pure catalog permutation;
   \item \textbf{cone} --- a complete geometric cone (associations / clusters).
 \end{itemize}
-Catalogue \texttt{random\_index} is a natural permutation key, but contiguous
+Catalog \texttt{random\_index} is a natural permutation key, but contiguous
 windows of it are too slow on public TAP at these sizes. The HEALPix cluster
 draw is the working field parent used throughout --- a design choice with
-stated $p$ and spatial clustering, not a claim of catalogue-SRS purity.
+stated $p$ and spatial clustering, not a claim of catalog-SRS purity.
 Sample Cards quote retained $N$ and, when relevant, $\hat N=n/p$.
 
 \subsection*{Three uncertainty budgets}
@@ -101,7 +101,7 @@ Sample Cards quote retained $N$ and, when relevant, $\hat N=n/p$.
 Analysts routinely conflate three error budgets that this handbook keeps
 separate:
 \begin{enumerate}[leftmargin=1.4em,itemsep=0.25em]
-  \item \textbf{Per-source measurement error} --- catalogue
+  \item \textbf{Per-source measurement error} --- catalog
     $\sigma_{\parallax}$, $\sigma_G$, and related formal uncertainties.
   \item \textbf{Spatial / sampling variance} --- the HEALPix level-8
     jackknife of Section~1.1 (design variance of the cluster draw).
@@ -126,10 +126,10 @@ Symbol & Code / column & Meaning \\
 $\parallax$ & \texttt{parallax} & Geometric parallax (mas); annual angular shift \\
 $\poe$ & \texttt{parallax\_over\_error} & Parallax S/N \\
 $\Gmag$, $\MG$ & \texttt{phot\_g\_mean\_mag} & Apparent / absolute $G$ \\
-$\BpRp$ & \texttt{bp\_rp} & Gaia colour (mag); hot left on CMDs \\
+$\BpRp$ & \texttt{bp\_rp} & Gaia color (mag); hot left on CMDs \\
 $\distmod$ & --- & Distance modulus $5\log_{10}(d_{\mathrm{pc}})-5$ \\
 $\pmra$, $\pmdec$ & \texttt{pmra}, \texttt{pmdec} & Proper motion \\
-$\RUWE$ & \texttt{ruwe} & Renormalised Unit Weight Error; single-star
+$\RUWE$ & \texttt{ruwe} & Renormalized Unit Weight Error; single-star
   trajectory GOF ($\sim 1$ well behaved; $>1.4$ wobble/blend) \\
 \bottomrule
 \end{tabular}

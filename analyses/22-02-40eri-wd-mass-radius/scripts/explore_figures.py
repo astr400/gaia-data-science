@@ -82,7 +82,7 @@ def main() -> None:
 
     # A: brightest star in the cone.
     primary, sid_a = _row_by_g(cone["phot_g_mean_mag"].notna())
-    # B: hot/blue WD — often lacks usable Gaia parallax; identify by G and colour.
+    # B: hot/blue WD — often lacks usable Gaia parallax; identify by G and color.
     b_row, sid_b = _row_by_g(
         (cone["phot_g_mean_mag"] > 8.5)
         & (cone["phot_g_mean_mag"] < 11.0)

@@ -105,7 +105,7 @@ Remnants-edge sketch from the volume-limited sample ($\\varpi > 10\\,\\mathrm{ma
 | Symbol | Code name | Content |
 | --- | --- | --- |
 | $\\varpi$ | `parallax` | parallax (mas) |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 | $M_G$ | `absolute_g_mag` | absolute G |
 """
             ),
@@ -281,7 +281,7 @@ def build_moving_groups() -> None:
             md_cell(
                 """# Moving groups — kinematic clumps
 
-Local-volume proper motions as a **common-origin proxy**. A heuristic $(\\mu_\\alpha*,\\mu_\\delta,\\varpi)$ window highlights one clump — not a dynamical membership catalogue.
+Local-volume proper motions as a **common-origin proxy**. A heuristic $(\\mu_\\alpha*,\\mu_\\delta,\\varpi)$ window highlights one clump — not a dynamical membership catalog.
 
 | Symbol | Code name | Content |
 | --- | --- | --- |
@@ -397,7 +397,7 @@ WHERE 1 = CONTAINS(
     ].copy()
 
     # PMS sketch: ≥1 mag brighter than volume-limited field MS median at same
-    # colour. Truncate the empirical ridge at the local turnoff (BpRp>=0.65):
+    # color. Truncate the empirical ridge at the local turnoff (BpRp>=0.65):
     # blueward the d<100 pc sample lacks upper-MS stars and the bin median
     # falls onto the WD sequence, falsely flagging hot members as "above MS".
     vol = add_absolute_g_mag(load_sample(analysis_paths("03-volume-limited-cmd").sample_parquet_path))
@@ -436,7 +436,7 @@ WHERE 1 = CONTAINS(
         notes=(
             "Upper Sco cone 5° around (243, -23), TAP parallax 5–10 mas. "
             "Membership: 5.5<parallax<9, -30<pmra<5, -40<pmdec<-10. "
-            "PMS sketch: ≥1 mag brighter than volume-limited field MS median vs colour. Heuristic only."
+            "PMS sketch: ≥1 mag brighter than volume-limited field MS median vs color. Heuristic only."
         ),
     )
 
@@ -469,7 +469,7 @@ WHERE 1 = CONTAINS(
             md_cell(
                 """# Young association CMD — Upper Scorpius
 
-Cone around Upper Scorpius with a parallax + proper-motion membership window. Members ≥1 mag brighter than the local field MS median (same colour) sketch a **PMS locus** — Hayashi / Henyey vocabulary without isochrone fits.
+Cone around Upper Scorpius with a parallax + proper-motion membership window. Members ≥1 mag brighter than the local field MS median (same color) sketch a **PMS locus** — Hayashi / Henyey vocabulary without isochrone fits.
 
 | Symbol | Code name | Content |
 | --- | --- | --- |

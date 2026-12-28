@@ -93,7 +93,7 @@ def main() -> None:
         title=rf"Gaia DR4 field CMD ($N={n:,}$)",
     )
     annotate_cmd_ridges(ax)
-    # The colour bar ticks are star counts on a log scale, not log10 values.
+    # The color bar ticks are star counts on a log scale, not log10 values.
     fig.axes[-1].set_ylabel("stars per hex")
     fig.tight_layout()
     _save(fig, fig_dir / "cmd_density.png", paths.img_dir / "cmd_density.png")

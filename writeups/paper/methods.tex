@@ -12,25 +12,25 @@ Each pixel is one contiguous \texttt{source\_id} range, so the parent is
 fetched in full rather than truncated by a \texttt{TOP} clause.
 Server-side cuts require $\parallax>0$, $\parallax/\sigma_{\parallax}\ge 10$,
 BP and RP flux signal-to-noise $>10$, and non-null $G$ and $\BpRp$; a local
-cut then keeps colour uncertainty $\le 0.05\,\mathrm{mag}$, propagated from
-the BP and RP flux signal-to-noise. $\RUWE$ is not cut; it is analysed as a
+cut then keeps color uncertainty $\le 0.05\,\mathrm{mag}$, propagated from
+the BP and RP flux signal-to-noise. $\RUWE$ is not cut; it is analyzed as a
 flag.
 
 Three footprints appear in the figures:
 
 \begin{description}[style=nextline,leftmargin=1.2em]
   \item[Field parent]
-    $N=1{,}220{,}183$ after the colour-error cut (Figure~\ref{fig:field-cmd};
+    $N=1{,}220{,}183$ after the color-error cut (Figure~\ref{fig:field-cmd};
     jackknife SEs; graded cut stacks).
   \item[Equal-$N$ design draws]
     $N{=}40{,}000$ resamples of that parent pool under three draw designs,
     $50$ seeds each (Figures~\ref{fig:design-bars},~\ref{fig:design-cmds})
-    --- offline resamples, not independent catalogue fetches. Design effects
+    --- offline resamples, not independent catalog fetches. Design effects
     compare across-seed variance with simple random sampling of the same $N$.
   \item[Local volume]
     A complete all-sky fetch with the same cuts plus $\parallax>10\,\mathrm{mas}$
     ($d<100\,\mathrm{pc}$): $320{,}548$ sources pass the server-side cuts and
-    $N=273{,}042$ remain after the colour-uncertainty cut; $N=265{,}154$ after
+    $N=273{,}042$ remain after the color-uncertainty cut; $N=265{,}154$ after
     \texttt{blended = false} ($7{,}888$ removed)
     (Figures~\ref{fig:volume-cmd}--\ref{fig:volume-blended}).
 \end{description}
@@ -62,7 +62,7 @@ $\widehat{\mathrm{SE}}^2=\frac{K-1}{K}\sum_k
 $\hat\theta_{(k)}$. For a fraction $\hat p$ the design effect is
 $\mathrm{deff}=\widehat{\mathrm{SE}}^2/[\hat p(1-\hat p)/N]$, and the
 effective sample size is $N/\mathrm{deff}$ \citep{Kish1965}. Total variation
-between two normalised histograms $h$ and $g$ on the same
+between two normalized histograms $h$ and $g$ on the same
 $0.5\,\mathrm{mag}$ bins is $\mathrm{TV}=\tfrac12\sum_i\vert h_i-g_i\vert$,
 from $0$ (identical) to $1$ (disjoint).
 

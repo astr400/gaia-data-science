@@ -2,7 +2,7 @@
 """Audit the GSP-Phot Kiel diagram: which features are stars, which are the pipeline.
 
 Reads the 23-01 cache (``00_fetch_sample.py``) and writes figures + ``summary.json``
-to ``img/``. Three suspected artefacts from the 11-01 Kiel panel:
+to ``img/``. Three suspected artifacts from the 11-01 Kiel panel:
 
 1. a hard-edged block at T_eff ~ 6000-7300 K, log g ~ 2.5-3.5 (red, metal-rich);
 2. a short streak at log g ~ 1.1, T_eff ~ 6500 K (blue, very metal-poor);
@@ -135,7 +135,7 @@ def main() -> None:
     sc = axes[0].scatter(kiel["teff_gspphot"], kiel["logg_gspphot"], c=kiel["mh_gspphot"], s=4,
                          cmap="coolwarm", alpha=0.55, vmin=-1.0, vmax=0.5, rasterized=True,
                          linewidths=0)
-    _kiel_axes(axes[0], r"11-01 rendering: scatter coloured by $[\mathrm{M/H}]$")
+    _kiel_axes(axes[0], r"11-01 rendering: scatter colored by $[\mathrm{M/H}]$")
     fig.colorbar(sc, ax=axes[0], pad=0.02, label=r"$[\mathrm{M/H}]$ (dex)")
     mesh = _density(axes[1], kiel)
     _kiel_axes(axes[1], rf"Star counts per bin ($N={len(kiel):,}$)")
@@ -232,7 +232,7 @@ def main() -> None:
     _savefig(fig, out / "grid_edge_marginals.png")
     figures.append("grid_edge_marginals.png")
 
-    # 6 — Posterior width: the artefacts are where the fit is least constrained.
+    # 6 — Posterior width: the artifacts are where the fit is least constrained.
     fig, axes = plt.subplots(1, 2, figsize=(12.5, 5.5), sharey=True)
     m0 = _median_map(axes[0], kiel, "logg_width", cmap="viridis", vmin=0, vmax=0.6)
     _kiel_axes(axes[0], r"Median $\log g$ posterior width (84%−16%)")
@@ -247,7 +247,7 @@ def main() -> None:
     _savefig(fig, out / "kiel_posterior_width.png")
     figures.append("kiel_posterior_width.png")
 
-    # 7 — Cleaned Kiel: stated cuts, before vs after, coloured by median [M/H].
+    # 7 — Cleaned Kiel: stated cuts, before vs after, colored by median [M/H].
     cuts = {
         "not_cmd_white_dwarf": ~wd,
         f"a0_le_{A0_MAX}": df["azero_gspphot"] <= A0_MAX,

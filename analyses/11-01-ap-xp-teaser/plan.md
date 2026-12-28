@@ -14,7 +14,7 @@ Bridge the photometric CMD to GSP-Phot physical parameters ($T_{\mathrm{eff}}$, 
 ## Sections
 
 1. Load join; state that APs are model inferences.
-2. CMD coloured by $T_{\mathrm{eff}}$; Kiel diagram; CMD coloured by $[\mathrm{M/H}]$.
+2. CMD colored by $T_{\mathrm{eff}}$; Kiel diagram; CMD colored by $[\mathrm{M/H}]$.
 3. Notes: not a complete AP census; priors/models matter.
 
 ## Out of scope

@@ -19,7 +19,7 @@ giant/RC via `prefer="bright"`).
 
 ## Second view
 
-Hex density CMD with ridge tracks; jackknife of ridge $M_G$ at fixed colour
+Hex density CMD with ridge tracks; jackknife of ridge $M_G$ at fixed color
 bins across HEALPix blocks on the full 1% vs the prefix subsample.
 
 ## Data
@@ -28,6 +28,6 @@ bins across HEALPix blocks on the full 1% vs the prefix subsample.
 
 ## Reading
 
-**Support** if 1% reduces block rms of ridge $M_G$ (or sharpens colour-bin peak
+**Support** if 1% reduces block rms of ridge $M_G$ (or sharpens color-bin peak
 width) relative to the prefix. **Cut** if figures only redraw Part 2.1 with no
 design-variance diverge.

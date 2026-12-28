@@ -11,12 +11,12 @@ Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (
 | Paper | Tag | Why |
 | --- | --- | --- |
 | Górski et al. 2005 — HEALPix framework (`astro-ph/0409513`) | supports | Defines equal-area isolatitude pixels used in the Sample Card. |
-| Everall & Boubert 2022 — Gaia-verse V selection functions (`2111.04127`) | supports | Formal selection functions for Gaia astrometry subsamples; warns against uncorrected catalogue subsets. |
+| Everall & Boubert 2022 — Gaia-verse V selection functions (`2111.04127`) | supports | Formal selection functions for Gaia astrometry subsamples; warns against uncorrected catalog subsets. |
 | Castro-Ginard et al. 2023 — Estimating DR3 subsample selection functions (`2303.17738`) | supports | Multidimensional cuts reshape who enters a science sample. |
 | Rix et al. / related “Forward model of the Gaia DR3 selection function” (`2610.32551`) | nuance | Forward-model selection; DR3 proxy; useful Open-avenue language, not required in 1.1 prose. |
 | 1611.09190 — HEALPix density maps of Gaia-scale datasets | out of scope | Viz tooling, not survey design for TAP parents. |
 
-**Gaps.** Few papers describe *random pixel-cluster* parents as a TAP workaround; literature emphasises full selection functions. Handbook honesty about design variance is the right diverge.
+**Gaps.** Few papers describe *random pixel-cluster* parents as a TAP workaround; literature emphasizes full selection functions. Handbook honesty about design variance is the right diverge.
 
 **Cite actions.** **Add now:** Górski2005, Everall2022 (or CastroGinard2023). Prefer Everall2022 + Górski2005 for 1.1.
 
@@ -37,12 +37,12 @@ Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (
 
 ## 1.3 Photometric quality (`ch13_photometric_quality`)
 
-**Claims.** Graded colour-error / $\poe$ stacks = selection function; strict stack thins faint/red/giant ends; `blended` hygiene not a hard cut.
+**Claims.** Graded color-error / $\poe$ stacks = selection function; strict stack thins faint/red/giant ends; `blended` hygiene not a hard cut.
 
 | Paper | Tag | Why |
 | --- | --- | --- |
 | Everall & Boubert 2022 (`2111.04127`) | supports | Selection-function framing for Gaia science cuts. |
-| Yang et al. 2021 — Correction to Gaia EDR3 photometric colours (`2101.07409`) | nuance | Colour systematics; not the handbook’s cut-stack demo. |
+| Yang et al. 2021 — Correction to Gaia EDR3 photometric colors (`2101.07409`) | nuance | Color systematics; not the handbook’s cut-stack demo. |
 | Spatial uniformity / BP–RP checks (`2408.09779`) | nuance | Photometric uniformity; optional later. |
 
 **Gaps.** DR4 `blended` flag literature is thin in arXiv hits; keep hygiene language local to DR4 docs.
@@ -67,9 +67,9 @@ Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (
 
 | Paper | Tag | Why |
 | --- | --- | --- |
-| 2008.04684 — Modelling unresolved binaries of open clusters in CMD | supports | Photometric binary sequences / CMD residuals. |
+| 2008.04684 — Modeling unresolved binaries of open clusters in CMD | supports | Photometric binary sequences / CMD residuals. |
 | 2507.09622 — Millions of MS binaries from Gaia BP/RP | nuance | Spectra-driven binary census; beyond morphological boxes. |
-| Red-clump XP catalogues (`2608.28522`) | out of scope | Specialised RC samples, not field ridge pedagogy. |
+| Red-clump XP catalogs (`2608.28522`) | out of scope | Specialized RC samples, not field ridge pedagogy. |
 
 **Cite actions.** Optional later; 2.1 can stay morphology-first with cross-link to 2.2 literature.
 
@@ -79,8 +79,8 @@ Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (
 
 | Paper | Tag | Why |
 | --- | --- | --- |
-| Belokurov et al. 2020 — Unresolved stellar companions with Gaia DR2 (`2003.05467`) | supports | RUWE as unresolved-companion indicator; photocentre wobble. |
-| Castro-Ginard et al. 2024 — Gaia DR3 detectability of unresolved binaries (`2404.14127`) | supports | Characterises RUWE imprints of binarity; Penoyre/Belokurov coauthors. |
+| Belokurov et al. 2020 — Unresolved stellar companions with Gaia DR2 (`2003.05467`) | supports | RUWE as unresolved-companion indicator; photocenter wobble. |
+| Castro-Ginard et al. 2024 — Gaia DR3 detectability of unresolved binaries (`2404.14127`) | supports | Characterizes RUWE imprints of binarity; Penoyre/Belokurov coauthors. |
 | Penoyre et al. 2022 — Astrometric binaries in GCNS (`2202.06963`) | supports | Local RUWE/LUWE binary identification. |
 | Arenou et al. 2023 multiplicity teaser | supports | Already cited in Part V NSS; DR3 proxy for multiplicity products. |
 | 2511.02476 — Nominal thresholds / binary detectability extended mission | nuance | Future RUWE thresholds. |
@@ -106,7 +106,7 @@ Claims audited against live `writeups/handbook/ch11`–`ch14`, `ch21`–`ch23` (
 2. **RUWE ≠ photometry** — Belokurov2020; Castro-Ginard2024; Penoyre2022.
 3. **CMD morphology** — Babusiaux2018 (in refs).
 4. **Parallax → distance** — Bailer-Jones2015 + Lutz–Kelker + Lindegren ZP (latter two in refs).
-5. **Pixelisation** — Górski HEALPix.
+5. **Pixelization** — Górski HEALPix.
 
 ## Cite actions summary (this pass)
 

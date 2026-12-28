@@ -1,12 +1,12 @@
 ---
 name: gaia-hr-cmd
 description: >-
-  Builds Gaia colour–magnitude / HR diagrams from G, BP−RP, and parallax. Use
+  Builds Gaia color–magnitude / HR diagrams from G, BP−RP, and parallax. Use
   when computing absolute_g_mag, plotting M_G vs bp_rp, choosing CMD quality
   filters, or explaining selection bias on the main sequence and giants.
 ---
 
-# Gaia HR / colour–magnitude diagram
+# Gaia HR / color–magnitude diagram
 
 ## Absolute magnitude (SSOT)
 
@@ -27,7 +27,7 @@ Variables: `parallax`, `phot_g_mean_mag`, `absolute_g_mag` — never `pi`. Dista
 
 ## Quality filters
 
-`gaia_common.cmd_filters.apply_cmd_exploration_cuts` for interactive / exploration stacks. Stratified TAP cuts: [gaia-representative-sample](../gaia-representative-sample/SKILL.md). Plane vs high-$|b|$ colour shifts are in scope for extinction *sightlines*; full extinction-corrected CMDs stay out of scope unless requested.
+`gaia_common.cmd_filters.apply_cmd_exploration_cuts` for interactive / exploration stacks. Stratified TAP cuts: [gaia-representative-sample](../gaia-representative-sample/SKILL.md). Plane vs high-$|b|$ color shifts are in scope for extinction *sightlines*; full extinction-corrected CMDs stay out of scope unless requested.
 
 Handbook chapters that own dedicated figures:
 
@@ -53,4 +53,4 @@ Handbook chapters that own dedicated figures:
 
 ## Bias notes
 
-High $\varpi/\sigma_{\varpi}$ favours nearby stars; colour S/N cuts remove faint/red extremes. The CMD is **not** an unbiased luminosity function. Say so in every notebook Notes cell and in writeup Analysis sections.
+High $\varpi/\sigma_{\varpi}$ favors nearby stars; color S/N cuts remove faint/red extremes. The CMD is **not** an unbiased luminosity function. Say so in every notebook Notes cell and in writeup Analysis sections.

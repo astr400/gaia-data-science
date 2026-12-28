@@ -35,7 +35,7 @@ def _fit_mg_logp(logp: np.ndarray, mg: np.ndarray) -> tuple[float, float, float]
 def _fit_abl(logp: np.ndarray, g: np.ndarray, plx: np.ndarray, plx_err: np.ndarray) -> dict:
     """ABL-style: ϖ = 10^{0.2(a+b logP - G)} roughly → fit ϖ * 10^{0.2 G} = 10^{0.2(a+b logP)}.
 
-    Work in linearised form: y = ϖ * 10^{0.2 G}, log10 y = 0.2 (a + b logP),
+    Work in linearized form: y = ϖ * 10^{0.2 G}, log10 y = 0.2 (a + b logP),
     so fit log10(y) = A + B logP with weights from parallax S/N.
     """
     y = plx * 10 ** (0.2 * g)

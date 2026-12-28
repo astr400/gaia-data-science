@@ -46,7 +46,7 @@ def build_cmd_selection_bias() -> None:
     paths.img_dir.mkdir(parents=True, exist_ok=True)
     configure_plots()
 
-    # Rebuild from raw chunks without the POC local colour cut.
+    # Rebuild from raw chunks without the POC local color cut.
     chunk_paths = sorted(poc.chunks_dir.glob("chunk_*.parquet"))
     raw = pd.concat([pd.read_parquet(p) for p in chunk_paths], ignore_index=True)
     raw = raw.drop_duplicates(subset=["source_id"]).reset_index(drop=True)
@@ -103,7 +103,7 @@ def build_cmd_selection_bias() -> None:
         output_parquet=paths.cache_dir / "baseline_ref.parquet",
         frame=stacks["baseline"],
         queries=[{"source": "01-poc-hr-diagram chunks", "note": "reused stratified sample"}],
-        notes="Cut stacks on POC raw chunks: loose colour≤0.10; baseline colour≤0.05 & poe≥10; strict colour≤0.02 & poe≥20.",
+        notes="Cut stacks on POC raw chunks: loose color≤0.10; baseline color≤0.05 & poe≥10; strict color≤0.02 & poe≥20.",
     )
 
     write_notebook(
@@ -117,7 +117,7 @@ Compare quality-cut stacks on the stratified POC `gaia_source` sample family. Go
 | Symbol | Code name | Content |
 | --- | --- | --- |
 | $\\varpi$ | `parallax` | parallax (mas) |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 | $M_G$ | `absolute_g_mag` | absolute G |
 
 **Notes**
@@ -190,7 +190,7 @@ display(loss)
 display(Markdown(
     "**Notes**\\n\\n"
     "- Strict cuts preferentially remove faint/red stars (lower S/N) and thin the giant end.\\n"
-    "- Server-side POC fetch already required $\\varpi/\\sigma_\\varpi\\ge 10$; \"loose\" here mainly relaxes the local colour-error cut.\\n"
+    "- Server-side POC fetch already required $\\varpi/\\sigma_\\varpi\\ge 10$; \"loose\" here mainly relaxes the local color-error cut.\\n"
     "- Do not read these fractions as a luminosity function."
 ))
 """
@@ -250,7 +250,7 @@ WHERE parallax > 10
             f"POC cache alone had only {n_poc_vol} such stars; dedicated "
             f"{fetched.sampling_mode} fetch of the full "
             f"{fetched.n_total:,}-star selection "
-            f"(retained {len(sample):,} after local colour cut)."
+            f"(retained {len(sample):,} after local color cut)."
         ),
     )
 
@@ -287,7 +287,7 @@ Local volume view: $\\varpi > 10\\,\\mathrm{mas}$ ($d < 100\\,\\mathrm{pc}$) wit
 | --- | --- | --- |
 | $\\varpi$ | `parallax` | parallax (mas) |
 | $M_G$ | `absolute_g_mag` | absolute G |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 
 **Notes**
 
@@ -340,7 +340,7 @@ display(Markdown(
     "- Volume cut removes distant luminous giants that dominate a magnitude-limited CMD.\\n"
     "- Nearby M dwarfs become relatively more visible.\\n"
     "- Sampling: every $\\\\varpi>10$ mas star inside a random HEALPix pixel sample (manifest records the window fraction and the full-selection count).\\n"
-    "- Residual bias: $\\varpi/\\sigma_\\varpi$ and colour S/N cuts still favour cleaner photometry."
+    "- Residual bias: $\\varpi/\\sigma_\\varpi$ and color S/N cuts still favor cleaner photometry."
 ))
 """
             ),
@@ -405,9 +405,9 @@ Split the POC sample at RUWE = 1.4. High RUWE is an **observational proxy** for 
 
 | Symbol | Code name | Content |
 | --- | --- | --- |
-| RUWE | `ruwe` | renormalised unit weight error |
+| RUWE | `ruwe` | renormalized unit weight error |
 | $M_G$ | `absolute_g_mag` | absolute G |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 """
             ),
             code_cell(
@@ -513,7 +513,7 @@ def build_extinction_sightlines() -> None:
     ax.hist(pole["bp_rp"], bins=60, range=(-0.5, 4), histtype="step", density=True, label="|b|>50", lw=1.8)
     ax.set_xlabel(r"$BP-RP$ (mag)")
     ax.set_ylabel("density")
-    ax.set_title("Colour distributions")
+    ax.set_title("Color distributions")
     ax.legend()
     fig.tight_layout()
     fig.savefig(paths.img_dir / "colour_hist_plane_vs_pole.png", dpi=150)
@@ -530,7 +530,7 @@ Galactic plane ($|b|<10^\\circ$) versus high latitude ($|b|>50^\\circ$) CMDs fro
 | Symbol | Code name | Content |
 | --- | --- | --- |
 | $b$ | `b` | Galactic latitude (deg) |
-| $BP-RP$ | `bp_rp` | colour |
+| $BP-RP$ | `bp_rp` | color |
 | $M_G$ | `absolute_g_mag` | absolute G |
 """
             ),
@@ -557,7 +557,7 @@ display(Markdown(
 ))
 """
             ),
-            md_cell("# 1. CMD and colour shift"),
+            md_cell("# 1. CMD and color shift"),
             code_cell(
                 """fig, axes = plt.subplots(1, 2, figsize=(12, 5.5), sharex=True, sharey=True)
 plot_cmd(plane["bp_rp"], plane["absolute_g_mag"], ax=axes[0], gridsize=60, title=f"Plane (N={len(plane):,})")

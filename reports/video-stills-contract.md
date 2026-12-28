@@ -33,7 +33,7 @@ Optional per-scene field `still_kind` (default `cmd_hexbin`):
 
 | Kind | When |
 | --- | --- |
-| `cmd_hexbin` | Density CMD / colour–magnitude |
+| `cmd_hexbin` | Density CMD / color–magnitude |
 | `sky` | Sky footprint / healpix / latitude maps |
 | `histogram` | 1-D distributions |
 | `kiel` | \(T_{\mathrm{eff}}\)–\(\log g\) (Phot / Spec) |

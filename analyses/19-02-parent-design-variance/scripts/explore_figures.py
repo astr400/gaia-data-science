@@ -297,7 +297,7 @@ def main() -> None:
         "verdict": verdict,
         "note": (
             "Draws are equal-N resamples of the HEALPix cluster parent, not independent "
-            "catalogue fetches. latitude_strata fixes the plane fraction at 0.25 by construction. "
+            "catalog fetches. latitude_strata fixes the plane fraction at 0.25 by construction. "
             "Hyades-like counts are Poisson with mean ~1 per draw and are not a design diagnostic."
         ),
     }

@@ -10,7 +10,7 @@ Selection uses Gaia quantities only (hygiene-passing volume stars):
    budget. Percentiles are capped by bin size, so a global cut would miss small bins.
 
 Tier A (S/N >= 10) and tier B (S/N 5-10) are separate lists. Published classifications are
-looked up afterwards; they set the review order and never the selection:
+looked up afterward; they set the review order and never the selection:
 
 - spectroscopic types: O'Brien+2024 (40 pc) and the Hollands+2026 reference table;
 - archival spectra: SDSS DR18 only (SkyServer). DESI and LAMOST are NOT checked. The SDSS
@@ -57,7 +57,7 @@ CCT_EDGES = [0, 4000, 5000, 6000, 7500, 10000, 15000, np.inf]
 G_EDGES = [0, 17.0, 18.5, np.inf]
 FAMILY = {"NaD": "Na", "CaI": "Ca", "CaHK": "Ca", "C2_470": "C2", "C2_563": "C2", "C2/Mg_517": "C2",
           "Halpha": "H", "Hbeta": "H", "Hgamma": "H", "untagged": "untagged"}
-ABOVE_SEQUENCE_MAG = 1.0  # flag: this much brighter than the sequence at the same colour
+ABOVE_SEQUENCE_MAG = 1.0  # flag: this much brighter than the sequence at the same color
 
 VIZIER_SERVER = "vizier.cfa.harvard.edu"  # CDS was down on 2026-12-28
 CATALOGUES = {"obrien24": ("J/MNRAS/527/8687/tablea1", "SpType"),
@@ -299,8 +299,8 @@ def main() -> None:
         queue["sdss18"] = sdss.result()
     queue["novelty"] = queue.apply(novelty, axis=1)
     queue["flags"] = [
-        ", ".join(name for name, on in [("above sequence", a > ABOVE_SEQUENCE_MAG), ("neighbour < 3\"", n > 0),
-                                        ("neighbour not checked", np.isnan(n)), ("CCT off scale", c),
+        ", ".join(name for name, on in [("above sequence", a > ABOVE_SEQUENCE_MAG), ("neighbor < 3\"", n > 0),
+                                        ("neighbor not checked", np.isnan(n)), ("CCT off scale", c),
                                         ("M-dwarf-like spectrum", q > 1)] if on)
         for a, n, c, q in zip(queue["mag_above_sequence"], queue["n_neighbour"], queue["cct_clipped"], queue["red_ratio"])]
 
@@ -339,8 +339,8 @@ def main() -> None:
             draw_sheet(rows.iloc[lo : lo + 12], bg, spec, paths.img_dir / f"review_sheet_{tier}_{page:02d}.png")
 
     print(queue.groupby(["snr_tier", "novelty"]).size().to_string())
-    print("catalogues not checked:", {k: int((queue[k] == "not checked").sum()) for k in LOOKUPS},
-          "| neighbours not checked:", int(queue["n_neighbour"].isna().sum()), "| failed hygiene list:", len(bad))
+    print("catalogs not checked:", {k: int((queue[k] == "not checked").sum()) for k in LOOKUPS},
+          "| neighbors not checked:", int(queue["n_neighbour"].isna().sum()), "| failed hygiene list:", len(bad))
     print("SDSS spectra:", int((~queue["sdss18"].isin(["", "not checked"])).sum()),
           "| V24:", queue["vincent24"].value_counts().to_dict())
 

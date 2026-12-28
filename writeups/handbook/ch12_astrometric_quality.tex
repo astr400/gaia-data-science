@@ -5,7 +5,7 @@
 Luminosity is distance-independent brightness. Combining apparent $G$ with
 geometric parallax yields $\MG$. Noisy or non-positive parallaxes make $\MG$
 untrustworthy --- the first divergence before population science. Elevated
-$\RUWE$ (Renormalised Unit Weight Error) and, when used, parallax zero-point
+$\RUWE$ (Renormalized Unit Weight Error) and, when used, parallax zero-point
 offsets further bound the ideal inverse-parallax model.
 
 \paragraph{Terms \& DR4 columns}
@@ -54,15 +54,15 @@ alternative is Astrometry-Based Luminosity
   \label{eq:abl}
 \end{equation}
 which keeps the working quantity proportional to $\parallax$ rather than
-cutting hard on $\poe$ for population statistics. $\RUWE$ is normalised so a
+cutting hard on $\poe$ for population statistics. $\RUWE$ is normalized so a
 well-behaved single star scatters around~$1$ \citep{Lindegren2018};
-elevated values ($\RUWE>1.4$) flag unmodelled photocenter wobble from an
+elevated values ($\RUWE>1.4$) flag unmodeled photocenter wobble from an
 unresolved companion or blend.
 
 \samplecard
   {Local HQ \texttt{gaia\_source} draw (Section~1.1 parent)}
   {$\parallax>0$, $\poe\ge 10$ (baseline); RUWE examined later as a proxy}
-  {Same parent after astrometric floors ($N=1{,}220{,}183$ after colour-error cut)}
+  {Same parent after astrometric floors ($N=1{,}220{,}183$ after color-error cut)}
   {Inverse-parallax bias grows as $\poe$ falls; zero-point not corrected here}
 
 \paragraph{Gaia analysis}
@@ -71,10 +71,10 @@ All later absolute-magnitude figures use equation~\eqref{eq:mg-parallax}
 under the baseline $\poe\ge 10$ floor. That cut is the first selection
 function on the CMD: stars with noisy parallaxes never enter $\MG$ space, so
 faint or distant objects are preferentially removed before any photometric
-stack. Section~1.3 then grades colour-error and $\poe$ together on the same
+stack. Section~1.3 then grades color-error and $\poe$ together on the same
 parent (Figure~\ref{fig:selection-stacks}): raising $\poe$ from 10 to 20 in
 the strict stack thins the faint main sequence and distant giants alongside
-the colour cut --- the diagram shows who survives inverse-parallax, not a
+the color cut --- the diagram shows who survives inverse-parallax, not a
 reweighted sky. Section~2.2 splits the survivors on $\RUWE$ without treating
 that proxy as a mass ratio. Part~5 pulsators deliberately relax to
 $\poe\ge 5$; the distance modulus there carries the Lutz--Kelker and

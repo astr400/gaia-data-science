@@ -19,7 +19,7 @@ from gaia_common.plotting import configure_plots, plot_cmd
 from gaia_common.sample import load_sample
 
 PEDAGOGY_N = 801
-WIDTH_MIN_SUPPORT = 0.15  # mag; measurable track width in colour bins
+WIDTH_MIN_SUPPORT = 0.15  # mag; measurable track width in color bins
 
 
 def wd_mask(frame: pd.DataFrame) -> pd.Series:
@@ -44,7 +44,7 @@ def main() -> None:
     wd = vol.loc[wd_mask(vol)].copy()
     n_wd = len(wd)
 
-    # Rolling colour-bin median and IQR width along the cooling track.
+    # Rolling color-bin median and IQR width along the cooling track.
     bins = np.linspace(-0.3, 1.0, 14)
     wd = wd.assign(cbin=pd.cut(wd["bp_rp"], bins))
     stats = wd.groupby("cbin", observed=True)["absolute_g_mag"].agg(
@@ -53,7 +53,7 @@ def main() -> None:
     stats["width"] = stats["q75"] - stats["q25"]
     centers = np.array([(iv.left + iv.right) / 2 for iv in stats.index])
     mean_width = float(stats.loc[stats["n"] >= 30, "width"].mean()) if (stats["n"] >= 30).any() else float("nan")
-    # Pile-up: local max in colour histogram relative to neighbours.
+    # Pile-up: local max in color histogram relative to neighbors.
     hist_n = stats["n"].to_numpy(dtype=float)
     pile_up = False
     if len(hist_n) >= 3:
@@ -126,7 +126,7 @@ def main() -> None:
     ax.bar(centers, stats["n"].to_numpy(), width=0.08, color="C1", alpha=0.85)
     ax.set_xlabel(r"$BP-RP$")
     ax.set_ylabel("WD count")
-    ax.set_title("Cooling-track colour occupancy")
+    ax.set_title("Cooling-track color occupancy")
     fig.tight_layout()
     fig.savefig(paths.img_dir / "wd_colour_occupancy.png", dpi=160)
     plt.close(fig)

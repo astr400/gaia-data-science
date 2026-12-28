@@ -1,6 +1,6 @@
 # Course-concept Gaia roadmap
 
-This roadmap organises a **dual mission**: astrophysics fundamentals Gaia can
+This roadmap organizes a **dual mission**: astrophysics fundamentals Gaia can
 test, and proper data science (stated selection, reproducible samples, honest
 estimator comparison). Sibling [astro-study](https://github.com/astr400/astro-study)
 supplies physics language; analyses here demonstrate both on DR4 samples.
@@ -96,7 +96,7 @@ Each theme lists driving questions, Gaia levers, course vocabulary pointers, a p
 
 ### Part III — Galactic context & benchmarks
 
-**Extinction / ISM.** Plane vs high-latitude sightlines; colour excess and missing blue stars.
+**Extinction / ISM.** Plane vs high-latitude sightlines; color excess and missing blue stars.
 
 **Course language.** Week 11 $A_\lambda$, $E(B-V)$ — observational counterpart.
 
@@ -124,7 +124,7 @@ Each theme lists driving questions, Gaia levers, course vocabulary pointers, a p
 Pedagogy through-line (writeup + analyses): **observe → diverge → correct /
 error**. Phases build that arc — Phase~1 observes the CMD and names selection
 divergence; Phase~2 isolates populations where the field diverges; Phase~3–4
-apply specialised DR4 products as corrections or alternate estimators (NSS vs
+apply specialized DR4 products as corrections or alternate estimators (NSS vs
 RUWE; $A_G$; GSP-Phot labels and distance vs $1000/\varpi$). See
 [`STYLE.md`](../STYLE.md) and `writeups/handbook/frontmatter.tex`.
 
@@ -137,7 +137,7 @@ Reuse [`gaia_common`](../common/python/gaia_common/) sampling and CMD helpers; n
 | 1 | `02-02-cmd-selection-bias` | complete | Same sample family as the POC; compare strict vs loose cuts → Part I quality chapters |
 | 2 | `03-volume-limited-cmd` | complete | $d < 100\,\mathrm{pc}$ ($\varpi > 10\,\mathrm{mas}$); contrast with POC → `ch23_volume_bias` |
 | 3 | `05-ruwe-binary-cmd` | complete | High vs low RUWE on the CMD; unresolved binaries / blends → `ch22_binaries` |
-| 4 | `06-extinction-sightlines` | complete | Galactic plane vs high latitude; dust as colour/magnitude shift → `ch31_dust` |
+| 4 | `06-extinction-sightlines` | complete | Galactic plane vs high latitude; dust as color/magnitude shift → `ch31_dust` |
 | 5 | `07-open-cluster-cmd` | complete | Pleiades CMD; didactic isochrone overlays (not $\chi^2$ fits) → `ch32_clusters` |
 
 ### Phase 2 — complete (`gaia_source` stretch)
@@ -293,7 +293,7 @@ Full XP / RVS **coefficient** spectra and epoch light curves via DataLink (endpo
 ## Out of scope
 
 - Atmospheres, line radiative transfer, and running new MESA grids (astro-study Weeks 4–7 style; exploration `18-04` only reuses existing tracks).
-- Wholesale catalogue downloads (~400 TB release scale).
+- Wholesale catalog downloads (~400 TB release scale).
 - Claiming a true mass–luminosity relation from Gaia photometry alone.
 - Modifying the astro-study or astro-psets repositories from tasks here.
 
@@ -304,4 +304,4 @@ Check [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) b
 - Quality cuts bias every CMD toward brighter, nearby, better-measured stars; say so in every notebook.
 - Course week numbers are vocabulary pointers only — do not schedule analyses to match the syllabus calendar.
 - Prefer density CMDs for $N \gtrsim 10^5$; hot/blue left; bright $M_G$ up (`invert_yaxis`).
-- Parallax in code is `parallax` (never `pi`); absolute magnitude is `absolute_g_mag`; colour is `bp_rp`.
+- Parallax in code is `parallax` (never `pi`); absolute magnitude is `absolute_g_mag`; color is `bp_rp`.

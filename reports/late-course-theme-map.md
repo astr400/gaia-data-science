@@ -34,7 +34,7 @@ What **1% newly helps:** denser field ridges, rarer luminous-end bins, shared-fo
 | Id | Week → handbook | Baseline | Second view | Verdict |
 | --- | --- | --- | --- | --- |
 | `20-01-field-evolutionary-ridges` | W13 → 2.1 | Part 2.1 ridge / box labels | denser hex CMD + block jackknife vs 1 400-pixel prefix | **support** |
-| `20-02-pms-hayashi-henyey` | W12 → 3.4 | ΔM_G ≥ 1 mag above field MS ridge | colour-binned PMS vs Hayashi/Henyey MESA envelopes | **support** |
+| `20-02-pms-hayashi-henyey` | W12 → 3.4 | ΔM_G ≥ 1 mag above field MS ridge | color-binned PMS vs Hayashi/Henyey MESA envelopes | **support** |
 | `20-03-wd-cooling-structure` | W16 → 3.3 | polygonal WD box | cooling-track density / IQR width | **support** |
 | `20-04-luminous-envelope` | W15 → 5.1 / retired high-mass | M_G < 0 luminous cut | plane concentration + variability + RUWE/NSS | **support** |
 | `20-05-unseen-compact-companions` | W16 → 2.2 / 5.3 | Part 5.3 RUWE-by-type | Orbital/SB candidate class; no BH labels | **support** |
@@ -43,7 +43,7 @@ What **1% newly helps:** denser field ridges, rarer luminous-end bins, shared-fo
 
 | Module | Key numbers | Note |
 | --- | --- | --- |
-| `20-01` | N=1 220 183 vs prefix 219 086; block ridge rms ratio ≈0.20 | 1% sharply stabilises MS ridge vs 0.178% prefix |
+| `20-01` | N=1 220 183 vs prefix 219 086; block ridge rms ratio ≈0.20 | 1% sharply stabilizes MS ridge vs 0.178% prefix |
 | `20-02` | N_PMS=1 302; median ΔM_G ≈2.38 vs field ≈0.78 | PMS strip clearly above field; MESA Hayashi/Henyey panels reused |
 | `20-03` | N_WD=10 877; mean IQR width ≈0.46 mag | Track width resolvable well beyond pedagogy N≈801 |
 | `20-04` | N_lum=17 548; plane ratio ≈1.32; NSS enrich ≈2.11 | Structured (plane + binaries); still avoid stellar-mass language |

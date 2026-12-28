@@ -88,7 +88,7 @@ def export_figures(frame, fig_dir) -> list[str]:
     axes[1].set_ylabel(r"$\log g$ (cgs)")
     axes[1].set_xlim(7500, 3500)
     axes[1].set_ylim(5.5, 0.0)
-    axes[1].set_title(r"Kiel diagram coloured by $[\alpha/\mathrm{Fe}]$")
+    axes[1].set_title(r"Kiel diagram colored by $[\alpha/\mathrm{Fe}]$")
     cb2 = fig.colorbar(sc2, ax=axes[1], pad=0.02)
     cb2.set_label(r"$[\alpha/\mathrm{Fe}]$ (dex)")
     fig.tight_layout()
@@ -236,7 +236,7 @@ display(Markdown(f"Joined sample **{{len(frame):,}}** stars with both Spec and P
             ),
             md_cell(
                 "# 1. Observe — Spec CMD and Kiel\n\n"
-                "Colour the photometric CMD by Spec metallicity; Kiel by "
+                "Color the photometric CMD by Spec metallicity; Kiel by "
                 "$[\\alpha/\\mathrm{Fe}]$."
             ),
             code_cell(

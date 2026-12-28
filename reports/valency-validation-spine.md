@@ -27,7 +27,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | HEALPix cluster + cuts → usable parent $N=1{,}220{,}183$ | Everall2022 (`2111.04127`); SF toolbox (`2111.04126`) | `selection_artifact` | Parent $N$ is a design choice; literature validates *stating* selection, not this $K=7864$ ($1\%$ sky) draw. |
-| Jackknife SE: $\|b\|<10^\circ$ $0.454\pm0.009$ vs RUWE$>1.4$ $0.0265\pm0.0002$ | RascalC jackknife (`1904.11070`); Gaia SF forward models | `candidate_novelty` | Jackknife covariance is standard in large-scale structure; **no twin** found for HEALPix-*cluster* parent contrasting localised vs near-isotropic flags. |
+| Jackknife SE: $\|b\|<10^\circ$ $0.454\pm0.009$ vs RUWE$>1.4$ $0.0265\pm0.0002$ | RascalC jackknife (`1904.11070`); Gaia SF forward models | `candidate_novelty` | Jackknife covariance is standard in large-scale structure; **no twin** found for HEALPix-*cluster* parent contrasting localized vs near-isotropic flags. |
 | Malmquist / volume bias remain | Classic selection; Gaia SF papers | `historic_confirm` | Long-established magnitude / S/N preference for nearby bright stars. |
 
 ### 1.2 Astrometric quality
@@ -44,14 +44,14 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | --- | --- | --- | --- |
 | Graded stacks thin faint red / distant giants first | Everall2022; subsample SF (`2303.17738`) | `historic_confirm` | Selection-function thinning of CMD ends is expected and published. |
 | Strict $N$: $226{,}453\to 109{,}535$ | — | `selection_artifact` | Hard number is sample-specific; direction matches SF literature. |
-| DR4 `blended` as hygiene (applied in §2.3) | WD–MS XP binary catalogues (`2501.14494`, `2505.15895`) | `consistent_nuance` | Crowding / BP–RP excess contaminants known; **DR4 `blended` flag demo** is release-specific. |
+| DR4 `blended` as hygiene (applied in §2.3) | WD–MS XP binary catalogs (`2501.14494`, `2505.15895`) | `consistent_nuance` | Crowding / BP–RP excess contaminants known; **DR4 `blended` flag demo** is release-specific. |
 
 ### 1.4 / 2.1 Clean CMD & sequences
 
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | Field density CMD shows MS, giants, RC, sparse WD | Babusiaux2018 (`1804.09378`) | `historic_confirm` | Archetypal Gaia observational HR diagram. |
-| Residual density → $35{,}683$ above single-star ridge | Binary-sequence CMD modelling (`2008.04684`); Belokurov RUWE | `consistent_nuance` | Binary / blend excess above MS is historic; residual-count metric is sample-specific. |
+| Residual density → $35{,}683$ above single-star ridge | Binary-sequence CMD modeling (`2008.04684`); Belokurov RUWE | `consistent_nuance` | Binary / blend excess above MS is historic; residual-count metric is sample-specific. |
 | Morphological boxes ≠ spectral types | Babusiaux2018 | `historic_confirm` | Explicit in Gaia HRD practice. |
 
 ### 2.2 Binaries / RUWE
@@ -67,7 +67,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | Dedicated $d<100\,\mathrm{pc}$ vs field parent answer different questions | Truncated LFs (`1712.07937`); WD space-density SF (`2106.07653`); Everall2022 | `historic_confirm` | Volume vs magnitude-limited diverge is classic. |
-| `blended=false` removes faint red WD–MS bridge ($N=7{,}888$ blended) | WD–MS binary / XP catalogues | `candidate_novelty` | Contaminant bridge conceptually known; **DR4 `blended` on the complete $100\,\mathrm{pc}$ sphere** is design-specific pedagogy. |
+| `blended=false` removes faint red WD–MS bridge ($N=7{,}888$ blended) | WD–MS binary / XP catalogs | `candidate_novelty` | Contaminant bridge conceptually known; **DR4 `blended` on the complete $100\,\mathrm{pc}$ sphere** is design-specific pedagogy. |
 | $M_G$ fraction histograms disagree at $\mathrm{TV}=0.85$ | Selection-function / truncated-LF papers | `candidate_novelty` | Direction historic; **total-variation statistic on these two draws** not found as a published twin. |
 
 ---
@@ -79,7 +79,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | Plane redder / more scattered than poles | Chen2019 (`1807.02241`); high-latitude extinction (`2311.03199`) | `historic_confirm` | Plane dust and relative pole transparency are long-standing. |
-| $N=553{,}582$ vs $72{,}032$ colour histograms | — | `selection_artifact` | Counts follow parent geometry + $|b|$ cuts. |
+| $N=553{,}582$ vs $72{,}032$ color histograms | — | `selection_artifact` | Counts follow parent geometry + $|b|$ cuts. |
 
 ### 3.2 Open clusters
 
@@ -92,14 +92,14 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | Local WD box $N=10{,}877$ isolates cooling sequence | Babusiaux2018; 40-pc WD samples (`2006.00874`, `2312.02735`) | `historic_confirm` | Local WD locus is a Gaia showcase. |
-| Q-branch / DA–DB need larger typed samples | Tremblay2019 (`1908.00370`) | `historic_confirm` | Crystallisation pile-up established; handbook correctly refuses overclaim at $N\sim 10^3$. |
+| Q-branch / DA–DB need larger typed samples | Tremblay2019 (`1908.00370`) | `historic_confirm` | Crystallization pile-up established; handbook correctly refuses overclaim at $N\sim 10^3$. |
 
 ### 3.4 Young stars
 
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
 | Upper Sco members above field MS | Luhman2020 (`2005.10128`); Sco-Cen PMS (`1810.01517`) | `historic_confirm` | PMS locus above ZAMS in Sco-Cen is well known. |
-| Of $1{,}304$ above ridge: $1{,}231$ cool/faint, $5$ hot/bright | Luhman2020; Upper Sco SFH (`2205.01735`) | `consistent_nuance` | Cool PMS dominance expected; **exact colour-bin split** is this cone + ridge definition. |
+| Of $1{,}304$ above ridge: $1{,}231$ cool/faint, $5$ hot/bright | Luhman2020; Upper Sco SFH (`2205.01735`) | `consistent_nuance` | Cool PMS dominance expected; **exact color-bin split** is this cone + ridge definition. |
 | MESA bend ages order-of-magnitude only | Hayashi1961; Henyey1955; Paxton2011 | `historic_confirm` | Theory-lane caveat is correct pedagogy. |
 
 ---
@@ -110,7 +110,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
-| $A_G$ / $E(BP-RP)$ tighten sequences | Danielski2018 (`1802.01670`) | `historic_confirm` | Catalogue extinction corrections are standard practice. |
+| $A_G$ / $E(BP-RP)$ tighten sequences | Danielski2018 (`1802.01670`) | `historic_confirm` | Catalog extinction corrections are standard practice. |
 | Multimodality ↔ model-coupled priors, not dust alone | Andrae GSP-Phot; Gaia+APOGEE extinction (`2601.10595`) | `consistent_nuance` | Pipeline–prior coupling discussed; **multimodal $A_G$ reading on this parent** is interpretive pedagogy. |
 | Requiring published $A_G$ is a selection ($N=218{,}503$) | Everall2022 | `selection_artifact` | Label-availability MNAR is SF literature. |
 
@@ -118,7 +118,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
-| Phot/Spec organise CMD/Kiel but tilt off 1:1 | Andrae2023; RecioBlanco2023; Gaia-ESO vs Spec (`2407.04204`) | `historic_confirm` | Pipeline disagreement is published. |
+| Phot/Spec organize CMD/Kiel but tilt off 1:1 | Andrae2023; RecioBlanco2023; Gaia-ESO vs Spec (`2407.04204`) | `historic_confirm` | Pipeline disagreement is published. |
 | Median $\Delta[\mathrm{M/H}]=+0.006$ dex on clean $N=8{,}096$ | Comparative Spec papers | `consistent_nuance` | Offsets expected; **+0.006 on this $1\%$ HEALPix join** is sample-specific (was $+0.05$ on the legacy target\_n join). |
 | $280{,}175\to 8{,}096$ flag cut = MNAR survival | RecioBlanco2023 flags; metal-poor Spec caveats (`2212.11639`) | `selection_artifact` | Flag attrition as population filter is the honest data-science result. |
 
@@ -147,7 +147,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 | --- | --- | --- | --- |
 | Classes occupy distinct CMD / P–L loci | Eyer2018 (`1804.09382`); Rimoldini2023; Eyer2023 | `historic_confirm` | Gaia variability HRD is a headline DR2/DR3 result. |
 | Cepheid $\|b\|\sim 2^\circ$; YSO $\sim 7^\circ$; RR $\sim 11^\circ$ | YSO validation (`2206.05796`); RR/Cep processing papers | `consistent_nuance` | Disk vs thick-disk/halo latitude trends historic; medians are draw-specific. |
-| EB $P$ vs $P/2$ aliases | Mowlavi2023; EB detectability (`1703.09362`) | `historic_confirm` | Period aliasing is a known EB catalogue diverge. |
+| EB $P$ vs $P/2$ aliases | Mowlavi2023; EB detectability (`1703.09362`) | `historic_confirm` | Period aliasing is a known EB catalog diverge. |
 
 ### 5.2 Pulsators
 
@@ -160,7 +160,7 @@ Hedging rule: `candidate_novelty` means *no quantified twin found for this handb
 
 | Claim | Anchors | Tag | Rationale |
 | --- | --- | --- | --- |
-| `solution_type` families diverge in CMD / period | Arenou2023; Mowlavi2023 | `historic_confirm` | Multiplicity teaser / EB catalogue establish family differences. |
+| `solution_type` families diverge in CMD / period | Arenou2023; Mowlavi2023 | `historic_confirm` | Multiplicity teaser / EB catalog establish family differences. |
 | RUWE$>1.4$: ≈86% Orbital vs ≈4% EB vs ≈22% SB1 | Arenou2023; Belokurov2020; Penoyre thresholds | `consistent_nuance` | Direction matches (astrometric orbits ↔ high RUWE; short-P EBs ↔ weak wobble); **shared-$1\%$ sky percentages** are design-specific. |
 | AstroSpectroSB1 missing single-star RUWE | Arenou2023 pipeline design | `selection_artifact` | Structural MNAR, not a binary-fraction measurement. |
 | Capped mix vs `n_total` abundance $\mathrm{TV}=0.61$ | — | `candidate_novelty` | Pedagogy metric for equal-target panels; not a published science result — correctly framed as diverge from abundances. |
@@ -198,7 +198,7 @@ Hedged: *not found as a quantified twin for this HEALPix / DR4 HQ design in the 
 | NSS RUWE-by-type % under HEALPix-targeted draws | 5.3 | Not all-sky rates; teaching-draw percentages |
 | Capped vs `n_total` abundance $\mathrm{TV}=0.61$ | 5.3 | Explicit anti-abundance teaching metric |
 
-Phot−Spec $+0.05$ dex and flag MNAR are **`consistent_nuance` + `selection_artifact`**: they validate known pipeline behaviour on a new join, not new Galactic chemistry.
+Phot−Spec $+0.05$ dex and flag MNAR are **`consistent_nuance` + `selection_artifact`**: they validate known pipeline behavior on a new join, not new Galactic chemistry.
 
 ## Explicit non-claims
 

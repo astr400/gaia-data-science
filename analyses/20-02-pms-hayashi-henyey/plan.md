@@ -18,7 +18,7 @@ $\Delta M_G$), as in Part 3.4 / `08-03`.
 
 ## Second view
 
-Colour-binned above-ridge locus vs existing astro-psets MESA tracks (reuse
+Color-binned above-ridge locus vs existing astro-psets MESA tracks (reuse
 `18-04-mesa-envelopes` loaders). Field parent as backdrop.
 
 ## Data

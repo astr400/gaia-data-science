@@ -50,7 +50,7 @@ Join key for other tables: `source_id`.
 | `parallax_error` | mas | Formal uncertainty |
 | `parallax_over_error` | — | $\varpi/\sigma_\varpi$ |
 | `pmra`, `pmdec` | mas yr⁻¹ | Proper motion |
-| `ruwe` | — | Renormalised unit weight error (astrometric goodness-of-fit) |
+| `ruwe` | — | Renormalized unit weight error (astrometric goodness-of-fit) |
 | `astrometry_origin` | string | Module that supplied the astrometry |
 
 ### Photometry
@@ -59,9 +59,9 @@ Join key for other tables: `source_id`.
 | --- | --- | --- |
 | `phot_g_mean_mag` | mag | Mean G (Vega) |
 | `phot_bp_mean_mag`, `phot_rp_mean_mag` | mag | Mean BP, RP |
-| `bp_rp` | mag | $\mathrm{BP}-\mathrm{RP}$ colour |
+| `bp_rp` | mag | $\mathrm{BP}-\mathrm{RP}$ color |
 | `phot_*_mean_flux_over_error` | — | Flux S/N (errors are asymmetric in mag space) |
-| `g_photometry_origin`, `colour_origin` | string | Photometry / colour provenance |
+| `g_photometry_origin`, `colour_origin` | string | Photometry / color provenance |
 
 ### Spectroscopy (sparse)
 
@@ -82,15 +82,15 @@ Requires $\varpi > 0$. Implemented in `gaia_common.cmd.absolute_g_magnitude`.
 
 1. Never use bare truncating `TOP` (archive HEALPix / `source_id` order).
 2. Field parent and large joins: **HEALPix level-8 cluster** — first $K$ pixels of a fixed random permutation (default $K=7864$ of $786432$ = $1\%$ sky, seed `20261205`); fetch every selected star inside those pixels. Inclusion probability $p=K/N_{\mathrm{pix}}$. See [gaia-representative-sample](../.cursor/skills/gaia-representative-sample/SKILL.md).
-3. Small selections: `complete`. Associations / clusters: `cone_complete`. Catalogue `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at parent scale.
+3. Small selections: `complete`. Associations / clusters: `cone_complete`. Catalog `random_index` is a natural permutation key, but contiguous windows are too slow on public TAP at parent scale.
 4. Always plot the footprint. Cluster samples are spatially patchy by design.
-5. Quality cuts (`parallax_over_error`, flux S/N, colour error) define a **filtered** population (nearby / high-S/N heavy).
+5. Quality cuts (`parallax_over_error`, flux S/N, color error) define a **filtered** population (nearby / high-S/N heavy).
 
 Known issues: [DR4 known issues](https://www.cosmos.esa.int/web/gaia/dr4-known-issues) (parallax columns may be flagged there).
 
 ## Empirical profile (this repo’s sample)
 
-HEALPix cluster field parent (2026-12 writeup numbers): **1,220,183** filtered rows after the local colour-error cut ($1{,}264{,}789$ server-side; $K=7864$, $1\%$ sky). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeups/handbook/ch11_*.tex`. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
+HEALPix cluster field parent (2026-12 writeup numbers): **1,220,183** filtered rows after the local color-error cut ($1{,}264{,}789$ server-side; $K=7864$, $1\%$ sky). Profile CSV under `analyses/01-poc-hr-diagram/data/` may lag regenerations — prefer Sample Cards in `writeups/handbook/ch11_*.tex`. See [sample-footprint-comparison.md](sample-footprint-comparison.md).
 
 **Footprint note:** scattered level-8 patches under the cluster draw, not a Dec strip from archive `TOP` order.
 

@@ -6,7 +6,7 @@
 
 Expand beyond Cepheid + RR Lyrae: place eclipsing binaries, YSOs, and flaring
 stars on the same absolute-magnitude CMD. Classes **diverge** in locus; periods
-(where published) are the specialised product.
+(where published) are the specialized product.
 
 ## Data
 

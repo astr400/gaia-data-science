@@ -54,7 +54,7 @@ def main() -> None:
     field = add_absolute_g_mag(
         load_sample(analysis_paths("01-poc-hr-diagram").sample_parquet_path)
     )
-    # Colour-binned median ΔM_G for PMS vs random field stars in same colours.
+    # Color-binned median ΔM_G for PMS vs random field stars in same colors.
     bins = np.arange(0.5, 3.51, 0.25)
     ridge_at_pms = np.interp(pms["bp_rp"], centers, ridge_mg, left=np.nan, right=np.nan)
     delta_pms = ridge_at_pms - pms["absolute_g_mag"].to_numpy(dtype=float)
@@ -158,7 +158,7 @@ def main() -> None:
     fig.savefig(paths.img_dir / "mesa_hayashi_henyey.png", dpi=160)
     plt.close(fig)
 
-    # Colour-binned median ΔM_G
+    # Color-binned median ΔM_G
     fig, ax = plt.subplots(figsize=(7.0, 4.6))
     pms_bin = pd.cut(pms_ok["bp_rp"], bins)
     field_bin = pd.cut(field_ms["bp_rp"], bins)
@@ -171,7 +171,7 @@ def main() -> None:
     ax.axhline(DELTA_MG_MIN, color="k", ls=":", lw=1)
     ax.set_xlabel(r"$BP-RP$")
     ax.set_ylabel(r"$\Delta M_G$ (brighter than ridge)")
-    ax.set_title("Colour-binned above-ridge locus")
+    ax.set_title("Color-binned above-ridge locus")
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(paths.img_dir / "delta_mg_colour_bins.png", dpi=160)

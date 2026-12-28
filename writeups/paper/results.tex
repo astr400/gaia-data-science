@@ -18,7 +18,7 @@
   \includegraphics[width=0.82\linewidth]{field_cmd_density.png}
   \caption{Density CMD of the $1\%$ HEALPix field parent after the quality
     cuts of Section~\ref{sec:methods} ($N=1{,}220{,}183$). Axes: $\MG$ (mag; bright up) vs $\BpRp$
-    (mag; blue left). Colour: $\log_{10} N$ per hexbin.}
+    (mag; blue left). Color: $\log_{10} N$ per hexbin.}
   \label{fig:field-cmd}
 \end{figure}
 
@@ -29,7 +29,7 @@
   \item Deleting one pixel at a time (a delete-a-pixel jackknife) gives
     standard errors on the full parent. The fraction of stars at
     $\vert b\vert < 10^\circ$ is $0.454\pm 0.009$, while the fraction with
-    $\RUWE>1.4$ is $0.0265\pm 0.0002$. RUWE, the renormalised unit weight
+    $\RUWE>1.4$ is $0.0265\pm 0.0002$. RUWE, the renormalized unit weight
     error, measures how badly a single-star astrometric model fits; values
     above $1.4$ often flag unresolved binaries, which are spread nearly
     evenly over the sky.
@@ -67,7 +67,7 @@
     seeds per design (not the delete-a-pixel jackknife). Each dot is one seed;
     black ticks are medians; the dashed line is the full-parent value.
     (a) Fraction with $\vert b\vert<10^\circ$; the \texttt{latitude\_strata}
-    value is fixed at $0.25$ by equal-band draws (grey). (b) Fraction with
+    value is fixed at $0.25$ by equal-band draws (gray). (b) Fraction with
     $\RUWE>1.4$, axis from zero.}
   \label{fig:design-bars}
 \end{figure}
@@ -78,7 +78,7 @@
   \caption{CMDs for one seed (seed $0$) of the three equal-$N{=}40{,}000$
     designs in Figure~\ref{fig:design-bars} (same $\MG$--$\BpRp$ axes as
     Figure~\ref{fig:field-cmd}). Titles report $N$ and that draw's plane
-    fraction; colour: $\log_{10} N$ per hexbin. A single draw does not show
+    fraction; color: $\log_{10} N$ per hexbin. A single draw does not show
     design variance; Figure~\ref{fig:design-bars} does.}
   \label{fig:design-cmds}
 \end{figure}
@@ -87,9 +87,9 @@
 \label{sec:measurement}
 
 \begin{enumerate}[leftmargin=1.4em]
-  \item A ladder of quality cuts on the field parent tightens the colour
+  \item A ladder of quality cuts on the field parent tightens the color
     uncertainty and parallax signal-to-noise floors together: \texttt{loose}
-    (colour uncertainty $\le 0.10\,\mathrm{mag}$), baseline
+    (color uncertainty $\le 0.10\,\mathrm{mag}$), baseline
     ($\le 0.05\,\mathrm{mag}$), and \texttt{strict} ($\le 0.02\,\mathrm{mag}$
     and $\parallax/\sigma_{\parallax}\ge 20$). All three keep
     $\parallax/\sigma_{\parallax}\ge 10$.
@@ -106,11 +106,11 @@
   \centering
   \includegraphics[width=0.95\linewidth]{selection_cut_stacks.png}
   \caption{Field-parent CMDs under the three quality cuts, left to right:
-    \texttt{loose} (colour uncertainty $\le 0.10\,\mathrm{mag}$), baseline
+    \texttt{loose} (color uncertainty $\le 0.10\,\mathrm{mag}$), baseline
     ($\le 0.05\,\mathrm{mag}$), and \texttt{strict} ($\le 0.02\,\mathrm{mag}$,
     $\parallax/\sigma_{\parallax}\ge 20$); all keep
     $\parallax/\sigma_{\parallax}\ge 10$. Panel titles give $N$. Axes as in
-    Figure~\ref{fig:field-cmd}; colour: $\log_{10} N$ per hexbin.}
+    Figure~\ref{fig:field-cmd}; color: $\log_{10} N$ per hexbin.}
   \label{fig:cuts}
 \end{figure}
 
@@ -124,13 +124,13 @@
     main-sequence turnoff (Figure~\ref{fig:volume-cmd}).
   \item The volume sample is not complete: it holds about $82\%$ of the
     $331{,}312$ objects that the Gaia Catalogue of Nearby Stars places within
-    $100\,\mathrm{pc}$ \citep{Smart2021}. The BP/RP flux and colour floors,
+    $100\,\mathrm{pc}$ \citep{Smart2021}. The BP/RP flux and color floors,
     which drop the faintest red dwarfs, are the likely main cause.
   \item Three $\MG$ histograms compare selections, not luminosity functions:
     the volume sample, and two subsets of the field parent, $G<14$
     ($N=145{,}648$) and $\parallax/\sigma_{\parallax}\ge 50$ ($N=252{,}730$).
     Both subsets inherit the parent's $\parallax/\sigma_{\parallax}\ge 10$
-    and colour floors, so the $G<14$ histogram is a flux-limited cut of a
+    and color floors, so the $G<14$ histogram is a flux-limited cut of a
     parallax-limited sample, not a pure magnitude-limited one.
   \item The volume histogram peaks at $\MG\approx 10$--$11$ and the $G<14$
     histogram near $\MG\approx 4$ (Figure~\ref{fig:volume-lf}). Their total
@@ -156,10 +156,10 @@
   \centering
   \includegraphics[width=0.82\linewidth]{volume_vs_field.png}
   \caption{Left: the all-sky volume sample ($\varpi>10\,\mathrm{mas}$,
-    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, colour
+    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, color
     uncertainty $\le 0.05\,\mathrm{mag}$; $N=273{,}042$ before
     \texttt{blended = false}). Right: the $1\%$ HEALPix field parent
-    ($N=1{,}220{,}183$). Axes: $\MG$ vs $\BpRp$; colour: $\log_{10} N$ per
+    ($N=1{,}220{,}183$). Axes: $\MG$ vs $\BpRp$; color: $\log_{10} N$ per
     hexbin.}
   \label{fig:volume-cmd}
 \end{figure}
@@ -171,7 +171,7 @@
     selections: the all-sky volume sample ($\varpi>10\,\mathrm{mas}$,
     $N=273{,}042$), and the field parent cut at $G<14$ ($N=145{,}648$) or at
     $\parallax/\sigma_{\parallax}\ge 50$ ($N=252{,}730$). Both field subsets
-    keep the parent's $\parallax/\sigma_{\parallax}\ge 10$ and colour floors.
+    keep the parent's $\parallax/\sigma_{\parallax}\ge 10$ and color floors.
     None is a complete luminosity function.}
   \label{fig:volume-lf}
 \end{figure}
@@ -181,9 +181,9 @@
   \includegraphics[width=0.95\linewidth]{volume_blended.png}
   \caption{Local volume sample before (left, $N=273{,}042$) and after (right,
     $N=265{,}154$) requiring \texttt{blended = false}. Axes: $\MG$ vs
-    $\BpRp$; colour: $\log_{10} N$ per hexbin, hexbins with fewer than $2$
+    $\BpRp$; color: $\log_{10} N$ per hexbin, hexbins with fewer than $2$
     stars omitted. Conditions: $\varpi>10\,\mathrm{mas}$,
-    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, colour error
+    $\parallax/\sigma_{\parallax}\ge 10$, BP/RP flux S/N $>10$, color error
     $\le 0.05\,\mathrm{mag}$. The plotted range stops at $\MG=16$:
     $6{,}778$ sources lie fainter ($3{,}152$ after the cut).}
   \label{fig:volume-blended}

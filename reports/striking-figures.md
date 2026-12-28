@@ -7,13 +7,13 @@ First compiled 2026-12-21; checked against the figures and their summary files 2
 | --- | --- | --- | --- |
 | 1 | [Dust removed, before and after](#1-dust-removed-before-and-after) | Lead image | first, slide 3 |
 | 2 | [Temperature and surface gravity](#2-temperature-and-surface-gravity) | Hook, with a caveat | Kiel, slide 1 |
-| 3 | [Stars coloured by metal content](#3-stars-coloured-by-metal-content) | Hook, with a caveat | no |
+| 3 | [Stars colored by metal content](#3-stars-colored-by-metal-content) | Hook, with a caveat | no |
 | 4 | [Kiel diagram before and after cuts](#4-kiel-diagram-before-and-after-cuts) | Lead image for data readers | Kiel, slide 4 |
 | 5 | [Same stars drawn two ways](#5-same-stars-drawn-two-ways) | Plotting lesson | Kiel, slide 2 |
 | 6 | [Stellar models against the gravity edge](#6-stellar-models-against-the-gravity-edge) | Technical readers | no |
 | 7 | [Spectroscopy moves the misplaced stars](#7-spectroscopy-moves-the-misplaced-stars) | Simple explainer | no |
 | 8 | [How sure the pipeline claims to be](#8-how-sure-the-pipeline-claims-to-be) | Supporting figure | no |
-| 9 | [1.2 million stars, labelled](#9-12-million-stars-labelled) | General audience lead | first, slide 1 |
+| 9 | [1.2 million stars, labeled](#9-12-million-stars-labeled) | General audience lead | first, slide 1 |
 | 10 | [Outside the main sequence](#10-outside-the-main-sequence) | Dark, dramatic image | no |
 | 11 | [The Milky Way's plane in dust](#11-the-milky-ways-plane-in-dust) | Abstract image | no |
 
@@ -34,19 +34,19 @@ pipeline that fits both from low-resolution spectra.
 
 ### 1. Dust removed, before and after
 
-![Observed and dust-corrected colour-magnitude diagrams](../analyses/10-01-extinction-corrected-cmd/img/cmd_obs_vs_corrected.png)
+![Observed and dust-corrected color-magnitude diagrams](../analyses/10-01-extinction-corrected-cmd/img/cmd_obs_vs_corrected.png)
 
 The same 1,216,615 stars before and after subtracting Gaia's dust estimate for each one. The
 main sequence sharpens and the giants gather into a clear branch.
 
 **Don't claim** that all the sharpening is dust removal. The estimates are fitted with stellar
-models, which pull stars towards the model tracks.
+models, which pull stars toward the model tracks.
 
 ### 2. Temperature and surface gravity
 
-![CMD coloured by temperature, and Kiel diagram](../analyses/11-01-ap-xp-teaser/img/cmd_teff_kiel.png)
+![CMD colored by temperature, and Kiel diagram](../analyses/11-01-ap-xp-teaser/img/cmd_teff_kiel.png)
 
-2,343,516 stars coloured by fitted temperature (left) and by metal content (right).
+2,343,516 stars colored by fitted temperature (left) and by metal content (right).
 
 **Don't claim** that every feature is real. In the right panel:
 
@@ -56,14 +56,14 @@ models, which pull stars towards the model tracks.
   temperature within about 4 K of each other, near 6,500 K.
 - The wall at 6,000 K is the lower limit of one of the model libraries.
 
-### 3. Stars coloured by metal content
+### 3. Stars colored by metal content
 
-![CMD coloured by metallicity](../analyses/11-01-ap-xp-teaser/img/cmd_mh.png)
+![CMD colored by metallicity](../analyses/11-01-ap-xp-teaser/img/cmd_mh.png)
 
 A strong red and blue split across the main sequence.
 
 **Don't claim** that this is a clean map of metal content. Metal-rich stars do sit redder, but
-the values come from the same pipeline and carry its artefacts.
+the values come from the same pipeline and carry its artifacts.
 
 ## The Kiel story
 
@@ -113,16 +113,16 @@ the claimed uncertainty does not reveal the bad fits.
 
 ## Classic views
 
-### 9. 1.2 million stars, labelled
+### 9. 1.2 million stars, labeled
 
-![Field colour-magnitude diagram](../analyses/01-poc-hr-diagram/img/cmd_density.png)
+![Field color-magnitude diagram](../analyses/01-poc-hr-diagram/img/cmd_density.png)
 
 1,220,183 stars from 1% of the sky, with the main sequence, giants, red clump and white dwarfs
-labelled. Not corrected for dust.
+labeled. Not corrected for dust.
 
 ### 10. Outside the main sequence
 
-![Residual colour-magnitude diagram](../analyses/04-cmd-population-clusters/img/cmd_residual.png)
+![Residual color-magnitude diagram](../analyses/04-cmd-population-clusters/img/cmd_residual.png)
 
 The main sequence and other known groups are masked to black, leaving what lies around them.
 

@@ -266,7 +266,7 @@ def main() -> None:
 
     hr_tracks = [row for row, spec in zip(rows, tracks) if spec["hr"]]
     # Bend ages versus the two comparison ages. A blanket Hayashi label for a
-    # 10 Myr association is supported only when a solar-neighbourhood mass is
+    # 10 Myr association is supported only when a solar-neighborhood mass is
     # still on Hayashi then. High-mass bends far below 10 Myr cut that wording
     # for those masses.
     solar = next(row for row in rows if row["label"] == "1")

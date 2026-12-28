@@ -29,4 +29,4 @@ If block-CV metrics are systematically worse or more variable than random CV, sp
 ## Notes
 
 - CPU only.
-- Rates are inside the HEALPix field parent, not catalogue abundances.
+- Rates are inside the HEALPix field parent, not catalog abundances.

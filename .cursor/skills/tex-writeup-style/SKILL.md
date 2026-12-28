@@ -17,7 +17,7 @@ description: >-
 2. Narrative: Abstract + Introduction → Parts~1--5 → Part~6 Findings and outlook → Part~7 Appendices (incl. unnumbered References).
 3. Dual mission (astrophysics + data science); explore and guide (not “teach”); concise; support or cut; foils rare.
 4. Pedagogical beats as hang `\paragraph`: **Concept**, **Terms & DR4 columns**, **Mathematics**, **Gaia analysis**, **Key findings** (not TOC). Sample Card callout between Math and Gaia analysis.
-5. Parallax `\parallax`; colour `\BpRp`; colour error `\sigBpRp`; magnitude `\MG`; solar mass `\Msun`; Sample Card `\samplecard`; Key findings `\keyfindings`.
+5. Parallax `\parallax`; color `\BpRp`; color error `\sigBpRp`; magnitude `\MG`; solar mass `\Msun`; Sample Card `\samplecard`; Key findings `\keyfindings`.
 6. Printed section numbers are Arabic `N.M` (never `I.1`). Arabic `\thepart`. Pair `\theHsection` with the part for hyperref.
 7. One dedicated figure set per chapter; captions name feature + axes/units/measure.
 8. Section counters reset per `\part`.
@@ -44,7 +44,7 @@ description: >-
 
 ## Anti-bleed (handbook / brief prose)
 
-- **Credits:** colophon prints the ESA/DPAC acknowledgement block (mission URL, DPAC consortium URL, Multilateral Agreement funding, Archive URL, `\citet{Prusti2016}`). Never paste prompt text such as “Follow Gaia data citation guidelines: …”.
+- **Credits:** colophon prints the ESA/DPAC acknowledgment block (mission URL, DPAC consortium URL, Multilateral Agreement funding, Archive URL, `\citet{Prusti2016}`). Never paste prompt text such as “Follow Gaia data citation guidelines: …”.
 - **No repo paths / globs** in published prose (`analyses/…`, `writeups/handbook/figures/`, `poc_*`, `18-*` folders). Prefer companion-module identifiers; Section~\ref{sec:concordance} is the figure→module map.
 - **Section~\ref{sec:provenance}`** is *Repository and query provenance*: companion-module table **plus** representative ADQL templates. Do not promise “lists every query” then point only at local cache paths.
 - **No developmental labels** in published figure titles (`POC`, “Proof of Concept”). Use `Gaia DR4 field CMD` / field parent wording.

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Interactive colour–magnitude explorer: sliders over **selection / quality** parameters that reshape the Gaia CMD. Mass and radius ratios are not on `gaia_source`; useful knobs are $\varpi/\sigma_\varpi$, RUWE, parallax floor, $G$ limit, colour error, and $|b|$.
+Interactive color–magnitude explorer: sliders over **selection / quality** parameters that reshape the Gaia CMD. Mass and radius ratios are not on `gaia_source`; useful knobs are $\varpi/\sigma_\varpi$, RUWE, parallax floor, $G$ limit, color error, and $|b|$.
 
 ## Data
 
@@ -25,7 +25,7 @@ Interactive colour–magnitude explorer: sliders over **selection / quality** pa
 | `g_mag_max` | `phot_g_mean_mag` | magnitude-limited bright end |
 | `colour_error_max` | BP/RP flux S/N → $\sigma_{\mathrm{BP-RP}}$ | cleans red/faint end |
 | `abs_b_min_deg` | `|b|` | high-latitude vs plane dust |
-| `bp_rp` range | `bp_rp` | colour window |
+| `bp_rp` range | `bp_rp` | color window |
 | hexbin `gridsize` / `mincnt` | display only | density rendering |
 
 ## Out of scope

@@ -2,7 +2,7 @@
 
 ## Goal
 
-Proof-of-concept Gaia DR4 colour–magnitude diagram from a representative `gaia_source` sample, plus selection diagnostics and a LaTeX concept writeup.
+Proof-of-concept Gaia DR4 color–magnitude diagram from a representative `gaia_source` sample, plus selection diagnostics and a LaTeX concept writeup.
 
 ## Data
 

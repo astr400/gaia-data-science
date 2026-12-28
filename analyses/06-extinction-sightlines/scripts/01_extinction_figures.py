@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Export plane vs high-latitude CMD / colour figures for the extinction chapter."""
+"""Export plane vs high-latitude CMD / color figures for the extinction chapter."""
 
 from __future__ import annotations
 
@@ -74,7 +74,7 @@ def main() -> None:
     )
     ax.set_xlabel(r"$\mathrm{BP}-\mathrm{RP}$ (mag)")
     ax.set_ylabel(r"density (mag$^{-1}$)")
-    ax.set_title(r"Colour distributions (normalised)")
+    ax.set_title(r"Color distributions (normalized)")
     ax.legend()
     fig.tight_layout()
     hist_out = fig_dir / "colour_hist_plane_vs_pole.png"

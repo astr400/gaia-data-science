@@ -50,7 +50,7 @@ Variability beyond pulsators: `vari_eclipsing_binary` (`frequency` → $P=1/\nu$
 
 - Stratified representative samples: use [gaia-representative-sample](../gaia-representative-sample/SKILL.md) (`fetch_sample` defaults to async).
 - One-shot cones / small ADQL: `gaia_common.query_cache.fetch_adql_cached` or `tap.run_adql`.
-- Never download wholesale catalogues (~400 TB release; `gaia_source` alone ~586 GB).
+- Never download wholesale catalogs (~400 TB release; `gaia_source` alone ~586 GB).
 
 ### Abort budget (public TAP)
 
@@ -83,6 +83,6 @@ Helpers: `gaia_common.tap.run_adql`, `gaia_common.sample.fetch_sample`, `gaia_co
 
 ## Credits
 
-On every public product print the ESA/DPAC acknowledgement (mission URL, DPAC consortium URL, Multilateral Agreement funding sentence, ESA Gaia Archive URL) and cite the Gaia mission paper — do **not** paste the bare instruction “Follow Gaia data citation guidelines”. Reference text: https://www.cosmos.esa.int/web/gaia-users/credits. Known issues: https://www.cosmos.esa.int/web/gaia/dr4-known-issues.
+On every public product print the ESA/DPAC acknowledgment (mission URL, DPAC consortium URL, Multilateral Agreement funding sentence, ESA Gaia Archive URL) and cite the Gaia mission paper — do **not** paste the bare instruction “Follow Gaia data citation guidelines”. Reference text: https://www.cosmos.esa.int/web/gaia-users/credits. Known issues: https://www.cosmos.esa.int/web/gaia/dr4-known-issues.
 
 Datamodel: https://gea.esac.esa.int/archive/documentation/GDR4/Gaia_archive/chap_datamodel/

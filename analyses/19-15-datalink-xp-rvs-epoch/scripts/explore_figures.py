@@ -90,7 +90,7 @@ WHERE x.source_id IN ({idlist})
     axes[0].set_ylim(10, -2)
     axes[0].set_xlabel(r"$BP-RP$")
     axes[0].set_ylabel(r"$M_G$")
-    axes[0].set_title(r"CMD coloured by BP $\chi^2/n_{\mathrm{transit}}$")
+    axes[0].set_title(r"CMD colored by BP $\chi^2/n_{\mathrm{transit}}$")
     fig.colorbar(sc, ax=axes[0], fraction=0.046)
 
     axes[1].scatter(a0, bp_chi_dof, c=abs_b, s=22, cmap="viridis", alpha=0.85)

@@ -11,7 +11,7 @@ Show how quality cuts reshape the CMD: compare cut stacks on the same stratified
 ## Data
 
 - Reuse `{GAIA_DS_CACHE_ROOT}/01-poc-hr-diagram/` (raw chunks + filtered parquet).
-- Cut stacks: loose (raw / relaxed colour), POC baseline, strict (`parallax_over_error` + colour).
+- Cut stacks: loose (raw / relaxed color), POC baseline, strict (`parallax_over_error` + color).
 - Optional derived tables under `{GAIA_DS_CACHE_ROOT}/02-02-cmd-selection-bias/`.
 
 ## Sections

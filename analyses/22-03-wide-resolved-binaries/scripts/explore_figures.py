@@ -34,7 +34,7 @@ def _find_cpm_pairs(frame: pd.DataFrame) -> pd.DataFrame:
     # Approximate local projection: Δα cos δ, Δδ in arcsec.
     ra = np.deg2rad(frame["ra"].to_numpy())
     dec = np.deg2rad(frame["dec"].to_numpy())
-    # Use a rough mean-dec projection per star for neighbour search in degrees,
+    # Use a rough mean-dec projection per star for neighbor search in degrees,
     # then convert matches to arcsec.
     x = np.rad2deg(ra) * np.cos(dec)
     y = np.rad2deg(dec)

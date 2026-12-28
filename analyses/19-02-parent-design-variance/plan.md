@@ -4,7 +4,7 @@
 
 ## Avenue
 
-Selection and representation — how the field parent is drawn changes design variance for localised populations.
+Selection and representation — how the field parent is drawn changes design variance for localized populations.
 
 ## Goal
 
@@ -34,4 +34,4 @@ Repeat each equal-$N$ draw over 50 seeds and compare across-seed spread of plane
 ## Notes
 
 - CPU only.
-- True catalogue-window vs HEALPix cluster fetches remain a follow-on TAP exercise; this module isolates design effects inside the existing parent.
+- True catalog-window vs HEALPix cluster fetches remain a follow-on TAP exercise; this module isolates design effects inside the existing parent.

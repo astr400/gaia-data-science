@@ -137,7 +137,7 @@ def main() -> None:
     ax.set_ylim(*lims)
     ax.set_xlabel(r"$[\mathrm{M/H}]_{\mathrm{Spec}}$")
     ax.set_ylabel(r"$[\mathrm{M/H}]_{\mathrm{Phot}}$")
-    ax.set_title("Clean subset coloured by propensity")
+    ax.set_title("Clean subset colored by propensity")
     ax.set_aspect("equal")
     fig.savefig(paths.img_dir / "mh_phot_vs_spec_propensity.png", dpi=150, bbox_inches="tight")
     plt.close(fig)

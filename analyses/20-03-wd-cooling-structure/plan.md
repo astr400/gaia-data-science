@@ -18,7 +18,7 @@ plus the diagonal cut $M_G > 9 + 4.5(BP-RP)$.
 
 ## Second view
 
-Colour–$M_G$ density along the cooling track; rolling width vs colour; optional
+Color–$M_G$ density along the cooling track; rolling width vs color; optional
 XP $T_{\mathrm{eff}}/\log g$ join only if already cached under `11-01`.
 
 ## Data

@@ -20,7 +20,7 @@ Two-hidden-layer network, widths 32 and 16, early stopping on a slice of the tra
 
 ## Split
 
-Stratified 70/30 by `var_family`, seed 0. Rates are rates inside the capped `vari_*` join, not catalogue abundances.
+Stratified 70/30 by `var_family`, seed 0. Rates are rates inside the capped `vari_*` join, not catalog abundances.
 
 ## Data
 

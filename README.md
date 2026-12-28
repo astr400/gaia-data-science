@@ -1,6 +1,6 @@
 # gaia-data-science
 
-Reproducible Gaia DR4 explorations: representative TAP samples, colour–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeups/handbook/main.pdf`), a short **findings brief** (`writeups/brief/main.pdf`), a **research paper** (`writeups/paper/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
+Reproducible Gaia DR4 explorations: representative TAP samples, color–magnitude (HR) diagrams, the **Gaia Data Analysis Handbook** (`writeups/handbook/main.pdf`), a short **findings brief** (`writeups/brief/main.pdf`), a **research paper** (`writeups/paper/main.pdf`), and Cursor agent skills. License: MIT (Brent Allen Thorne).
 
 ## Setup
 
@@ -97,7 +97,7 @@ uv run export-video-stills --all
 | [`18-04-mesa-envelopes`](analyses/18-04-mesa-envelopes/) | exploration | Hayashi / Henyey on existing MESA tracks; not in the handbook |
 | [`20-01`…`20-05`](reports/late-course-theme-map.md) | exploration | Course-bridge Weeks 12–16 (`support`; not in handbook yet) |
 | [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
-| [`23-01-kiel-gspphot-artefacts`](analyses/23-01-kiel-gspphot-artefacts/) | exploration | GSP-Phot Kiel artefacts: extinction block, WD streak, library edges; not in the handbook |
+| [`23-01-kiel-gspphot-artefacts`](analyses/23-01-kiel-gspphot-artefacts/) | exploration | GSP-Phot Kiel artifacts: extinction block, WD streak, library edges; not in the handbook |
 | [`23-02-streak-wd-xp`](analyses/23-02-streak-wd-xp/) | exploration | XP spectra of the GSP-Phot Kiel streak: white dwarfs vs 6500 K dwarfs; not in the handbook |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  

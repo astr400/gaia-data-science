@@ -4,7 +4,7 @@
 
 ## Avenue
 
-Deeper catalogue products — XP/RVS coefficient spectra and epoch light curves via DataLink.
+Deeper catalog products — XP/RVS coefficient spectra and epoch light curves via DataLink.
 
 ## Goal
 

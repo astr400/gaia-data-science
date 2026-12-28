@@ -42,7 +42,7 @@ def main() -> None:
     axes[0].set_ylabel(r"$M_G$ (mag)")
     axes[0].set_xlim(-0.5, 3.5)
     axes[0].set_ylim(14, -2)
-    axes[0].set_title(rf"CMD coloured by $T_{{\rm eff}}$ ($N={n:,}$)")
+    axes[0].set_title(rf"CMD colored by $T_{{\rm eff}}$ ($N={n:,}$)")
     cb = fig.colorbar(sc, ax=axes[0], pad=0.02)
     cb.set_label(r"$T_{\mathrm{eff}}$ (K) from GSP-Phot")
 
@@ -83,7 +83,7 @@ def main() -> None:
     ax.set_ylabel(r"$M_G$ (mag)")
     ax.set_xlim(-0.5, 3.5)
     ax.set_ylim(14, -2)
-    ax.set_title(r"CMD coloured by $[\mathrm{M/H}]$ (GSP-Phot)")
+    ax.set_title(r"CMD colored by $[\mathrm{M/H}]$ (GSP-Phot)")
     cb = fig.colorbar(sc, ax=ax, pad=0.02)
     cb.set_label(r"$[\mathrm{M/H}]$ (dex)")
     fig.tight_layout()

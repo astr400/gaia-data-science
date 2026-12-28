@@ -16,7 +16,7 @@ Handbook Mg vs $[\mathrm{M/H}]$ plane and Mg–Si / Mg–Ni comparisons on the m
 
 ## Second estimator
 
-Ca and Ti planes on the same stars; correlation of $[\mathrm{Ca/Fe}]$ and $[\mathrm{Ti/Fe}]$ with $[\mathrm{Mg/Fe}]$; CMD coloured by Ti.
+Ca and Ti planes on the same stars; correlation of $[\mathrm{Ca/Fe}]$ and $[\mathrm{Ti/Fe}]$ with $[\mathrm{Mg/Fe}]$; CMD colored by Ti.
 
 ## Data
 
@@ -28,4 +28,4 @@ If Ca/Ti disagree with Mg as Ni does (or more) → **support** for expanding the
 
 ## Notes
 
-- Small $N$; rates are inside the join, not catalogue abundances.
+- Small $N$; rates are inside the join, not catalog abundances.

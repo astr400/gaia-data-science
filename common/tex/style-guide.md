@@ -65,7 +65,7 @@ writeups/brief/
 
 - Parallax: $\varpi$ (`\parallax`), never $\pi$. Code: `parallax`.
 - Absolute magnitude: $M_G$ (`\MG`); code `absolute_g_mag`.
-- Colour: $\mathrm{BP}-\mathrm{RP}$ (`\BpRp`); code `bp_rp`.
+- Color: $\mathrm{BP}-\mathrm{RP}$ (`\BpRp`); code `bp_rp`.
 - Parallax S/N: `\poe`. Macros in `gaiads.sty`.
 
 ## Figures
@@ -81,7 +81,7 @@ Check before hard numbers or “vs” claims ship (handbook, brief, and the rese
 1. **One experiment per claim–figure pair** — do not cite jackknife SEs as if they were measured on an equal-$N$ design foil (or the reverse).
 2. **Axis honesty** — fraction vs raw count; engineered vs free measurement; say what a zero bar means.
 3. **Sample identity** — first mention of a hard $N$ names the parent, draw, or cut that produced it.
-4. **Estimator partners** — TV / “vs” claims name both sides exactly as labelled on the plot.
+4. **Estimator partners** — TV / “vs” claims name both sides exactly as labeled on the plot.
 5. **Promise ledger** — every Intro “Here we …” / foil appears in Results (or Key findings) or is cut.
 6. **Brief** — no new claims beyond handbook Key findings; the hero figure must be the one that supports those bullets.
 7. **Handbook** — Sample Card $N$ and Key findings match gathered figures in the same build.

@@ -26,7 +26,7 @@ N_TRAIN = 2_500
 N_TEST = 400
 BINARY_OFFSET = 0.75
 RIDGE_BRIGHT = 0.60
-UNRED_COLOUR = 1.0  # didactic MS colour anchor
+UNRED_COLOUR = 1.0  # didactic MS color anchor
 
 
 def _simulate_catalog(
@@ -36,13 +36,13 @@ def _simulate_catalog(
     reddening: float,
     n: int = N_STAR,
 ) -> tuple[np.ndarray, np.ndarray]:
-    """Toy MS: colour ~ N(1,0.25), MG ~ 3.5 + 3.2*colour + age + noise; binaries; reddening."""
+    """Toy MS: color ~ N(1,0.25), MG ~ 3.5 + 3.2*color + age + noise; binaries; reddening."""
     colour = rng.normal(1.0, 0.28, size=n)
     mg = 3.5 + 3.2 * colour + age_shift + rng.normal(0.0, 0.25, size=n)
     binary = rng.random(n) < f_b
     mg = mg.copy()
     mg[binary] -= BINARY_OFFSET + rng.normal(0.0, 0.05, size=int(binary.sum()))
-    # Reddening: shift colour red and MG fainter (didactic R~3).
+    # Reddening: shift color red and MG fainter (didactic R~3).
     colour = colour + reddening
     mg = mg + 3.0 * reddening
     return colour, mg
@@ -55,8 +55,8 @@ def _summaries(colour: np.ndarray, mg: np.ndarray) -> np.ndarray:
     if len(c) < 50:
         return np.full(8, np.nan)
     # Approximate ridge as linear MS for speed in the sim loop.
-    ridge = 3.5 + 3.2 * (c - 0.0)  # unreddened ridge in intrinsic colour approx
-    # Use observed colour with a naive ridge in observed space:
+    ridge = 3.5 + 3.2 * (c - 0.0)  # unreddened ridge in intrinsic color approx
+    # Use observed color with a naive ridge in observed space:
     ridge_obs = 3.5 + 3.2 * c
     bright = (ridge_obs - m) >= RIDGE_BRIGHT
     return np.array(
@@ -243,7 +243,7 @@ def main() -> None:
     demo_net = np.asarray(demo_net)
 
     # Support if neural beats closed-form on f_b and age (where closed-form fails).
-    # Reddening from median colour is already easy; not required for support.
+    # Reddening from median color is already easy; not required for support.
     improve_fb = float(mae_closed[0] - mae_net[0])
     improve_age = float(mae_closed[1] - mae_net[1])
     improve_e = float(mae_closed[2] - mae_net[2])

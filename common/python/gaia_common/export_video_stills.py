@@ -138,10 +138,10 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 handbook_dest="extinction_colour_hist.png",
                 n=96100,
                 n_note="Plane N=96100; pole N=13713",
-                title="Colour histogram",
-                subtitle="Latitude split in colour",
+                title="Color histogram",
+                subtitle="Latitude split in color",
                 narration_hook=(
-                    "The same latitude split shows up in the colour distribution — "
+                    "The same latitude split shows up in the color distribution — "
                     "selection of sightline, not a new stellar class."
                 ),
                 still_kind="histogram",
@@ -155,7 +155,7 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 title="Observed vs A_G-corrected CMD",
                 subtitle="Pipeline extinction can sharpen ridges",
                 narration_hook=(
-                    "Catalogue A_G can tighten CMD ridges, but those columns are "
+                    "Catalog A_G can tighten CMD ridges, but those columns are "
                     "joint with other stellar parameters."
                 ),
             ),
@@ -511,7 +511,7 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 title="Cut stacks",
                 subtitle="Tightening floors removes faint dwarfs and giants first",
                 narration_hook=(
-                    "Tightening colour-error and parallax S/N removes faint dwarfs and "
+                    "Tightening color-error and parallax S/N removes faint dwarfs and "
                     "distant giants first."
                 ),
             ),
@@ -591,10 +591,10 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 handbook_dest="wd_zoom.png",
                 n=10877,
                 title="WD sequence zoom",
-                subtitle="Cooling track in absolute magnitude and colour",
+                subtitle="Cooling track in absolute magnitude and color",
                 narration_hook=(
-                    "Zooming shows a cooling track — absolute magnitude and colour "
-                    "organise the local WDs."
+                    "Zooming shows a cooling track — absolute magnitude and color "
+                    "organize the local WDs."
                 ),
             ),
             SceneSpec(
@@ -821,7 +821,7 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 title="GSP-Phot [M/H] CMD",
                 subtitle="Same selected Phot sample",
                 narration_hook=(
-                    "Colouring by photometric metallicity still sits on the same selected "
+                    "Coloring by photometric metallicity still sits on the same selected "
                     "Phot sample."
                 ),
             ),
@@ -862,10 +862,10 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 n=272,
                 n_note="Multi-element Mg+Si+Ni N=272 (Si/Ni planes often 316)",
                 title="Mg/Si/Ni planes",
-                subtitle="Alpha-like behaviour on survivors",
+                subtitle="Alpha-like behavior on survivors",
                 narration_hook=(
                     "On the tiny clean multi-element sample, Mg and Si track alpha-like "
-                    "behaviour versus metallicity."
+                    "behavior versus metallicity."
                 ),
                 still_kind="scatter",
             ),
@@ -876,9 +876,9 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 handbook_dest="chemelem_si_vs_mg.png",
                 n=316,
                 title="Si vs Mg",
-                subtitle="Organises survivors without full cartography",
+                subtitle="Organizes survivors without full cartography",
                 narration_hook=(
-                    "Silicon versus magnesium organises the survivors without claiming a "
+                    "Silicon versus magnesium organizes the survivors without claiming a "
                     "full chemical cartography."
                 ),
                 still_kind="scatter",
@@ -890,9 +890,9 @@ VIDEO_PACKETS: dict[str, PacketSpec] = {
                 handbook_dest="chemelem_ni_vs_mg.png",
                 n=316,
                 title="Ni vs Mg",
-                subtitle="Nickel nearer solar; RVS favours cool giants",
+                subtitle="Nickel nearer solar; RVS favors cool giants",
                 narration_hook=(
-                    "Nickel stays nearer solar; the RVS window still favours cool giants "
+                    "Nickel stays nearer solar; the RVS window still favors cool giants "
                     "— state the selection."
                 ),
                 still_kind="scatter",

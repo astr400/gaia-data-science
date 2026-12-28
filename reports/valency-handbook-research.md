@@ -27,9 +27,9 @@ Full-spine Key findings vs literature (historic confirm vs candidate novelty, he
 
 | Avenue | Literature status |
 | --- | --- |
-| XP/RVS coefficient spectra & epoch light curves | Gap in this audit (DataLink / archive products); Rimoldini/Eyer classify catalogue labels, not epoch series. |
+| XP/RVS coefficient spectra & epoch light curves | Gap in this audit (DataLink / archive products); Rimoldini/Eyer classify catalog labels, not epoch series. |
 | Fuller `ap_chem` element set | Recio-Blanco2023 + element papers (`2302.03979`); handbook Mg/Si/Ni teaser is intentional. |
-| NSS without fixed-$N$ caps | Arenou2023 / Mowlavi2023 describe full catalogues; teaching caps are pedagogy, not literature. |
+| NSS without fixed-$N$ caps | Arenou2023 / Mowlavi2023 describe full catalogs; teaching caps are pedagogy, not literature. |
 | Draw design variance (pixels vs windows) | Everall2022 + handbook frontmatter; few papers on HEALPix *cluster* TAP parents specifically. |
 | Volume- vs magnitude-complete LFs | Flagged open on purpose; LF truncation papers exist (`1712.07937`) but not added. |
 | Mixtures / kinematic clustering / `vari_*` classifiers | Exploration `analyses/18-*`; Rimoldini2023 is the class taxonomy. |
@@ -50,13 +50,13 @@ Prusti2016, Babusiaux2018, LutzKelker1973, Lindegren2018, Lindegren2021, Andrae2
 | Alfonso2023 | 3.2 | Gaia astrometric view of Pleiades et al. |
 | Luhman2020 | 3.4 | Upper Sco census with Gaia |
 | Danielski2018 | 4.1 | Empirical Gaia $G$ extinction coefficient |
-| Eyer2018 | 5.1 | Variables on the colour–absolute magnitude diagram |
+| Eyer2018 | 5.1 | Variables on the color–absolute magnitude diagram |
 | Rimoldini2023 | 5.1 | DR3 all-sky variability classification |
-| Mowlavi2023 | 5.3 | DR3 eclipsing-binary catalogue |
+| Mowlavi2023 | 5.3 | DR3 eclipsing-binary catalog |
 
 ### Later (optional)
 
-Gaia-ESO vs GSP-Spec (`2407.04204`); Gaia-band PWZ (`2201.01126`); GSP-Spec extinction catalogue (`2606.03541`); CastroGinard2023 SF (overlaps Everall2022).
+Gaia-ESO vs GSP-Spec (`2407.04204`); Gaia-band PWZ (`2201.01126`); GSP-Spec extinction catalog (`2606.03541`); CastroGinard2023 SF (overlaps Everall2022).
 
 ## Hard-number checklist (TeX vs conclusion)
 

@@ -15,17 +15,17 @@ the normal spread of ordinary white dwarfs?
    arXiv:2612.03817, sect. 7.6) find residuals 1.133 times the formal errors for faint white
    dwarfs.
 3. **Ordinary stars.** Spectroscopic DA, DB and DC stars (O'Brien+2024; Hollands+2026) give
-   the expected band flux at the same red colour, and its star-to-star scatter. Metals block
-   blue light, so the colour is measured redwards of the Na line (600-640 vs 780-900 nm).
+   the expected band flux at the same red color, and its star-to-star scatter. Metals block
+   blue light, so the color is measured redwards of the Na line (600-640 vs 780-900 nm).
 
 Deficit = 1 - observed / expected, with both fluxes relative to 600-640 nm. ``z`` divides by
 noise, calibration spread and star-to-star scatter added in quadrature.
 
-**Rule** (chosen on labelled stars before any queue result was printed): *metal-like* needs
+**Rule** (chosen on labeled stars before any queue result was printed): *metal-like* needs
 z >= 3 in both the violet and Ca I bands, and Ca I deeper than both C2 bands. Infrared-faint and
 magnetic stars also lack blue light, but smoothly; they are reported as *broad blue deficit*.
 
-**Sensitivity.** For each queue star, labelled stars (S/N >= 30) of similar colour get that star's
+**Sensitivity.** For each queue star, labeled stars (S/N >= 30) of similar color get that star's
 noise added and go through the same rule: ``p_ordinary`` is the fraction of ordinary stars that
 pass, ``power`` the fraction recovered of DZs that pass before noise is added. ``p_as_extreme`` is the fraction of
 ordinary stars at least as extreme in both bands (0 means fewer than 1 in ``n_sim``). Queue z values
@@ -33,10 +33,10 @@ are divided by the scatter these ordinary stars show (``infl_*``, at least 1); t
 the first queue run, where the z values of noisy stars were up to 3 times too large. Weakly polluted
 stars look ordinary in XP at any S/N, so a non-detection never rules metals out.
 
-Outputs: ``error_budget_all.parquet`` (cache; labelled stars and queue),
+Outputs: ``error_budget_all.parquet`` (cache; labeled stars and queue),
 ``data/error_budget.csv`` (queue) and ``img/error_sheet_*.png``. Run on the compute host:
 ``uv run --group xp python scripts/04_error_budget.py`` (``--labels`` stops after the check
-on labelled stars and prints nothing about the queue).
+on labeled stars and prints nothing about the queue).
 """
 
 from __future__ import annotations
@@ -60,10 +60,10 @@ SPREAD = ["value", "smooth", "basic", "nocorr"]
 REF, RED = (600.0, 640.0), (780.0, 900.0)
 BANDS = {"violet": (385.0, 440.0), "CaHK": (385.0, 402.0), "CaI": (415.0, 431.0), "C2_470": (458.0, 474.0),
          "Mg": (508.0, 526.0), "C2_560": (545.0, 564.0), "Na": (580.0, 598.0)}
-N_NEAR = 40  # ordinary stars nearest in red colour
+N_NEAR = 40  # ordinary stars nearest in red color
 N_DRAW = 2000
 Z_MIN = 3.0
-SENS_COLOUR = 0.08  # half-width in red colour for the sensitivity test
+SENS_COLOUR = 0.08  # half-width in red color for the sensitivity test
 SEED = 20261228
 
 _spec = importlib.util.spec_from_file_location("features01", Path(__file__).with_name("01_features.py"))
@@ -152,9 +152,9 @@ def measure(xp: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, np.ndarray], np.n
 
 
 def expected(colour: np.ndarray, ref_colour: np.ndarray, ref_ratio: np.ndarray, own: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
-    """Median and robust scatter of ordinary stars' band ratios, nearest in colour (never itself).
+    """Median and robust scatter of ordinary stars' band ratios, nearest in color (never itself).
 
-    A local straight-line fit in colour removes the trend across the ``N_NEAR`` stars.
+    A local straight-line fit in color removes the trend across the ``N_NEAR`` stars.
     """
     mu, sd, slope = (np.full((len(colour), ref_ratio.shape[1]), np.nan) for _ in range(3))
     for i, c in enumerate(colour):
@@ -201,7 +201,7 @@ def budget(ids: pd.DataFrame, val: dict, cov: np.ndarray, ordinary: np.ndarray, 
     for i in range(len(df)):
         w, v = np.linalg.eigh(cov[i])
         d = val["value"][i] + rng.standard_normal((N_DRAW, len(w))) @ (v * np.sqrt(np.clip(w, 0, None))).T
-        # Colour noise moves the expected ratio, so it is propagated through the local slope.
+        # Color noise moves the expected ratio, so it is propagated through the local slope.
         dc = np.log10(np.clip(d[:, 0], 1e-30, None) / np.clip(d[:, 1], 1e-30, None)) - colour["value"][i]
         frac = 1 - d[:, 2 : 2 + nb] / d[:, [0]] / np.clip(mu0[i] + sl0[i] * dc[:, None], 0.05, None)
         lo_, hi_ = np.percentile(frac, [16, 84], axis=0)
@@ -230,7 +230,7 @@ def classify(z: pd.DataFrame) -> np.ndarray:
 
 
 def sensitivity(df: pd.DataFrame, val: dict, cov: np.ndarray, ordinary: np.ndarray) -> pd.DataFrame:
-    """Give labelled stars each queue star's noise and re-apply the rule."""
+    """Give labeled stars each queue star's noise and re-apply the rule."""
     rng = np.random.default_rng(SEED + 1)
     nb = len(BANDS)
     v = val["value"][:, : 2 + nb]
@@ -345,7 +345,7 @@ def draw(q, val, src, ordinary, paths) -> None:
                     ax.axvspan(*BANDS[b], color=orange, alpha=0.15, lw=0)
                 ax.axvspan(*BANDS["CaHK"], color=orange, alpha=0.15, lw=0)
                 ax.fill_between(WAVE, p16, p84, color=muted, alpha=0.35, lw=0)
-                ax.plot(WAVE, p50, color=muted, lw=1.4, ls="--", label="ordinary white dwarfs of this red colour (16-84%)")
+                ax.plot(WAVE, p50, color=muted, lw=1.4, ls="--", label="ordinary white dwarfs of this red color (16-84%)")
                 ax.fill_between(WAVE, y - s, y + s, color=blue, alpha=0.22, lw=0)
                 ax.plot(WAVE, y, color=blue, lw=1.7, label="this star, value-added bases (1.13 sigma band)")
                 ax.plot(WAVE, val["flux_smooth"][i] / (val["flux_smooth"][i] @ lin[0]), color=ink, lw=1, label="this star, smooth bases")

@@ -28,7 +28,7 @@ Claims from live `writeups/handbook/ch31`–`ch34`.
 | Alfonso & García-Varela 2023 — Gaia astrometric view of Pleiades/Praesepe/Blanco 1 (`2304.00164`) | supports | Modern Gaia membership / astrometric cluster view. |
 | Heyl et al. 2021 — Reconstructing the Pleiades with Gaia EDR3 (`2110.03837`) | supports | Volume reconstruction / membership honesty. |
 | Benchmarking Apsis with Hyades/Pleiades (`2306.03132`) | nuance | Pipeline params on clusters; Part IV adjacent. |
-| Empirical isochrone colour corrections (`2411.12987`) | nuance | Supports “overlays ≠ fits” caution. |
+| Empirical isochrone color corrections (`2411.12987`) | nuance | Supports “overlays ≠ fits” caution. |
 
 **Cite actions.** **Add now:** Alfonso2023 (or Heyl2021) for Pleiades Gaia membership framing.
 
@@ -38,7 +38,7 @@ Claims from live `writeups/handbook/ch31`–`ch34`.
 
 | Paper | Tag | Why |
 | --- | --- | --- |
-| Tremblay et al. 2019 (`1908.00370` / Nature) | supports | Already cited — crystallisation pile-up. |
+| Tremblay et al. 2019 (`1908.00370` / Nature) | supports | Already cited — crystallization pile-up. |
 | Gaia cooling anomaly / ultramassive WDs (`1905.12710`, `2001.04483`) | nuance | Physics beyond the local box demo. |
 | Cooling of massive WDs from EDR3 (`2110.00598`) | nuance | Sample-size diverge language. |
 

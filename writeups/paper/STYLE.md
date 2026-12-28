@@ -26,10 +26,10 @@ Shared with handbook/brief ([TeX style guide](../../common/tex/style-guide.md));
 1. **One experiment per claim–figure pair** — jackknife SEs are text-only unless the figure is that jackknife; equal-$N$ design bars are a separate experiment.
 2. **Axis honesty** — fraction vs count; engineered vs free measurement (e.g. forced latitude strata); say what zero and a bar at $1$ mean on a raw-count axis.
 3. **Sample identity** — name field parent / equal-$N$ draw / volume footprint when quoting $N$.
-4. **Estimator partners** — TV / “vs” name both histogram sides as labelled (volume vs magnitude limit, not a vague “field”).
+4. **Estimator partners** — TV / “vs” name both histogram sides as labeled (volume vs magnitude limit, not a vague “field”).
 5. **Promise ledger** — every Intro promise appears in Results or is cut (no dangling “foil”).
 6. Captions: **feature + conditions + units**, including what a zero bar means.
-7. **Rules stay out of the prose.** Apply these rules; don't narrate them. No "text-only; not read off Figure N", no build or repository instructions, no notes-to-self ("expand later", "a short acknowledgement follows…"). Data and code availability gets its own section, and credits go in Acknowledgements.
+7. **Rules stay out of the prose.** Apply these rules; don't narrate them. No "text-only; not read off Figure N", no build or repository instructions, no notes-to-self ("expand later", "a short acknowledgment follows…"). Data and code availability gets its own section, and credits go in Acknowledgments.
 
 ## Build
 

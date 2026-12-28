@@ -28,7 +28,7 @@ If dropping $|b|$ hurts Cepheid recall, adding $\ell$ helps via sky shortcuts, o
 
 ## Notes
 
-- Rates inside the capped `vari_*` join, not catalogue abundances.
+- Rates inside the capped `vari_*` join, not catalog abundances.
 
 ## Result
 

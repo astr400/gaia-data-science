@@ -128,7 +128,7 @@ def main() -> None:
     axes[2].set_ylim(*lim)
     axes[2].set_xlabel(r"$d_{\varpi}$ (pc)")
     axes[2].set_ylabel(r"$d_{\mathrm{GSP}}$ (pc)")
-    axes[2].set_title(r"Distances coloured by $A_{0,\star}$")
+    axes[2].set_title(r"Distances colored by $A_{0,\star}$")
     fig.colorbar(sc, ax=axes[2], fraction=0.046, label=r"$A_0$")
     fig.savefig(paths.img_dir / "leakage_auc_reliability.png", dpi=150, bbox_inches="tight")
     plt.close(fig)

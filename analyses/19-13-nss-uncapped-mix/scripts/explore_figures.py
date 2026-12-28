@@ -48,7 +48,7 @@ def main() -> None:
     total_sum = sum(n_total[t] for t in types)
     abund_frac = {t: float(n_total[t] / total_sum) for t in types}
 
-    # Inverse sample-fraction weights: each cached row represents 1/sample_fraction catalogue rows.
+    # Inverse sample-fraction weights: each cached row represents 1/sample_fraction catalog rows.
     weight = np.zeros(len(frame), dtype=float)
     for t in types:
         m = frame["solution_type"].to_numpy() == t
@@ -109,7 +109,7 @@ def main() -> None:
     axes[1].set_xticks(xpos)
     axes[1].set_xticklabels(types, rotation=30, ha="right", fontsize=7)
     axes[1].set_ylabel(r"$\log_{10} n_{\mathrm{total}}$ (est.)")
-    axes[1].set_title("Catalogue-scale family sizes")
+    axes[1].set_title("Catalog-scale family sizes")
 
     # Stacked: show Orbital dominance
     axes[2].pie(

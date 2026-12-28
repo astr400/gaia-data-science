@@ -51,7 +51,7 @@ def build_extcorr() -> None:
         ],
         notes=(
             "Field parent rows that carry published gaia_source.ag and ebpminrp "
-            "(catalogue extinction labels; not a verified azero_gspphot join)."
+            "(catalog extinction labels; not a verified azero_gspphot join)."
         ),
     )
     print(f"  n={len(frame)} of parent {len(parent)}", flush=True)

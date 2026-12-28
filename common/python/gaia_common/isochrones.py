@@ -73,7 +73,7 @@ def plot_isochrone_overlay(
         track = iso.loc[np.isclose(iso["age_myr"].astype(float), float(age))]
         if track.empty:
             continue
-        # Draw MS then hook in colour order within each phase for a clean curve.
+        # Draw MS then hook in color order within each phase for a clean curve.
         parts = []
         if "phase" in track.columns:
             for phase in ("MS", "hook"):

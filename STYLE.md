@@ -6,6 +6,10 @@ Patterned on [astro-psets](https://github.com/astr400/astro-psets) for dual deli
 
 Cross-cutting Markdown: [`reports/`](reports/). Canonical handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf). Findings brief: [`writeups/brief/main.pdf`](writeups/brief/main.pdf). Research paper: [`writeups/paper/main.pdf`](writeups/paper/main.pdf).
 
+## Spelling
+
+Use American English in all prose, comments, chart labels and captions: color, gray, center, catalog, neighbor, artifact, normalize, labeled, toward. Keep official names and quoted titles as published (`dr3_neighbourhood`, "Gaia Catalogue of Nearby Stars"). Some older code names, file names and folder names keep British spelling because cached data and links depend on them; use American spelling for new ones.
+
 ## Separation
 
 | Tree | Owns | Does not own |
@@ -52,7 +56,7 @@ Front matter: title → `abstract.tex` (Abstract in TOC) → TOC → `frontmatte
 | Beat | Owns |
 | --- | --- |
 | Concept | Supported astrophysics idea + simple model |
-| Terms & DR4 columns | Symbols and exact catalogue fields |
+| Terms & DR4 columns | Symbols and exact catalog fields |
 | Mathematics | Ideal used in the analysis |
 | Sample Card | Parent, cuts, $N$, biases (`\samplecard`) |
 | Proxy / Design card | Optional after Sample Card (`\proxycard`): stated rule, conflations, second view + hard number |
@@ -147,4 +151,4 @@ Skills: [notebook-style](.cursor/skills/notebook-style/SKILL.md), [tex-writeup-s
 
 ## Reports
 
-DR4 release briefing, field catalogue, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf); findings-brief pointer: [`reports/findings-brief.md`](reports/findings-brief.md); the review guide is the dense claim checklist.
+DR4 release briefing, field catalog, roadmap, writeup review guide, and Valency literature audits under [`reports/`](reports/) (release: [`gaia-dr4-release.md`](reports/gaia-dr4-release.md); master index: [`valency-handbook-research.md`](reports/valency-handbook-research.md); result validation: [`valency-validation-spine.md`](reports/valency-validation-spine.md)). Handbook-pointer Markdown is a thin link to [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf); findings-brief pointer: [`reports/findings-brief.md`](reports/findings-brief.md); the review guide is the dense claim checklist.

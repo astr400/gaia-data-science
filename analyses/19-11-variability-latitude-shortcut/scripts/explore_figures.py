@@ -223,7 +223,7 @@ def main() -> None:
     axes[1].legend(frameon=False, fontsize=8)
     axes[1].set_title(f"{RARE} one-vs-rest reliability")
 
-    # Mistake map: no-sky errors coloured on sky.
+    # Mistake map: no-sky errors colored on sky.
     wrong = results["no_sky"]["pred"] != y[i_te]
     axes[2].scatter(frame.loc[i_te, "l"], frame.loc[i_te, "b"], s=4, c="0.8", alpha=0.2, rasterized=True)
     axes[2].scatter(

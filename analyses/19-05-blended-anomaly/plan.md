@@ -12,7 +12,7 @@ Train a reconstruction model on stars that are **not** flagged `blended`, then s
 
 ## First principle
 
-Catalogue `blended` flag alone (stated cut).
+Catalog `blended` flag alone (stated cut).
 
 ## Second estimator
 
@@ -24,7 +24,7 @@ Small autoencoder on standardized $(BP-RP, M_G, \mathrm{RUWE}, \varpi, \mu_{\alp
 
 ## Reading
 
-Top unflagged anomalies on the CMD and sky. If they are mostly obvious artifacts / WD / extreme colours → **support** (audit needed). If the AE only rediscovers the flag → **cut**.
+Top unflagged anomalies on the CMD and sky. If they are mostly obvious artifacts / WD / extreme colors → **support** (audit needed). If the AE only rediscovers the flag → **cut**.
 
 ## Notes
 

@@ -11,7 +11,7 @@ Claims from live `writeups/handbook/ch51`–`ch53`.
 | Paper | Tag | Why |
 | --- | --- | --- |
 | Eyer et al. 2023 variability summary (`2206.06416` / A&A) | supports | Already cited — **DR3 proxy**. |
-| Eyer et al. 2018 — Variables in the colour–absolute magnitude diagram (`1804.09382`) | supports | Direct CMD showcase of variable classes. |
+| Eyer et al. 2018 — Variables in the color–absolute magnitude diagram (`1804.09382`) | supports | Direct CMD showcase of variable classes. |
 | Rimoldini et al. 2023 — All-sky classification into 25 classes (`2211.17238`) | supports | Class taxonomy behind `vari_*` products. |
 | Variability-encoded CMD (`2610.22804`) | nuance | Method extension. |
 | DR4 supervised classification (`2612.02893`) | nuance / DR4 | Watch for published successor. |
@@ -39,7 +39,7 @@ Claims from live `writeups/handbook/ch51`–`ch53`.
 | Paper | Tag | Why |
 | --- | --- | --- |
 | Arenou et al. 2023 multiplicity teaser (`2206.05595` / A&A) | supports | Already cited — **DR3 proxy**. |
-| Mowlavi et al. 2023 — First Gaia eclipsing-binary catalogue (`2211.00929`) | supports | EB family content; low-RUWE contrast makes sense. |
+| Mowlavi et al. 2023 — First Gaia eclipsing-binary catalog (`2211.00929`) | supports | EB family content; low-RUWE contrast makes sense. |
 | Belokurov2020 / CastroGinard2024 | supports | Already cited — RUWE as astrometric binary proxy. |
 | Extended-mission RUWE thresholds (`2511.02476`) | nuance | Future detectability. |
 
