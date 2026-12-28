@@ -1,0 +1,116 @@
+{
+  "main_Hbeta": {
+    "n": 1942,
+    "n_streak": 1323,
+    "line_coef_per_0p1_depth": 0.014,
+    "q1_lr_stat": 15.08,
+    "q1_p": 0.00010320917840485618,
+    "q2_colour_spread_without_line": 2.349,
+    "q2_colour_spread_with_line": 2.319,
+    "q2_spread_shrink": 0.013,
+    "q2_lr_colour_given_line_stat": 214.42,
+    "q2_lr_colour_given_line_p": 1.6099263167198036e-43,
+    "colour_logodds_without_line": [
+      0.0,
+      0.571,
+      1.249,
+      2.274,
+      2.249,
+      1.215,
+      -0.076
+    ],
+    "colour_logodds_with_line": [
+      0.0,
+      0.445,
+      1.121,
+      2.155,
+      2.13,
+      1.116,
+      -0.164
+    ],
+    "line_coef_ci95": [
+      0.005,
+      0.043
+    ],
+    "q2_spread_shrink_ci95": [
+      -0.0,
+      0.078
+    ],
+    "verdict_q1": "support",
+    "verdict_q2": "no"
+  },
+  "snr_gt_5_Hbeta": {
+    "n": 1232,
+    "n_streak": 843,
+    "line_coef_per_0p1_depth": -0.024,
+    "q1_lr_stat": 0.16,
+    "q1_p": 0.688841368447272,
+    "q2_colour_spread_without_line": 3.121,
+    "q2_colour_spread_with_line": 3.119,
+    "q2_spread_shrink": 0.001,
+    "q2_lr_colour_given_line_stat": 156.68,
+    "q2_lr_colour_given_line_p": 2.981929429205268e-31,
+    "colour_logodds_without_line": [
+      0.0,
+      0.016,
+      1.273,
+      2.743,
+      3.121,
+      1.906,
+      0.458
+    ],
+    "colour_logodds_with_line": [
+      0.0,
+      0.026,
+      1.288,
+      2.755,
+      3.119,
+      1.901,
+      0.418
+    ],
+    "line_coef_ci95": [
+      -0.143,
+      0.092
+    ],
+    "q2_spread_shrink_ci95": [
+      -0.027,
+      0.016
+    ],
+    "verdict_q1": "no support",
+    "verdict_q2": "no"
+  },
+  "main_Halpha": {
+    "n": 1942,
+    "n_streak": 1323,
+    "line_coef_per_0p1_depth": -0.02,
+    "q1_lr_stat": 7.26,
+    "q1_p": 0.007068715952373364,
+    "q2_colour_spread_without_line": 2.349,
+    "q2_colour_spread_with_line": 2.367,
+    "q2_spread_shrink": -0.007,
+    "q2_lr_colour_given_line_stat": 224.51,
+    "q2_lr_colour_given_line_p": 1.1380302482830156e-45,
+    "colour_logodds_without_line": [
+      0.0,
+      0.571,
+      1.249,
+      2.274,
+      2.249,
+      1.215,
+      -0.076
+    ],
+    "colour_logodds_with_line": [
+      0.0,
+      0.473,
+      1.168,
+      2.175,
+      2.155,
+      1.109,
+      -0.191
+    ],
+    "verdict_q1": "no support",
+    "verdict_q2": "no"
+  },
+  "partial_download": false,
+  "n_spectra_total": 2943
+}
