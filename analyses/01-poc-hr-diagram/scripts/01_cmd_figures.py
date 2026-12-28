@@ -93,16 +93,8 @@ def main() -> None:
         title=rf"Gaia DR4 field CMD ($N={n:,}$)",
     )
     annotate_cmd_ridges(ax)
-    ax.text(
-        0.02,
-        0.02,
-        r"qualitative ridges — not isochrones",
-        transform=ax.transAxes,
-        fontsize=8,
-        color="0.35",
-        ha="left",
-        va="bottom",
-    )
+    # The colour bar ticks are star counts on a log scale, not log10 values.
+    fig.axes[-1].set_ylabel("stars per hex")
     fig.tight_layout()
     _save(fig, fig_dir / "cmd_density.png", paths.img_dir / "cmd_density.png")
 

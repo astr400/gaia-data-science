@@ -49,7 +49,7 @@ photometry alone.
   {Field CMD parent (Section~1.4; $N=1{,}220{,}183$) with published \texttt{ag},
    \texttt{ebpminrp}}
   {Baseline quality + non-null extinction labels}
-  {$N=218{,}503$ ($99.7\%$ of parent; $583$ rows lack published extinction)}
+  {$N=1{,}216{,}615$ ($99.7\%$ of parent; $3{,}568$ rows lack published extinction)}
   {Requiring published $A_G$ is a selection; dereddened coords inherit
    isochrone prior geometry}
 \proxycard
@@ -57,11 +57,11 @@ photometry alone.
   {Foreground dust column with template grids and $T_{\mathrm{eff}}$--$A_0$
    degeneracy}
   {Sharp low-$A_G$ rise into a broad crest $\sim 0.3$--$0.5\,\mathrm{mag}$
-   (median $\approx 0.55$; p90 $\approx 1.64$) --- Budget~3}
+   (median $\approx 0.55$; p90 $\approx 1.58$) --- Budget~3}
 
 \paragraph{Gaia analysis}
 
-Figure~\ref{fig:extcorr-cmd} contrasts the observed field CMD ($N=218{,}503$)
+Figure~\ref{fig:extcorr-cmd} contrasts the observed field CMD ($N=1{,}216{,}615$)
 side by side with the extinction-corrected diagram $(\BpRp)_0$ versus
 $M_{G,0}$. Subtracting catalogue $A_G$ and $E(\BpRp)$ collapses the
 dust-smeared mid-plane spread into a substantially narrower main sequence and
@@ -73,7 +73,7 @@ sample: $A_G$ rises sharply from near-zero extinction into a single broad crest
 near $0.3$--$0.5\,\mathrm{mag}$ (fine-binning granularity near the mode, not
 distinct secondary peaks), with a sample median of
 $A_G\approx 0.55\,\mathrm{mag}$ and a 90th percentile of
-$\approx 1.64\,\mathrm{mag}$. Both the artificial sequence sharpening in
+$\approx 1.58\,\mathrm{mag}$. Both the artificial sequence sharpening in
 Figure~\ref{fig:extcorr-cmd} and the peaked, long-tailed $A_G$ histogram in
 Figure~\ref{fig:extcorr-hist} diagnose discrete pipeline grid and prior
 coupling alongside real Galactic dust structure.
@@ -95,15 +95,15 @@ coupling alongside real Galactic dust structure.
 \paragraph{Key findings}
 \keyfindings{
   \item Applying per-star catalogue $A_G$ and $E(\BpRp)$ corrections
-    ($N=218{,}503$, median $A_G\approx 0.55\,\mathrm{mag}$, 90th percentile
-    $\approx 1.64\,\mathrm{mag}$) tightens the main sequence, red giant
+    ($N=1{,}216{,}615$, median $A_G\approx 0.55\,\mathrm{mag}$, 90th percentile
+    $\approx 1.58\,\mathrm{mag}$) tightens the main sequence, red giant
     branch, and red clump relative to the observed CMD.
   \item Sequence sharpening and the peaked, long-tailed published $A_G$
     distribution (broad crest near $0.3$--$0.5\,\mathrm{mag}$) reflect
     model-coupled dereddening under stellar-evolution pipeline priors
     (Estimator/definition variance --- Budget~3), rather than empirical dust
     subtraction alone.
-  \item Requiring non-null extinction labels excludes $583$ stars from the
+  \item Requiring non-null extinction labels excludes $3{,}568$ stars from the
     $1{,}220{,}183$ field parent, acting as an upstream pipeline availability
     filter.
 }
