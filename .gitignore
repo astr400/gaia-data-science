@@ -18,6 +18,8 @@ analyses/**/data/chunks/**
 analyses/**/data/*.fits
 analyses/**/data/*.vot
 analyses/**/data/*.csv
+# Small review tables with human verdicts
+!analyses/23-03-wd-chromaticity-oddballs/data/*.csv
 !analyses/**/data/.gitkeep
 # Bulk caches live under GAIA_DS_CACHE_ROOT (external); never commit them
 
