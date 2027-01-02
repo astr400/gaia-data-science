@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""1% field ridges vs 1,400-pixel prefix: peak width and block jackknife."""
+"""1% field ridges vs 1,400-pixel prefix: peak width and block-to-block scatter."""
 
 from __future__ import annotations
 
@@ -11,10 +11,11 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
+from scipy.ndimage import gaussian_filter1d
 
 from gaia_common.clustering import CMD_POPULATION_BOXES, cmd_ridge_track
 from gaia_common.cmd import add_absolute_g_mag
-from gaia_common.ml_splits import source_id_to_healpix
+from gaia_common.ml_splits import healpix_block_folds, source_id_to_healpix
 from gaia_common.paths import analysis_paths
 from gaia_common.plotting import configure_plots, plot_cmd
 from gaia_common.sample import (
@@ -26,28 +27,51 @@ from gaia_common.sample import (
 
 COLOUR_PROBE = np.array([0.8, 1.2, 1.6, 2.0])
 N_FOLDS = 5
+N_ASSIGNMENTS = 40
+SMOOTH_MG = 0.10  # Gaussian width of the peak estimate (mag)
+SENSITIVITY_MG = (0.05, 0.20)
+SEARCH_HALF_MG = 0.6
+COLOUR_HALF = 0.0375  # half of one ridge color bin
+STEP_MG = 0.005
 
 
 def _ridge_at(ridge, colours: np.ndarray) -> np.ndarray:
-    if len(ridge.colour) < 2:
-        return np.full(colours.shape, np.nan)
     return np.interp(colours, ridge.colour, ridge.absolute_g_mag, left=np.nan, right=np.nan)
 
 
-def _block_ridge_rms(frame, prefer: str, folds: np.ndarray) -> dict:
-    vals = []
-    for k in range(N_FOLDS):
-        sub = frame.loc[folds == k]
-        if len(sub) < 2_000:
-            continue
-        ridge = cmd_ridge_track(sub["bp_rp"], sub["absolute_g_mag"], prefer=prefer)
-        vals.append(_ridge_at(ridge, COLOUR_PROBE))
-    stack = np.vstack(vals) if vals else np.full((0, len(COLOUR_PROBE)), np.nan)
-    rms = np.nanstd(stack, axis=0) if len(stack) else np.full(len(COLOUR_PROBE), np.nan)
+def _peak_mg(frame, centres: np.ndarray, width: float) -> np.ndarray:
+    """Continuous modal M_G at each color probe, searched around ``centres``."""
+    x = frame["bp_rp"].to_numpy(dtype=float)
+    y = frame["absolute_g_mag"].to_numpy(dtype=float)
+    out = []
+    for colour, centre in zip(COLOUR_PROBE, centres):
+        reach = SEARCH_HALF_MG + 3.0 * width
+        edges = np.arange(centre - reach, centre + reach, STEP_MG)
+        hist, _ = np.histogram(y[np.abs(x - colour) < COLOUR_HALF], bins=edges)
+        density = gaussian_filter1d(hist.astype(float), width / STEP_MG)
+        mids = 0.5 * (edges[:-1] + edges[1:])
+        inside = np.abs(mids - centre) <= SEARCH_HALF_MG
+        k = int(np.argmax(density[inside]))
+        if k in (0, int(inside.sum()) - 1):
+            raise RuntimeError(f"ridge peak on search-window edge at color {colour}")
+        out.append(mids[inside][k])
+    return np.array(out)
+
+
+def _block_scatter(frame, centres: np.ndarray, width: float) -> dict:
+    """Spread of the ridge across five disjoint HEALPix folds, many assignments."""
+    rows = []
+    for seed in range(N_ASSIGNMENTS):
+        folds = healpix_block_folds(frame["source_id"], n_folds=N_FOLDS, seed=seed)
+        peaks = [_peak_mg(frame.loc[folds == k], centres, width) for k in range(N_FOLDS)]
+        rows.append(np.std(peaks, axis=0))
+    rows = np.array(rows)
     return {
-        "n_folds_used": int(len(vals)),
-        "rms_by_colour": {f"{c:.1f}": float(r) for c, r in zip(COLOUR_PROBE, rms)},
-        "mean_rms": float(np.nanmean(rms)),
+        "n_folds": N_FOLDS,
+        "n_assignments": N_ASSIGNMENTS,
+        "smooth_mg": width,
+        "rms_by_colour": {f"{c:.1f}": float(r) for c, r in zip(COLOUR_PROBE, rows.mean(0))},
+        "mean_rms": float(rows.mean()),
     }
 
 
@@ -93,18 +117,20 @@ def main() -> None:
         colour_min=0.8, colour_max=2.8, mg_min=-2.0, mg_max=4.0, min_count=10,
     )
 
-    from gaia_common.ml_splits import healpix_block_folds
-
-    folds_p = healpix_block_folds(parent["source_id"], n_folds=N_FOLDS, seed=0)
-    folds_x = healpix_block_folds(prefix["source_id"], n_folds=N_FOLDS, seed=0)
-    jack_full = _block_ridge_rms(parent, "faint", folds_p)
-    jack_pref = _block_ridge_rms(prefix, "faint", folds_x)
+    centres = _ridge_at(ms_full, COLOUR_PROBE)
+    scatter_full = _block_scatter(parent, centres, SMOOTH_MG)
+    scatter_pref = _block_scatter(prefix, centres, SMOOTH_MG)
+    sensitivity = {
+        f"{w:.2f}": _block_scatter(parent, centres, w)["mean_rms"]
+        / _block_scatter(prefix, centres, w)["mean_rms"]
+        for w in SENSITIVITY_MG
+    }
 
     width_full = _peak_width(parent, 1.0, 1.4)
     width_pref = _peak_width(prefix, 1.0, 1.4)
 
-    # Support if 1% mean block rms is lower OR peak is narrower than prefix.
-    rms_ratio = jack_full["mean_rms"] / jack_pref["mean_rms"] if jack_pref["mean_rms"] > 0 else np.nan
+    # Support if 1% mean block scatter is lower OR peak is narrower than prefix.
+    rms_ratio = scatter_full["mean_rms"] / scatter_pref["mean_rms"]
     width_ratio = width_full / width_pref if width_pref > 0 else np.nan
     tighter = (np.isfinite(rms_ratio) and rms_ratio < 0.9) or (
         np.isfinite(width_ratio) and width_ratio < 0.9
@@ -141,22 +167,23 @@ def main() -> None:
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(7.2, 4.8))
-    colours = list(jack_full["rms_by_colour"].keys())
+    colours = list(scatter_full["rms_by_colour"].keys())
     ax.plot(
         [float(c) for c in colours],
-        [jack_full["rms_by_colour"][c] for c in colours],
+        [scatter_full["rms_by_colour"][c] for c in colours],
         "o-",
-        label=f"1% mean rms={jack_full['mean_rms']:.3f}",
+        label=f"1% field parent, mean={scatter_full['mean_rms']:.3f}",
     )
     ax.plot(
         [float(c) for c in colours],
-        [jack_pref["rms_by_colour"][c] for c in colours],
+        [scatter_pref["rms_by_colour"][c] for c in colours],
         "s--",
-        label=f"prefix mean rms={jack_pref['mean_rms']:.3f}",
+        label=f"1,400-pixel prefix, mean={scatter_pref['mean_rms']:.3f}",
     )
-    ax.set_xlabel(r"$BP-RP$ probe")
-    ax.set_ylabel(r"Block jackknife rms of ridge $M_G$")
-    ax.set_title("MS ridge stability across HEALPix blocks")
+    ax.set_xlabel(r"$BP-RP$")
+    ax.set_ylabel(r"Scatter of ridge $M_G$ across five sky folds (mag)")
+    ax.set_title("Main-sequence ridge scatter (40 fold assignments)")
+    ax.set_ylim(bottom=0)
     ax.legend(fontsize=8)
     fig.tight_layout()
     fig.savefig(paths.img_dir / "ridge_block_jackknife.png", dpi=160)
@@ -172,9 +199,11 @@ def main() -> None:
         "peak_width_mg_1pct": width_full,
         "peak_width_mg_prefix": width_pref,
         "width_ratio_1pct_over_prefix": float(width_ratio) if np.isfinite(width_ratio) else None,
-        "jackknife_1pct": jack_full,
-        "jackknife_prefix": jack_pref,
+        "block_scatter_1pct": scatter_full,
+        "block_scatter_prefix": scatter_pref,
         "rms_ratio_1pct_over_prefix": float(rms_ratio) if np.isfinite(rms_ratio) else None,
+        "rms_ratio_by_other_smoothing_mg": sensitivity,
+        "rms_ratio_expected_sqrt_n": float(np.sqrt(len(prefix) / len(parent))),
         "verdict": verdict,
     }
     (paths.img_dir / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")

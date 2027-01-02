@@ -1,0 +1,80 @@
+{
+  "04": {
+    "published_ridge": {
+      "band_0p30": 194808,
+      "labelled_box": 162105,
+      "labelled_box_from_0p25_band": 161528,
+      "main_sequence": 566092,
+      "other": 372246
+    },
+    "smooth_0.05": {
+      "band_0p30": 199583,
+      "labelled_box": 165890,
+      "labelled_box_from_0p25_band": 165318,
+      "main_sequence": 563029,
+      "other": 371524,
+      "median_abs_ridge_shift": 0.047,
+      "max_abs_ridge_shift": 0.407,
+      "bins_on_window_edge": []
+    },
+    "smooth_0.10": {
+      "band_0p30": 199208,
+      "labelled_box": 165521,
+      "labelled_box_from_0p25_band": 164948,
+      "main_sequence": 565068,
+      "other": 369854,
+      "median_abs_ridge_shift": 0.05,
+      "max_abs_ridge_shift": 0.392,
+      "bins_on_window_edge": []
+    },
+    "smooth_0.20": {
+      "band_0p30": 194340,
+      "labelled_box": 161472,
+      "labelled_box_from_0p25_band": 160910,
+      "main_sequence": 573208,
+      "other": 365763,
+      "median_abs_ridge_shift": 0.057,
+      "max_abs_ridge_shift": 0.447,
+      "bins_on_window_edge": []
+    }
+  },
+  "05": {
+    "published_ridge": {
+      "n_common": 1130541,
+      "phot": 442174,
+      "ruwe_hi": 32063,
+      "both": 13619,
+      "both_expected_by_chance": 12540
+    },
+    "smooth_0.05": {
+      "n_common": 1130541,
+      "phot": 448360,
+      "ruwe_hi": 32063,
+      "both": 13906,
+      "both_expected_by_chance": 12716,
+      "median_abs_ridge_shift": 0.047,
+      "max_abs_ridge_shift": 0.417,
+      "bins_on_window_edge": []
+    },
+    "smooth_0.10": {
+      "n_common": 1130541,
+      "phot": 447251,
+      "ruwe_hi": 32063,
+      "both": 13897,
+      "both_expected_by_chance": 12684,
+      "median_abs_ridge_shift": 0.052,
+      "max_abs_ridge_shift": 0.392,
+      "bins_on_window_edge": []
+    },
+    "smooth_0.20": {
+      "n_common": 1130541,
+      "phot": 437134,
+      "ruwe_hi": 32063,
+      "both": 13499,
+      "both_expected_by_chance": 12397,
+      "median_abs_ridge_shift": 0.062,
+      "max_abs_ridge_shift": 0.462,
+      "bins_on_window_edge": []
+    }
+  }
+}

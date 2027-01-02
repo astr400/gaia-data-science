@@ -13,8 +13,14 @@ field population as a one-dimensional modal curve
 $M_{G,\mathrm{ridge}}(\BpRp)$ tracking the peak stellar density at each
 color. Subtracting that modal ridge exposes positive density residuals above
 the main sequence where unresolved binaries and crowded blends pile up.
-Throughout this section, sequence labels denote empirical geometric boxes on
-the CMD rather than spectroscopic classifications or physical stellar masses.
+Throughout this section, sequence labels denote empirical regions of the CMD
+(fixed boxes for giants, red clump, and white dwarfs; bands around the ridge for
+the main sequence and binaries), not spectroscopic classifications or physical
+stellar masses.
+Ridges also carry finer structure. Two known examples are tested here: a narrow
+under-density among M~dwarfs, which \citet{Jao2018} linked to the onset of full
+convection, and a split of the high-velocity main sequence into a bluer and a
+redder track \citep{Babusiaux2018}.
 
 \paragraph{Terms \& DR4 columns}
 
@@ -27,6 +33,7 @@ Modal ridge & Peak $\MG$ density track at fixed $\BpRp$ \\
 Residual density & CMD star count minus the single-star ridge model \\
 Morphological box & Geometric polygon in $(\BpRp,\,\MG)$; no spectra \\
 Equal-mass binary offset & $\Delta\MG\approx 0.75\,\mathrm{mag}$ for twins \\
+Tangential velocity $v_{\mathrm{tan}}$ & From \texttt{parallax}, \texttt{pmra}, \texttt{pmdec} \\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -52,12 +59,12 @@ further in Section~2.2.
   {Field density CMD parent (Section~1.4; HEALPix level-8 cluster,
    $N=1{,}220{,}183$)}
   {Baseline quality; CMD domain cuts drop $32{,}546$ ($2.7\%$) $\to N=1{,}187{,}637$}
-  {$N=1{,}187{,}637$; binary-band candidates $194{,}808$; binary/blend box
+  {$N=1{,}187{,}637$; binary-band candidates $194{,}808$; binary/blend label
    $162{,}105$}
-  {Hard geometric boxes; morphological labels $\neq$ spectroscopic types}
+  {Hard boxes and ridge bands; morphological labels $\neq$ spectroscopic types}
 \proxycard
-  {Three photometric binary defs: geometric box; band around the equal-mass
-   offset; raw $\Delta\MG\ge 0.75$}
+  {Three photometric binary cuts on offset from the modal ridge: $\pm 0.25$ and
+   $\pm 0.30\,\mathrm{mag}$ bands; one-sided $\Delta\MG\ge 0.75$}
   {Unresolved binaries with metallicity spread, turnoff age, scatter, blends}
   {Same parent: $162{,}105$ / $194{,}808$ / $442{,}174$ candidates
    (Estimator/definition variance --- Budget~3)}
@@ -65,11 +72,11 @@ further in Section~2.2.
 \paragraph{Gaia analysis}
 
 Figure~\ref{fig:clusters-known} partitions the domain-filtered field sample
-($N=1{,}187{,}637$) into morphological boxes overlaid with the interpolated
+($N=1{,}187{,}637$) into morphological regions overlaid with the interpolated
 main-sequence modal ridge, testing how cleanly empirical regions separate the
 main sequence ($566{,}092$ stars), red giant branch ($58{,}010$), red clump
 ($28{,}266$), and white-dwarf locus ($918$) without requiring spectra
-(binary/blend box $162{,}105$; other $372{,}246$).
+(binary/blend label $162{,}105$; other $372{,}246$).
 Figure~\ref{fig:clusters-residual} then subtracts that modal ridge from the
 two-dimensional CMD density map, revealing a coherent band of positive
 residual density running parallel to and roughly $0.5$--$0.75\,\mathrm{mag}$
@@ -80,26 +87,75 @@ Stars within $\pm 0.30\,\mathrm{mag}$ of the equal-mass offset
 Comparing operational definitions across Sections~2.1 and~2.2 exposes a
 foundational data-science lesson: even on a single fixed parent, reasonable
 definitions of ``photometric binary candidate'' do not return a single canonical
-count. A hard geometric box above the main sequence selects $162{,}105$ stars
-(Figure~\ref{fig:clusters-known}); a band within $\pm 0.30\,\mathrm{mag}$ of
-the equal-mass offset above the ridge selects $194{,}808$
-(Figure~\ref{fig:clusters-residual}); and a raw per-star threshold of
-$\Delta\MG\ge 0.75\,\mathrm{mag}$ above the interpolated median ridge selects
-$442{,}174$ of the $1{,}130{,}541$ stars with a defined ridge and published
-$\RUWE$ (Section~2.2). Because a box mask, a
-smoothed density residual, and a per-star threshold respond differently to
-photometric scatter and intrinsic metallicity spread, Section~2.2 tests these
-photometric proxies against an independent astrometric binary indicator
-($\RUWE$).
+count. All three cuts here measure the offset from the same modal ridge. The
+binary/blend label keeps stars within $\pm 0.25\,\mathrm{mag}$ of the equal-mass
+offset, plus a small $\RUWE\ge 1.35$ allowance, and selects $162{,}105$ stars
+(Figure~\ref{fig:clusters-known}). A $\pm 0.30\,\mathrm{mag}$ band selects
+$194{,}808$ (Figure~\ref{fig:clusters-residual}). A one-sided threshold,
+$\Delta\MG\ge 0.75\,\mathrm{mag}$, applied without the quality cuts of the other
+two, selects $442{,}174$ of the $1{,}130{,}541$ stars with a defined ridge and
+published $\RUWE$ (Section~2.2). The first two differ mainly in band width; the
+third also counts every star brighter than the band and uses a less filtered
+sample. Section~2.2 tests the photometric proxy against an independent
+astrometric binary indicator ($\RUWE$).
 
 Figure~\ref{fig:sequences-ridges-1pct} redraws the modal main-sequence and
 giant/red-clump ridges on the full $1\%$ field parent
 ($N=1{,}220{,}183$). Figure~\ref{fig:sequences-ridge-jackknife} then
-jackknifes the main-sequence ridge $\MG$ across HEALPix blocks for that $1\%$
-draw versus the published $1{,}400$-pixel ($\approx 0.178\%$) prefix of the same
-pixel order: mean block rms falls by a factor $\approx 5$ on the denser parent
-(Sampling design --- Budget~2), so ridge location itself is a design-sensitive
-estimator, not a fixed Galactic constant.
+compares how much the main-sequence ridge $\MG$ scatters between five disjoint
+sets of HEALPix pixels, for that $1\%$ draw and for the published
+$1{,}400$-pixel ($\approx 0.178\%$) prefix of the same pixel order. The ridge is
+the peak of the $\MG$ counts after smoothing by $0.10\,\mathrm{mag}$, and the
+scatter is averaged over 40 assignments of pixels to sets. Mean scatter is
+$0.020\,\mathrm{mag}$ on the denser parent and $0.043\,\mathrm{mag}$ on the
+prefix, about $2$ times smaller (Sampling design --- Budget~2). Sample size
+alone predicts a ratio of $0.42$ against the $0.46$ found. Smoothing widths of
+$0.05$ and $0.20\,\mathrm{mag}$ give $0.55$ and $0.46$.
+
+Finer structure needs samples chosen for it, so the last two tests leave the
+field-parent counts above.
+
+\samplecard
+  {Gap: $d<100\,\mathrm{pc}$ volume sample (Section~2.3). Two sequences: the
+   $1\%$ field parent}
+  {Gap: $\poe\ge 20$, $\RUWE<1.4$, $2.0\le\BpRp<2.8$. Sequences:
+   $v_{\mathrm{tan}}>200\,\mathrm{km\,s^{-1}}$, $\poe\ge 20$, $\RUWE<1.4$,
+   GSP-Phot $E(\BpRp)<0.15$ (then dereddened), $4\le M_{G,0}<7$}
+  {Gap $N=74{,}941$; two sequences $N=892$}
+  {Strip search and mixture model are simple shapes; GSP-Phot extinction is
+   model-dependent; the velocity cut selects kinematically hot stars only}
+
+Figure~\ref{fig:sequences-mdwarf-gap} shows the gap in the $100\,\mathrm{pc}$
+sample. A search over straight strips, $0.10\,\mathrm{mag}$ wide, finds the
+strongest deficit along
+\begin{equation*}
+  \MG = 10.11 + 0.95\,(\BpRp - 2.4),
+\end{equation*}
+with a deficit of $10.6$ Poisson standard deviations, against $5.0$ at the 99th
+percentile of smoothed mock samples. Two random halves of the sample place it at
+$\MG=10.10$ and $10.11$ at $\BpRp=2.4$ (Sampling design --- Budget~2). The
+counts across the strip show a sharp step down with a shallow minimum, so the
+feature is not a symmetric trough. Its position agrees with \citet{Jao2018}, who
+used DR2: a line through their tabulated minima gives the same $\MG$ at
+$\BpRp=2.4$, with slope $0.82$. Gaia photometry shows where the feature lies,
+but does not by itself test the interior explanation.
+
+Figure~\ref{fig:sequences-halo} takes the high-velocity stars. After removing a
+smooth color--magnitude trend, two Gaussian components with centers
+$0.10\,\mathrm{mag}$ apart in $\BpRp$ describe the residuals far better than one
+($\Delta\mathrm{BIC}=55$). Stars at $\vert b\vert>30^\circ$ with no
+dereddening give the same separation ($N=855$), which guards against an artifact
+of the extinction estimate (Estimator/definition variance --- Budget~3). The
+bluer stars move faster: median
+$v_{\mathrm{tan}}=309\,\mathrm{km\,s^{-1}}$ against
+$235\,\mathrm{km\,s^{-1}}$ for the redder ones (bootstrap $95\%$ interval on
+the difference $62$--$88\,\mathrm{km\,s^{-1}}$), within a sample that already
+requires $v_{\mathrm{tan}}>200\,\mathrm{km\,s^{-1}}$. The split is clear at
+$4\le M_{G,0}<6$ and not established at $6\le M_{G,0}<7$. The separation matches
+the DR2 turnoff offset of about $0.1\,\mathrm{mag}$ \citep{Babusiaux2018}.
+\citet{Gallart2019} interpret the blue sequence as stars accreted from a smaller
+galaxy and the red sequence as stars of the early Milky Way that the merger
+heated; color and tangential velocity alone do not test that origin.
 
 \begin{figure}[H]
   \centering
@@ -125,24 +181,46 @@ estimator, not a fixed Galactic constant.
 \begin{figure}[H]
   \centering
   \includegraphics[width=0.88\linewidth]{sequences_ridge_jackknife.png}
-  \caption{HEALPix-block jackknife rms of the MS ridge: $1\%$ vs $1{,}400$-pixel
-    prefix.}
+  \caption{Scatter of the main-sequence ridge $\MG$ (mag) between five disjoint
+    sets of HEALPix pixels, against $\BpRp$, averaged over 40 assignments: $1\%$
+    parent and $1{,}400$-pixel prefix.}
   \label{fig:sequences-ridge-jackknife}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{sequences_mdwarf_gap.png}
+  \caption{M~dwarfs within $100\,\mathrm{pc}$. Left: $\MG$ against $\BpRp$
+    (color: stars per cell) with the best strip between white lines. Right:
+    stars per $0.04\,\mathrm{mag}$ against $\MG$ offset from the strip center
+    (shaded: strip).}
+  \label{fig:sequences-mdwarf-gap}
+\end{figure}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=\linewidth]{sequences_halo.png}
+  \caption{Main-sequence stars with $v_{\mathrm{tan}}>200\,\mathrm{km\,s^{-1}}$.
+    Left: dereddened color--magnitude counts (darker: more stars). Right: star
+    counts against color residual from a smooth ridge (mag).}
+  \label{fig:sequences-halo}
 \end{figure}
 
 \paragraph{Key findings}
 \keyfindings{
   \item Empirical modal ridges and morphological boxes organize the field CMD
-    ($N=1{,}187{,}637$ after domain cuts) into main-sequence, giant, red-clump, and
-    white-dwarf populations without spectroscopic labels.
-  \item Subtracting the single-star modal ridge leaves a distinct parallel
-    overdensity above the main sequence; $194{,}808$ stars sit within
-    $\pm 0.30\,\mathrm{mag}$ of the equal-mass offset.
-  \item Three plausible photometric binary definitions on the same parent yield
-    $162{,}105$, $194{,}808$, and $442{,}174$ candidates --- definition / estimator
-    variance (Estimator/definition variance --- Budget~3) before any orbital
-    model is introduced.
-  \item Main-sequence ridge $\MG$ is design-sensitive: HEALPix-block jackknife
-    rms on the $1\%$ parent is $\approx 5\times$ smaller than on the
+    ($N=1{,}187{,}637$ after domain cuts) without spectroscopic labels, and
+    subtracting the ridge leaves $194{,}808$ stars within
+    $\pm 0.30\,\mathrm{mag}$ of the equal-mass binary offset.
+  \item Definition and design both move the answer: three cuts on offset from
+    the ridge give $162{,}105$, $194{,}808$, and $442{,}174$ candidates
+    (Estimator/definition variance --- Budget~3), and ridge scatter between sky
+    subsets is about $2$ times smaller on the $1\%$ parent than on the
     $1{,}400$-pixel prefix (Sampling design --- Budget~2).
+  \item The M~dwarf gap appears within $100\,\mathrm{pc}$ near $\MG=10.11$ at
+    $\BpRp=2.4$, reproduced in two random halves (Sampling design ---
+    Budget~2) and consistent with DR2.
+  \item The high-velocity main sequence splits into two tracks
+    $0.10\,\mathrm{mag}$ apart in color with different median
+    $v_{\mathrm{tan}}$; their origin needs abundances or orbits.
 }

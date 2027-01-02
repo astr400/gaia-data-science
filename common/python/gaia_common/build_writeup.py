@@ -35,6 +35,8 @@ _FIGURE_ANALYSES = (
     "15-01-variability-census",
     "16-01-nss-solution-census",
     "17-01-ap-chem-multi-element",
+    "24-01-mdwarf-gap",
+    "24-03-halo-sequences",
 )
 
 # Promoted exploration modules: run scripts/explore_figures.py before gather.

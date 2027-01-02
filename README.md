@@ -99,6 +99,11 @@ uv run export-video-stills --all
 | [`21-01`…`21-07`](reports/spine-gap-theme-map.md) | exploration | Spine gaps (ABL/5D/design weights…; mixed support/cut) |
 | [`23-01-kiel-gspphot-artefacts`](analyses/23-01-kiel-gspphot-artefacts/) | exploration | GSP-Phot Kiel artifacts: extinction block, WD streak, library edges; not in the handbook |
 | [`23-02-streak-wd-xp`](analyses/23-02-streak-wd-xp/) | exploration | XP spectra of the GSP-Phot Kiel streak: white dwarfs vs 6500 K dwarfs; not in the handbook |
+| [`23-04-wd-cooling-branches`](analyses/23-04-wd-cooling-branches/) | exploration | White dwarf A/B branches: Hβ differs; labeled-composition threshold cut; not in the handbook |
+| [`24-01-mdwarf-gap`](analyses/24-01-mdwarf-gap/) | exploration | M dwarf gap detected in the 100 pc sample; in the handbook, §2.1 |
+| [`24-02-tidal-circularization`](analyses/24-02-tidal-circularization/) | exploration | Circularization seen at short period; transition-period tests cut; not in the handbook |
+| [`24-03-halo-sequences`](analyses/24-03-halo-sequences/) | exploration | Blue and red high-velocity main sequences; in the handbook, §2.1 |
+| [`24-04-wide-wd-pairs`](analyses/24-04-wide-wd-pairs/) | exploration | Wide white dwarf pairs; chance-rate gate cut; not in the handbook |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  

@@ -66,6 +66,8 @@ FIGURES: tuple[tuple[str, str, str], ...] = (
     ("20-03-wd-cooling-structure", "cmd_wd_cooling_density.png", "wd_cooling_density.png"),
     ("20-05-unseen-compact-companions", "cmd_companion_candidates.png", "nss_companion_candidates.png"),
     ("20-05-unseen-compact-companions", "candidate_type_counts.png", "nss_candidate_counts.png"),
+    ("24-01-mdwarf-gap", "mdwarf_gap.png", "sequences_mdwarf_gap.png"),
+    ("24-03-halo-sequences", "halo_sequences.png", "sequences_halo.png"),
     ("21-02-abl-pulsator-pl", "pl_hard_vs_abl.png", "pulsators_hard_vs_abl.png"),
     ("21-03-5d-membership-bridge", "n_vs_min_cluster_size.png", "clusters_n_vs_mcs.png"),
     ("21-03-5d-membership-bridge", "cmd_window_vs_hdbscan.png", "clusters_window_vs_hdbscan.png"),
