@@ -103,7 +103,7 @@ uv run export-video-stills --all
 | [`24-01-mdwarf-gap`](analyses/24-01-mdwarf-gap/) | exploration | M dwarf gap detected in the 100 pc sample; in the handbook, §2.1 |
 | [`24-02-tidal-circularization`](analyses/24-02-tidal-circularization/) | exploration | Circularization seen at short period; transition-period tests cut; not in the handbook |
 | [`24-03-halo-sequences`](analyses/24-03-halo-sequences/) | exploration | Blue and red high-velocity main sequences; in the handbook, §2.1 |
-| [`24-04-wide-wd-pairs`](analyses/24-04-wide-wd-pairs/) | exploration | Wide white dwarf pairs; chance-rate gate cut; not in the handbook |
+| [`24-04-wide-wd-pairs`](analyses/24-04-wide-wd-pairs/) | exploration | Wide white dwarf pairs; cooling-order test cut (rerun at 5,000 au); not in the handbook |
 
 Roadmap (incl. `19-*` / `20-*` / `21-*` trackers): [`reports/course-concept-roadmap.md`](reports/course-concept-roadmap.md).  
 Gaia handbook: [`writeups/handbook/main.pdf`](writeups/handbook/main.pdf) — pointer [`reports/hr-cmd-study-guide.md`](reports/hr-cmd-study-guide.md).  

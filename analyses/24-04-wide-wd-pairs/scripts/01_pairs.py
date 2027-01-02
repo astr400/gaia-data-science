@@ -1,8 +1,12 @@
 #!/usr/bin/env python3
-"""Wide white dwarf pairs and a cooling-order test (``plan.md``, W0-W2)."""
+"""Wide white dwarf pairs and a cooling-order test (``plan.md``, W0-W2).
+
+``--max-au`` reruns with another separation limit; outputs get an ``_<limit>au`` suffix.
+"""
 
 from __future__ import annotations
 
+import argparse
 import json
 
 import matplotlib.pyplot as plt
@@ -75,6 +79,12 @@ def nauenberg_mass(radius: np.ndarray) -> np.ndarray:
 
 
 def main() -> None:
+    global MAX_AU
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--max-au", type=float, default=MAX_AU)
+    args = parser.parse_args()
+    tag = "" if args.max_au == MAX_AU else f"_{args.max_au:.0f}au"
+    MAX_AU = args.max_au
     paths = analysis_paths("24-04-wide-wd-pairs", ensure_cache=True)
     cache = analysis_paths("23-03-wd-chromaticity-oddballs").cache_dir
     s = pd.read_parquet(cache / "volume.parquet").drop_duplicates("source_id")
@@ -99,7 +109,7 @@ def main() -> None:
     rate = chance / max(len(pairs), 1)
     good = ((s["snr"] >= 10) & s["temp"].between(4500, 20000) & s["mass"].notna()).to_numpy()
     median_mass = float(s.loc[good, "mass"].median())
-    out = {"n_wd": int(len(s)), "n_pairs": int(len(pairs)), "n_chance": chance, "chance_rate": rate,
+    out = {"max_au": MAX_AU, "n_wd": int(len(s)), "n_pairs": int(len(pairs)), "n_chance": chance, "chance_rate": rate,
            "n_good": int(good.sum()), "median_mass": median_mass,
            "W0": "support" if rate < 0.10 else "cut", "W1": "support" if 0.5 <= median_mass <= 0.75 else "cut"}
     use = pairs[good[pairs["i"]] & good[pairs["j"]]]
@@ -127,8 +137,8 @@ def main() -> None:
     else:
         out["W2"] = f"not run ({len(i)} usable pairs)"
     table = pairs.assign(source_id_1=s["source_id"].to_numpy()[pairs["i"]], source_id_2=s["source_id"].to_numpy()[pairs["j"]])
-    table.drop(columns=["i", "j"]).to_parquet(paths.cache_dir / "wd_pairs.parquet", index=False)
-    (paths.img_dir / "summary.json").write_text(json.dumps(out, indent=2) + "\n")
+    table.drop(columns=["i", "j"]).to_parquet(paths.cache_dir / f"wd_pairs{tag}.parquet", index=False)
+    (paths.img_dir / f"summary{tag}.json").write_text(json.dumps(out, indent=2) + "\n")
 
     configure_plots()
     fig, ax = plt.subplots(figsize=(6.5, 5.5))
@@ -140,7 +150,7 @@ def main() -> None:
     ax.set_ylabel("$M_G$ (mag)")
     ax.set_title(f"Wide white dwarf pairs within 100 pc (N = {len(pairs):,})")
     fig.tight_layout()
-    fig.savefig(paths.img_dir / "wd_pairs.png", dpi=150)
+    fig.savefig(paths.img_dir / f"wd_pairs{tag}.png", dpi=150)
     plt.close(fig)
     print(json.dumps(out, indent=2))
 

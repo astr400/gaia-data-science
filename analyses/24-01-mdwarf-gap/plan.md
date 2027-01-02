@@ -5,8 +5,9 @@
 ## Question
 
 Does the 100 pc M dwarf sequence show the narrow under-density of
-[Jao et al. 2018](https://arxiv.org/abs/1806.07792), attributed to the onset of full
-convection and a helium-3 instability? Does its position depend on kinematics?
+[Jao et al. 2018](https://arxiv.org/abs/1806.07792), who linked it to the onset of full
+convection? ([MacDonald & Gizis 2018](https://arxiv.org/abs/1806.11454) attribute it to
+helium-3 mixing when the core and envelope convection zones merge.) Does its position depend on kinematics?
 
 ## Sample
 
