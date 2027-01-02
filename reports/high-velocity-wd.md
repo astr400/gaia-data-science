@@ -7,7 +7,7 @@ Search date: 2027-01-01. Data: Gaia DR4 samples already cached under `{GAIA_DS_C
 - **54 candidates** have tangential velocity $v_\mathrm{tan} > 200\,\mathrm{km\,s^{-1}}$, which is 0.26% of the 20,762 white dwarfs passing quality cuts (median $34\,\mathrm{km\,s^{-1}}$). The threshold is a choice made for this search.
 - **36 of the 54** appear in at least one of three published halo or high-velocity lists; **18** appear in none.
 - The fastest, `855361055035055104`, reaches $488\,\mathrm{km\,s^{-1}}$ at 58 pc and is listed as DQ8.
-- **SIMBAD has 53 of the 54.** It adds radial velocities for three, and shows that at least one "unlisted" object is an already published halo candidate.
+- **SIMBAD has 53 of the 54.** It adds radial velocities for three, and its references show that 4 of the 18 "unlisted" objects were already discussed as halo stars or candidates.
 
 ## Method
 
@@ -54,11 +54,7 @@ Matched against tables in each paper's arXiv source, by `source_id` or sky posit
 | D | [arXiv:2007.05153](https://arxiv.org/abs/2007.05153), high-velocity and halo candidates | 18 |
 | O | O'Brien et al. 2024, cached 40 pc table (spectral types only) | 8 |
 
-Unlisted objects worth following up:
-
-- `5863122429179888000` ($391\,\mathrm{km\,s^{-1}}$, parallax S/N 69): third fastest overall.
-- `1490688148061362304` (334) and `4731177819694416000` (325): solid parallaxes (S/N 49 and 65).
-- `3976098620318789888` (331) and `2235041302272359040` (313, at 571 pc): parallax S/N near 10, much less secure.
+See the reference review below before treating any unlisted object as new or unstudied.
 
 ![Tangential velocity against distance for the 54 candidates](../analyses/23-03-wd-chromaticity-oddballs/img/high_vt_wd_distance.png)
 
@@ -84,10 +80,32 @@ Queried through the Harvard mirror by Gaia DR3 `source_id`; all 53 matches have 
 
 [Kawka et al. 2020](https://arxiv.org/abs/1910.13053) argue LP 93-21 is a merger product on a highly retrograde halo orbit; earlier work had proposed an unbound supernova remnant. They use a radial velocity of $462\,\mathrm{km\,s^{-1}}$, not SIMBAD's 306, and note that velocities are hard to measure for this type of star.
 
+## Reference review of the unlisted objects
+
+SIMBAD references for the 17 unlisted objects it holds. The arXiv text of 16 selected papers was searched for these objects.
+
+| Object | $v_\mathrm{tan}$ | Prior discussion |
+| --- | --- | --- |
+| `5863122429179888000` (VVV J1256$-$6202) | 391 | Halo white dwarf with an L subdwarf companion; [Zhang et al. 2024](https://arxiv.org/abs/2407.19219) give a total space velocity of $406\,\mathrm{km\,s^{-1}}$. Also a hyper-runaway candidate in [Igoshev et al. 2023](https://arxiv.org/abs/2209.09915). |
+| `4731177819694416000` (WD J0351$-$564) | 325 | Halo candidate from Oppenheimer et al. 2001. That sample's halo interpretation was disputed, though [Bergeron 2003](https://arxiv.org/abs/astro-ph/0211569) shows this star as an outlier from the disk stars. |
+| `3831362929727997440` (LP 610-10 = LHS 282) | 270 | Halo candidate since the late 1980s, as cited by Bergeron 2003. SIMBAD types it DC; a table in [Kilic et al. 2009](https://arxiv.org/abs/0902.4004) says DA. |
+| `1742527816069140992` (SDSS J2137+1050) | 211 | Very cool halo candidate in [Kilic et al. 2010](https://arxiv.org/abs/1004.0958). |
+
+Of the other 14, 13 have only catalog or bulk-survey references (judged by title) and one is not in SIMBAD. The four DA types among the 13 appear to come from automated classification of XP spectra.
+
+Better follow-up targets:
+
+- `1490688148061362304` (334): parallax S/N 49, typed DA.
+- `3074928376114073856` (283): no spectral type.
+- `137174319063641216` (276, LSR J0254+3419A): no type, has a cataloged companion.
+- `4130642573109920512` (275): no type.
+
+Igoshev et al. also include three objects already on the lists above. That paper is not counted in the 36 and 18; counting it would leave 17 on none.
+
 ## Notes
 
 - **Lower limits:** $v_\mathrm{tan}$ omits the radial component. The Gaia cache has no radial velocities and SIMBAD has three; no orbits were computed here. White dwarf radial velocities also include gravitational redshift.
-- **SIMBAD types:** their sources were not traced, so some may not come from follow-up spectroscopy. References were not reviewed object by object.
+- **SIMBAD types:** their sources were not traced, so some may not come from follow-up spectroscopy. Older papers and large catalogs were not read, and one 2001 paper was not found, so absence from this review does not show a star is new.
 - **Not spectroscopic:** "white dwarf" is a photometric locus selection.
 - **Not halo membership:** high $v_\mathrm{tan}$, or presence on a list, suggests thick-disk or halo kinematics but does not establish them.
 - **Unlisted is not new:** only the lists above were checked. They use DR2 and their own cuts. No 2024–2026 halo sample turned up in a web search, which does not show that none exists.
@@ -97,9 +115,9 @@ Queried through the Harvard mirror by Gaia DR3 `source_id`; all 53 matches have 
 
 ## Next steps
 
-1. Review the SIMBAD references for the unlisted objects.
-2. Inspect the cached XP spectra of the unlisted objects.
-3. Obtain radial velocities for the best unlisted targets.
+1. Add Igoshev et al. 2023 to the list comparison and figures.
+2. Inspect the cached XP spectra of the follow-up targets.
+3. Obtain radial velocities for the follow-up targets.
 
 ## Files
 
