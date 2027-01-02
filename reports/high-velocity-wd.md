@@ -5,9 +5,9 @@ Search date: 2027-01-01. Data: Gaia DR4 samples already cached under `{GAIA_DS_C
 ## Summary
 
 - **54 candidates** have tangential velocity $v_\mathrm{tan} > 200\,\mathrm{km\,s^{-1}}$, which is 0.26% of the 20,762 white dwarfs passing quality cuts (median $34\,\mathrm{km\,s^{-1}}$). The threshold is a choice made for this search.
-- **36 of the 54** appear in at least one of three published halo or high-velocity lists; **18** appear in none.
+- **37 of the 54** appear in at least one of four published halo or high-velocity lists; **17** appear in none.
 - The fastest, `855361055035055104`, reaches $488\,\mathrm{km\,s^{-1}}$ at 58 pc and is listed as DQ8.
-- **SIMBAD has 53 of the 54.** It adds radial velocities for three, and its references show that 4 of the 18 "unlisted" objects were already discussed as halo stars or candidates.
+- **SIMBAD has 53 of the 54.** It adds radial velocities for three, and its references show that 3 of the 17 "unlisted" objects were already discussed as halo stars or candidates.
 
 ## Method
 
@@ -52,6 +52,7 @@ Matched against tables in each paper's arXiv source, by `source_id` or sky posit
 | K | [Kilic et al. 2019](https://arxiv.org/abs/1810.03536), DR2 halo white dwarfs | 29 |
 | T | [Torres et al. 2021](https://arxiv.org/abs/2101.03341), halo candidates within 100 pc | 23 |
 | D | [arXiv:2007.05153](https://arxiv.org/abs/2007.05153), high-velocity and halo candidates | 18 |
+| I | [Igoshev et al. 2023](https://arxiv.org/abs/2209.09915), DR3 hypervelocity and hyper-runaway candidates | 4 |
 | O | O'Brien et al. 2024, cached 40 pc table (spectral types only) | 8 |
 
 See the reference review below before treating any unlisted object as new or unstudied.
@@ -62,10 +63,10 @@ See the reference review below before treating any unlisted object as new or uns
 
 Queried through the Harvard mirror by Gaia DR3 `source_id`; all 53 matches have the same ID as in DR4. `3976098620318789888` was not found, by ID or by position.
 
-| SIMBAD status of the 18 unlisted | Count |
+| SIMBAD status of the 17 unlisted | Count |
 | --- | --- |
 | White dwarf, type DA | 4 |
-| White dwarf, type DC | 4 |
+| White dwarf, type DC | 3 |
 | White dwarf candidate, no type | 9 |
 | Not found | 1 |
 
@@ -86,12 +87,11 @@ SIMBAD references for the 17 unlisted objects it holds. The arXiv text of 16 sel
 
 | Object | $v_\mathrm{tan}$ | Prior discussion |
 | --- | --- | --- |
-| `5863122429179888000` (VVV J1256$-$6202) | 391 | Halo white dwarf with an L subdwarf companion; [Zhang et al. 2024](https://arxiv.org/abs/2407.19219) give a total space velocity of $406\,\mathrm{km\,s^{-1}}$. Also a hyper-runaway candidate in [Igoshev et al. 2023](https://arxiv.org/abs/2209.09915). |
 | `4731177819694416000` (WD J0351$-$564) | 325 | Halo candidate from Oppenheimer et al. 2001. That sample's halo interpretation was disputed, though [Bergeron 2003](https://arxiv.org/abs/astro-ph/0211569) shows this star as an outlier from the disk stars. |
 | `3831362929727997440` (LP 610-10 = LHS 282) | 270 | Halo candidate since the late 1980s, as cited by Bergeron 2003. SIMBAD types it DC; a table in [Kilic et al. 2009](https://arxiv.org/abs/0902.4004) says DA. |
 | `1742527816069140992` (SDSS J2137+1050) | 211 | Very cool halo candidate in [Kilic et al. 2010](https://arxiv.org/abs/1004.0958). |
 
-Of the other 14, 13 have only catalog or bulk-survey references (judged by title) and one is not in SIMBAD. The four DA types among the 13 appear to come from automated classification of XP spectra.
+Of the other 14 unlisted objects, 13 have only catalog or bulk-survey references (judged by title) and one is not in SIMBAD. The four DA types among the 13 appear to come from automated classification of XP spectra.
 
 Better follow-up targets:
 
@@ -100,7 +100,7 @@ Better follow-up targets:
 - `137174319063641216` (276, LSR J0254+3419A): no type, has a cataloged companion.
 - `4130642573109920512` (275): no type.
 
-Igoshev et al. also include three objects already on the lists above. That paper is not counted in the 36 and 18; counting it would leave 17 on none.
+`5863122429179888000` (VVV J1256$-$6202, $391\,\mathrm{km\,s^{-1}}$) is listed through Igoshev et al. It is also a halo white dwarf with an L subdwarf companion, for which [Zhang et al. 2024](https://arxiv.org/abs/2407.19219) give a total space velocity of $406\,\mathrm{km\,s^{-1}}$.
 
 ## Notes
 
@@ -108,16 +108,15 @@ Igoshev et al. also include three objects already on the lists above. That paper
 - **SIMBAD types:** their sources were not traced, so some may not come from follow-up spectroscopy. Older papers and large catalogs were not read, and one 2001 paper was not found, so absence from this review does not show a star is new.
 - **Not spectroscopic:** "white dwarf" is a photometric locus selection.
 - **Not halo membership:** high $v_\mathrm{tan}$, or presence on a list, suggests thick-disk or halo kinematics but does not establish them.
-- **Unlisted is not new:** only the lists above were checked. They use DR2 and their own cuts. No 2024–2026 halo sample turned up in a web search, which does not show that none exists.
+- **Unlisted is not new:** only the lists above were checked. They use DR2 or DR3 and their own cuts. No 2024–2026 halo sample turned up in a web search, which does not show that none exists.
 - **Not a census:** coverage beyond 100 pc comes from partial samples.
 - **Cuts remove some objects:** 8 others exceed $200\,\mathrm{km\,s^{-1}}$ but fail quality cuts, and some could be real binaries.
 - **Conflicting type:** `6165095738576250624` is DC in T and DA in O.
 
 ## Next steps
 
-1. Add Igoshev et al. 2023 to the list comparison and figures.
-2. Inspect the cached XP spectra of the follow-up targets.
-3. Obtain radial velocities for the follow-up targets.
+1. Inspect the cached XP spectra of the follow-up targets.
+2. Obtain radial velocities for the follow-up targets.
 
 ## Files
 
@@ -137,10 +136,10 @@ Velocities in $\mathrm{km\,s^{-1}}$, distance ($1/\varpi$) in pc. $v_\mathrm{LSR
 
 | Gaia DR4 `source_id` | $v_\mathrm{tan}$ | $v_\mathrm{LSR}$ | $d$ | $G$ | $\text{BP}-\text{RP}$ | $M_G$ | $\varpi/\sigma_\varpi$ | Lists | Spectral type | SIMBAD name |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 855361055035055104 | 488 | 473 | 58 | 17.67 | 0.32 | 13.86 | 269 | K, T, D | DQ8 (D) | LP   93-21 |
-| 5142197118950177280 | 408 | 406 | 78 | 17.55 | 0.49 | 13.11 | 192 | K, T, D | DA (T), DA6.9 (D) | EGGR 467 |
-| 5863122429179888000 | 391 | 376 | 73 | 19.60 | 1.41 | 15.27 | 69 | none |  | VVV J125644.42-620208.1 |
-| 1212348119518459392 | 378 | 377 | 84 | 19.77 | 1.45 | 15.16 | 46 | K, D |  | SDSS J151530.72+191130.9 |
+| 855361055035055104 | 488 | 473 | 58 | 17.67 | 0.32 | 13.86 | 269 | K, T, D, I | DQ8 (D) | LP   93-21 |
+| 5142197118950177280 | 408 | 406 | 78 | 17.55 | 0.49 | 13.11 | 192 | K, T, D, I | DA (T), DA6.9 (D) | EGGR 467 |
+| 5863122429179888000 | 391 | 376 | 73 | 19.60 | 1.41 | 15.27 | 69 | I |  | VVV J125644.42-620208.1 |
+| 1212348119518459392 | 378 | 377 | 84 | 19.77 | 1.45 | 15.16 | 46 | K, D, I |  | SDSS J151530.72+191130.9 |
 | 4243361374159366144 | 371 | 367 | 163 | 17.40 | 0.05 | 11.34 | 106 | K |  | LSPM J2017+0240 |
 | 5006232026455470848 | 368 | 354 | 33 | 18.64 | 1.55 | 16.04 | 260 | K, T, D | DC (O) | Gaia ID only |
 | 6471523921227261056 | 365 | 348 | 84 | 19.33 | 1.17 | 14.72 | 53 | K, T, D | DC (T) | Gaia ID only |
