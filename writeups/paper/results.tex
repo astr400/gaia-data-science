@@ -58,6 +58,14 @@
   \item Single-draw CMDs look similar by eye across designs
     (Figure~\ref{fig:design-cmds}); the design signal lives in across-seed
     spread, not in sequence morphology.
+  \item A feature in the CMD is also steadier with more sky. We trace the
+    main-sequence ridge, the most common $\MG$ at a given color, in the field
+    parent and in its first $1{,}400$ pixels ($N=219{,}086$). Splitting the
+    pixels of each sample at random into five groups, the ridge $\MG$ differs
+    between groups by a standard deviation of $0.020\,\mathrm{mag}$ for the
+    parent and $0.043\,\mathrm{mag}$ for the subset. The ratio, $0.46$, is
+    close to the $0.42$ expected if the scatter falls as the square root of the
+    number of pixels.
 \end{enumerate}
 
 \begin{figure}[H]
@@ -113,6 +121,21 @@
     Figure~\ref{fig:field-cmd}; color: $\log_{10} N$ per hexbin.}
   \label{fig:cuts}
 \end{figure}
+
+\subsection{A binary cut needs an upper limit}
+\label{sec:binary}
+
+An unresolved pair of identical main-sequence stars appears
+$0.75\,\mathrm{mag}$ above the single-star ridge, so photometric binary
+candidates are often chosen by their height above it. We compare cuts on the
+same $1{,}187{,}637$ stars of the field parent (those with $\RUWE\le 1.4$ and
+$G\le 20$). Two bounded cuts around $0.75\,\mathrm{mag}$ give similar counts:
+$162{,}105$ for a $\pm0.25\,\mathrm{mag}$ band that skips giants and white
+dwarfs, and $194{,}808$ for a $\pm0.30\,\mathrm{mag}$ band. Keeping every
+star $0.75\,\mathrm{mag}$ or more above the ridge gives $464{,}397$. Of these,
+$381{,}695$ ($82\%$) lie more than $1.05\,\mathrm{mag}$ above it, mostly too
+bright to be pairs. The choice of upper limit changes the count far more than
+the way the ridge is fitted, which moves each of the three by at most $2.3\%$.
 
 \subsection{Volume and flux limits select different stars}
 \label{sec:volume}

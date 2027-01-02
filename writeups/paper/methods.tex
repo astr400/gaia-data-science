@@ -66,10 +66,24 @@ between two normalized histograms $h$ and $g$ on the same
 $0.5\,\mathrm{mag}$ bins is $\mathrm{TV}=\tfrac12\sum_i\vert h_i-g_i\vert$,
 from $0$ (identical) to $1$ (disjoint).
 
+For the ridge scatter, the ridge at $\BpRp=0.8$, $1.2$, $1.6$, and $2.0$ is the
+peak of the $\MG$ counts within $\pm0.0375\,\mathrm{mag}$ in color, smoothed by
+a Gaussian of width $0.10\,\mathrm{mag}$. The scatter is the standard deviation
+across the five pixel groups, averaged over the four colors and $40$ random
+groupings. Smoothing widths of $0.05$ and $0.20\,\mathrm{mag}$ give ratios of
+$0.55$ and $0.46$.
+
+The binary cuts use a ridge taken from the modal $\MG$ in $40$ color bins over
+$0.2\le\BpRp\le 3.2$, in steps of $0.2\,\mathrm{mag}$. The
+$\pm0.25\,\mathrm{mag}$ selection also admits a small number of stars with
+$\RUWE\ge 1.35$ near the band. To test the ridge fit, we repeated the three
+counts with a smoothed peak (width $0.10\,\mathrm{mag}$) in every color bin.
+
 \subsection{Data and code availability}
 
 All samples, figures, and quoted numbers are regenerated from cached ESA Gaia
 Archive queries by the analysis code at
 \url{https://github.com/astr400/gaia-data-science}: modules \texttt{01}
 (field parent and jackknife), \texttt{02-02} (graded cuts), \texttt{03}
-(volume sample), and \texttt{19-02} (design resamples).
+(volume sample), \texttt{19-02} (design resamples), and \texttt{20-01} (ridge
+scatter and binary cuts).

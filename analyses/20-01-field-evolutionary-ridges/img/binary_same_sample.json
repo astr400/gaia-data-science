@@ -1,0 +1,50 @@
+{
+  "quality_cut": {
+    "n": 1187637,
+    "published_ridge": {
+      "n_with_ridge": 1180170,
+      "label": 162105,
+      "band": 194808,
+      "one_sided": 464397,
+      "one_sided_without_evolved": 379227,
+      "one_sided_brighter_than_band": 381695,
+      "ratio": 2.864791338946979,
+      "ratio_without_evolved": 2.33939113537522
+    },
+    "smoothed_ridge": {
+      "n_with_ridge": 1180170,
+      "label": 165521,
+      "band": 199208,
+      "one_sided": 468972,
+      "one_sided_without_evolved": 383802,
+      "one_sided_brighter_than_band": 384413,
+      "ratio": 2.83330816029386,
+      "ratio_without_evolved": 2.318751095027217
+    }
+  },
+  "unfiltered": {
+    "n": 1138021,
+    "published_ridge": {
+      "n_with_ridge": 1130541,
+      "label": 160697,
+      "band": 186287,
+      "one_sided": 442174,
+      "one_sided_without_evolved": 360441,
+      "one_sided_brighter_than_band": 363028,
+      "ratio": 2.751600838845778,
+      "ratio_without_evolved": 2.2429852455241854
+    },
+    "smoothed_ridge": {
+      "n_with_ridge": 1130541,
+      "label": 164369,
+      "band": 190725,
+      "one_sided": 447251,
+      "one_sided_without_evolved": 365518,
+      "one_sided_brighter_than_band": 366221,
+      "ratio": 2.7210179535070482,
+      "ratio_without_evolved": 2.2237648218338006
+    }
+  },
+  "D1": "support",
+  "D2": "support"
+}

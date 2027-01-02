@@ -72,3 +72,37 @@ Published numbers are left as they are.
 Found on the way: the 162,105 "geometric box" is not a box. 161,528 of those
 stars lie within 0.25 mag of the 0.75 mag offset from the same ridge; the rest
 come from a RUWE >= 1.35 allowance. `19-04` was not recounted.
+
+## Binary cuts on the same stars (reading written before running, 2027-01-02)
+
+The published spread (162,105 to 442,174) mixes two samples. Apply all three cuts
+to one sample, each with the ridge fitted to that sample:
+
+- **label:** the `assign_known_sequences` binary/blend label;
+- **band:** within 0.30 mag of the 0.75 mag offset;
+- **one-sided:** offset of 0.75 mag or more.
+
+Primary sample: the quality-cut sample (N = 1,187,637). The label and band counts
+on it are already known; the one-sided count is not.
+
+| Id | Support if | Otherwise |
+| --- | --- | --- |
+| D1 | largest / smallest of the three counts is at least 1.5 | the published spread is mostly sample filtering |
+| D2 | still at least 1.5 after removing the giant, red clump and white dwarf boxes from the one-sided cut | the spread is mostly evolved stars, not a binary definition |
+
+Also reported: the same counts on the unfiltered sample, and with the 0.10 mag
+smoothed ridge. Script: `scripts/03_binary_same_sample.py`.
+
+### Result: D1 and D2 support
+
+On the quality-cut sample: label 162,105, band 194,808, one-sided 464,397
+(ratio 2.9; 2.3 without the evolved boxes). Sample filtering is not the cause of
+the published spread: the one-sided count is higher on the filtered stars than on
+the unfiltered ones (442,174). The smoothed ridge changes each count by about 2%
+or less.
+
+Seen after the run: 381,695 of the one-sided stars (82%) lie more than 1.05 mag
+above the ridge, above the band and beyond the 0.75 mag that two equal stars
+give. The readings did not ask whether each cut is a sensible binary definition.
+The one-sided cut is a poor one, so the spread mainly shows what a missing upper
+bound does. The two bounded cuts differ by 20%.
