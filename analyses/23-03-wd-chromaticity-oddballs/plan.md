@@ -396,6 +396,10 @@ without merely rediscovering known objects.
    set thresholds before any larger run (for example, the 200 pc volume or DR4
    epoch spectra).
 
+**Review guide** (`review.md`, written by `scripts/09_review_guide.py`): the order to work
+through, what each verdict means, and a tally by tier, magnitude and score. No verdicts are
+filled in yet.
+
 ## Out of scope
 
 - White-dwarf model-atmosphere fitting and abundances.

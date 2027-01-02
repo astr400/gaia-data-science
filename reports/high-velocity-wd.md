@@ -126,7 +126,14 @@ Outside the git tree, in `{GAIA_DS_CACHE_ROOT}/23-03-wd-chromaticity-oddballs/`:
 - `high_vt_wd_literature.csv`: list matches and spectral types.
 - `high_vt_wd_simbad.csv`: SIMBAD names, types, radial velocities and bibcodes.
 
-The figures come from [`05_high_vt_figures.py`](../analyses/23-03-wd-chromaticity-oddballs/scripts/05_high_vt_figures.py). The candidate search, list matching and SIMBAD queries were run ad hoc; those scripts are not in the repository, so the three CSV files cannot be regenerated from it.
+Run in this order to regenerate them and the figures:
+
+1. [`06_high_vt_search.py`](../analyses/23-03-wd-chromaticity-oddballs/scripts/06_high_vt_search.py): candidates, from cached samples.
+2. [`07_high_vt_lists.py`](../analyses/23-03-wd-chromaticity-oddballs/scripts/07_high_vt_lists.py): list matches; downloads the four papers' arXiv sources.
+3. [`08_high_vt_simbad.py`](../analyses/23-03-wd-chromaticity-oddballs/scripts/08_high_vt_simbad.py): SIMBAD lookup.
+4. [`05_high_vt_figures.py`](../analyses/23-03-wd-chromaticity-oddballs/scripts/05_high_vt_figures.py): figures.
+
+These were rewritten from the original ad hoc scripts. On 2027-01-02 they reproduced all three CSV files value for value. The reference review above was done by hand and is not scripted. SIMBAD changes over time, and the candidate list depends on which samples are cached.
 
 This work has made use of data from the European Space Agency (ESA) mission [Gaia](https://www.cosmos.esa.int/gaia), processed by the Gaia Data Processing and Analysis Consortium (DPAC).
 
