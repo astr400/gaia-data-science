@@ -9,11 +9,12 @@ Within 100 pc the white dwarf cooling sequence splits into two branches (A, brig
 B, fainter at the same BP−RP), first shown with Gaia DR2
 ([Gaia Collaboration 2018](https://arxiv.org/abs/1804.09378)). Hydrogen atmospheres
 dominate A. The B branch is linked to helium-rich atmospheres, but pure-helium models do
-not reproduce it. Proposed explanations include trace hydrogen
-([Bergeron et al. 2019](https://arxiv.org/abs/1904.02022)) and carbon dredged up below
-the optical detection limit ([Blouin et al. 2023](https://arxiv.org/abs/2305.02110),
-[Camisassa et al. 2023](https://arxiv.org/abs/2305.02166)). These citations are from
-memory and need checking before any text is promoted.
+not reproduce it. [Bergeron et al. 2019](https://arxiv.org/abs/1904.02022) showed that
+extra electron donors in helium atmospheres (hydrogen, carbon or metals) give more
+reasonable masses for cool non-DA stars. Carbon dredged up below the optical detection
+limit is proposed to explain the split by
+[Blouin et al. 2023](https://arxiv.org/abs/2305.02827), who argue that hydrogen cannot be
+the dominant cause, and by [Camisassa et al. 2023](https://arxiv.org/abs/2305.02110).
 
 ## Question
 
