@@ -363,6 +363,16 @@ identifications. Vincent et al. (2024) predict DZ for all four, from the same ki
 that is not independent. Not tested: DZ model spectra, epoch spectra, and the BP/RP join near
 640 nm, where some faint stars show a step (B3, B5, B6).
 
+## Archive spectra (2027-01-02, `11_archive_spectra.py`)
+
+For A1, A17, A22 and B7: ESO, SDSS DR18, DESI DR1 and LAMOST DR9, each with a control
+position that returned data. Only A1 has spectra: ESO X-Shooter, programme 114.272S.001
+(Rogers, Bonsor, Hawkins, Sanders, Blouin, Dunlap, Kao), observed October 2024, public
+since October 2025. Its blue and visible arms show broad Na D, Mg and Ca absorption, as the
+XP test indicated; the XP spike near 650 nm is absent. This is our reading of the plot, not
+a specialist's, and no verdict is entered. No publication using these spectra was found or
+ruled out. SIMBAD gives `DZ:` for A1, A22 and B7 and `D` for A17.
+
 ## Selecting candidates for spectral review
 
 Goal: a short list a human can inspect, and that could support a follow-up proposal,
@@ -398,7 +408,8 @@ without merely rediscovering known objects.
 
 **Review guide** (`review.md`, written by `scripts/09_review_guide.py`): the order to work
 through, what each verdict means, and a tally by tier, magnitude and score. No verdicts are
-filled in yet.
+filled in yet. `img/expert_summary.pdf` (`scripts/10_expert_summary.py`) is a one-page version
+for an outside specialist, covering the four untyped metal-like stars.
 
 ## Out of scope
 
