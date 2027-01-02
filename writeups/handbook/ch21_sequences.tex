@@ -85,18 +85,19 @@ Stars within $\pm 0.30\,\mathrm{mag}$ of the equal-mass offset
 ($0.75\,\mathrm{mag}$ above the ridge) number $194{,}808$.
 
 Comparing operational definitions across Sections~2.1 and~2.2 exposes a
-foundational data-science lesson: even on a single fixed parent, reasonable
-definitions of ``photometric binary candidate'' do not return a single canonical
-count. All three cuts here measure the offset from the same modal ridge. The
+foundational data-science lesson: even on a single fixed parent, definitions of
+``photometric binary candidate'' do not return a single canonical count. All three cuts here measure the offset from the same modal ridge. The
 binary/blend label keeps stars within $\pm 0.25\,\mathrm{mag}$ of the equal-mass
 offset, plus a small $\RUWE\ge 1.35$ allowance, and selects $162{,}105$ stars
 (Figure~\ref{fig:clusters-known}). A $\pm 0.30\,\mathrm{mag}$ band selects
 $194{,}808$ (Figure~\ref{fig:clusters-residual}). A one-sided threshold,
 $\Delta\MG\ge 0.75\,\mathrm{mag}$, applied without the quality cuts of the other
 two, selects $442{,}174$ of the $1{,}130{,}541$ stars with a defined ridge and
-published $\RUWE$ (Section~2.2). The first two differ mainly in band width; the
-third also counts every star brighter than the band and uses a less filtered
-sample. Section~2.2 tests the photometric proxy against an independent
+published $\RUWE$ (Section~2.2). The first two differ mainly in band width. The
+third has no upper limit: $363{,}028$ of its stars ($82\%$) lie more than
+$1.05\,\mathrm{mag}$ above the ridge, mostly too bright to be pairs of stars.
+The sample is not the cause, since the same threshold applied with the quality
+cuts of the first two selects $464{,}397$ stars. Section~2.2 tests the photometric proxy against an independent
 astrometric binary indicator ($\RUWE$).
 
 Figure~\ref{fig:sequences-ridges-1pct} redraws the modal main-sequence and
@@ -212,8 +213,9 @@ heated; color and tangential velocity alone do not test that origin.
     ($N=1{,}187{,}637$ after domain cuts) without spectroscopic labels, and
     subtracting the ridge leaves $194{,}808$ stars within
     $\pm 0.30\,\mathrm{mag}$ of the equal-mass binary offset.
-  \item Definition and design both move the answer: three cuts on offset from
-    the ridge give $162{,}105$, $194{,}808$, and $442{,}174$ candidates
+  \item Definition and design both move the answer: two bounded cuts on offset
+    from the ridge give $162{,}105$ and $194{,}808$ candidates, while a cut with
+    no upper limit gives $442{,}174$, mostly too bright to be pairs
     (Estimator/definition variance --- Budget~3), and ridge scatter between sky
     subsets is about $2$ times smaller on the $1\%$ parent than on the
     $1{,}400$-pixel prefix (Sampling design --- Budget~2).
