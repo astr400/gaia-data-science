@@ -1,0 +1,83 @@
+{
+  "n_assigned": {
+    "B": 2577,
+    "A": 887
+  },
+  "class_counts": {
+    "untyped": 3240,
+    "DA": 128,
+    "nonDA": 95,
+    "left_out": 1
+  },
+  "R1": {
+    "n_a": 45,
+    "n_b": 178,
+    "da_fraction_a": 0.9777777777777777,
+    "nonda_fraction_b": 0.5280898876404494,
+    "verdict": "cut",
+    "per_bin": {
+      "0": {
+        "n_a": 0,
+        "n_b": 24,
+        "da_fraction_a": null,
+        "nonda_fraction_b": 0.7083333333333334
+      },
+      "1": {
+        "n_a": 0,
+        "n_b": 27,
+        "da_fraction_a": null,
+        "nonda_fraction_b": 0.5185185185185185
+      },
+      "2": {
+        "n_a": 9,
+        "n_b": 25,
+        "da_fraction_a": 1.0,
+        "nonda_fraction_b": 0.48
+      },
+      "3": {
+        "n_a": 13,
+        "n_b": 31,
+        "da_fraction_a": 0.9230769230769231,
+        "nonda_fraction_b": 0.5483870967741935
+      },
+      "4": {
+        "n_a": 14,
+        "n_b": 38,
+        "da_fraction_a": 1.0,
+        "nonda_fraction_b": 0.5263157894736842
+      },
+      "5": {
+        "n_a": 9,
+        "n_b": 33,
+        "da_fraction_a": 1.0,
+        "nonda_fraction_b": 0.42424242424242425
+      }
+    }
+  },
+  "R2": {
+    "n": {
+      "DA": 128,
+      "nonDA": 95
+    },
+    "auc": 0.8624177631578948,
+    "verdict": "support",
+    "per_bin_auc": {
+      "0": 0.8571428571428571,
+      "1": 1.0,
+      "2": 0.981060606060606,
+      "3": 0.8824786324786326,
+      "4": 0.8999999999999999,
+      "5": 0.798469387755102
+    }
+  },
+  "R3": {
+    "n": {
+      "B": 2195,
+      "A": 830
+    },
+    "hbeta_a_minus_b": 0.03598388878641401,
+    "hbeta_da_minus_nonda": 0.062039148203772,
+    "ratio": 0.5800190658360164,
+    "verdict": "support"
+  }
+}

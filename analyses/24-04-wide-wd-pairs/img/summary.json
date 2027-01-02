@@ -1,0 +1,11 @@
+{
+  "n_wd": 16839,
+  "n_pairs": 332,
+  "n_chance": 45,
+  "chance_rate": 0.1355421686746988,
+  "n_good": 10051,
+  "median_mass": 0.7252871603307752,
+  "W0": "cut",
+  "W1": "support",
+  "W2": "not run (54 usable pairs)"
+}

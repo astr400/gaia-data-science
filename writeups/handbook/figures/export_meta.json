@@ -56,6 +56,8 @@
     "wd_cooling_density.png",
     "nss_companion_candidates.png",
     "nss_candidate_counts.png",
+    "sequences_mdwarf_gap.png",
+    "sequences_halo.png",
     "pulsators_hard_vs_abl.png",
     "clusters_n_vs_mcs.png",
     "clusters_window_vs_hdbscan.png",
